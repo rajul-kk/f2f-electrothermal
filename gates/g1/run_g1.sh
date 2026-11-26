@@ -65,13 +65,16 @@ collect_case() {
     route=$logs/5_2_route.log
     counts=$(grep -hE '^\[INFO ORD-0030\] Using [0-9]+ thread\(s\)\.' "$logs"/*.log | LC_ALL=C sort -u) || return 1
     [[ "$counts" == '[INFO ORD-0030] Using 4 thread(s).' ]] || return 1
-    grep -Fq 'INFO(RC): verified RCX rules='"$B"'/pin3d/platforms/asap7_3D/asap7_tech_1x_2A6M7M.rcx_patterns.rules routing_layers=15' \
+    grep -Fxq 'INFO(RC): verified RCX rules='"$B"'/pin3d/platforms/asap7_3D/asap7_tech_1x_2A6M7M.rcx_patterns.rules routing_layers=15' \
         "$logs/6_report.log" || return 1
     drc=$(awk '/^DRC Violations[[:space:]]+[0-9]+[[:space:]]*$/ {print $NF}' "$summary") || return 1
-    route_drc=$(awk '/Number of violations = [0-9]+\./ {n=$NF; sub(/\.$/, "", n)} END {print n}' "$route") \
+    route_drc=$(awk '/^\[INFO DRT-0199\][[:space:]]+Number of violations = [0-9]+\.$/ {n=$NF; sub(/\.$/, "", n)} END {print n}' "$route") \
         || return 1
     [[ "$drc" =~ ^[0-9]+$ && "$drc" == "$route_drc" ]] || return 1
-    if [[ "$drc" != 0 && ! -s "$B/pin3d/reports/$case_path/5_route_drc.rpt" ]]; then
+    # S8's 5_2_route.log line 59 writes -output_drc ./reports/<case path>/5_route_drc.rpt.
+    local report="reports/$case_path/5_route_drc.rpt"
+    if [[ "$drc" != 0 && ! -s "$B/pin3d/$report" ]]; then
+        log "G1 missing nonempty DRC report: $B/pin3d/$report ($drc markers)"
         return 1
     fi
     printf '%s\t%s\n' "$case_name" "$drc" >> "$R/final_route_drc.tsv" || return 1
@@ -80,10 +83,25 @@ collect_case() {
 }
 
 finish_g1() {
-    local rc=$1 tree
-    local log_dirs=()
+    local rc=$1 tree case_name case_path report relative
+    local log_dirs=() required=()
     trap - EXIT
     finish_common "$rc"
+    # finish_common copies the scoring evidence into record/. Check those copies before archiving and sealing.
+    if (( rc == 0 )); then
+        for case_name in gcd ibex; do
+            case_path="asap7_3D/$case_name/openroad"
+            required=("logs/$case_path/"{final_summary.txt,5_2_route.log,6_report.log})
+            report="reports/$case_path/5_route_drc.rpt"
+            [[ ! -f "$B/pin3d/$report" ]] || required+=("$report")
+            for relative in "${required[@]}"; do
+                if ! cmp -s -- "$B/pin3d/$relative" "$R/flow_$relative"; then
+                    log "G1 evidence copy missing or changed: $R/flow_$relative"
+                    rc=1
+                fi
+            done
+        done
+    fi
     for tree in flow_logs flow_reports flow_run_logs; do
         [[ ! -d "$R/$tree" ]] || log_dirs+=("$tree")
     done
