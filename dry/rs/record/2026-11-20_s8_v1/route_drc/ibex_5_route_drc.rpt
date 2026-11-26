@@ -1,0 +1,297 @@
+violation type: Cut Spacing
+	srcs: net:_12803___BRIDGE_bottom_upper net:clknet_leaf_46_clk
+	bbox = (5.4720, 4.4480) - (6.0160, 4.9920) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_13043_ net:clknet_leaf_46_clk
+	bbox = (4.7680, 5.0240) - (5.4400, 5.1840) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_18876___BRIDGE_upper_bottom net:clknet_leaf_46_clk
+	bbox = (5.0880, 5.0240) - (5.4400, 5.3760) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10743___BRIDGE_bottom_upper net:clknet_leaf_46_clk
+	bbox = (5.4720, 4.1920) - (5.6320, 4.9920) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_13063_ net:clknet_leaf_46_clk
+	bbox = (5.0240, 4.8960) - (5.4400, 4.9920) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_12782___BRIDGE_upper_bottom net:clknet_leaf_46_clk
+	bbox = (6.6880, 3.4880) - (7.4880, 4.0320) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_13101_ net:clknet_leaf_46_clk
+	bbox = (7.5200, 3.3600) - (7.5520, 4.0320) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_13078_ net:clknet_leaf_46_clk
+	bbox = (7.5200, 3.6800) - (8.3200, 4.0320) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_12835___BRIDGE_upper_bottom net:clknet_leaf_46_clk
+	bbox = (7.5200, 4.0320) - (8.3200, 4.0640) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_13086_ net:clknet_leaf_46_clk
+	bbox = (7.5200, 4.0640) - (8.3200, 4.5440) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_12781___BRIDGE_bottom_upper net:clknet_leaf_46_clk
+	bbox = (6.5600, 4.0640) - (7.4880, 4.2880) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00930___BRIDGE_upper_bottom net:_13043_
+	bbox = (4.1920, 4.8960) - (4.7360, 5.1840) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00930___BRIDGE_upper_bottom net:_13063_
+	bbox = (4.1920, 4.8640) - (4.9920, 4.8960) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_13043_ net:_18876___BRIDGE_upper_bottom
+	bbox = (4.7680, 5.2160) - (5.0560, 5.3760) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_13063_ net:_18876___BRIDGE_upper_bottom
+	bbox = (5.0240, 4.8960) - (5.0560, 5.3760) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_13043_ net:_13063_
+	bbox = (4.7680, 4.8960) - (4.9920, 5.1840) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10743___BRIDGE_bottom_upper net:_13063_
+	bbox = (5.0240, 4.1920) - (5.6320, 4.8640) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_12782___BRIDGE_upper_bottom net:_13055_
+	bbox = (6.2400, 3.4880) - (6.6560, 3.8400) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_12803___BRIDGE_bottom_upper net:_13055_
+	bbox = (6.0480, 3.8720) - (6.2080, 4.4160) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10743___BRIDGE_bottom_upper net:_13055_
+	bbox = (5.6640, 3.8720) - (6.2080, 4.1600) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_12781___BRIDGE_bottom_upper net:_13055_
+	bbox = (6.2400, 3.8720) - (6.5280, 4.2880) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_01928___BRIDGE_bottom_upper net:_10227___BRIDGE_upper_bottom
+	bbox = (4.2560, 10.2080) - (4.6720, 10.7520) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10023___BRIDGE_upper_bottom net:_13100___BRIDGE_bottom_upper
+	bbox = (7.0080, 6.1760) - (7.5520, 6.9760) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10742_ net:_13100___BRIDGE_bottom_upper
+	bbox = (7.1360, 6.1760) - (7.5520, 6.7840) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_12782___BRIDGE_upper_bottom net:_13101_
+	bbox = (6.6880, 3.3600) - (7.5520, 3.4560) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_13078_ net:_13101_
+	bbox = (7.5840, 3.3600) - (8.3200, 3.6480) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_12835___BRIDGE_upper_bottom net:_13078_
+	bbox = (8.3200, 3.6800) - (8.3520, 4.0320) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00961___BRIDGE_upper_bottom net:_13078_
+	bbox = (8.3520, 3.3600) - (9.1520, 3.6480) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_13078_ net:_13093_
+	bbox = (8.3520, 3.4240) - (9.2800, 3.6480) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_13078_ net:_13086_
+	bbox = (8.3200, 3.6800) - (8.3520, 4.5440) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00992___BRIDGE_upper_bottom net:_13078_
+	bbox = (8.3520, 3.6800) - (8.5120, 4.4160) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10431___BRIDGE_upper_bottom net:_12835___BRIDGE_upper_bottom
+	bbox = (8.3520, 4.0320) - (9.2800, 4.0640) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00961___BRIDGE_upper_bottom net:_10431___BRIDGE_upper_bottom
+	bbox = (9.1840, 3.3600) - (9.2800, 4.0320) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10431___BRIDGE_upper_bottom net:_13070_
+	bbox = (9.3120, 4.0640) - (9.4080, 4.2880) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10034___BRIDGE_upper_bottom net:_10431___BRIDGE_upper_bottom
+	bbox = (9.3120, 3.7440) - (9.6000, 4.0320) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10431___BRIDGE_upper_bottom net:_13093_
+	bbox = (9.2800, 3.4240) - (9.3120, 4.0320) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00992___BRIDGE_upper_bottom net:_10431___BRIDGE_upper_bottom
+	bbox = (8.5440, 4.0640) - (9.2800, 4.4160) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_12835___BRIDGE_upper_bottom net:_13086_
+	bbox = (8.3200, 4.0640) - (8.3520, 4.5440) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_13086_ net:_15476___BRIDGE_bottom_upper
+	bbox = (8.3520, 4.5760) - (8.5120, 5.3760) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00992___BRIDGE_upper_bottom net:_13086_
+	bbox = (8.3520, 4.4480) - (8.5120, 4.5440) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00961___BRIDGE_upper_bottom net:_13070_
+	bbox = (9.1840, 3.3600) - (9.4080, 4.2880) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10034___BRIDGE_upper_bottom net:_13070_
+	bbox = (9.4400, 3.7440) - (9.6000, 4.2880) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_13070_ net:_13093_
+	bbox = (9.3120, 3.4240) - (9.4080, 4.2880) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00992___BRIDGE_upper_bottom net:_13070_
+	bbox = (8.5440, 4.3200) - (9.4080, 4.4160) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10023___BRIDGE_upper_bottom net:_10742_
+	bbox = (7.0080, 6.8160) - (7.1040, 6.9760) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00961___BRIDGE_upper_bottom net:_13093_
+	bbox = (9.1840, 3.3600) - (9.2800, 3.3920) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10034___BRIDGE_upper_bottom net:_13093_
+	bbox = (9.3120, 3.4240) - (9.6000, 3.7120) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_02262___BRIDGE_upper_bottom net:_11226_
+	bbox = (8.6720, 8.7360) - (8.9600, 8.8320) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_02262___BRIDGE_upper_bottom net:_17665___BRIDGE_upper_bottom
+	bbox = (8.9920, 8.7360) - (9.0240, 8.8320) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06820___BRIDGE_bottom_upper net:_10897_
+	bbox = (8.2880, 7.0080) - (8.5760, 7.1040) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06820___BRIDGE_bottom_upper net:_11192_
+	bbox = (8.4800, 7.0080) - (8.5760, 7.6800) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_12781___BRIDGE_bottom_upper net:_12782___BRIDGE_upper_bottom
+	bbox = (6.5600, 3.4880) - (6.6560, 4.2880) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00961___BRIDGE_upper_bottom net:_10034___BRIDGE_upper_bottom
+	bbox = (9.1840, 3.3600) - (9.6000, 3.7120) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00992___BRIDGE_upper_bottom net:_12835___BRIDGE_upper_bottom
+	bbox = (8.3520, 4.0640) - (8.5120, 4.4160) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06590___BRIDGE_upper_bottom net:_06729_
+	bbox = (11.2320, 8.7360) - (11.7120, 9.1520) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06590___BRIDGE_upper_bottom net:_06746___BRIDGE_bottom_upper
+	bbox = (11.2320, 8.7360) - (11.3280, 8.8960) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06590___BRIDGE_upper_bottom net:_10609_
+	bbox = (10.9760, 8.7360) - (11.2000, 9.5360) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06729_ net:_06746___BRIDGE_bottom_upper
+	bbox = (11.3600, 8.9280) - (11.7120, 9.1520) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06746___BRIDGE_bottom_upper net:_10609_
+	bbox = (10.9760, 8.9280) - (11.3280, 9.5360) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06746___BRIDGE_bottom_upper net:_10672_
+	bbox = (11.3600, 8.9280) - (12.0320, 9.3440) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10743___BRIDGE_bottom_upper net:_12803___BRIDGE_bottom_upper
+	bbox = (5.6640, 4.1920) - (6.0160, 4.4160) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10743___BRIDGE_bottom_upper net:_12781___BRIDGE_bottom_upper
+	bbox = (5.6640, 4.1920) - (6.5280, 4.2880) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_01928___BRIDGE_bottom_upper net:_10286___BRIDGE_upper_bottom
+	bbox = (4.7040, 10.0160) - (5.3120, 10.1760) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06751___BRIDGE_bottom_upper net:_11244_
+	bbox = (6.8160, 8.7360) - (7.5520, 8.8320) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06751___BRIDGE_bottom_upper net:_06802___BRIDGE_bottom_upper
+	bbox = (6.3040, 8.8640) - (6.7840, 9.4080) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06751___BRIDGE_bottom_upper net:_06815___BRIDGE_bottom_upper
+	bbox = (6.3680, 8.8640) - (6.7840, 8.9600) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_11226_ net:_17665___BRIDGE_upper_bottom
+	bbox = (8.6720, 8.7040) - (9.0240, 8.7360) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10639_ net:_17851___BRIDGE_upper_bottom
+	bbox = (10.3360, 10.0160) - (11.2640, 10.0480) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10609_ net:_17851___BRIDGE_upper_bottom
+	bbox = (10.3360, 9.5680) - (10.9440, 10.0480) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06729_ net:_10639_
+	bbox = (11.2960, 9.1840) - (11.7120, 9.9840) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10609_ net:_10639_
+	bbox = (10.9760, 9.5680) - (11.2640, 9.9840) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10639_ net:_10672_
+	bbox = (11.2960, 9.3760) - (12.0320, 9.9840) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10897_ net:_11192_
+	bbox = (8.2880, 7.1360) - (8.4480, 7.6800) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_12781___BRIDGE_bottom_upper net:_12803___BRIDGE_bottom_upper
+	bbox = (6.0480, 4.3200) - (6.5280, 4.4160) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00992___BRIDGE_upper_bottom net:_15476___BRIDGE_bottom_upper
+	bbox = (8.5120, 4.4480) - (8.5440, 5.3760) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06729_ net:_10609_
+	bbox = (10.9760, 9.1840) - (11.7120, 9.5360) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06729_ net:_10672_
+	bbox = (11.7440, 9.1840) - (12.0320, 9.3440) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06802___BRIDGE_bottom_upper net:_06815___BRIDGE_bottom_upper
+	bbox = (6.3040, 8.9920) - (6.3360, 9.4080) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_01928___BRIDGE_bottom_upper net:_06812___BRIDGE_bottom_upper
+	bbox = (4.3200, 9.5680) - (4.6720, 10.1760) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06812___BRIDGE_bottom_upper net:_06814___BRIDGE_bottom_upper
+	bbox = (4.1280, 9.5680) - (4.2880, 9.6640) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_01928___BRIDGE_bottom_upper net:_06814___BRIDGE_bottom_upper
+	bbox = (4.1280, 9.6960) - (4.6720, 10.1760) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06759___BRIDGE_bottom_upper net:_10464___BRIDGE_upper_bottom
+	bbox = (12.5760, 5.4080) - (12.7360, 6.0160) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06759___BRIDGE_bottom_upper net:_17625___BRIDGE_bottom_upper
+	bbox = (12.5760, 6.0480) - (12.9280, 6.9120) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06598___BRIDGE_bottom_upper net:_10464___BRIDGE_upper_bottom
+	bbox = (12.0640, 5.1520) - (12.7360, 5.3760) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06760___BRIDGE_bottom_upper net:_17625___BRIDGE_bottom_upper
+	bbox = (12.8960, 6.9440) - (12.9280, 7.1040) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_10672_ net:_18656___BRIDGE_bottom_upper
+	bbox = (12.0640, 9.3760) - (12.8000, 9.7280) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_01054___BRIDGE_upper_bottom net:_06752___BRIDGE_bottom_upper
+	bbox = (13.1520, 10.7200) - (13.3760, 10.8160) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_15267___BRIDGE_upper_bottom net:_16731___BRIDGE_upper_bottom
+	bbox = (14.0480, 19.5520) - (14.2080, 19.7760) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_16731___BRIDGE_upper_bottom net:_17780_
+	bbox = (14.2400, 19.5520) - (14.5920, 19.5840) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00138___BRIDGE_bottom_upper net:_14994___BRIDGE_upper_bottom
+	bbox = (12.1920, 21.2160) - (13.1200, 21.2480) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_15267___BRIDGE_upper_bottom net:_17780_
+	bbox = (14.0480, 19.6160) - (14.5920, 19.7760) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06686___BRIDGE_upper_bottom net:clknet_leaf_1_clk_i_regs
+	bbox = (15.5840, 20.0000) - (16.1280, 20.3520) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_15858_ net:_16360_
+	bbox = (19.1680, 19.5200) - (19.9680, 19.5520) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_15858_ net:_15926_
+	bbox = (20.0000, 19.5520) - (20.2880, 20.0960) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_06686___BRIDGE_upper_bottom net:_15889___BRIDGE_upper_bottom
+	bbox = (16.1600, 19.6800) - (16.3840, 19.9680) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_15825_ net:_15926_
+	bbox = (20.3200, 19.9360) - (21.2480, 20.0960) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_15794___BRIDGE_bottom_upper net:_16050_
+	bbox = (20.9280, 21.0240) - (20.9600, 21.5680) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_15109___BRIDGE_upper_bottom net:_15794___BRIDGE_bottom_upper
+	bbox = (20.5120, 21.6000) - (20.9280, 22.0800) on Layer hb_layer
+violation type: Cut Spacing
+	srcs: net:_00138___BRIDGE_bottom_upper net:_14679_
+	bbox = (13.1520, 21.2160) - (13.1840, 22.1440) on Layer hb_layer

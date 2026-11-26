@@ -37,8 +37,11 @@ repeats a subset of these final metrics (no wirelength).
 - The routing is not clean. In ibex the marker count fell to 65 after iteration 16 and rose to 218 after iteration 17
   (`5_2_route.log` lines 1403, 1469). After iteration 19, 126 of 132 were hb_layer cut spacing, with one marker on
   M4 and five on M6_m (lines 1607-1613); after iteration 20 all 99 were hb_layer cut spacing. Their cause is
-  unverified: the marker report `5_route_drc.rpt` is in the Kaggle results archive, not in this record, and is
-  needed to compare the marker geometry with the cut rule in the direct LEF.
+  unverified: the marker geometry still has to be compared with the cut rule in the direct LEF. The marker reports
+  were in the kernel's `record/flow_reports/`, but this record's download pattern skipped `.rpt` files, so
+  `flow_logs.tgz` here has none. They were fetched on 20 Nov into `route_drc/` (sha256 73a87390… gcd, 36528a1c…
+  ibex): gcd has 72 and ibex 99 `violation type: Cut Spacing` entries, all on hb_layer. A clock net is one of
+  the two sources in 3 (gcd) and 12 (ibex) of them.
 - Setup fails in both cases. `report_design_area` printed 155% (gcd) and 112% (ibex) utilization (`6_report.log`
   line 88); the floorplan's sizing input was 60.00% (`2_1_floorplan.log` line 25). What the final figure counts per
   tier is unverified.
