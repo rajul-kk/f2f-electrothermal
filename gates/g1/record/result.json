@@ -1,0 +1,569 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "evaluator_sha256": "23aad95cf885454b1e0a20b71a10d4265243b4750f5928fd1be80e0418ac1d56",
+  "checker_sha256": "d1712009bd70254f3f6d45891fddaf578cf57298ca6a9cf70bb2d9c11f4a8c1d",
+  "problems": [
+    "observed environments differ across replicates"
+  ],
+  "replicates": [
+    {
+      "slot": "g1-v1-r1",
+      "run_id": "g1-v1-r1",
+      "job_id": "rajulkabir/open3d-g1-v1-r1@v1",
+      "session_id": "43b59b21eeb4",
+      "image_id": null,
+      "observed_environment": {
+        "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo",
+        "kernel": "6.18.55+ #1 SMP Thu Oct 22 16:37:21 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+        "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "cpu_flags": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "apic",
+          "arat",
+          "arch_capabilities",
+          "avx",
+          "avx2",
+          "bmi1",
+          "bmi2",
+          "clflush",
+          "cmov",
+          "constant_tsc",
+          "cpuid",
+          "cx16",
+          "cx8",
+          "de",
+          "erms",
+          "f16c",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "hle",
+          "ht",
+          "hypervisor",
+          "ibpb",
+          "ibrs",
+          "invpcid",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "md_clear",
+          "mmx",
+          "movbe",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "nx",
+          "pae",
+          "pat",
+          "pcid",
+          "pclmulqdq",
+          "pdpe1gb",
+          "pge",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "pti",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "rtm",
+          "sep",
+          "smap",
+          "smep",
+          "ss",
+          "ssbd",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "stibp",
+          "syscall",
+          "tsc",
+          "tsc_adjust",
+          "tsc_known_freq",
+          "vme",
+          "x2apic",
+          "xsave",
+          "xsaveopt",
+          "xtopology"
+        ],
+        "available_threads": 4,
+        "packages_before_setup.tsv": "455cd1b194eeb0427cac5ed7813b7461cd6ef43e0fee930b8471b3eed42974e8",
+        "packages_after_setup.tsv": "d9f8309e87ff62ff5e57c4f41d3ead1139263102a79a2aa03825d100e8a79a45",
+        "linked_libraries.sha256": "4f592536628a93d1d77fed05984e13e0a4b8a3fbbc4010b6c14676077fe4fd65"
+      },
+      "memory_gib": 31,
+      "complete_sha256": "9046ffebe0a9a9f664a4514fc976bc0259aa13a011db9c6d63dcb058ce3d848e",
+      "cases": {
+        "gcd": {
+          "metrics": {
+            "core_area_um2": 35.92512,
+            "stdcell_area_um2": 55.75392,
+            "total_power_W": 0.000778,
+            "routed_wirelength_um": 1000.43,
+            "setup_wns_ps": -7.1,
+            "setup_tns_ps": -15.47,
+            "drc_markers": 72,
+            "failing_endpoints": 3,
+            "bond_vias": 42,
+            "cross_tier_all": 94
+          },
+          "reported": {
+            "drc_by_layer_and_rule": {
+              "hb_layer": {
+                "Cut Spacing": 72
+              }
+            },
+            "cross_tier_breakdown": {
+              "Upper_Bottom": 40,
+              "Upper_IO": 24,
+              "Bottom_IO": 28,
+              "Upper_Bottom_IO": 2,
+              "Unknown_Tier": 0
+            },
+            "last_logged_route_iteration": 5,
+            "unrouted_warning_lines": 0,
+            "setup_wns_negative": true
+          }
+        },
+        "ibex": {
+          "metrics": {
+            "core_area_um2": 2317.54932,
+            "stdcell_area_um2": 2521.87344,
+            "total_power_W": 0.0213,
+            "routed_wirelength_um": 92933.19,
+            "setup_wns_ps": -10.93,
+            "setup_tns_ps": -162.89,
+            "drc_markers": 99,
+            "failing_endpoints": 44,
+            "bond_vias": 399,
+            "cross_tier_all": 638
+          },
+          "reported": {
+            "drc_by_layer_and_rule": {
+              "hb_layer": {
+                "Cut Spacing": 99
+              }
+            },
+            "cross_tier_breakdown": {
+              "Upper_Bottom": 374,
+              "Upper_IO": 17,
+              "Bottom_IO": 246,
+              "Upper_Bottom_IO": 1,
+              "Unknown_Tier": 0
+            },
+            "last_logged_route_iteration": 20,
+            "unrouted_warning_lines": 54,
+            "setup_wns_negative": true
+          }
+        }
+      },
+      "final_outputs_sha256": {
+        "results/asap7_3D/gcd/openroad/6_final.odb": "206489e38dd728156f3711d6a7f25278131c2a8be59fb28c79e0e1f860074afd",
+        "results/asap7_3D/gcd/openroad/6_final.def": "07378c439c0a15f893d525512cc208792a1a21e89881a2c52e0fb142d6ca562d",
+        "results/asap7_3D/gcd/openroad/6_final.v": "01d078a13a2e00454a75df43cd2d574200c9e4fc25737ba063103c92a563a1c2",
+        "results/asap7_3D/gcd/openroad/6_final.sdc": "bf3194a9231a37f3b9127b8c787098f5b2edb71849a3792b7227b3383aaacc49",
+        "results/asap7_3D/ibex/openroad/6_final.odb": "f9eca7d7ccd6dfe33bd2a03591c5cda56172344454bf0982a5b331dd192eef0f",
+        "results/asap7_3D/ibex/openroad/6_final.def": "ce563f482e4928c641188f7a9ad5de6ac5c0427d66a7b3f3f8fa48ddb9b66657",
+        "results/asap7_3D/ibex/openroad/6_final.v": "e18b145c2b4031a9e7ebbac1cf2fef998575f432903098f9d5577551aea980bc",
+        "results/asap7_3D/ibex/openroad/6_final.sdc": "aecd2c5e7fdf24977354504f71da8640a661f9f4bcfb9f6190d925daa93eef21"
+      },
+      "step_wall_s": {
+        "clone": 64,
+        "checkout": 206,
+        "setup": 450,
+        "versions": 0,
+        "clone_pin3d": 8,
+        "add_layers": 0,
+        "gcd_asap7_3D": 481,
+        "ibex_asap7_3D": 7892
+      },
+      "sampled_peak_machine_mib": 20167
+    },
+    {
+      "slot": "g1-v1-r2",
+      "run_id": "g1-v1-r2",
+      "job_id": "rajulkabir/open3d-g1-v1-r2@v1",
+      "session_id": "15a8680951fd",
+      "image_id": null,
+      "observed_environment": {
+        "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo",
+        "kernel": "6.18.55+ #1 SMP Thu Oct 22 16:37:21 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+        "cpu_model": "AMD EPYC 7B12",
+        "cpu_flags": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "apic",
+          "arat",
+          "avx",
+          "avx2",
+          "bmi1",
+          "bmi2",
+          "clflush",
+          "clflushopt",
+          "clwb",
+          "clzero",
+          "cmov",
+          "cmp_legacy",
+          "constant_tsc",
+          "cpuid",
+          "cr8_legacy",
+          "cx16",
+          "cx8",
+          "de",
+          "extd_apicid",
+          "f16c",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "fxsr_opt",
+          "ht",
+          "hypervisor",
+          "ibpb",
+          "ibrs",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "misalignsse",
+          "mmx",
+          "mmxext",
+          "movbe",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "nx",
+          "osvw",
+          "pae",
+          "pat",
+          "pclmulqdq",
+          "pdpe1gb",
+          "pge",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "rdpid",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "sep",
+          "sha_ni",
+          "smap",
+          "smep",
+          "ssbd",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "sse4a",
+          "ssse3",
+          "stibp",
+          "syscall",
+          "topoext",
+          "tsc",
+          "tsc_adjust",
+          "tsc_known_freq",
+          "umip",
+          "vme",
+          "vmmcall",
+          "x2apic",
+          "xgetbv1",
+          "xsave",
+          "xsavec",
+          "xsaveerptr",
+          "xsaveopt",
+          "xtopology"
+        ],
+        "available_threads": 4,
+        "packages_before_setup.tsv": "455cd1b194eeb0427cac5ed7813b7461cd6ef43e0fee930b8471b3eed42974e8",
+        "packages_after_setup.tsv": "d9f8309e87ff62ff5e57c4f41d3ead1139263102a79a2aa03825d100e8a79a45",
+        "linked_libraries.sha256": "4f592536628a93d1d77fed05984e13e0a4b8a3fbbc4010b6c14676077fe4fd65"
+      },
+      "memory_gib": 31,
+      "complete_sha256": "7a4b055e8ba2bd86198c49a2e5b2c1d470d38b7cafd10b31d25f8ed8ffaefc2b",
+      "cases": {
+        "gcd": {
+          "metrics": {
+            "core_area_um2": 35.92512,
+            "stdcell_area_um2": 55.75392,
+            "total_power_W": 0.000778,
+            "routed_wirelength_um": 1000.43,
+            "setup_wns_ps": -7.1,
+            "setup_tns_ps": -15.47,
+            "drc_markers": 72,
+            "failing_endpoints": 3,
+            "bond_vias": 42,
+            "cross_tier_all": 94
+          },
+          "reported": {
+            "drc_by_layer_and_rule": {
+              "hb_layer": {
+                "Cut Spacing": 72
+              }
+            },
+            "cross_tier_breakdown": {
+              "Upper_Bottom": 40,
+              "Upper_IO": 24,
+              "Bottom_IO": 28,
+              "Upper_Bottom_IO": 2,
+              "Unknown_Tier": 0
+            },
+            "last_logged_route_iteration": 5,
+            "unrouted_warning_lines": 0,
+            "setup_wns_negative": true
+          }
+        },
+        "ibex": {
+          "metrics": {
+            "core_area_um2": 2317.54932,
+            "stdcell_area_um2": 2521.87344,
+            "total_power_W": 0.0213,
+            "routed_wirelength_um": 92933.19,
+            "setup_wns_ps": -10.93,
+            "setup_tns_ps": -162.89,
+            "drc_markers": 99,
+            "failing_endpoints": 44,
+            "bond_vias": 399,
+            "cross_tier_all": 638
+          },
+          "reported": {
+            "drc_by_layer_and_rule": {
+              "hb_layer": {
+                "Cut Spacing": 99
+              }
+            },
+            "cross_tier_breakdown": {
+              "Upper_Bottom": 374,
+              "Upper_IO": 17,
+              "Bottom_IO": 246,
+              "Upper_Bottom_IO": 1,
+              "Unknown_Tier": 0
+            },
+            "last_logged_route_iteration": 20,
+            "unrouted_warning_lines": 54,
+            "setup_wns_negative": true
+          }
+        }
+      },
+      "final_outputs_sha256": {
+        "results/asap7_3D/gcd/openroad/6_final.odb": "206489e38dd728156f3711d6a7f25278131c2a8be59fb28c79e0e1f860074afd",
+        "results/asap7_3D/gcd/openroad/6_final.def": "07378c439c0a15f893d525512cc208792a1a21e89881a2c52e0fb142d6ca562d",
+        "results/asap7_3D/gcd/openroad/6_final.v": "01d078a13a2e00454a75df43cd2d574200c9e4fc25737ba063103c92a563a1c2",
+        "results/asap7_3D/gcd/openroad/6_final.sdc": "f5f6462fde289a5e4098af18c850f1c7661c58ca0693832a9deba62f283587f8",
+        "results/asap7_3D/ibex/openroad/6_final.odb": "f9eca7d7ccd6dfe33bd2a03591c5cda56172344454bf0982a5b331dd192eef0f",
+        "results/asap7_3D/ibex/openroad/6_final.def": "ce563f482e4928c641188f7a9ad5de6ac5c0427d66a7b3f3f8fa48ddb9b66657",
+        "results/asap7_3D/ibex/openroad/6_final.v": "e18b145c2b4031a9e7ebbac1cf2fef998575f432903098f9d5577551aea980bc",
+        "results/asap7_3D/ibex/openroad/6_final.sdc": "938bc3e17dd71af5937c4c08244bbddad540f44cbaf31adfcad8dcd3fe34d16b"
+      },
+      "step_wall_s": {
+        "clone": 53,
+        "checkout": 166,
+        "setup": 361,
+        "versions": 0,
+        "clone_pin3d": 6,
+        "add_layers": 1,
+        "gcd_asap7_3D": 361,
+        "ibex_asap7_3D": 5822
+      },
+      "sampled_peak_machine_mib": 22249
+    },
+    {
+      "slot": "g1-v1-r3",
+      "run_id": "g1-v1-r3",
+      "job_id": "rajulkabir/open3d-g1-v1-r3@v1",
+      "session_id": "c0faa51daa0c",
+      "image_id": null,
+      "observed_environment": {
+        "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo",
+        "kernel": "6.18.55+ #1 SMP Thu Oct 22 16:37:21 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+        "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "cpu_flags": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "apic",
+          "arat",
+          "arch_capabilities",
+          "avx",
+          "avx2",
+          "bmi1",
+          "bmi2",
+          "clflush",
+          "cmov",
+          "constant_tsc",
+          "cpuid",
+          "cx16",
+          "cx8",
+          "de",
+          "erms",
+          "f16c",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "hle",
+          "ht",
+          "hypervisor",
+          "ibpb",
+          "ibrs",
+          "invpcid",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "md_clear",
+          "mmx",
+          "movbe",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "nx",
+          "pae",
+          "pat",
+          "pcid",
+          "pclmulqdq",
+          "pdpe1gb",
+          "pge",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "pti",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "rtm",
+          "sep",
+          "smap",
+          "smep",
+          "ss",
+          "ssbd",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "stibp",
+          "syscall",
+          "tsc",
+          "tsc_adjust",
+          "tsc_known_freq",
+          "vme",
+          "x2apic",
+          "xsave",
+          "xsaveopt",
+          "xtopology"
+        ],
+        "available_threads": 4,
+        "packages_before_setup.tsv": "455cd1b194eeb0427cac5ed7813b7461cd6ef43e0fee930b8471b3eed42974e8",
+        "packages_after_setup.tsv": "d9f8309e87ff62ff5e57c4f41d3ead1139263102a79a2aa03825d100e8a79a45",
+        "linked_libraries.sha256": "4f592536628a93d1d77fed05984e13e0a4b8a3fbbc4010b6c14676077fe4fd65"
+      },
+      "memory_gib": 31,
+      "complete_sha256": "c7c9fb1c8c7c2fc2d123047dd63b0b45ed2b5b014077ba08397dc5b15baad077",
+      "cases": {
+        "gcd": {
+          "metrics": {
+            "core_area_um2": 35.92512,
+            "stdcell_area_um2": 55.75392,
+            "total_power_W": 0.000778,
+            "routed_wirelength_um": 1000.43,
+            "setup_wns_ps": -7.1,
+            "setup_tns_ps": -15.47,
+            "drc_markers": 72,
+            "failing_endpoints": 3,
+            "bond_vias": 42,
+            "cross_tier_all": 94
+          },
+          "reported": {
+            "drc_by_layer_and_rule": {
+              "hb_layer": {
+                "Cut Spacing": 72
+              }
+            },
+            "cross_tier_breakdown": {
+              "Upper_Bottom": 40,
+              "Upper_IO": 24,
+              "Bottom_IO": 28,
+              "Upper_Bottom_IO": 2,
+              "Unknown_Tier": 0
+            },
+            "last_logged_route_iteration": 5,
+            "unrouted_warning_lines": 0,
+            "setup_wns_negative": true
+          }
+        },
+        "ibex": {
+          "metrics": {
+            "core_area_um2": 2317.54932,
+            "stdcell_area_um2": 2521.87344,
+            "total_power_W": 0.0213,
+            "routed_wirelength_um": 92933.19,
+            "setup_wns_ps": -10.93,
+            "setup_tns_ps": -162.89,
+            "drc_markers": 99,
+            "failing_endpoints": 44,
+            "bond_vias": 399,
+            "cross_tier_all": 638
+          },
+          "reported": {
+            "drc_by_layer_and_rule": {
+              "hb_layer": {
+                "Cut Spacing": 99
+              }
+            },
+            "cross_tier_breakdown": {
+              "Upper_Bottom": 374,
+              "Upper_IO": 17,
+              "Bottom_IO": 246,
+              "Upper_Bottom_IO": 1,
+              "Unknown_Tier": 0
+            },
+            "last_logged_route_iteration": 20,
+            "unrouted_warning_lines": 54,
+            "setup_wns_negative": true
+          }
+        }
+      },
+      "final_outputs_sha256": {
+        "results/asap7_3D/gcd/openroad/6_final.odb": "206489e38dd728156f3711d6a7f25278131c2a8be59fb28c79e0e1f860074afd",
+        "results/asap7_3D/gcd/openroad/6_final.def": "07378c439c0a15f893d525512cc208792a1a21e89881a2c52e0fb142d6ca562d",
+        "results/asap7_3D/gcd/openroad/6_final.v": "01d078a13a2e00454a75df43cd2d574200c9e4fc25737ba063103c92a563a1c2",
+        "results/asap7_3D/gcd/openroad/6_final.sdc": "ee542c48af55b82a8b9fb18b11ff0467b9f3105f65bedafa642ec4621f9df16e",
+        "results/asap7_3D/ibex/openroad/6_final.odb": "f9eca7d7ccd6dfe33bd2a03591c5cda56172344454bf0982a5b331dd192eef0f",
+        "results/asap7_3D/ibex/openroad/6_final.def": "ce563f482e4928c641188f7a9ad5de6ac5c0427d66a7b3f3f8fa48ddb9b66657",
+        "results/asap7_3D/ibex/openroad/6_final.v": "e18b145c2b4031a9e7ebbac1cf2fef998575f432903098f9d5577551aea980bc",
+        "results/asap7_3D/ibex/openroad/6_final.sdc": "86a619152f2aee06efbbf0e03e1da80dfe739764cbc130b674f87c0b9416461e"
+      },
+      "step_wall_s": {
+        "clone": 65,
+        "checkout": 203,
+        "setup": 454,
+        "versions": 0,
+        "clone_pin3d": 9,
+        "add_layers": 0,
+        "gcd_asap7_3D": 480,
+        "ibex_asap7_3D": 7682
+      },
+      "sampled_peak_machine_mib": 21246
+    }
+  ]
+}
