@@ -1,0 +1,128 @@
+#!/bin/bash
+# Write-only launch recipe; run from Git Bash under the owner's heavy slot:
+# C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g2-dry heavy 6 20 0 \
+#   gates/g2/dry-v1.log bash gates/g2/run_g2_dry.sh v1 \
+#   D:/Work/FYP-search/fyp/opentsense D:/Work/open3d-thermal-ext/pin3d
+# Arguments: version, OpenTSense repo, pinned Pin-3D repo. Never launch this outside
+# the slot. The six sequential units (three controls, then three nominal solves)
+# share a 600 s solver budget; n32 is converted but NEVER solved here.
+# Each unit has a private cgroup: memory.peak measures its complete container.
+# Lints: A10/A14/A19/A22, L31/L42/L85. No live source tree is mounted.
+set -euo pipefail
+[[ $# == 3 && $1 =~ ^v[1-9][0-9]*$ ]] || { echo 'usage: run_g2_dry.sh vN <opentsense-repo> <pin3d-repo>'; exit 2; }
+VERSION=$1
+OTR=$(cd "$2" && pwd)
+PIN=$(cd "$3" && pwd)
+cd "$(dirname "$0")/../.."
+ROOT=$(pwd)
+OUT="$ROOT/gates/g2/record/$(date +%F)_dry_$VERSION"
+mkdir -p "$(dirname "$OUT")"
+mkdir "$OUT" || { echo 'record exists: use a new version, never overwrite'; exit 2; }
+S="$OUT/stage"
+B="$OUT/bundle"
+R="$OUT/results"
+mkdir -p "$S/pkg" "$S/pin3d" "$R"
+IMG=sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98
+PIN_COMMIT=51a19d6ffa8e4483a1a3357fb69c5038d720b0b8
+ACTIVE_CONTAINER=''
+STATUS=FAILED
+manifest() { (cd "$1" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum); }
+unchanged() {
+    [[ -z $(find "$1" ! -type f ! -type d) ]] && manifest "$1" | cmp -s - "$2"
+}
+finish() {
+    local rc=$?
+    trap - EXIT
+    if [[ -n $ACTIVE_CONTAINER ]]; then docker stop --time 5 "$ACTIVE_CONTAINER" >> "$OUT/run.log" 2>&1 || true; fi
+    if [[ -f $OUT/stage.sha256 ]] && ! unchanged "$S" "$OUT/stage.sha256"; then
+        echo 'staged inputs changed' >> "$OUT/run.log"; rc=3; STATUS=FAILED
+    fi
+    if [[ -f $OUT/bundle.sha256 ]] && ! unchanged "$B" "$OUT/bundle.sha256"; then
+        echo 'generated inputs changed' >> "$OUT/run.log"; rc=3; STATUS=FAILED
+    fi
+    printf 'status=%s rc=%s\n' "$STATUS" "$rc" > "$OUT/status.txt.partial"
+    mv "$OUT/status.txt.partial" "$OUT/status.txt"
+    if [[ $STATUS == COMPLETE && $rc == 0 ]]; then
+        (cd "$OUT" && find . -type f ! -name 'complete.sha256*' ! -name 'run.log' -print0 \
+            | LC_ALL=C sort -z | xargs -0 sha256sum) > "$OUT/complete.sha256.partial"
+        mv "$OUT/complete.sha256.partial" "$OUT/complete.sha256"
+    fi
+    echo "record $OUT; status=$STATUS rc=$rc"
+    exit "$rc"
+}
+trap finish EXIT
+cp gates/g2/dry_stack.py gates/g2/inspect_tiers.py gates/g2/run_g2_dry.sh gates/g2/test_g2_dry_stack.py "$S/"
+cp dry/rs/add_layers.py "$S/"
+cp gates/g2/draft.md "$S/"
+cp gates/g1/runs/g1-v1-r1/flow_results.tgz "$S/"
+cp gates/g1/runs/g1-v1-r1/record/{complete.txt,final_outputs.sha256} "$S/"
+# c6's worktree snapshot mode: preserve exact dirty package bytes as well as HEAD
+# and status. Helpers and priors are inside the SAME retained archive. Exclude
+# interpreter caches, and refuse symlinks before tar follows any input.
+PKG_PATHS=(opentsense gates/g93/stacks.py configs/stacks/g71_3d.yaml)
+[[ -z $(cd "$OTR" && find "${PKG_PATHS[@]}" -type l) ]] || { echo 'package symlink'; exit 2; }
+(cd "$OTR" && find "${PKG_PATHS[@]}" -type f ! -path '*/__pycache__/*' \
+    | LC_ALL=C sort | tar -czf - -T -) > "$OUT/opentsense_pkg.tgz"
+tar -xzf "$OUT/opentsense_pkg.tgz" -C "$S/pkg"
+git -C "$OTR" status --porcelain -- "${PKG_PATHS[@]}" > "$OUT/opentsense_status.txt"
+git -C "$OTR" rev-parse HEAD > "$OUT/opentsense_head.txt"
+# Export immutable Git objects, never scratch LEFs or mutable checkout bytes.
+KIT_PATHS=(platforms/asap7_3D/lef_bottom/asap7sc7p5t_28_R_1x_220121a.bottom.lef
+    platforms/asap7_3D/lef_upper/asap7sc7p5t_28_R_1x_220121a.upper.lef
+    platforms/asap7_3D/lef/asap7_tech_1x_2A6M7M.lef
+    platforms/asap7_3D/openRoad/make_tracks.2A6M7M.tcl
+    platforms/asap7_3D/setRC_2A6M7M.tcl platforms/asap7_3D/config.mk
+    platforms/asap7_3D/asap7_tech_1x_2A6M7M.rcx_patterns.rules
+    platforms/asap7_nangate45_3D/lef/asap7_nangate45_2A6M10M.lef
+    platforms/asap7_nangate45_3D/openRoad/make_tracks.2A6M10M.tcl
+    platforms/asap7_nangate45_3D/setRC_2A6M10M.tcl)
+# core.autocrlf=true makes archive emit CRLF bytes (dry v1 failed on the cell-LEF digest).
+git -C "$PIN" -c core.autocrlf=false archive "$PIN_COMMIT" "${KIT_PATHS[@]}" > "$OUT/pin3d_inputs.tar"
+tar -xf "$OUT/pin3d_inputs.tar" -C "$S/pin3d"
+printf 'image %s\npin3d %s\npackage worktree snapshot; see opentsense_pkg.tgz, opentsense_head.txt and opentsense_status.txt\n' \
+    "$IMG" "$PIN_COMMIT" > "$OUT/provenance.txt"
+[[ -z $(find "$S" ! -type f ! -type d) ]] || { echo 'staged special file'; exit 2; }
+manifest "$S" > "$OUT/stage.sha256"
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$(cd "$S/pkg" && pwd -W);$(cd "$S" && pwd -W)"
+# Host Python on Windows accepts native paths. Git Bash's MSYS conversion is
+# enabled for these host calls; it is disabled only for Docker below.
+python -B "$S/dry_stack.py" prepare "$S" "$B" >> "$OUT/run.log" 2>&1
+manifest "$B" > "$OUT/bundle.sha256"
+[[ $(docker image inspect "$IMG" --format '{{.Id}}') == "$IMG" ]] || { echo 'image identity mismatch'; exit 2; }
+host_path() { (cd "$1" && pwd -W); }
+SHOST=$(host_path "$S")
+BHOST=$(host_path "$B")
+RHOST=$(host_path "$R")
+DEADLINE=$(( $(date +%s) + 600 ))
+for CASE in control nominal; do
+    FAILED=0
+    for SOLVER in ice pact hotspot; do
+        unchanged "$S" "$OUT/stage.sha256" && unchanged "$B" "$OUT/bundle.sha256" || exit 3
+        LEFT=$(( DEADLINE - $(date +%s) ))
+        (( LEFT > 20 )) || { echo 'coarse slice budget exhausted' >> "$OUT/run.log"; exit 124; }
+        ACTIVE_CONTAINER="g2-dry-${VERSION}-${CASE}-${SOLVER}-$$"
+        # --network none and the staged PYTHONPATH ensure the worker cannot read
+        # the host checkout or acquire a different package/toolchain.
+        MSYS_NO_PATHCONV=1 timeout -k 10 "$LEFT" docker run --rm --init \
+            --name "$ACTIVE_CONTAINER" --stop-timeout 5 --network none --cgroupns private \
+            --memory 6g --memory-swap 6g --cpus 4 \
+            -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH=/stage/pkg:/stage \
+            -e OPENTSENSE_IMAGE="$IMG" -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4 \
+            -v "$SHOST:/stage:ro" -v "$BHOST:/bundle:ro" -v "$RHOST:/results" \
+            "$IMG" python -B /stage/dry_stack.py solve /bundle "$SOLVER" "$CASE" \
+            "/results/$CASE/$SOLVER" --timeout "$((LEFT - 15))" \
+            > "$OUT/${CASE}_${SOLVER}.log" 2>&1 && RC=0 || RC=$?
+        if (( RC != 0 )); then
+            docker stop --time 5 "$ACTIVE_CONTAINER" >> "$OUT/run.log" 2>&1 || true
+            FAILED=1
+        fi
+        ACTIVE_CONTAINER=''
+        printf '%s/%s rc=%s\n' "$CASE" "$SOLVER" "$RC" >> "$OUT/run.log"
+    done
+    # No nominal comparisons until ALL three mappings pass. Keep failed costs.
+    (( FAILED == 0 )) || exit 1
+done
+unchanged "$S" "$OUT/stage.sha256" && unchanged "$B" "$OUT/bundle.sha256" || exit 3
+python -B "$S/dry_stack.py" summarize "$B" "$R" >> "$OUT/run.log" 2>&1
+STATUS=COMPLETE
