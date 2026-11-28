@@ -1,0 +1,583 @@
+"""G4 dry slice: two-tier thermal operator R, analytic controls, and placeholder electrothermal margins.
+
+Reuses installed opentsense.thermal.{response,electrothermal,runaway} verbatim (A6/A8).
+Every power/leakage output is explicitly marked PLACEHOLDER until G3 power maps and the
+corner/VDD decision are registered. Status is REPORTED_ONLY with bars null.
+"""
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+from opentsense.stack import model
+from opentsense.thermal import electrothermal as et
+from opentsense.thermal import response, runaway
+
+IMAGE = "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98"
+MESH_CASES = ("n16", "n16v2")
+DIES = ("bottom", "upper")
+PLACEHOLDER_TAG = "PLACEHOLDER"
+CONTAINER_MEM_CAP_BYTES = 6 * 1024**3  # 6 GiB container --memory cap
+L88_RAM_MULTIPLIER = 1.5  # L88: project RAM at 1.5x node-linear estimate
+
+# Pinned G2 dry v3 bundle files (gates/g2/record/2026-11-22_dry_v3/bundle/).
+G2_DRY_V3_PINS = {
+    "n16": {
+        "stack_sha256": "9dd5b6a708cfc7697f9cc127d486031d744fecf1d2dec4bed1c89c58035ab291",
+        "power_sha256": "20421a7c4bcea4c016e8f95a9ab00f7c9242e06fb5ccccf9a1ad85918da9dc36",
+    },
+    "n16v2": {
+        "stack_sha256": "f5621bd0d4fd9768d6dc359e48f7b7fcd568045d561ab8e8c543acf977244082",
+        "power_sha256": "20421a7c4bcea4c016e8f95a9ab00f7c9242e06fb5ccccf9a1ad85918da9dc36",
+    },
+}
+
+# Pinned G92e ASAP7 RVT TT 0.7 V standing record (FYP gates/g92e/record/asap7/result.json).
+G92E_ASAP7_RESULT_SHA = "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919"
+TEMPS_C = (25.0, 50.0, 75.0, 100.0, 125.0)
+AMBIENTS_K = {"nominal": 300.0, "hot": 358.15}
+
+# PACT n16 measured cost from gates/g2/record/2026-11-22_dry_v3/results/comparison.json.
+V3_PACT_PRIOR = {
+    "source": "gates/g2/record/2026-11-22_dry_v3/results/comparison.json (n16/nominal/pact)",
+    "nodes": 76032,
+    "peak_bytes": 878411776,
+    "wall_s": 19.92,
+}
+
+
+def digest_file(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def verify_file(path, expected):
+    got = digest_file(path)
+    if got != expected:
+        raise ValueError(f"{path}: SHA-256 mismatch: got {got}, expected {expected}")
+    return got
+
+
+def atomic_bytes(path, data):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".partial")
+    with tmp.open("wb") as fh:
+        fh.write(data)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
+
+
+def write_json_atomic(path, obj):
+    atomic_bytes(path, (json.dumps(obj, indent=2, allow_nan=False) + "\n").encode("utf-8"))
+
+
+def write_npz_atomic(path, **arrays):
+    import io
+
+    buf = io.BytesIO()
+    np.savez_compressed(buf, **arrays)
+    atomic_bytes(path, buf.getvalue())
+
+
+def cgroup_peak_bytes():
+    """Private per-container cgroup v2 memory.peak (never host /proc/meminfo)."""
+    loc = Path("/proc/self/cgroup").read_text(encoding="utf-8").strip()
+    if loc != "0::/":
+        raise ValueError("peak RAM requires a private cgroup v2 namespace")
+    return int(Path("/sys/fs/cgroup/memory.peak").read_text(encoding="utf-8").strip())
+
+
+def project_operator_cost(
+    stack,
+    *,
+    mem_cap_bytes=CONTAINER_MEM_CAP_BYTES,
+    ram_multiplier=L88_RAM_MULTIPLIER,
+    prior=V3_PACT_PRIOR,
+):
+    """A10/L88: project PACT operator peak RAM at 1.5x the node-linear v3 estimate."""
+    if mem_cap_bytes <= 0 or ram_multiplier <= 0:
+        raise ValueError("mem_cap_bytes and ram_multiplier must be positive")
+    planes = sum(1 for _ in stack.sublayers())
+    solver_nodes = math.prod(stack.grid) * (planes + 1)  # PACT adds 1 NoPackage film
+    scale = solver_nodes / prior["nodes"]
+    node_linear_bytes = round(prior["peak_bytes"] * scale)
+    projected_bytes = round(node_linear_bytes * ram_multiplier)
+    projected_wall_s = float(prior["wall_s"] * scale)
+    return {
+        "basis": prior["source"],
+        "solver_grid_nodes": solver_nodes,
+        "v3_reference_nodes": prior["nodes"],
+        "node_scale": scale,
+        "ram_multiplier": float(ram_multiplier),
+        "node_linear_peak_bytes": node_linear_bytes,
+        "projected_peak_bytes": projected_bytes,
+        "projected_peak_gib": projected_bytes / (1024**3),
+        "cap_bytes": int(mem_cap_bytes),
+        "cap_gib": mem_cap_bytes / (1024**3),
+        "projected_wall_s": projected_wall_s,
+        "exceeds_cap": projected_bytes > mem_cap_bytes,
+    }
+
+
+def _die_masks(stack):
+    n = stack.grid[0] // 3
+    ny, nx = stack.grid[1], stack.grid[0]
+    mask = np.zeros((ny, nx), dtype=bool)
+    mask[n : 2 * n, n : 2 * n] = True
+    return {die: mask.copy() for die in DIES}, n
+
+
+def _build_pact_operator(stack, workdir):
+    observe, n = _die_masks(stack)
+    ny, nx = stack.grid[1], stack.grid[0]
+    basis = []
+    for die in DIES:
+        for r in range(n, 2 * n):
+            for c in range(n, 2 * n):
+                pat = {d.name: np.zeros((ny, nx), dtype=float) for d in stack.dies}
+                pat[die][r, c] = 1.0
+                basis.append(pat)
+    # response.build returns (n_basis, n_observed); transpose so R[i, j] = dT_i / dP_j.
+    r_raw = response.build(stack, basis, str(workdir), observe=observe, dtype=np.float64)
+    return np.asarray(r_raw.T, dtype=np.float64)
+
+
+def build_operator(
+    bundle_dir,
+    mesh_case,
+    out_dir,
+    *,
+    expected_stack_sha=None,
+    timeout=900.0,
+    build_fn=None,
+    memory_peak=cgroup_peak_bytes,
+    image=None,
+    mem_cap_bytes=CONTAINER_MEM_CAP_BYTES,
+):
+    """Stage `operator`: authenticate G2 stack YAML, check L88 RAM budget, build R via PACT."""
+    if mesh_case not in MESH_CASES:
+        raise ValueError(f"unsupported mesh_case {mesh_case!r}; expected one of {MESH_CASES}")
+    bundle_dir, out_dir = Path(bundle_dir), Path(out_dir)
+    stack_path = bundle_dir / mesh_case / "stack.yaml"
+    exp_sha = G2_DRY_V3_PINS[mesh_case]["stack_sha256"] if expected_stack_sha is None else expected_stack_sha
+    stack_sha = verify_file(stack_path, exp_sha)
+    stack = model.load(stack_path)
+
+    receipt_path = out_dir / "receipt.json"
+    r_path = out_dir / "R.npz"
+    img = os.environ.get("OPENTSENSE_IMAGE") if image is None else image
+
+    # A17: resume only if previous receipt is ok and matches pinned stack, image, and R.npz bytes.
+    if receipt_path.is_file():
+        prev = json.loads(receipt_path.read_bytes())
+        if (
+            prev.get("ok") is True
+            and prev.get("image") == IMAGE
+            and prev.get("mesh_case") == mesh_case
+            and prev.get("stack_sha256") == stack_sha
+            and r_path.is_file()
+            and digest_file(r_path) == prev.get("R_sha256")
+        ):
+            print(f"RESUME operator/{mesh_case}: verified existing R.npz matches pinned stack", flush=True)
+            return True
+
+    proj = project_operator_cost(stack, mem_cap_bytes=mem_cap_bytes)
+    print(
+        f"EXPECTED_COST operator/{mesh_case}: solver_nodes={proj['solver_grid_nodes']} "
+        f"projected_peak_GiB={proj['projected_peak_gib']:.2f} (1.5x node-linear) "
+        f"cap_GiB={proj['cap_gib']:.2f} projected_wall_s={proj['projected_wall_s']:.1f}",
+        flush=True,
+    )
+    out_dir.mkdir(parents=True, exist_ok=True)
+    record = {
+        "stage": "operator",
+        "mesh_case": mesh_case,
+        "status": "failed",
+        "ok": False,
+        "image": img,
+        "stack_sha256": stack_sha,
+        "common_grid": list(stack.grid),
+        "thermal_planes": sum(1 for _ in stack.sublayers()),
+        "cost_projection": proj,
+    }
+    start = time.monotonic()
+    try:
+        if img != IMAGE:
+            raise ValueError(f"unpinned image {img!r}; expected {IMAGE!r}")
+        if not (math.isfinite(timeout) and timeout > 0):
+            raise ValueError("timeout must be positive")
+        memory_peak()
+        if proj["exceeds_cap"]:
+            record["status"] = "refused-by-budget"
+            record["refused_by_budget"] = True
+            record["refusal_reason"] = (
+                f"projected peak {proj['projected_peak_gib']:.2f} GiB exceeds cap {proj['cap_gib']:.2f} GiB"
+            )
+        else:
+            builder = _build_pact_operator if build_fn is None else build_fn
+            r_mat = np.asarray(builder(stack, out_dir / "work"), dtype=np.float64)
+            n = stack.grid[0] // 3
+            n_total = 2 * n * n
+            if r_mat.shape != (n_total, n_total) or not np.isfinite(r_mat).all():
+                raise ValueError(f"operator R shape {r_mat.shape} differs from ({n_total}, {n_total}) or is nonfinite")
+            r_min = float(r_mat.min())
+            r_max = float(r_mat.max())
+            sym_abs = float(np.abs(r_mat - r_mat.T).max())
+            pos_ok = bool(r_min >= -1e-12 * max(abs(r_min), abs(r_max)))
+            runaway.operator(r_mat)  # enforce runaway's positivity guard immediately
+            write_npz_atomic(r_path, R=r_mat, dies=np.array(DIES), die_n=np.array(n), ambient_K=np.array(stack.ambient_K))
+            record.update(
+                R_shape=list(r_mat.shape),
+                R_min_K_per_W=r_min,
+                R_max_K_per_W=r_max,
+                symmetry_max_abs_K_per_W=sym_abs,
+                symmetry_rel=sym_abs / max(abs(r_max), 1e-30),
+                positivity_ok=pos_ok,
+                R_sha256=digest_file(r_path),
+                status="ok",
+                ok=True,
+            )
+    except Exception as exc:  # noqa: BLE001 - retain failed-unit cost receipt (L86)
+        record["error"] = f"{type(exc).__name__}: {exc}"
+    finally:
+        record["wall_s"] = time.monotonic() - start
+        try:
+            record["peak_container_bytes"] = memory_peak()
+        except (OSError, ValueError) as exc:
+            record["peak_container_bytes"] = None
+            record["memory_error"] = str(exc)
+            record["ok"] = False
+            if record["status"] == "ok":
+                record["status"] = "failed"
+        record["scratch_bytes"] = sum(p.stat().st_size for p in out_dir.rglob("*") if p.is_file())
+        write_json_atomic(receipt_path, record)
+    return record["ok"]
+
+
+def run_controls(out_dir, *, rtol=1e-4):
+    """Stage `control`: verify runaway.critical_scale against exact closed-form analytic margins.
+
+    Closed-form derivations (exponential leakage L(T) = c * exp(a * (T - 273.15)), exact on any
+    log-linear table because ln L is linear in T):
+    1. 1-tile control (resistance r, dynamic power P_dyn):
+       T_c = T_amb + r * P_dyn + 1/a, s*_exact = exp(-a * (T_c - 273.15)) / (r * a * c)
+       (implemented in runaway.critical_scale_1tile).
+    2. Uncoupled asymmetric two-tier control: R = diag(r_0, r_1), P_dyn = [P_0, P_1], c = [c_0, c_1].
+       The two tiers decouple exactly, so:
+         s*_bottom = critical_scale_1tile(r_0, P_0, c_0, a, T_amb) / c_0,
+         s*_upper  = critical_scale_1tile(r_1, P_1, c_1, a, T_amb) / c_1,
+         s*_stack  = min(s*_bottom, s*_upper).
+    3. Coupled symmetric two-tier control: R = [[r_s, r_c], [r_c, r_s]] with r_s > r_c > 0,
+       equal P_dyn and equal c on both tiers. By symmetry T_0 = T_1 = T at the whole-stack fold,
+       so T = T_amb + (r_s + r_c) * (P_dyn + s * L(T)), which reduces identically to a 1-tile
+       problem with effective resistance r_eff = r_s + r_c:
+         s*_stack = critical_scale_1tile(r_s + r_c, P_dyn, c, a, T_amb) / c.
+       For per-tier scaling (one tier scaled by s, the other held at 1x), symmetry gives
+       s*_bottom == s*_upper > s*_stack (strictly greater because the unscaled tier injects
+       strictly less leakage heat than under uniform scaling).
+    """
+    out_dir = Path(out_dir)
+    temps = np.asarray(TEMPS_C, dtype=float)
+    a = 0.04  # K^-1
+    t_amb = 300.0
+    curve = np.exp(a * temps)
+
+    # 1. 1-tile control.
+    r1, p1, c1 = 50.0, 0.2, 1e-4
+    s1_exact = float(runaway.critical_scale_1tile(r1, p1, c1, a, t_amb) / c1)
+    lo1, hi1, n1 = runaway.critical_scale(
+        np.array([[r1]]),
+        np.array([p1]),
+        lambda s: et.LeakModel(temps, (c1 * curve)[None, :], np.array([0]), 1, s),
+        t_amb,
+        lo=1e-2,
+        hi=1e4,
+        rtol=rtol,
+    )
+    ok1 = bool(lo1 <= s1_exact <= hi1 and (hi1 / lo1 - 1.0) <= rtol + 1e-12)
+
+    # 2. Uncoupled asymmetric two-tier control.
+    r_unc = np.diag([60.0, 40.0])
+    p_unc = np.array([0.2, 0.15])
+    c_unc = np.array([1e-4, 1.2e-4])
+    leak_unc = c_unc[:, None] * curve[None, :]
+    sb_exact = float(runaway.critical_scale_1tile(60.0, 0.2, 1e-4, a, t_amb) / 1e-4)
+    su_exact = float(runaway.critical_scale_1tile(40.0, 0.15, 1.2e-4, a, t_amb) / 1.2e-4)
+    ss_exact = min(sb_exact, su_exact)
+    unc_res = two_tier_margins(
+        r_unc, p_unc, leak_unc, np.array([0, 1]), np.array([True, False]), np.array([False, True]),
+        temps, t_amb, lo=1e-2, hi=1e4, rtol=rtol,
+    )
+    ok_unc = bool(
+        unc_res["bottom"]["s_lo"] <= sb_exact <= unc_res["bottom"]["s_hi"]
+        and unc_res["upper"]["s_lo"] <= su_exact <= unc_res["upper"]["s_hi"]
+        and unc_res["stack"]["s_lo"] <= ss_exact <= unc_res["stack"]["s_hi"]
+    )
+
+    # 3. Coupled symmetric two-tier control.
+    r_s, r_c, p_sym, c_sym = 40.0, 20.0, 0.2, 1e-4
+    r_cpl = np.array([[r_s, r_c], [r_c, r_s]])
+    p_cpl = np.array([p_sym, p_sym])
+    leak_cpl = np.full((2, len(temps)), c_sym) * curve[None, :]
+    sc_exact = float(runaway.critical_scale_1tile(r_s + r_c, p_sym, c_sym, a, t_amb) / c_sym)
+    cpl_res = two_tier_margins(
+        r_cpl, p_cpl, leak_cpl, np.array([0, 1]), np.array([True, False]), np.array([False, True]),
+        temps, t_amb, lo=1e-2, hi=1e4, rtol=rtol,
+    )
+    ok_cpl = bool(
+        cpl_res["stack"]["s_lo"] <= sc_exact <= cpl_res["stack"]["s_hi"]
+        and abs(cpl_res["bottom"]["s_star"] - cpl_res["upper"]["s_star"]) <= rtol * cpl_res["bottom"]["s_star"]
+        and cpl_res["bottom"]["s_lo"] > cpl_res["stack"]["s_hi"]
+    )
+
+    report = {
+        "status": "REPORTED_ONLY",
+        "bars": None,
+        "rtol": rtol,
+        "all_controls_pass": bool(ok1 and ok_unc and ok_cpl),
+        "one_tile": {"exact_s_star": s1_exact, "s_lo": float(lo1), "s_hi": float(hi1), "probes": int(n1), "pass": ok1},
+        "uncoupled_two_tier": {
+            "exact": {"stack": ss_exact, "bottom": sb_exact, "upper": su_exact},
+            "measured": unc_res,
+            "pass": ok_unc,
+        },
+        "coupled_symmetric_two_tier": {
+            "exact_stack_s_star": sc_exact,
+            "measured": cpl_res,
+            "pass": ok_cpl,
+        },
+    }
+    write_json_atomic(out_dir / "control.json", report)
+    if not report["all_controls_pass"]:
+        raise RuntimeError("analytic runaway control failed")
+    return report
+
+
+def load_g92e_rvt_curve(g92e_result_path, *, expected_sha=G92E_ASAP7_RESULT_SHA):
+    """Load and authenticate G92e's TT 0.7 V ASAP7 RVT 5-point leakage curve and nominal share."""
+    sha = verify_file(g92e_result_path, expected_sha)
+    rec = json.loads(Path(g92e_result_path).read_bytes())
+    leak_by_t = rec["b"]["windows"]["k0"]["design_leak_W"]
+    vals = np.array([float(leak_by_t[str(int(t))]) for t in TEMPS_C], dtype=float)
+    if not (np.all(np.isfinite(vals) & (vals > 0)) and np.all(np.diff(vals) > 0)):
+        raise ValueError("G92e leakage curve must be finite, positive, and strictly increasing")
+    rel_curve = vals / vals[0]
+    leak_share = float(rec["c"]["cases"]["k0_nominal"]["leak_share"])
+    if not (0.0 < leak_share < 1.0):
+        raise ValueError(f"invalid G92e leak_share {leak_share!r}")
+    return rel_curve, leak_share, sha
+
+
+def _bracket_dict(lo, hi, n_probes):
+    return {"s_lo": float(lo), "s_hi": float(hi), "s_star": float(math.sqrt(lo * hi)), "probes": int(n_probes)}
+
+
+def two_tier_margins(
+    r_mat,
+    dyn,
+    leak_w,
+    tile,
+    bottom_mask,
+    upper_mask,
+    temps_c,
+    t_amb,
+    *,
+    lo=1e-2,
+    hi=1e6,
+    rtol=1e-4,
+):
+    """Compute nominal fixed point plus certified whole-stack, bottom-tier, and upper-tier s*."""
+    r_op = runaway.operator(r_mat)
+    n_tiles = len(dyn)
+    nominal = runaway.classify(r_op, dyn, et.LeakModel(temps_c, leak_w, tile, n_tiles, 1.0), t_amb, max_it=400)
+    half = n_tiles // 2
+
+    def make_scaled(mask):
+        def _mk(s):
+            factors = np.where(mask, float(s), 1.0)[:, None]
+            return et.LeakModel(temps_c, leak_w * factors, tile, n_tiles, 1.0)
+        return _mk
+
+    all_mask = np.ones(len(leak_w), dtype=bool)
+    s_lo, s_hi, s_n = runaway.critical_scale(r_op, dyn, make_scaled(all_mask), t_amb, lo=lo, hi=hi, rtol=rtol, max_it=400)
+    b_lo, b_hi, b_n = runaway.critical_scale(r_op, dyn, make_scaled(bottom_mask), t_amb, lo=lo, hi=hi, rtol=rtol, max_it=400)
+    u_lo, u_hi, u_n = runaway.critical_scale(r_op, dyn, make_scaled(upper_mask), t_amb, lo=lo, hi=hi, rtol=rtol, max_it=400)
+
+    nom_summary = {
+        "status": nominal.status,
+        "rho": float(nominal.rho),
+        "iterations": int(nominal.iterations),
+        "picard_it": int(nominal.picard_it),
+        "monotone": bool(nominal.monotone),
+        "bottom_peak_K": float(nominal.T[:half].max()) if half > 0 else float(nominal.T.max()),
+        "upper_peak_K": float(nominal.T[half:].max()) if half > 0 else float(nominal.T.max()),
+        "bottom_mean_K": float(nominal.T[:half].mean()) if half > 0 else float(nominal.T.mean()),
+        "upper_mean_K": float(nominal.T[half:].mean()) if half > 0 else float(nominal.T.mean()),
+    }
+    return {
+        "T_amb_K": float(t_amb),
+        "nominal": nom_summary,
+        "stack": _bracket_dict(s_lo, s_hi, s_n),
+        "bottom": _bracket_dict(b_lo, b_hi, b_n),
+        "upper": _bracket_dict(u_lo, u_hi, u_n),
+    }
+
+
+def run_margin(
+    bundle_dir,
+    operators_dir,
+    g92e_result_path,
+    out_dir,
+    *,
+    meshes=MESH_CASES,
+    pins=G2_DRY_V3_PINS,
+    g92e_sha=G92E_ASAP7_RESULT_SHA,
+    ambients=AMBIENTS_K,
+    rtol=1e-4,
+):
+    """Stage `margin`: compute placeholder two-tier fixed points and s* on both meshes and their shift."""
+    bundle_dir, operators_dir, out_dir = Path(bundle_dir), Path(operators_dir), Path(out_dir)
+    rel_curve, leak_share, verified_g92e_sha = load_g92e_rvt_curve(g92e_result_path, expected_sha=g92e_sha)
+    temps_c = np.asarray(TEMPS_C, dtype=float)
+    by_mesh = {}
+
+    for mesh_case in meshes:
+        stack_sha = verify_file(bundle_dir / mesh_case / "stack.yaml", pins[mesh_case]["stack_sha256"])
+        power_sha = verify_file(bundle_dir / mesh_case / "power.npz", pins[mesh_case]["power_sha256"])
+        op_dir = operators_dir / mesh_case
+        op_rec = json.loads((op_dir / "receipt.json").read_bytes())
+        if (
+            op_rec.get("ok") is not True
+            or op_rec.get("mesh_case") != mesh_case
+            or op_rec.get("stack_sha256") != stack_sha
+            or op_rec.get("positivity_ok") is not True
+        ):
+            raise ValueError(f"operator/{mesh_case}: missing, failed, or mismatched receipt")
+        verify_file(op_dir / "R.npz", op_rec["R_sha256"])
+
+        stack = model.load(bundle_dir / mesh_case / "stack.yaml")
+        n = stack.grid[0] // 3
+        with np.load(op_dir / "R.npz", allow_pickle=False) as r_data:
+            r_mat = np.asarray(r_data["R"], dtype=np.float64)
+        with np.load(bundle_dir / mesh_case / "power.npz", allow_pickle=False) as p_data:
+            p_bot = np.asarray(p_data["bottom"][n : 2 * n, n : 2 * n], dtype=np.float64).ravel()
+            p_up = np.asarray(p_data["upper"][n : 2 * n, n : 2 * n], dtype=np.float64).ravel()
+
+        p_total = np.concatenate([p_bot, p_up])
+        dyn = (1.0 - leak_share) * p_total
+        leak_w = (leak_share * p_total)[:, None] * rel_curve[None, :]
+        n_tiles = len(p_total)
+        tile = np.arange(n_tiles)
+        bot_mask = tile < len(p_bot)
+        up_mask = ~bot_mask
+
+        amb_results = {}
+        for amb_name, t_amb in ambients.items():
+            amb_results[amb_name] = {
+                "placeholder": PLACEHOLDER_TAG,
+                **two_tier_margins(r_mat, dyn, leak_w, tile, bot_mask, up_mask, temps_c, t_amb, rtol=rtol),
+            }
+        mesh_entry = {
+            "placeholder": PLACEHOLDER_TAG,
+            "power_source": f"{PLACEHOLDER_TAG}: G2 dry v3 area-weighted power.npz split by G92e k0_nominal leak_share",
+            "leakage_corner": f"{PLACEHOLDER_TAG}: G92e TT 0.7 V ASAP7 RVT (owner corner decision open)",
+            "mesh_case": mesh_case,
+            "stack_sha256": stack_sha,
+            "power_sha256": power_sha,
+            "R_sha256": op_rec["R_sha256"],
+            "ambients": amb_results,
+        }
+        write_json_atomic(out_dir / f"margin_{mesh_case}.json", mesh_entry)
+        by_mesh[mesh_case] = mesh_entry
+
+    mesh_shifts = {}
+    if "n16" in by_mesh and "n16v2" in by_mesh:
+        for amb_name in ambients:
+            m16 = by_mesh["n16"]["ambients"][amb_name]
+            mv2 = by_mesh["n16v2"]["ambients"][amb_name]
+            shifts = {"placeholder": PLACEHOLDER_TAG}
+            for scope in ("stack", "bottom", "upper"):
+                s16 = m16[scope]["s_star"]
+                sv2 = mv2[scope]["s_star"]
+                shifts[scope] = {
+                    "n16_s_star": s16,
+                    "n16v2_s_star": sv2,
+                    "signed_diff": sv2 - s16,
+                    "relative_diff": (sv2 - s16) / s16,
+                }
+            shifts["bottom_peak_shift_K"] = mv2["nominal"]["bottom_peak_K"] - m16["nominal"]["bottom_peak_K"]
+            shifts["upper_peak_shift_K"] = mv2["nominal"]["upper_peak_K"] - m16["nominal"]["upper_peak_K"]
+            mesh_shifts[amb_name] = shifts
+
+    summary = {
+        "status": "REPORTED_ONLY",
+        "bars": None,
+        "placeholder": PLACEHOLDER_TAG,
+        "placeholder_note": f"{PLACEHOLDER_TAG}: uses G2 area-weighted power and G92e TT 0.7 V RVT leakage; corner/G3 power open",
+        "g92e_result_sha256": verified_g92e_sha,
+        "leak_share_25C": leak_share,
+        "meshes": by_mesh,
+        "mesh_shift_n16_to_n16v2": mesh_shifts,
+    }
+    write_json_atomic(out_dir / "margin.json", summary)
+    return summary
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    sub = ap.add_subparsers(dest="stage", required=True)
+
+    p_proj = sub.add_parser("project")
+    p_proj.add_argument("bundle", type=Path)
+    p_proj.add_argument("mesh_case", choices=MESH_CASES)
+
+    p_op = sub.add_parser("operator")
+    p_op.add_argument("bundle", type=Path)
+    p_op.add_argument("mesh_case", choices=MESH_CASES)
+    p_op.add_argument("out_dir", type=Path)
+    p_op.add_argument("--timeout", type=float, default=900.0)
+
+    p_ctl = sub.add_parser("control")
+    p_ctl.add_argument("out_dir", type=Path)
+
+    p_m = sub.add_parser("margin")
+    p_m.add_argument("bundle", type=Path)
+    p_m.add_argument("operators_dir", type=Path)
+    p_m.add_argument("g92e_result", type=Path)
+    p_m.add_argument("out_dir", type=Path)
+
+    args = ap.parse_args(argv)
+    if args.stage == "project":
+        st = model.load(args.bundle / args.mesh_case / "stack.yaml")
+        p = project_operator_cost(st)
+        print(
+            f"EXPECTED_COST operator/{args.mesh_case}: solver_nodes={p['solver_grid_nodes']} "
+            f"projected_peak_GiB={p['projected_peak_gib']:.2f} (1.5x node-linear) "
+            f"cap_GiB={p['cap_gib']:.2f} projected_wall_s={p['projected_wall_s']:.1f} exceeds_cap={p['exceeds_cap']}"
+        )
+    elif args.stage == "operator":
+        ok = build_operator(args.bundle, args.mesh_case, args.out_dir, timeout=args.timeout)
+        if ok:
+            return 0
+        rec = json.loads((args.out_dir / "receipt.json").read_text(encoding="utf-8"))
+        return 2 if rec.get("status") == "refused-by-budget" else 1
+    elif args.stage == "control":
+        run_controls(args.out_dir)
+    else:
+        run_margin(args.bundle, args.operators_dir, args.g92e_result, args.out_dir)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
