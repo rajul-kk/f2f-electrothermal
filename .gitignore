@@ -48,3 +48,10 @@ dry/c6/runs/
 dry/c6/probe/
 dry/c6/run_c6.log
 scratch/
+# G2 dry records: staged inputs, generated bundles, solver work dirs and input tarballs stay local
+# (hashed in each record's stage.sha256 / bundle.sha256 / complete.sha256)
+gates/g2/record/*/stage/
+gates/g2/record/*/bundle/
+gates/g2/record/*/results/*/*/work/
+gates/g2/record/*/pin3d_inputs.tar
+gates/g2/dry-v*.log
