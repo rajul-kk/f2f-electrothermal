@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "D:\Work\open3d-thermal\gates\g2\record\2026-11-22_dry_v1\stage\dry_stack.py", line 491, in <module>
+    sys.exit(main())
+  File "D:\Work\open3d-thermal\gates\g2\record\2026-11-22_dry_v1\stage\dry_stack.py", line 482, in main
+    prepare(args.stage, args.bundle)
+  File "D:\Work\open3d-thermal\gates\g2\record\2026-11-22_dry_v1\stage\dry_stack.py", line 344, in prepare
+    verify_digest(path, CELL_SHA[tier])
+  File "D:\Work\open3d-thermal\gates\g2\record\2026-11-22_dry_v1\stage\dry_stack.py", line 67, in verify_digest
+    need(got == expected, f"{path}: SHA-256 mismatch: {got}, expected {expected}")
+  File "D:\Work\open3d-thermal\gates\g2\record\2026-11-22_dry_v1\stage\dry_stack.py", line 54, in need
+    raise ValueError(message)
+ValueError: D:\Work\open3d-thermal\gates\g2\record\2026-11-22_dry_v1\stage\pin3d\platforms\asap7_3D\lef_bottom\asap7sc7p5t_28_R_1x_220121a.bottom.lef: SHA-256 mismatch: 15b7a8d65bf53f1fdc5df3ede6e146341b69d25050fd87d1c5c56be31f916b81, expected 1241b735f89e48b34896df7628fca5ab29f220c22de7503f0a2515d505a64945
