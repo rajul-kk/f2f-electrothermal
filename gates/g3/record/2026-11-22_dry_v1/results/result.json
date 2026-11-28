@@ -1,0 +1,283 @@
+{
+  "status": "COMPLETE",
+  "bars": null,
+  "dry_plan_sha256": "f66391f1e0e20a501e6ab7b49b0868a3bc3a7e142a4566eef72a9a1ce067a1f9",
+  "programs": {
+    "crc32": {
+      "log": {
+        "program": "crc32",
+        "result": "00000000",
+        "done": 1,
+        "done_cycle": 983651,
+        "start_cycle": 76,
+        "stop_cycle": 983624,
+        "cycles": 983657,
+        "windows_written": 4,
+        "windows_requested": 4,
+        "windows_truncated": 0,
+        "start_marker_cycle": 76,
+        "stop_marker_cycle": 983624
+      },
+      "windows": [
+        {
+          "program": "crc32",
+          "window_index": 0,
+          "start_cycle": 122519,
+          "window_len": 1000,
+          "clock_period_ps": 1200.0,
+          "windows_sha256": "c88c0279a624515ae000a45e9f12afc475a4faeac7c1657a8f9e4df1630cc75b",
+          "tick_ps": 1.0,
+          "expected_start_tick": 147022200,
+          "expected_end_tick": 148222200,
+          "observed_start_tick": 147022200,
+          "observed_end_tick": 148222200,
+          "timestamp_count": 2001
+        },
+        {
+          "program": "crc32",
+          "window_index": 1,
+          "start_cycle": 368406,
+          "window_len": 1000,
+          "clock_period_ps": 1200.0,
+          "windows_sha256": "c88c0279a624515ae000a45e9f12afc475a4faeac7c1657a8f9e4df1630cc75b",
+          "tick_ps": 1.0,
+          "expected_start_tick": 442086600,
+          "expected_end_tick": 443286600,
+          "observed_start_tick": 442086600,
+          "observed_end_tick": 443286600,
+          "timestamp_count": 2001
+        },
+        {
+          "program": "crc32",
+          "window_index": 2,
+          "start_cycle": 614293,
+          "window_len": 1000,
+          "clock_period_ps": 1200.0,
+          "windows_sha256": "c88c0279a624515ae000a45e9f12afc475a4faeac7c1657a8f9e4df1630cc75b",
+          "tick_ps": 1.0,
+          "expected_start_tick": 737151000,
+          "expected_end_tick": 738351000,
+          "observed_start_tick": 737151000,
+          "observed_end_tick": 738351000,
+          "timestamp_count": 2001
+        },
+        {
+          "program": "crc32",
+          "window_index": 3,
+          "start_cycle": 860180,
+          "window_len": 1000,
+          "clock_period_ps": 1200.0,
+          "windows_sha256": "c88c0279a624515ae000a45e9f12afc475a4faeac7c1657a8f9e4df1630cc75b",
+          "tick_ps": 1.0,
+          "expected_start_tick": 1032215400,
+          "expected_end_tick": 1033415400,
+          "observed_start_tick": 1032215400,
+          "observed_end_tick": 1033415400,
+          "timestamp_count": 2001
+        }
+      ],
+      "markers_match_plan": true
+    },
+    "idle": {
+      "log": {
+        "program": "idle",
+        "result": "9c2704d8",
+        "done": 1,
+        "done_cycle": 370959,
+        "start_cycle": -1,
+        "stop_cycle": -1,
+        "cycles": 370965,
+        "windows_written": 4,
+        "windows_requested": 4,
+        "windows_truncated": 0,
+        "phase_markers": [
+          [
+            0,
+            1670
+          ],
+          [
+            1,
+            18574
+          ],
+          [
+            2,
+            38598
+          ],
+          [
+            3,
+            55502
+          ],
+          [
+            4,
+            75526
+          ],
+          [
+            5,
+            92430
+          ],
+          [
+            6,
+            112454
+          ],
+          [
+            7,
+            129358
+          ],
+          [
+            8,
+            149382
+          ],
+          [
+            9,
+            166286
+          ],
+          [
+            10,
+            186310
+          ],
+          [
+            11,
+            203214
+          ],
+          [
+            12,
+            223238
+          ],
+          [
+            13,
+            240142
+          ],
+          [
+            14,
+            260166
+          ],
+          [
+            15,
+            277070
+          ],
+          [
+            16,
+            297094
+          ],
+          [
+            17,
+            313998
+          ],
+          [
+            18,
+            334022
+          ],
+          [
+            19,
+            350926
+          ],
+          [
+            20,
+            370947
+          ]
+        ]
+      },
+      "windows": [
+        {
+          "program": "idle",
+          "window_index": 0,
+          "start_cycle": 83478,
+          "window_len": 1000,
+          "clock_period_ps": 1200.0,
+          "windows_sha256": "cb2e6a4be8df5e85e6559a5fcf9fc651d55fd8e532b1f2f451b2b09f06f8dc18",
+          "tick_ps": 1.0,
+          "expected_start_tick": 100173000,
+          "expected_end_tick": 101373000,
+          "observed_start_tick": 100173000,
+          "observed_end_tick": 101373000,
+          "timestamp_count": 2001
+        },
+        {
+          "program": "idle",
+          "window_index": 1,
+          "start_cycle": 101942,
+          "window_len": 1000,
+          "clock_period_ps": 1200.0,
+          "windows_sha256": "cb2e6a4be8df5e85e6559a5fcf9fc651d55fd8e532b1f2f451b2b09f06f8dc18",
+          "tick_ps": 1.0,
+          "expected_start_tick": 122329800,
+          "expected_end_tick": 123529800,
+          "observed_start_tick": 122329800,
+          "observed_end_tick": 123529800,
+          "timestamp_count": 2001
+        },
+        {
+          "program": "idle",
+          "window_index": 2,
+          "start_cycle": 268118,
+          "window_len": 1000,
+          "clock_period_ps": 1200.0,
+          "windows_sha256": "cb2e6a4be8df5e85e6559a5fcf9fc651d55fd8e532b1f2f451b2b09f06f8dc18",
+          "tick_ps": 1.0,
+          "expected_start_tick": 321741000,
+          "expected_end_tick": 322941000,
+          "observed_start_tick": 321741000,
+          "observed_end_tick": 322941000,
+          "timestamp_count": 2001
+        },
+        {
+          "program": "idle",
+          "window_index": 3,
+          "start_cycle": 286582,
+          "window_len": 1000,
+          "clock_period_ps": 1200.0,
+          "windows_sha256": "cb2e6a4be8df5e85e6559a5fcf9fc651d55fd8e532b1f2f451b2b09f06f8dc18",
+          "tick_ps": 1.0,
+          "expected_start_tick": 343897800,
+          "expected_end_tick": 345097800,
+          "observed_start_tick": 343897800,
+          "observed_end_tick": 345097800,
+          "timestamp_count": 2001
+        }
+      ],
+      "markers_match_plan": true
+    }
+  },
+  "receipts": {
+    "crc32": {
+      "stage": "smoke",
+      "program": "crc32",
+      "ok": true,
+      "image": "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98",
+      "dry_plan_sha256": "f66391f1e0e20a501e6ab7b49b0868a3bc3a7e142a4566eef72a9a1ce067a1f9",
+      "simv_sha256": "5a27ae77e212a9d41e3afa6ce03445285d7c7c803b96b22b1189a4ebc5fca07d",
+      "expected_windows": 4,
+      "returncode": 0,
+      "wall_s": 121.71720300600282,
+      "peak_container_bytes": 35487744,
+      "scratch_bytes": 93027943,
+      "artifacts_sha256": {
+        "run.log": "83772dfa65be3804d1444b42094f31c3a6a1270472dbe64fd64f34137a56fb30",
+        "w000.vcd": "a7731e2dd0521890346c58aa4cc9c6827a52c772c79a018df79a5b15d4647890",
+        "w001.vcd": "5949b2a9d5da165bc309077533b299064679de149019233c2587846ed0600d0f",
+        "w002.vcd": "2d5f72c21aaec073e5b551655a40716c0d850d84e847f5f7b9728a157f92ffe1",
+        "w003.vcd": "64df06cba28fbddd03dd4513929b3b423f5cbf1879b1b9b80fad994e9410c1f7"
+      }
+    },
+    "idle": {
+      "stage": "smoke",
+      "program": "idle",
+      "ok": true,
+      "image": "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98",
+      "dry_plan_sha256": "f66391f1e0e20a501e6ab7b49b0868a3bc3a7e142a4566eef72a9a1ce067a1f9",
+      "simv_sha256": "5a27ae77e212a9d41e3afa6ce03445285d7c7c803b96b22b1189a4ebc5fca07d",
+      "expected_windows": 4,
+      "returncode": 0,
+      "wall_s": 43.707363493998855,
+      "peak_container_bytes": 35459072,
+      "scratch_bytes": 60538624,
+      "artifacts_sha256": {
+        "run.log": "ea7afb6e8801ca32445a8fcf5bdb1d68242103ffc5d4d9016ed4b0a2e29f576f",
+        "w000.vcd": "4000447d4087ecf1d0afbc006ddd7dcf19d11195277d83e2d4e48157a93cc6f0",
+        "w001.vcd": "2ac117712b29bd8b7accfad8c9f54fc9f29a41820445f03710fa3ed2929e4009",
+        "w002.vcd": "2f93f7badfd3e3535e4dc4772383810c5bf0ec864ca991e69e11fa3d3708e735",
+        "w003.vcd": "4f5e26593bd6c1fa07497c51758928199391d5ffed5840cc72c94006c22e6382"
+      }
+    }
+  }
+}
