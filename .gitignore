@@ -55,3 +55,10 @@ gates/g2/record/*/bundle/
 gates/g2/record/*/results/*/*/work/
 gates/g2/record/*/pin3d_inputs.tar
 gates/g2/dry-v*.log
+# G3 dry records: staged inputs, the generated plan tree, Verilator build products and VCDs stay local
+# (hashed in each record's stage.sha256 / plan.sha256 / complete.sha256 and the receipts)
+gates/g3/record/*/stage/
+gates/g3/record/*/plan/
+gates/g3/record/*/sim/obj/
+gates/g3/record/*/results/*/*.vcd
+gates/g3/dry-v*.log
