@@ -62,3 +62,9 @@ gates/g3/record/*/plan/
 gates/g3/record/*/sim/obj/
 gates/g3/record/*/results/*/*.vcd
 gates/g3/dry-v*.log
+# G4 dry records: staged inputs and solver work dirs stay local (hashed in stage.sha256 / receipts)
+gates/g4/record/*/stage/
+gates/g4/record/*/operators/*/work/
+gates/g4/record/*/operators/*/*.npy
+gates/g4/record/*/operators/*/*.npz
+gates/g4/dry-v*.log
