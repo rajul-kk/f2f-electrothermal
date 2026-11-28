@@ -1,0 +1,89 @@
+{
+  "status": "REPORTED_ONLY",
+  "bars": null,
+  "rtol": 0.0001,
+  "all_controls_pass": true,
+  "one_tile": {
+    "exact_s_star": 421.2359767154669,
+    "s_lo": 421.2226526280737,
+    "s_hi": 421.24485248523035,
+    "probes": 20,
+    "pass": true
+  },
+  "uncoupled_two_tier": {
+    "exact": {
+      "stack": 324.04151316015657,
+      "bottom": 324.04151316015657,
+      "upper": 514.9218728421391
+    },
+    "measured": {
+      "T_amb_K": 300.0,
+      "nominal": {
+        "status": "converged",
+        "rho": 0.0011366517576701346,
+        "iterations": 3,
+        "picard_it": 0,
+        "monotone": true,
+        "bottom_peak_K": 312.02841439961054,
+        "upper_peak_K": 306.01787370907294,
+        "bottom_mean_K": 312.02841439961054,
+        "upper_mean_K": 306.01787370907294
+      },
+      "stack": {
+        "s_lo": 324.0389595268137,
+        "s_hi": 324.05603747494825,
+        "s_star": 324.04749838837574,
+        "probes": 20
+      },
+      "bottom": {
+        "s_lo": 324.0389595268137,
+        "s_hi": 324.05603747494825,
+        "s_star": 324.04749838837574,
+        "probes": 20
+      },
+      "upper": {
+        "s_lo": 514.9186078689669,
+        "s_hi": 514.9457458195749,
+        "s_star": 514.9321766654929,
+        "probes": 20
+      }
+    },
+    "pass": true
+  },
+  "coupled_symmetric_two_tier": {
+    "exact_stack_s_star": 324.04151316015657,
+    "measured": {
+      "T_amb_K": 300.0,
+      "nominal": {
+        "status": "converged",
+        "rho": 0.0011366517576701346,
+        "iterations": 3,
+        "picard_it": 0,
+        "monotone": true,
+        "bottom_peak_K": 312.02841439961054,
+        "upper_peak_K": 312.02841439961054,
+        "bottom_mean_K": 312.02841439961054,
+        "upper_mean_K": 312.02841439961054
+      },
+      "stack": {
+        "s_lo": 324.0389595268137,
+        "s_hi": 324.05603747494825,
+        "s_star": 324.04749838837574,
+        "probes": 20
+      },
+      "bottom": {
+        "s_lo": 485.7372024180038,
+        "s_hi": 485.762802409937,
+        "s_star": 485.7500022453241,
+        "probes": 20
+      },
+      "upper": {
+        "s_lo": 485.7372024180038,
+        "s_hi": 485.762802409937,
+        "s_star": 485.7500022453241,
+        "probes": 20
+      }
+    },
+    "pass": true
+  }
+}
