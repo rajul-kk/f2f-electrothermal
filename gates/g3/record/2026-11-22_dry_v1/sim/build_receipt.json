@@ -1,0 +1,22 @@
+{
+  "stage": "build",
+  "ok": true,
+  "image": "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98",
+  "dry_plan_sha256": "f66391f1e0e20a501e6ab7b49b0868a3bc3a7e142a4566eef72a9a1ce067a1f9",
+  "plan_tree_sha256": {
+    "6_final.v": "e18b145c2b4031a9e7ebbac1cf2fef998575f432903098f9d5577551aea980bc",
+    "crc32.hex": "0ece44f4a9421d7c2b8a88a380f0619ba91f785b8ac6bc617044f166e2876850",
+    "dry_plan.json": "f66391f1e0e20a501e6ab7b49b0868a3bc3a7e142a4566eef72a9a1ce067a1f9",
+    "ibex_tb_g3.v": "f2b778eb232456a7cbaa6eeba30ae713e6a399991221868bc23668d56e6c30ab",
+    "idle.hex": "76db504e55a4859fb3750767a1c2b656c899dc1424720dcde7ee2fa70e3c368f",
+    "main.cpp": "048839c9e07d9164cedb785ca3ae81174368ce2d411833823879d1c1db502c4f",
+    "tier_models.v": "57e12c4dad371e0d0b7d0f31aaae3b24aa7b189427b963853b3421fe87513867",
+    "windows_crc32.txt": "c88c0279a624515ae000a45e9f12afc475a4faeac7c1657a8f9e4df1630cc75b",
+    "windows_idle.txt": "cb2e6a4be8df5e85e6559a5fcf9fc651d55fd8e532b1f2f451b2b09f06f8dc18"
+  },
+  "returncode": 0,
+  "simv_sha256": "5a27ae77e212a9d41e3afa6ce03445285d7c7c803b96b22b1189a4ebc5fca07d",
+  "wall_s": 560.7623800180008,
+  "peak_container_bytes": 1562574848,
+  "scratch_bytes": 333572112
+}

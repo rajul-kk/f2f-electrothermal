@@ -1,0 +1,20 @@
+{
+  "stage": "smoke",
+  "program": "crc32",
+  "ok": true,
+  "image": "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98",
+  "dry_plan_sha256": "f66391f1e0e20a501e6ab7b49b0868a3bc3a7e142a4566eef72a9a1ce067a1f9",
+  "simv_sha256": "5a27ae77e212a9d41e3afa6ce03445285d7c7c803b96b22b1189a4ebc5fca07d",
+  "expected_windows": 4,
+  "returncode": 0,
+  "wall_s": 121.71720300600282,
+  "peak_container_bytes": 35487744,
+  "scratch_bytes": 93027943,
+  "artifacts_sha256": {
+    "run.log": "83772dfa65be3804d1444b42094f31c3a6a1270472dbe64fd64f34137a56fb30",
+    "w000.vcd": "a7731e2dd0521890346c58aa4cc9c6827a52c772c79a018df79a5b15d4647890",
+    "w001.vcd": "5949b2a9d5da165bc309077533b299064679de149019233c2587846ed0600d0f",
+    "w002.vcd": "2d5f72c21aaec073e5b551655a40716c0d850d84e847f5f7b9728a157f92ffe1",
+    "w003.vcd": "64df06cba28fbddd03dd4513929b3b423f5cbf1879b1b9b80fad994e9410c1f7"
+  }
+}
