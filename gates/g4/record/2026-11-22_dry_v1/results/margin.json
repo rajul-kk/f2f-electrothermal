@@ -1,0 +1,212 @@
+{
+  "status": "REPORTED_ONLY",
+  "bars": null,
+  "placeholder": "PLACEHOLDER",
+  "placeholder_note": "PLACEHOLDER: uses G2 area-weighted power and G92e TT 0.7 V RVT leakage; corner/G3 power open",
+  "g92e_result_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+  "leak_share_25C": 0.0013517203029450471,
+  "meshes": {
+    "n16": {
+      "placeholder": "PLACEHOLDER",
+      "power_source": "PLACEHOLDER: G2 dry v3 area-weighted power.npz split by G92e k0_nominal leak_share",
+      "leakage_corner": "PLACEHOLDER: G92e TT 0.7 V ASAP7 RVT (owner corner decision open)",
+      "mesh_case": "n16",
+      "stack_sha256": "9dd5b6a708cfc7697f9cc127d486031d744fecf1d2dec4bed1c89c58035ab291",
+      "power_sha256": "20421a7c4bcea4c016e8f95a9ab00f7c9242e06fb5ccccf9a1ad85918da9dc36",
+      "R_sha256": "e96fa5bc3c1e1e92f1966894ed6d3474c19a176fdba9d75b378608cd6886ab13",
+      "ambients": {
+        "nominal": {
+          "placeholder": "PLACEHOLDER",
+          "T_amb_K": 300.0,
+          "nominal": {
+            "status": "converged",
+            "rho": 0.036054227986936145,
+            "iterations": 4,
+            "picard_it": 0,
+            "monotone": true,
+            "bottom_peak_K": 359.766271999667,
+            "upper_peak_K": 352.45384715608924,
+            "bottom_mean_K": 359.6164224150457,
+            "upper_mean_K": 352.34321595357767
+          },
+          "stack": {
+            "s_lo": 11.011325470370315,
+            "s_hi": 11.01209925591491,
+            "s_star": 11.011712356345939,
+            "probes": 20
+          },
+          "bottom": {
+            "s_lo": 16.29431593876574,
+            "s_hi": 16.295460969503996,
+            "s_star": 16.2948884440773,
+            "probes": 20
+          },
+          "upper": {
+            "s_lo": 26.275782848553817,
+            "s_hi": 26.277629294832774,
+            "s_star": 26.27670605547473,
+            "probes": 20
+          }
+        },
+        "hot": {
+          "placeholder": "PLACEHOLDER",
+          "T_amb_K": 358.15,
+          "nominal": {
+            "status": "converged",
+            "rho": 0.35334345169853393,
+            "iterations": 6,
+            "picard_it": 0,
+            "monotone": true,
+            "bottom_peak_K": 427.7647281596276,
+            "upper_peak_K": 419.0893978210823,
+            "bottom_mean_K": 427.5868308139758,
+            "upper_mean_K": 418.96327836351054
+          },
+          "stack": {
+            "s_lo": 1.4807140299720534,
+            "s_hi": 1.4808180823965462,
+            "s_star": 1.480766055270338,
+            "probes": 20
+          },
+          "bottom": {
+            "s_lo": 1.7460851938012463,
+            "s_hi": 1.7462078943322796,
+            "s_star": 1.7461465429890026,
+            "probes": 20
+          },
+          "upper": {
+            "s_lo": 2.2845210601822994,
+            "s_hi": 2.2846815975651467,
+            "s_star": 2.2846013274636165,
+            "probes": 20
+          }
+        }
+      }
+    },
+    "n16v2": {
+      "placeholder": "PLACEHOLDER",
+      "power_source": "PLACEHOLDER: G2 dry v3 area-weighted power.npz split by G92e k0_nominal leak_share",
+      "leakage_corner": "PLACEHOLDER: G92e TT 0.7 V ASAP7 RVT (owner corner decision open)",
+      "mesh_case": "n16v2",
+      "stack_sha256": "f5621bd0d4fd9768d6dc359e48f7b7fcd568045d561ab8e8c543acf977244082",
+      "power_sha256": "20421a7c4bcea4c016e8f95a9ab00f7c9242e06fb5ccccf9a1ad85918da9dc36",
+      "R_sha256": "6eca54158eece06e08e9e2a7c2587e40d57cb7b0b33efda48962f763ca758d11",
+      "ambients": {
+        "nominal": {
+          "placeholder": "PLACEHOLDER",
+          "T_amb_K": 300.0,
+          "nominal": {
+            "status": "converged",
+            "rho": 0.03615715209283561,
+            "iterations": 4,
+            "picard_it": 0,
+            "monotone": true,
+            "bottom_peak_K": 359.7954470391519,
+            "upper_peak_K": 352.5254565072811,
+            "bottom_mean_K": 359.6717143706182,
+            "upper_mean_K": 352.40211312672113
+          },
+          "stack": {
+            "s_lo": 10.983505372498973,
+            "s_hi": 10.984277203075509,
+            "s_star": 10.98389128100774,
+            "probes": 20
+          },
+          "bottom": {
+            "s_lo": 16.261145023515738,
+            "s_hi": 16.26228772327442,
+            "s_star": 16.261716363357987,
+            "probes": 20
+          },
+          "upper": {
+            "s_lo": 26.183625768468396,
+            "s_hi": 26.185465738704426,
+            "s_star": 26.184545737424727,
+            "probes": 20
+          }
+        },
+        "hot": {
+          "placeholder": "PLACEHOLDER",
+          "T_amb_K": 358.15,
+          "nominal": {
+            "status": "converged",
+            "rho": 0.3547418971920685,
+            "iterations": 6,
+            "picard_it": 0,
+            "monotone": true,
+            "bottom_peak_K": 427.8293069964376,
+            "upper_peak_K": 419.19977178678454,
+            "bottom_mean_K": 427.6825204292076,
+            "upper_mean_K": 419.0591117004632
+          },
+          "stack": {
+            "s_lo": 1.4768692258741771,
+            "s_hi": 1.476973008117406,
+            "s_star": 1.476921116084203,
+            "probes": 20
+          },
+          "bottom": {
+            "s_lo": 1.7406948974076712,
+            "s_hi": 1.7408172191529314,
+            "s_star": 1.740756057205868,
+            "probes": 20
+          },
+          "upper": {
+            "s_lo": 2.273311430067913,
+            "s_hi": 2.2734711797299934,
+            "s_star": 2.2733913034957656,
+            "probes": 20
+          }
+        }
+      }
+    }
+  },
+  "mesh_shift_n16_to_n16v2": {
+    "nominal": {
+      "placeholder": "PLACEHOLDER",
+      "stack": {
+        "n16_s_star": 11.011712356345939,
+        "n16v2_s_star": 10.98389128100774,
+        "signed_diff": -0.02782107533819911,
+        "relative_diff": -0.002526498553348617
+      },
+      "bottom": {
+        "n16_s_star": 16.2948884440773,
+        "n16v2_s_star": 16.261716363357987,
+        "signed_diff": -0.03317208071931432,
+        "relative_diff": -0.00203573536776015
+      },
+      "upper": {
+        "n16_s_star": 26.27670605547473,
+        "n16v2_s_star": 26.184545737424727,
+        "signed_diff": -0.09216031805000213,
+        "relative_diff": -0.0035073010237826443
+      },
+      "bottom_peak_shift_K": 0.029175039484869103,
+      "upper_peak_shift_K": 0.07160935119185297
+    },
+    "hot": {
+      "placeholder": "PLACEHOLDER",
+      "stack": {
+        "n16_s_star": 1.480766055270338,
+        "n16v2_s_star": 1.476921116084203,
+        "signed_diff": -0.0038449391861350435,
+        "relative_diff": -0.002596587875883667
+      },
+      "bottom": {
+        "n16_s_star": 1.7461465429890026,
+        "n16v2_s_star": 1.740756057205868,
+        "signed_diff": -0.005390485783134613,
+        "relative_diff": -0.003087075254238019
+      },
+      "upper": {
+        "n16_s_star": 2.2846013274636165,
+        "n16v2_s_star": 2.2733913034957656,
+        "signed_diff": -0.01121002396785098,
+        "relative_diff": -0.004906774688911015
+      },
+      "bottom_peak_shift_K": 0.06457883680997156,
+      "upper_peak_shift_K": 0.11037396570225155
+    }
+  }
+}
