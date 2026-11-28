@@ -1,0 +1,40 @@
+{
+  "stage": "operator",
+  "mesh_case": "n16v2",
+  "status": "ok",
+  "ok": true,
+  "image": "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98",
+  "stack_sha256": "f5621bd0d4fd9768d6dc359e48f7b7fcd568045d561ab8e8c543acf977244082",
+  "common_grid": [
+    48,
+    48
+  ],
+  "thermal_planes": 62,
+  "cost_projection": {
+    "basis": "gates/g2/record/2026-11-22_dry_v3/results/comparison.json (n16/nominal/pact)",
+    "solver_grid_nodes": 145152,
+    "v3_reference_nodes": 76032,
+    "node_scale": 1.9090909090909092,
+    "ram_multiplier": 1.5,
+    "node_linear_peak_bytes": 1676967936,
+    "projected_peak_bytes": 2515451904,
+    "projected_peak_gib": 2.3426971435546875,
+    "cap_bytes": 6442450944,
+    "cap_gib": 6.0,
+    "projected_wall_s": 38.02909090909091,
+    "exceeds_cap": false
+  },
+  "R_shape": [
+    512,
+    512
+  ],
+  "R_min_K_per_W": 2359.0700634334166,
+  "R_max_K_per_W": 5224.881013608699,
+  "symmetry_max_abs_K_per_W": 1.9099388737231493e-11,
+  "symmetry_rel": 3.6554686484697586e-15,
+  "positivity_ok": true,
+  "R_sha256": "6eca54158eece06e08e9e2a7c2587e40d57cb7b0b33efda48962f763ca758d11",
+  "wall_s": 155.28288067500034,
+  "peak_container_bytes": 2280304640,
+  "scratch_bytes": 16878991
+}
