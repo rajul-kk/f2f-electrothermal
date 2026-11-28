@@ -368,24 +368,24 @@ def test_worker_and_summary_retain_fields_costs_and_all_pairs(bundle, tmp_path):
     results = tmp_path / "results"
     for case in ("control", "nominal"):
         for solver in dry.SOLVERS:
-            assert dry.solve(bundle, solver, case, results / case / solver, 10,
+            assert dry.solve(bundle, "n16", solver, case, results / "n16" / case / solver, 10,
                              run_solver=fake_solver, memory_peak=lambda: 1234, image=dry.IMAGE)
-    dry.summarize(bundle, results)
+    dry.summarize(bundle, results, cases=("n16",))
     record = json.loads((results / "comparison.json").read_text(encoding="utf-8"))
     assert record["status"] == "REPORTED_ONLY" and record["bars"] is None
-    receipt = record["receipts"]["nominal/ice"]
+    receipt = record["receipts"]["n16/nominal/ice"]
     assert receipt["peak_container_bytes"] == 1234 and receipt["wall_s"] >= 0
     assert receipt["thermal_grid_nodes"] > 0
-    assert receipt["artifacts_sha256"]["source_fields_K.npz"] == dry.digest(results / "nominal/ice/source_fields_K.npz")
+    assert receipt["artifacts_sha256"]["source_fields_K.npz"] == dry.digest(results / "n16/nominal/ice/source_fields_K.npz")
     stack_yaml = bundle / "n16/stack.yaml"
     original = stack_yaml.read_bytes()
     stack_yaml.write_bytes(original.replace(b"ambient_K: 300", b"ambient_K: 299"))
     with pytest.raises(ValueError, match="input bundle differs"):
-        dry.summarize(bundle, results)
+        dry.summarize(bundle, results, cases=("n16",))
     stack_yaml.write_bytes(original)
-    (results / "control/ice/work/deck.txt").write_text("edited", encoding="utf-8")
+    (results / "n16/control/ice/work/deck.txt").write_text("edited", encoding="utf-8")
     with pytest.raises(ValueError, match="artifacts changed"):
-        dry.summarize(bundle, results)
+        dry.summarize(bundle, results, cases=("n16",))
 
 
 @pytest.mark.parametrize("fault", ["solver", "image", "memory", "timeout", "mapping"])
@@ -405,27 +405,156 @@ def test_failed_worker_keeps_a_failed_cost_receipt(bundle, tmp_path, fault):
     elif fault == "mapping":
         options["run_solver"] = lambda stack, *args, **kwargs: {d: a[:, ::-1] for d, a in fields_at_control(stack).items()}
     output = tmp_path / "unit"
-    assert not dry.solve(bundle, "ice", "control", output, 0 if fault == "timeout" else 10, **options)
+    assert not dry.solve(bundle, "n16", "ice", "control", output, 0 if fault == "timeout" else 10, **options)
     receipt = json.loads((output / "receipt.json").read_text(encoding="utf-8"))
     assert not receipt["ok"] and receipt["wall_s"] >= 0
     assert receipt.get("error") or receipt.get("memory_error")
     with pytest.raises(FileExistsError):
-        dry.solve(bundle, "ice", "control", output, 10, **options)
+        dry.solve(bundle, "n16", "ice", "control", output, 10, **options)
 
 
 def test_bad_control_receipt_prevents_any_pairwise_output(bundle, tmp_path):
     results = tmp_path / "results"
     for case in ("control", "nominal"):
         for solver in dry.SOLVERS:
-            dry.solve(bundle, solver, case, results / case / solver, 10,
+            dry.solve(bundle, "n16", solver, case, results / "n16" / case / solver, 10,
                       run_solver=fake_solver, memory_peak=lambda: 1234, image=dry.IMAGE)
-    receipt_path = results / "control/pact/receipt.json"
+    receipt_path = results / "n16/control/pact/receipt.json"
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     receipt["ok"] = False
+    receipt["status"] = "failed"
     dry.write_json(receipt_path, receipt)
     with pytest.raises(ValueError, match="failed solver/control"):
-        dry.summarize(bundle, results)
+        dry.summarize(bundle, results, cases=("n16",))
     assert not (results / "comparison.json").exists()
+
+
+def _mesh_bundle(tmp_path):
+    root = tmp_path / "mesh_bundle"
+    _, rows = population()
+    area_cache = {n: dry.area_map(rows, n) for n in dry.GRIDS}
+    for case_name, (n, sublayer_factor) in dry.CASE_SPECS.items():
+        st = dry.build_stack(n, PACKAGE, sublayer_factor=sublayer_factor)
+        folder = root / case_name
+        folder.mkdir(parents=True)
+        (folder / "stack.yaml").write_text(yaml.safe_dump(dry.stack_document(st)), encoding="utf-8")
+        local, _ = area_cache[n]
+        dry.write_npz(folder / "power.npz", dry.embed(st, local))
+        dry.write_npz(folder / "control.npz", dry.embed(st, dry.asymmetric_control(n)))
+        dry.write_npz(folder / "support.npz", dry.support_areas(n))
+    return root
+
+
+def test_vertical_variant_doubles_every_sublayer_and_conserves_power():
+    st1 = dry.build_stack(16, PACKAGE, sublayer_factor=1)
+    st2 = dry.build_stack(16, PACKAGE, sublayer_factor=2)
+    assert st2.name == "g2_ibex_n16v2"
+    assert [layer.name for layer in st2.layers] == [layer.name for layer in st1.layers]
+    for l1, l2 in zip(st1.layers, st2.layers, strict=True):
+        assert l2.n_sub == 2 * l1.n_sub
+    _, rows = population()
+    local, shares = dry.area_map(rows, 16)
+    p1 = dry.embed(st1, local)
+    p2 = dry.embed(st2, local)
+    for tier in dry.inspect_tiers.TIERS:
+        np.testing.assert_array_equal(p2[tier], p1[tier])
+        assert float(p2[tier].sum()) == pytest.approx(shares[tier], rel=1e-12)
+    for bad in (0, -1, True, 1.5):
+        with pytest.raises(ValueError, match="sublayer_factor"):
+            dry.build_stack(16, PACKAGE, sublayer_factor=bad)
+
+
+def test_coarsen_die_field_conserves_area_weighted_mean_on_synthetic_field():
+    rng = np.random.default_rng(2026)
+    fine = 20.0 + rng.uniform(0.0, 40.0, size=(32, 32))
+    # Strongly weight the high-edge partial boundary cells so unweighted averaging fails.
+    fine[31, :] += 100.0
+    fine[:, 31] += 50.0
+    coarse = dry.coarsen_die_field(fine, 16)
+    assert coarse.shape == (16, 16)
+    w32 = dry.support_areas(32)["active_area_um2"]
+    w16 = dry.support_areas(16)["active_area_um2"]
+    assert float(np.average(coarse, weights=w16)) == pytest.approx(float(np.average(fine, weights=w32)), rel=1e-13)
+    # Constant field is preserved identically.
+    np.testing.assert_allclose(dry.coarsen_die_field(np.full((32, 32), 42.5), 16), 42.5, rtol=0, atol=1e-14)
+    # Invalid shape or NaN must be refused.
+    with pytest.raises(ValueError):
+        dry.coarsen_die_field(np.ones((16, 16)), 16)
+    bad = fine.copy()
+    bad[0, 0] = np.nan
+    with pytest.raises(ValueError):
+        dry.coarsen_die_field(bad, 16)
+
+
+def test_budget_refusal_fires_for_hotspot_n32_and_writes_cost_receipt(tmp_path):
+    mb = _mesh_bundle(tmp_path)
+
+    def must_not_run(*args, **kwargs):
+        raise AssertionError("solver must not be invoked when projected peak exceeds cap")
+
+    out = tmp_path / "n32_hotspot"
+    ok = dry.solve(mb, "n32", "hotspot", "nominal", out, 900,
+                   run_solver=must_not_run, memory_peak=lambda: 1234, image=dry.IMAGE)
+    assert ok is False
+    receipt = json.loads((out / "receipt.json").read_text(encoding="utf-8"))
+    assert receipt["status"] == "refused-by-budget"
+    assert receipt["ok"] is False
+    assert receipt["refused_by_budget"] is True
+    assert receipt["cost_projection"]["exceeds_cap"] is True
+    assert receipt["cost_projection"]["projected_peak_gib"] == pytest.approx(6.68, abs=0.05)
+    assert not (out / "source_fields_K.npz").exists()
+
+
+def test_mesh_slice_summarize_handles_refused_hotspot_n32_and_refuses_genuine_failure(tmp_path):
+    mb = _mesh_bundle(tmp_path)
+    results = tmp_path / "results"
+    for mesh_case in dry.CASES:
+        for kind in ("control", "nominal"):
+            for solver in dry.SOLVERS:
+                ok = dry.solve(mb, mesh_case, solver, kind, results / mesh_case / kind / solver, 900,
+                               run_solver=fake_solver, memory_peak=lambda: 1234, image=dry.IMAGE)
+                if mesh_case == "n32" and solver == "hotspot":
+                    assert ok is False
+                else:
+                    assert ok is True
+
+    dry.summarize(mb, results)
+    comp = json.loads((results / "comparison.json").read_text(encoding="utf-8"))
+    assert comp["status"] == "REPORTED_ONLY" and comp["bars"] is None
+    assert comp["cases"] == list(dry.CASES)
+    # Pairwise at n32 must exclude hotspot completely.
+    assert len(comp["pairwise"]["n16"]) == 6
+    assert len(comp["pairwise"]["n16v2"]) == 6
+    assert len(comp["pairwise"]["n32"]) == 2
+    assert all("hotspot" not in row["pair"] for row in comp["pairwise"]["n32"])
+    # Mesh section: 12 rows (2 transitions x 3 solvers x 2 dies); hotspot n16->n32 is unmeasured.
+    assert len(comp["mesh"]) == 12
+    hs_lat = [r for r in comp["mesh"] if r["solver"] == "hotspot" and r["transition"] == "n16->n32"]
+    assert len(hs_lat) == 2 and all(r["status"] == "unmeasured" and r["reason"] == "refused-by-budget" for r in hs_lat)
+    lat_measured = [r for r in comp["mesh"] if r["solver"] != "hotspot" and r["transition"] == "n16->n32"]
+    assert len(lat_measured) == 4 and all(r["status"] == "measured" and r["coarsening"] == "area-weighted" for r in lat_measured)
+    vert_measured = [r for r in comp["mesh"] if r["transition"] == "n16->n16v2"]
+    assert len(vert_measured) == 6 and all(r["status"] == "measured" and r["coarsening"] == "native" for r in vert_measured)
+
+    # Spoofing refused-by-budget on an in-budget unit (n16/nominal/ice) must fail summarize.
+    ice_rec_path = results / "n16/nominal/ice/receipt.json"
+    orig_ice = ice_rec_path.read_bytes()
+    spoof = json.loads(orig_ice)
+    spoof["status"] = "refused-by-budget"
+    spoof["ok"] = False
+    dry.write_json(ice_rec_path, spoof)
+    with pytest.raises(ValueError, match="without cap breach"):
+        dry.summarize(mb, results)
+    ice_rec_path.write_bytes(orig_ice)
+
+    # Genuine failure on a budgeted unit (n32/nominal/pact) must fail summarize.
+    pact_rec_path = results / "n32/nominal/pact/receipt.json"
+    pact_rec = json.loads(pact_rec_path.read_text(encoding="utf-8"))
+    pact_rec["status"] = "failed"
+    pact_rec["ok"] = False
+    dry.write_json(pact_rec_path, pact_rec)
+    with pytest.raises(ValueError, match="failed solver/control"):
+        dry.summarize(mb, results)
 
 
 def test_sha_guard_matches_actual_bytes(tmp_path):
