@@ -23,7 +23,7 @@ The run is v2 because [dry v1](../2026-11-22_dry_v1/run.log) failed in `prepare`
 | PACT | 18.3 / 21.1 | 0.85 / 0.82 | 76,032 |
 | HotSpot | 34.8 / 34.8 | 1.67 / 1.67 | 78,336 |
 
-Each cell shows control / nominal. Source: `results/{control,nominal}/*/receipt.json` (`wall_s`, `peak_container_bytes`, `solver_grid_nodes`). All six units completed in about 127 s, inside the 600 s slice budget ([run.log](run.log)).
+Each cell shows control / nominal. Source: `results/{control,nominal}/*/receipt.json` (`wall_s`, `peak_container_bytes`, `solver_grid_nodes`). The six recorded unit wall times sum to about 127 s (126.7 s), inside the 600 s slice budget (receipts; [run.log](run.log) holds only the return codes).
 
 ## Mapping control
 
@@ -44,7 +44,7 @@ Source: [comparison.json](results/comparison.json) `pairwise`.
 
 ## Reading it
 
-- **3D-ICE and HotSpot coincide** to 0.0002 K. The draft predicts this: here they share a closely matched discretization. The pair adds little independent evidence. PACT is the independent arm, about 0.33–0.40 K (0.6–0.8%) from both.
+- **3D-ICE and HotSpot coincide:** their die peak temperatures differ by less than 0.0002 K, and their largest pointwise die-field difference is 0.0005 K (`results/nominal/{ice,hotspot}/source_fields_K.npz`; checked by Sol run 83). The draft predicts this: here they share a closely matched discretization. The pair adds little independent evidence. PACT is the independent arm, about 0.33–0.40 K (0.6–0.8%) from both.
 - **The rise is TIM-dominated.** The 3D-ICE upper-die peak rise is about 52.0 K (0.3950 K / 0.00759). A hand estimate gives 48.6 K: 25 µm of TIM at 4 W/(m·K) under a 52.352 µm square is 2,280 K/W, times 0.0213 W. Bottom-die heat also crosses the BEOL and hybrid films, about 7.2 K by hand, which puts the bottom peak about 7 K higher (3D-ICE crop max 359.189 K against 352.065 K upper). The hand estimates are mine, from the draft's priors. They are not solver output. The 0.5 K/W cooler adds about 0.01 K. Before the owner fixes bars, they should know that the borrowed package priors on a 52 µm die make the TIM the whole story.
-- **The air beside the die can be hotter than the die's own source plane.** In the upper source plane, the 3D-ICE maximum (352.945 K) sits in air just outside the die footprint, above the die's own maximum (352.065 K). That air column runs beside the hotter bottom die and reaches the lid only through 25 µm of air. Scores use only the die crop, as the draft specifies.
+- **The air beside the die can be hotter than the die's own source plane.** In the upper source plane, the 3D-ICE maximum (352.945 K) sits in air just outside the die footprint, above the die's own maximum (352.065 K) (`results/nominal/ice/source_fields_K.npz`, upper field). The cause is not established here. Scores use only the die crop, as the draft specifies.
 - **Not yet measured:** the mesh floor (32 cells per die and doubled sublayers), the replay floor and the material and boundary sensitivities. The proposed bars (≤ 1 K, ≤ 4%, ≤ 2%) cannot be set against a floor until those exist. v2's receipts predate the `bundle_sha256` binding (Sol run 82). Its summary ran inside the launcher, which checks the bundle manifest before and after ([bundle.sha256](bundle.sha256)).
