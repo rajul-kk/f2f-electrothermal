@@ -1,0 +1,6 @@
+EXPECTED_COST build: G81b prior=1129s (r1 22,226-inst flat netlist expected slower; timeout=2400s)
+build rc=0
+EXPECTED_COST crc32: G81b prior=670s (983657 cycles; r1 22,226-inst flat netlist expected slower; timeout=2400s)
+crc32 rc=0
+EXPECTED_COST idle: G81b prior=348s (370965 cycles; r1 22,226-inst flat netlist expected slower; timeout=2400s)
+idle rc=0
