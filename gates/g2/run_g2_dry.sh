@@ -1,13 +1,13 @@
 #!/bin/bash
 # Write-only launch recipe; run from Git Bash under the owner's heavy slot:
-# C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g2-dry heavy 6 20 0 \
-#   gates/g2/dry-v1.log bash gates/g2/run_g2_dry.sh v1 \
+# C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g2-dry heavy 6 60 0 \
+#   gates/g2/dry-v3.log bash gates/g2/run_g2_dry.sh v3 \
 #   D:/Work/FYP-search/fyp/opentsense D:/Work/open3d-thermal-ext/pin3d
 # Arguments: version, OpenTSense repo, pinned Pin-3D repo. Never launch this outside
-# the slot. The six sequential units (three controls, then three nominal solves)
-# share a 600 s solver budget; n32 is converted but NEVER solved here.
+# the slot. Runs n16, n16v2 and n32 inside one 60 min heavy slot (n32 unit cap 900 s;
+# HotSpot n32 is refused-by-budget with a cost-projection receipt above the 6 GiB cap).
 # Each unit has a private cgroup: memory.peak measures its complete container.
-# Lints: A10/A14/A19/A22, L31/L42/L85. No live source tree is mounted.
+# Lints: A10/A14/A16/A17/A19/A22, L31/L42/L85/L86. No live source tree is mounted.
 set -euo pipefail
 [[ $# == 3 && $1 =~ ^v[1-9][0-9]*$ ]] || { echo 'usage: run_g2_dry.sh vN <opentsense-repo> <pin3d-repo>'; exit 2; }
 VERSION=$1
@@ -94,34 +94,47 @@ host_path() { (cd "$1" && pwd -W); }
 SHOST=$(host_path "$S")
 BHOST=$(host_path "$B")
 RHOST=$(host_path "$R")
-DEADLINE=$(( $(date +%s) + 600 ))
-for CASE in control nominal; do
-    FAILED=0
-    for SOLVER in ice pact hotspot; do
-        unchanged "$S" "$OUT/stage.sha256" && unchanged "$B" "$OUT/bundle.sha256" || exit 3
-        LEFT=$(( DEADLINE - $(date +%s) ))
-        (( LEFT > 20 )) || { echo 'coarse slice budget exhausted' >> "$OUT/run.log"; exit 124; }
-        ACTIVE_CONTAINER="g2-dry-${VERSION}-${CASE}-${SOLVER}-$$"
-        # --network none and the staged PYTHONPATH ensure the worker cannot read
-        # the host checkout or acquire a different package/toolchain.
-        MSYS_NO_PATHCONV=1 timeout -k 10 "$LEFT" docker run --rm --init \
-            --name "$ACTIVE_CONTAINER" --stop-timeout 5 --network none --cgroupns private \
-            --memory 6g --memory-swap 6g --cpus 4 \
-            -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH=/stage/pkg:/stage \
-            -e OPENTSENSE_IMAGE="$IMG" -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4 \
-            -v "$SHOST:/stage:ro" -v "$BHOST:/bundle:ro" -v "$RHOST:/results" \
-            "$IMG" python -B /stage/dry_stack.py solve /bundle "$SOLVER" "$CASE" \
-            "/results/$CASE/$SOLVER" --timeout "$((LEFT - 15))" \
-            > "$OUT/${CASE}_${SOLVER}.log" 2>&1 && RC=0 || RC=$?
-        if (( RC != 0 )); then
-            docker stop --time 5 "$ACTIVE_CONTAINER" >> "$OUT/run.log" 2>&1 || true
-            FAILED=1
-        fi
-        ACTIVE_CONTAINER=''
-        printf '%s/%s rc=%s\n' "$CASE" "$SOLVER" "$RC" >> "$OUT/run.log"
+DEADLINE=$(( $(date +%s) + 3600 ))
+for MESH_CASE in n16 n16v2 n32; do
+    UNIT_CAP=600
+    [[ $MESH_CASE == n32 ]] && UNIT_CAP=900
+    for CASE in control nominal; do
+        FAILED=0
+        for SOLVER in ice pact hotspot; do
+            unchanged "$S" "$OUT/stage.sha256" && unchanged "$B" "$OUT/bundle.sha256" || exit 3
+            if [[ $MESH_CASE == n32 ]]; then
+                python -B "$S/dry_stack.py" project "$B" "$MESH_CASE" "$SOLVER" >> "$OUT/run.log" 2>&1
+            fi
+            LEFT=$(( DEADLINE - $(date +%s) ))
+            (( LEFT > 20 )) || { echo "mesh slice budget exhausted before $MESH_CASE/$CASE/$SOLVER" >> "$OUT/run.log"; exit 124; }
+            UNIT_TIMEOUT=$UNIT_CAP
+            (( UNIT_TIMEOUT > LEFT - 15 )) && UNIT_TIMEOUT=$(( LEFT - 15 ))
+            ACTIVE_CONTAINER="g2-dry-${VERSION}-${MESH_CASE}-${CASE}-${SOLVER}-$$"
+            # --network none and the staged PYTHONPATH ensure the worker cannot read
+            # the host checkout or acquire a different package/toolchain.
+            MSYS_NO_PATHCONV=1 timeout -k 10 "$((UNIT_TIMEOUT + 15))" docker run --rm --init \
+                --name "$ACTIVE_CONTAINER" --stop-timeout 5 --network none --cgroupns private \
+                --memory 6g --memory-swap 6g --cpus 4 \
+                -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH=/stage/pkg:/stage \
+                -e OPENTSENSE_IMAGE="$IMG" -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4 \
+                -v "$SHOST:/stage:ro" -v "$BHOST:/bundle:ro" -v "$RHOST:/results" \
+                "$IMG" python -B /stage/dry_stack.py solve /bundle "$MESH_CASE" "$SOLVER" "$CASE" \
+                "/results/$MESH_CASE/$CASE/$SOLVER" --timeout "$UNIT_TIMEOUT" \
+                > "$OUT/${MESH_CASE}_${CASE}_${SOLVER}.log" 2>&1 && RC=0 || RC=$?
+            if (( RC == 2 )); then
+                printf '%s/%s/%s rc=2 (refused-by-budget)\n' "$MESH_CASE" "$CASE" "$SOLVER" >> "$OUT/run.log"
+            elif (( RC != 0 )); then
+                docker stop --time 5 "$ACTIVE_CONTAINER" >> "$OUT/run.log" 2>&1 || true
+                FAILED=1
+                printf '%s/%s/%s rc=%s\n' "$MESH_CASE" "$CASE" "$SOLVER" "$RC" >> "$OUT/run.log"
+            else
+                printf '%s/%s/%s rc=0\n' "$MESH_CASE" "$CASE" "$SOLVER" >> "$OUT/run.log"
+            fi
+            ACTIVE_CONTAINER=''
+        done
+        # No nominal comparisons until all budgeted controls for this mesh case pass. Keep failed costs.
+        (( FAILED == 0 )) || exit 1
     done
-    # No nominal comparisons until ALL three mappings pass. Keep failed costs.
-    (( FAILED == 0 )) || exit 1
 done
 unchanged "$S" "$OUT/stage.sha256" && unchanged "$B" "$OUT/bundle.sha256" || exit 3
 python -B "$S/dry_stack.py" summarize "$B" "$R" >> "$OUT/run.log" 2>&1
