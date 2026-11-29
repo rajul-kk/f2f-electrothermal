@@ -250,9 +250,10 @@ def join_power_to_tiers(raw_instances, rect_rows):
             raise ValueError(f"canonical name collision after DEF-escape decoding: {canon!r}")
         by_canonical[canon] = vals
 
-    placed_names = {row["name"] for row in rect_rows}
+    # G2's inventory keeps DEF-escaped names (q\[0\]); OpenSTA reports them decoded (q[0]).
+    placed_names = {adapter.decode_def_name(row["name"]) for row in rect_rows}
     if len(placed_names) != len(rect_rows):
-        raise ValueError("duplicate instance names in placed rectangle inventory")
+        raise ValueError("duplicate instance names in placed rectangle inventory after DEF-escape decoding")
     unmatched_power = sorted(set(by_canonical) - placed_names)
     missing_power = sorted(placed_names - set(by_canonical))
     if unmatched_power or missing_power:
@@ -264,7 +265,7 @@ def join_power_to_tiers(raw_instances, rect_rows):
     joined = []
     tier_totals = {tier: dict.fromkeys(CATEGORIES, 0.0) for tier in ("bottom", "upper")}
     for row in rect_rows:
-        vals = by_canonical[row["name"]]
+        vals = by_canonical[adapter.decode_def_name(row["name"])]
         entry = {**row, "power_W": dict(zip(CATEGORIES, vals, strict=True))}
         joined.append(entry)
         for cat, v in entry["power_W"].items():
