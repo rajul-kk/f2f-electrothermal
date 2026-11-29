@@ -68,3 +68,6 @@ gates/g4/record/*/operators/*/work/
 gates/g4/record/*/operators/*/*.npy
 gates/g4/record/*/operators/*/*.npz
 gates/g4/dry-v*.log
+gates/g3/record/*/results/**/sta.log
+gates/g3/record/*/results/**/*.npz
+gates/g3/power-v*.log
