@@ -165,3 +165,123 @@ def test_margin_stage_computes_mesh_shift_stamps_placeholder_and_refuses_hash_dr
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         loop.run_margin(bundle, ops_dir, g92e_path, res_dir, pins=pins, g92e_sha=g92e_sha, ambients={"nominal": 300.0})
     st_v2.write_bytes(orig_v2)
+
+
+def test_coarsen_power_map_conserves_and_maps_coordinates():
+    fine = np.zeros((32, 32), dtype=np.float64)
+    # Place distinct non-symmetric impulses at (row=2*3+1=7, col=2*5=10) -> coarse (3, 5)
+    # and (row=2*14=28, col=2*1+1=3) -> coarse (14, 1) so any transpose fails immediately.
+    fine[7, 10] = 1.25e-3
+    fine[28, 3] = 2.75e-3
+    coarse, rel_err = loop.coarsen_power_map(fine, n_coarse=16)
+    assert coarse.shape == (16, 16)
+    assert rel_err <= 1e-12
+    assert coarse[3, 5] == pytest.approx(1.25e-3, rel=1e-14)
+    assert coarse[14, 1] == pytest.approx(2.75e-3, rel=1e-14)
+    assert float(coarse.sum()) == pytest.approx(float(fine.sum()), rel=1e-14)
+    # Reject negative values.
+    bad = fine.copy()
+    bad[0, 0] = -1e-6
+    with pytest.raises(ValueError, match="invalid power map"):
+        loop.coarsen_power_map(bad, n_coarse=16)
+
+
+def _write_synthetic_g3_record(tmp_path, units=("default", "crc32/w000")):
+    g3_dir = tmp_path / "g3_power"
+    g3_dir.mkdir()
+    manifest_path = g3_dir / "power_manifest.json"
+    loop.write_json_atomic(manifest_path, {"units": list(units)})
+    manifest_sha = loop.digest_file(manifest_path)
+
+    for idx, unit_id in enumerate(units):
+        u_dir = g3_dir / "results" / unit_id
+        u_dir.mkdir(parents=True)
+        scale = 1.0 if unit_id == "default" else 0.4 + 0.1 * idx
+        arrays = {}
+        for tier in ("bottom", "upper"):
+            t_scale = 1.0 if tier == "bottom" else 0.8
+            internal = np.full((32, 32), 2.0e-6 * scale * t_scale)
+            switching = np.full((32, 32), 1.5e-6 * scale * t_scale)
+            leakage = np.full((32, 32), 2.0e-8 * t_scale)
+            # Make total deliberately different from internal + switching (includes leakage + offset)
+            # so a mutant using total instead of internal + switching changes dyn!
+            total = internal + switching + leakage
+            arrays[f"{tier}_internal_W"] = internal
+            arrays[f"{tier}_switching_W"] = switching
+            arrays[f"{tier}_leakage_W"] = leakage
+            arrays[f"{tier}_total_W"] = total
+        maps_path = u_dir / "maps_32x32.npz"
+        loop.write_npz_atomic(maps_path, **arrays)
+        loop.write_json_atomic(u_dir / "receipt.json", {
+            "unit_id": unit_id, "ok": True, "status": "ok", "maps_sha256": loop.digest_file(maps_path),
+        })
+    return g3_dir, manifest_sha
+
+
+def test_g3_loader_and_margin_stage_refuses_tampering_and_summarizes_vs_default(tmp_path):
+    g3_dir, g3_sha = _write_synthetic_g3_record(tmp_path)
+    # Verify dyn = internal + switching (NOT total which includes leakage).
+    dyn, leak_anchor, meta = loop.load_g3_unit_power(g3_dir, "default", n_coarse=16, expected_manifest_sha=g3_sha)
+    assert dyn.shape == (512,) and leak_anchor.shape == (512,)
+    expected_bot_dyn = 4 * (2.0e-6 + 1.5e-6)  # 2x2 sum of internal + switching
+    assert dyn[0] == pytest.approx(expected_bot_dyn, rel=1e-12)
+    assert leak_anchor[0] == pytest.approx(4 * 2.0e-8, rel=1e-12)
+    assert meta["unit_id"] == "default"
+
+    # Tampered npz must be refused (L85).
+    npz_path = g3_dir / "results/default/maps_32x32.npz"
+    orig_npz = npz_path.read_bytes()
+    npz_path.write_bytes(orig_npz + b"tamper")
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        loop.load_g3_unit_power(g3_dir, "default", n_coarse=16, expected_manifest_sha=g3_sha)
+    npz_path.write_bytes(orig_npz)
+
+    # Failed receipt must be refused.
+    rec_path = g3_dir / "results/crc32/w000/receipt.json"
+    orig_rec = rec_path.read_bytes()
+    bad_rec = json.loads(orig_rec)
+    bad_rec["ok"] = False
+    loop.write_json_atomic(rec_path, bad_rec)
+    with pytest.raises(ValueError, match="failed or mismatched receipt"):
+        loop.load_g3_unit_power(g3_dir, "crc32/w000", n_coarse=16, expected_manifest_sha=g3_sha)
+    rec_path.write_bytes(orig_rec)
+
+    # End-to-end G3 margin unit + summary with synthetic 16x16 operators (512x512).
+    ops_dir = tmp_path / "ops_16"
+    op_pins = {}
+    for mesh_case, scale in (("n16", 1.0), ("n16v2", 1.01)):
+        m_dir = ops_dir / mesh_case
+        m_dir.mkdir(parents=True)
+        r_mat = 1.0e3 * np.full((512, 512), 2.0 * scale) + 1.0e3 * np.diag(
+            np.concatenate([np.full(256, 80.0 * scale), np.full(256, 50.0 * scale)])
+        )
+        r_path = m_dir / "R.npz"
+        loop.write_npz_atomic(r_path, R=r_mat, dies=np.array(loop.DIES), die_n=np.array(16), ambient_K=np.array(300.0))
+        r_sha = loop.digest_file(r_path)
+        st_sha = "a" * 64 if mesh_case == "n16" else "b" * 64
+        loop.write_json_atomic(m_dir / "receipt.json", {
+            "ok": True, "mesh_case": mesh_case, "positivity_ok": True,
+            "stack_sha256": st_sha, "R_sha256": r_sha,
+        })
+        op_pins[mesh_case] = {"stack_sha256": st_sha, "R_sha256": r_sha}
+
+    _, _, g92e_path, g92e_sha = _write_synthetic_bundle(tmp_path / "g92e_only")
+    res_dir = tmp_path / "g3_margins"
+    units = ("default", "crc32/w000")
+    for u in units:
+        assert loop.run_g3_unit_margin(
+            g3_dir, ops_dir, g92e_path, u, res_dir / u,
+            operator_pins=op_pins, g3_manifest_sha=g3_sha, g92e_sha=g92e_sha,
+            ambients={"nominal": 300.0}, rtol=1e-2, memory_peak=lambda: 2048, image=loop.IMAGE,
+        )
+    summary = loop.summarize_g3_margins(
+        res_dir, units=units, ambients={"nominal": 300.0}, g3_manifest_sha=g3_sha, g92e_sha=g92e_sha,
+    )
+    assert summary["status"] == "REPORTED_ONLY" and summary["bars"] is None
+    assert "PLACEHOLDER" in summary["leakage_corner"]
+    assert "PLACEHOLDER" not in summary["power_source"]
+    amb = summary["ambients"]["nominal"]
+    assert amb["relative_to_default"]["default"]["n16"]["stack"]["ratio_vs_default"] == pytest.approx(1.0)
+    # crc32/w000 has lower dynamic power than default, so its margin must exceed default's.
+    assert amb["relative_to_default"]["crc32/w000"]["n16"]["stack"]["ratio_vs_default"] > 1.0
+    assert amb["mesh_shift_n16_to_n16v2"]["default"]["stack"]["signed_diff"] < 0
