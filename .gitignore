@@ -71,3 +71,6 @@ gates/g4/dry-v*.log
 gates/g3/record/*/results/**/sta.log
 gates/g3/record/*/results/**/*.npz
 gates/g3/power-v*.log
+gates/g4/record/*/opentsense_pkg.tgz
+gates/g4/record/*/results/*/
+gates/g4/dry-v*.log
