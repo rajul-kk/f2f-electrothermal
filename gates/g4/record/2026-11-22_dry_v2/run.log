@@ -1,0 +1,27 @@
+EXPECTED_COST margin_g3/default: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST margin_g3/default: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+margin_g3/default rc=0
+EXPECTED_COST margin_g3/crc32/w000: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST margin_g3/crc32/w000: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+margin_g3/crc32/w000 rc=0
+EXPECTED_COST margin_g3/crc32/w001: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST margin_g3/crc32/w001: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+margin_g3/crc32/w001 rc=0
+EXPECTED_COST margin_g3/crc32/w002: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST margin_g3/crc32/w002: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+margin_g3/crc32/w002 rc=0
+EXPECTED_COST margin_g3/crc32/w003: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST margin_g3/crc32/w003: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+margin_g3/crc32/w003 rc=0
+EXPECTED_COST margin_g3/idle/w000: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST margin_g3/idle/w000: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+margin_g3/idle/w000 rc=0
+EXPECTED_COST margin_g3/idle/w001: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST margin_g3/idle/w001: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+margin_g3/idle/w001 rc=0
+EXPECTED_COST margin_g3/idle/w002: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST margin_g3/idle/w002: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+margin_g3/idle/w002 rc=0
+EXPECTED_COST margin_g3/idle/w003: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST margin_g3/idle/w003: projected_wall_s=32.3 projected_peak_GiB=0.75 (1.5x margin) cap_GiB=6.00
+margin_g3/idle/w003 rc=0
