@@ -1,0 +1,5 @@
+EXPECTED_COST power/default: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/default: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+Flag --time has been deprecated, use --timeout instead
+Error response from daemon: No such container: g3-pwr-v1-default-4636
+power/default rc=1
