@@ -126,7 +126,7 @@ run_unit() {
 run_unit default default
 for PROG in crc32 idle; do
     for IDX in 000 001 002 003; do
-        SHA=$(python -B -c "import json; m=json.load(open(r'$OUT/power_manifest.json')); print(m['vcd_units']['$PROG/w$IDX']['vcd_sha256'])")
+        SHA=$(python -B -c "import json; m=json.load(open(r'$OHOST/power_manifest.json')); print(m['vcd_units']['$PROG/w$IDX']['vcd_sha256'])")
         run_unit "$PROG/w$IDX" "$PROG/w$IDX" --vcd "/smoke/results/$PROG/w$IDX.vcd" --vcd-sha256 "$SHA"
     done
 done
