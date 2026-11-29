@@ -12,7 +12,7 @@ _SPEC.loader.exec_module(pwr)
 
 SYNTH_RECTS = [
     {"name": "u0", "tier": "bottom", "master": "INVx1_bottom", "rect_um": [2.0, 3.0, 2.0, 1.0]},
-    {"name": "u1[0]", "tier": "upper", "master": "INVx1_upper", "rect_um": [10.0, 12.0, 1.5, 2.0]},
+    {"name": r"u1\[0\]", "tier": "upper", "master": "INVx1_upper", "rect_um": [10.0, 12.0, 1.5, 2.0]},
     {"name": "u2__SPLITBUF__0", "tier": "bottom", "master": "DFFx1_bottom", "rect_um": [50.0, 50.0, 2.3, 2.3]},
 ]
 
@@ -35,7 +35,7 @@ SYNTH_DEFAULT_REPORT = (
     "ACTIVITY_SETTINGS mode=default input_activity=0.2 input_duty=0.5 reg_out_pins=1938 reg_activity=0.2 reg_duty=0.5\n"
     "Total                3.50000000e-03 2.50000000e-03 3.00000000e-06 6.00300000e-03 100.0%\n"
     " 1.00000000e-03 5.00000000e-04 1.00000000e-06 1.50100000e-03 u0\n"
-    " 1.50000000e-03 1.00000000e-03 1.00000000e-06 2.50100000e-03 u1\\[0\\]\n"
+    " 1.50000000e-03 1.00000000e-03 1.00000000e-06 2.50100000e-03 u1[0]\n"
     " 1.00000000e-03 1.00000000e-03 1.00000000e-06 2.00100000e-03 u2__SPLITBUF__0\n"
     "POWER_COMPLETE\n"
 )
