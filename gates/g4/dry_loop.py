@@ -43,12 +43,44 @@ G92E_ASAP7_RESULT_SHA = "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade
 TEMPS_C = (25.0, 50.0, 75.0, 100.0, 125.0)
 AMBIENTS_K = {"nominal": 300.0, "hot": 358.15}
 
+# Pinned G3 power dry v2 record (gates/g3/record/2026-11-22_power_v2/power_manifest.json).
+G3_POWER_V2_MANIFEST_SHA = "ee5945334082ba027dd6b1c7c3ae9700539b07fd45f8ceb1215e2ccfb1623204"
+G3_UNITS = (
+    "default",
+    "crc32/w000", "crc32/w001", "crc32/w002", "crc32/w003",
+    "idle/w000", "idle/w001", "idle/w002", "idle/w003",
+)
+G3_POWER_CATEGORIES = ("internal", "switching", "leakage", "total")
+G3_LEAKAGE_CORNER_NOTE = (
+    "PLACEHOLDER: G3 OpenSTA leakage from the FF 0.77 V tier Liberties, scaled in T by G92e's "
+    "TT 0.7 V RVT relative curve; corner and anchor temperature are an open owner decision"
+)
+
+# Pinned G4 dry v1 operators (gates/g4/record/2026-11-22_dry_v1/operators/{n16,n16v2}/receipt.json).
+G4_DRY_V1_OPERATOR_PINS = {
+    "n16": {
+        "stack_sha256": "9dd5b6a708cfc7697f9cc127d486031d744fecf1d2dec4bed1c89c58035ab291",
+        "R_sha256": "e96fa5bc3c1e1e92f1966894ed6d3474c19a176fdba9d75b378608cd6886ab13",
+    },
+    "n16v2": {
+        "stack_sha256": "f5621bd0d4fd9768d6dc359e48f7b7fcd568045d561ab8e8c543acf977244082",
+        "R_sha256": "6eca54158eece06e08e9e2a7c2587e40d57cb7b0b33efda48962f763ca758d11",
+    },
+}
+
 # PACT n16 measured cost from gates/g2/record/2026-11-22_dry_v3/results/comparison.json.
 V3_PACT_PRIOR = {
     "source": "gates/g2/record/2026-11-22_dry_v3/results/comparison.json (n16/nominal/pact)",
     "nodes": 76032,
     "peak_bytes": 878411776,
     "wall_s": 19.92,
+}
+
+# G4 dry v1 margin-stage prior (mtime delta n16v2 receipt -> margin.json: 21.53 s on host; RAM prior conservative 0.5 GiB).
+V1_MARGIN_PRIOR = {
+    "source": "gates/g4/record/2026-11-22_dry_v1 (21.53 s for 1 unit x 2 meshes x 2 ambients; host RAM unmeasured, 0.5 GiB prior)",
+    "wall_s_per_unit": 21.53,
+    "assumed_peak_bytes": int(0.5 * 1024**3),
 }
 
 
@@ -434,6 +466,190 @@ def two_tier_margins(
     }
 
 
+def coarsen_power_map(fine_map, n_coarse=16):
+    """A3: exact 2x2 block-sum coarsening from 32x32 padded die power map to n_coarse x n_coarse."""
+    arr = np.asarray(fine_map, dtype=np.float64)
+    if (
+        arr.ndim != 2
+        or arr.shape[0] != arr.shape[1]
+        or arr.shape[0] < n_coarse
+        or arr.shape[0] % n_coarse != 0
+        or not np.isfinite(arr).all()
+        or np.any(arr < 0)
+    ):
+        raise ValueError(f"invalid power map shape {arr.shape} or nonfinite/negative values for n_coarse={n_coarse}")
+    factor = arr.shape[0] // n_coarse
+    coarse = arr.reshape(n_coarse, factor, n_coarse, factor).sum(axis=(1, 3))
+    fine_sum = float(arr.sum())
+    coarse_sum = float(coarse.sum())
+    rel_err = abs(coarse_sum - fine_sum) / fine_sum if fine_sum > 0 else abs(coarse_sum)
+    if rel_err > 1e-12:
+        raise ValueError(f"power map coarsening conservation failed: rel_err={rel_err:.3e} > 1e-12")
+    return coarse, rel_err
+
+
+def project_g3_margin_cost(
+    *,
+    mem_cap_bytes=CONTAINER_MEM_CAP_BYTES,
+    ram_multiplier=L88_RAM_MULTIPLIER,
+    prior=V1_MARGIN_PRIOR,
+):
+    """A10/L88: project G3 margin unit wall time and peak RAM at 1.5x v1 margin prior."""
+    proj_wall = float(prior["wall_s_per_unit"] * ram_multiplier)
+    proj_bytes = round(prior["assumed_peak_bytes"] * ram_multiplier)
+    return {
+        "basis": prior["source"],
+        "ram_multiplier": float(ram_multiplier),
+        "projected_wall_s": proj_wall,
+        "projected_peak_bytes": proj_bytes,
+        "projected_peak_gib": proj_bytes / (1024**3),
+        "cap_bytes": int(mem_cap_bytes),
+        "cap_gib": mem_cap_bytes / (1024**3),
+        "exceeds_cap": proj_bytes > mem_cap_bytes,
+    }
+
+
+def load_verified_operator(operators_dir, mesh_case, *, expected_stack_sha=None, expected_r_sha=None):
+    """L85: load and authenticate a prebuilt operator R.npz and receipt.json."""
+    op_dir = Path(operators_dir) / mesh_case
+    op_rec = json.loads((op_dir / "receipt.json").read_bytes())
+    if (
+        op_rec.get("ok") is not True
+        or op_rec.get("mesh_case") != mesh_case
+        or op_rec.get("positivity_ok") is not True
+    ):
+        raise ValueError(f"operator/{mesh_case}: missing, failed, or non-positive receipt")
+    if expected_stack_sha is not None and op_rec.get("stack_sha256") != expected_stack_sha:
+        raise ValueError(
+            f"operator/{mesh_case}: stack_sha256 mismatch: got {op_rec.get('stack_sha256')}, expected {expected_stack_sha}"
+        )
+    if expected_r_sha is not None and op_rec.get("R_sha256") != expected_r_sha:
+        raise ValueError(
+            f"operator/{mesh_case}: R_sha256 mismatch: got {op_rec.get('R_sha256')}, expected {expected_r_sha}"
+        )
+    verify_file(op_dir / "R.npz", op_rec["R_sha256"])
+    with np.load(op_dir / "R.npz", allow_pickle=False) as r_data:
+        r_mat = np.asarray(r_data["R"], dtype=np.float64)
+        die_n = int(r_data["die_n"])
+        dies = tuple(str(d) for d in r_data["dies"])
+    if dies != DIES or r_mat.shape != (2 * die_n * die_n, 2 * die_n * die_n):
+        raise ValueError(f"operator/{mesh_case}: unexpected R shape {r_mat.shape} or dies {dies}")
+    return r_mat, die_n, op_rec
+
+
+def compute_mesh_margins(r_mat, dyn, leak_anchor, rel_curve, *, ambients=AMBIENTS_K, temps_c=TEMPS_C, rtol=1e-4):
+    """Pure margin core: takes per-mesh bottom-then-upper dyn and leak_anchor arrays, no mode flag."""
+    dyn = np.asarray(dyn, dtype=np.float64)
+    leak_anchor = np.asarray(leak_anchor, dtype=np.float64)
+    rel_curve = np.asarray(rel_curve, dtype=np.float64)
+    temps_arr = np.asarray(temps_c, dtype=np.float64)
+    n_tiles = len(dyn)
+    if (
+        dyn.ndim != 1
+        or leak_anchor.shape != dyn.shape
+        or n_tiles == 0
+        or n_tiles % 2 != 0
+        or r_mat.shape != (n_tiles, n_tiles)
+        or not (np.isfinite(dyn).all() and np.isfinite(leak_anchor).all())
+        or np.any(dyn < 0)
+        or np.any(leak_anchor < 0)
+    ):
+        raise ValueError("invalid dyn, leak_anchor, or R shapes/values for compute_mesh_margins")
+    leak_w = leak_anchor[:, None] * rel_curve[None, :]
+    tile = np.arange(n_tiles)
+    bot_mask = tile < (n_tiles // 2)
+    up_mask = ~bot_mask
+    return {
+        amb_name: two_tier_margins(r_mat, dyn, leak_w, tile, bot_mask, up_mask, temps_arr, t_amb, rtol=rtol)
+        for amb_name, t_amb in ambients.items()
+    }
+
+
+def load_g2_placeholder_power(bundle_dir, mesh_case, leak_share, *, expected_stack_sha=None, expected_power_sha=None):
+    """Loader (a): G2 dry v3 area-weighted placeholder power.npz split by G92e leak_share."""
+    bundle_dir = Path(bundle_dir)
+    stack_path = bundle_dir / mesh_case / "stack.yaml"
+    power_path = bundle_dir / mesh_case / "power.npz"
+    stack_sha = verify_file(stack_path, expected_stack_sha) if expected_stack_sha else digest_file(stack_path)
+    power_sha = verify_file(power_path, expected_power_sha) if expected_power_sha else digest_file(power_path)
+    stack = model.load(stack_path)
+    n = stack.grid[0] // 3
+    with np.load(power_path, allow_pickle=False) as p_data:
+        p_bot = np.asarray(p_data["bottom"][n : 2 * n, n : 2 * n], dtype=np.float64).ravel()
+        p_up = np.asarray(p_data["upper"][n : 2 * n, n : 2 * n], dtype=np.float64).ravel()
+    p_total = np.concatenate([p_bot, p_up])
+    dyn = (1.0 - leak_share) * p_total
+    leak_anchor = leak_share * p_total
+    return dyn, leak_anchor, {"stack_sha256": stack_sha, "power_sha256": power_sha}
+
+
+def load_g3_unit_power(g3_record_dir, unit_id, n_coarse=16, *, expected_manifest_sha=G3_POWER_V2_MANIFEST_SHA):
+    """Loader (b): authenticate G3 power manifest, unit receipt, and maps_32x32.npz; coarsen 32->16."""
+    g3_dir = Path(g3_record_dir)
+    manifest_sha = verify_file(g3_dir / "power_manifest.json", expected_manifest_sha)
+    unit_dir = g3_dir / "results" / unit_id
+    rec_path = unit_dir / "receipt.json"
+    if not rec_path.is_file():
+        raise ValueError(f"G3 unit {unit_id!r}: missing receipt.json")
+    rec = json.loads(rec_path.read_bytes())
+    if rec.get("ok") is not True or rec.get("status") != "ok" or rec.get("unit_id") != unit_id:
+        raise ValueError(f"G3 unit {unit_id!r}: failed or mismatched receipt (ok={rec.get('ok')}, unit_id={rec.get('unit_id')!r})")
+    maps_path = unit_dir / "maps_32x32.npz"
+    maps_sha = verify_file(maps_path, rec["maps_sha256"])
+
+    coarsened = {tier: {} for tier in DIES}
+    rel_errs = {tier: {} for tier in DIES}
+    with np.load(maps_path, allow_pickle=False) as data:
+        for tier in DIES:
+            for cat in G3_POWER_CATEGORIES:
+                key = f"{tier}_{cat}_W"
+                if key not in data.files:
+                    raise ValueError(f"G3 unit {unit_id!r}: maps_32x32.npz missing key {key!r}")
+                coarse, rel_err = coarsen_power_map(data[key], n_coarse=n_coarse)
+                coarsened[tier][cat] = coarse
+                rel_errs[tier][cat] = rel_err
+
+    dyn = np.concatenate([
+        (coarsened["bottom"]["internal"] + coarsened["bottom"]["switching"]).ravel(),
+        (coarsened["upper"]["internal"] + coarsened["upper"]["switching"]).ravel(),
+    ])
+    leak_anchor = np.concatenate([
+        coarsened["bottom"]["leakage"].ravel(),
+        coarsened["upper"]["leakage"].ravel(),
+    ])
+    meta = {
+        "power_manifest_sha256": manifest_sha,
+        "unit_id": unit_id,
+        "maps_sha256": maps_sha,
+        "coarsening_rel_err": rel_errs,
+        "tier_totals_W": rec.get("tier_totals_W", {}),
+    }
+    return dyn, leak_anchor, meta
+
+
+def _mesh_shift_summary(m16_amb, mv2_amb, ambients, *, placeholder_tag=None):
+    shifts_by_amb = {}
+    for amb_name in ambients:
+        m16 = m16_amb[amb_name]
+        mv2 = mv2_amb[amb_name]
+        entry = {}
+        if placeholder_tag is not None:
+            entry["placeholder"] = placeholder_tag
+        for scope in ("stack", "bottom", "upper"):
+            s16 = m16[scope]["s_star"]
+            sv2 = mv2[scope]["s_star"]
+            entry[scope] = {
+                "n16_s_star": s16,
+                "n16v2_s_star": sv2,
+                "signed_diff": sv2 - s16,
+                "relative_diff": (sv2 - s16) / s16,
+            }
+        entry["bottom_peak_shift_K"] = mv2["nominal"]["bottom_peak_K"] - m16["nominal"]["bottom_peak_K"]
+        entry["upper_peak_shift_K"] = mv2["nominal"]["upper_peak_K"] - m16["nominal"]["upper_peak_K"]
+        shifts_by_amb[amb_name] = entry
+    return shifts_by_amb
+
+
 def run_margin(
     bundle_dir,
     operators_dir,
@@ -446,80 +662,44 @@ def run_margin(
     ambients=AMBIENTS_K,
     rtol=1e-4,
 ):
-    """Stage `margin`: compute placeholder two-tier fixed points and s* on both meshes and their shift."""
+    """Stage `margin` (G2 placeholder path, v1 behaviour preserved via load_g2_placeholder_power + compute_mesh_margins)."""
     bundle_dir, operators_dir, out_dir = Path(bundle_dir), Path(operators_dir), Path(out_dir)
     rel_curve, leak_share, verified_g92e_sha = load_g92e_rvt_curve(g92e_result_path, expected_sha=g92e_sha)
-    temps_c = np.asarray(TEMPS_C, dtype=float)
     by_mesh = {}
 
     for mesh_case in meshes:
-        stack_sha = verify_file(bundle_dir / mesh_case / "stack.yaml", pins[mesh_case]["stack_sha256"])
-        power_sha = verify_file(bundle_dir / mesh_case / "power.npz", pins[mesh_case]["power_sha256"])
-        op_dir = operators_dir / mesh_case
-        op_rec = json.loads((op_dir / "receipt.json").read_bytes())
-        if (
-            op_rec.get("ok") is not True
-            or op_rec.get("mesh_case") != mesh_case
-            or op_rec.get("stack_sha256") != stack_sha
-            or op_rec.get("positivity_ok") is not True
-        ):
-            raise ValueError(f"operator/{mesh_case}: missing, failed, or mismatched receipt")
-        verify_file(op_dir / "R.npz", op_rec["R_sha256"])
-
-        stack = model.load(bundle_dir / mesh_case / "stack.yaml")
-        n = stack.grid[0] // 3
-        with np.load(op_dir / "R.npz", allow_pickle=False) as r_data:
-            r_mat = np.asarray(r_data["R"], dtype=np.float64)
-        with np.load(bundle_dir / mesh_case / "power.npz", allow_pickle=False) as p_data:
-            p_bot = np.asarray(p_data["bottom"][n : 2 * n, n : 2 * n], dtype=np.float64).ravel()
-            p_up = np.asarray(p_data["upper"][n : 2 * n, n : 2 * n], dtype=np.float64).ravel()
-
-        p_total = np.concatenate([p_bot, p_up])
-        dyn = (1.0 - leak_share) * p_total
-        leak_w = (leak_share * p_total)[:, None] * rel_curve[None, :]
-        n_tiles = len(p_total)
-        tile = np.arange(n_tiles)
-        bot_mask = tile < len(p_bot)
-        up_mask = ~bot_mask
-
-        amb_results = {}
-        for amb_name, t_amb in ambients.items():
-            amb_results[amb_name] = {
-                "placeholder": PLACEHOLDER_TAG,
-                **two_tier_margins(r_mat, dyn, leak_w, tile, bot_mask, up_mask, temps_c, t_amb, rtol=rtol),
-            }
+        dyn, leak_anchor, pmeta = load_g2_placeholder_power(
+            bundle_dir,
+            mesh_case,
+            leak_share,
+            expected_stack_sha=pins[mesh_case]["stack_sha256"],
+            expected_power_sha=pins[mesh_case]["power_sha256"],
+        )
+        r_mat, _, op_rec = load_verified_operator(
+            operators_dir, mesh_case, expected_stack_sha=pmeta["stack_sha256"]
+        )
+        raw_ambs = compute_mesh_margins(r_mat, dyn, leak_anchor, rel_curve, ambients=ambients, rtol=rtol)
+        amb_results = {amb_name: {"placeholder": PLACEHOLDER_TAG, **res} for amb_name, res in raw_ambs.items()}
         mesh_entry = {
             "placeholder": PLACEHOLDER_TAG,
             "power_source": f"{PLACEHOLDER_TAG}: G2 dry v3 area-weighted power.npz split by G92e k0_nominal leak_share",
             "leakage_corner": f"{PLACEHOLDER_TAG}: G92e TT 0.7 V ASAP7 RVT (owner corner decision open)",
             "mesh_case": mesh_case,
-            "stack_sha256": stack_sha,
-            "power_sha256": power_sha,
+            "stack_sha256": pmeta["stack_sha256"],
+            "power_sha256": pmeta["power_sha256"],
             "R_sha256": op_rec["R_sha256"],
             "ambients": amb_results,
         }
         write_json_atomic(out_dir / f"margin_{mesh_case}.json", mesh_entry)
         by_mesh[mesh_case] = mesh_entry
 
-    mesh_shifts = {}
-    if "n16" in by_mesh and "n16v2" in by_mesh:
-        for amb_name in ambients:
-            m16 = by_mesh["n16"]["ambients"][amb_name]
-            mv2 = by_mesh["n16v2"]["ambients"][amb_name]
-            shifts = {"placeholder": PLACEHOLDER_TAG}
-            for scope in ("stack", "bottom", "upper"):
-                s16 = m16[scope]["s_star"]
-                sv2 = mv2[scope]["s_star"]
-                shifts[scope] = {
-                    "n16_s_star": s16,
-                    "n16v2_s_star": sv2,
-                    "signed_diff": sv2 - s16,
-                    "relative_diff": (sv2 - s16) / s16,
-                }
-            shifts["bottom_peak_shift_K"] = mv2["nominal"]["bottom_peak_K"] - m16["nominal"]["bottom_peak_K"]
-            shifts["upper_peak_shift_K"] = mv2["nominal"]["upper_peak_K"] - m16["nominal"]["upper_peak_K"]
-            mesh_shifts[amb_name] = shifts
-
+    mesh_shifts = (
+        _mesh_shift_summary(
+            by_mesh["n16"]["ambients"], by_mesh["n16v2"]["ambients"], ambients, placeholder_tag=PLACEHOLDER_TAG
+        )
+        if "n16" in by_mesh and "n16v2" in by_mesh
+        else {}
+    )
     summary = {
         "status": "REPORTED_ONLY",
         "bars": None,
@@ -534,6 +714,219 @@ def run_margin(
     return summary
 
 
+def run_g3_unit_margin(
+    g3_record_dir,
+    operators_dir,
+    g92e_result_path,
+    unit_id,
+    out_dir,
+    *,
+    meshes=MESH_CASES,
+    operator_pins=G4_DRY_V1_OPERATOR_PINS,
+    g3_manifest_sha=G3_POWER_V2_MANIFEST_SHA,
+    g92e_sha=G92E_ASAP7_RESULT_SHA,
+    ambients=AMBIENTS_K,
+    rtol=1e-4,
+    memory_peak=cgroup_peak_bytes,
+    image=None,
+    mem_cap_bytes=CONTAINER_MEM_CAP_BYTES,
+):
+    """Stage `margin-g3-unit`: compute margins for one G3 unit across both meshes with resume and cost receipt."""
+    out_dir = Path(out_dir)
+    receipt_path = out_dir / "receipt.json"
+    img = os.environ.get("OPENTSENSE_IMAGE") if image is None else image
+
+    rel_curve, _, verified_g92e_sha = load_g92e_rvt_curve(g92e_result_path, expected_sha=g92e_sha)
+    dyn, leak_anchor, g3_meta = load_g3_unit_power(
+        g3_record_dir, unit_id, n_coarse=16, expected_manifest_sha=g3_manifest_sha
+    )
+    op_pins_used = {m: operator_pins[m] for m in meshes}
+
+    # A17: resume only if existing receipt is ok and matches image, G3 maps, G92e, operator pins, and outputs.
+    if receipt_path.is_file():
+        prev = json.loads(receipt_path.read_bytes())
+        expected_files = {f"margin_{m}.json": out_dir / f"margin_{m}.json" for m in meshes}
+        if (
+            prev.get("ok") is True
+            and prev.get("image") == IMAGE
+            and prev.get("unit_id") == unit_id
+            and prev.get("maps_sha256") == g3_meta["maps_sha256"]
+            and prev.get("g92e_result_sha256") == verified_g92e_sha
+            and prev.get("operator_pins") == op_pins_used
+            and all(p.is_file() and digest_file(p) == prev.get("outputs_sha256", {}).get(k) for k, p in expected_files.items())
+        ):
+            print(f"RESUME margin_g3/{unit_id}: verified existing margin outputs match pins", flush=True)
+            return True
+
+    proj = project_g3_margin_cost(mem_cap_bytes=mem_cap_bytes)
+    print(
+        f"EXPECTED_COST margin_g3/{unit_id}: projected_wall_s={proj['projected_wall_s']:.1f} "
+        f"projected_peak_GiB={proj['projected_peak_gib']:.2f} (1.5x margin) cap_GiB={proj['cap_gib']:.2f}",
+        flush=True,
+    )
+    out_dir.mkdir(parents=True, exist_ok=True)
+    record = {
+        "stage": "margin-g3-unit",
+        "unit_id": unit_id,
+        "status": "failed",
+        "ok": False,
+        "image": img,
+        "power_manifest_sha256": g3_meta["power_manifest_sha256"],
+        "maps_sha256": g3_meta["maps_sha256"],
+        "g92e_result_sha256": verified_g92e_sha,
+        "operator_pins": op_pins_used,
+        "cost_projection": proj,
+    }
+    start = time.monotonic()
+    try:
+        if img != IMAGE:
+            raise ValueError(f"unpinned image {img!r}; expected {IMAGE!r}")
+        memory_peak()
+        if proj["exceeds_cap"]:
+            record["status"] = "refused-by-budget"
+            record["refused_by_budget"] = True
+        else:
+            outputs_sha = {}
+            for mesh_case in meshes:
+                r_mat, die_n, op_rec = load_verified_operator(
+                    operators_dir,
+                    mesh_case,
+                    expected_stack_sha=operator_pins[mesh_case]["stack_sha256"],
+                    expected_r_sha=operator_pins[mesh_case]["R_sha256"],
+                )
+                if die_n != 16:
+                    raise ValueError(f"operator/{mesh_case}: expected die_n=16, got {die_n}")
+                amb_results = compute_mesh_margins(r_mat, dyn, leak_anchor, rel_curve, ambients=ambients, rtol=rtol)
+                mesh_doc = {
+                    "status": "REPORTED_ONLY",
+                    "bars": None,
+                    "unit_id": unit_id,
+                    "mesh_case": mesh_case,
+                    "power_source": "G3 OpenSTA 32x32 tier maps coarsened 2x2 to 16x16 (dyn = internal + switching)",
+                    "leakage_corner": G3_LEAKAGE_CORNER_NOTE,
+                    "power_manifest_sha256": g3_meta["power_manifest_sha256"],
+                    "maps_sha256": g3_meta["maps_sha256"],
+                    "coarsening_rel_err": g3_meta["coarsening_rel_err"],
+                    "stack_sha256": op_rec["stack_sha256"],
+                    "R_sha256": op_rec["R_sha256"],
+                    "g92e_result_sha256": verified_g92e_sha,
+                    "ambients": amb_results,
+                }
+                fname = f"margin_{mesh_case}.json"
+                write_json_atomic(out_dir / fname, mesh_doc)
+                outputs_sha[fname] = digest_file(out_dir / fname)
+            record["outputs_sha256"] = outputs_sha
+            record["status"] = "ok"
+            record["ok"] = True
+    except Exception as exc:  # noqa: BLE001 - retain failed-unit cost receipt (L86)
+        record["error"] = f"{type(exc).__name__}: {exc}"
+    finally:
+        record["wall_s"] = time.monotonic() - start
+        try:
+            record["peak_container_bytes"] = memory_peak()
+        except (OSError, ValueError) as exc:
+            record["peak_container_bytes"] = None
+            record["memory_error"] = str(exc)
+            record["ok"] = False
+            if record["status"] == "ok":
+                record["status"] = "failed"
+        record["scratch_bytes"] = sum(p.stat().st_size for p in out_dir.rglob("*") if p.is_file())
+        write_json_atomic(receipt_path, record)
+    return record["ok"]
+
+
+def summarize_g3_margins(
+    results_dir,
+    *,
+    units=G3_UNITS,
+    meshes=MESH_CASES,
+    ambients=AMBIENTS_K,
+    g3_manifest_sha=G3_POWER_V2_MANIFEST_SHA,
+    g92e_sha=G92E_ASAP7_RESULT_SHA,
+):
+    """Aggregate verified per-unit G3 margin JSONs: s*, peak K, n16->n16v2 shift, and ratio vs default arm."""
+    results_dir = Path(results_dir)
+    unit_docs = {}
+    receipts = {}
+    for unit_id in units:
+        u_dir = results_dir / unit_id
+        rec = json.loads((u_dir / "receipt.json").read_bytes())
+        if (
+            rec.get("ok") is not True
+            or rec.get("status") != "ok"
+            or rec.get("image") != IMAGE
+            or rec.get("unit_id") != unit_id
+            or rec.get("power_manifest_sha256") != g3_manifest_sha
+            or rec.get("g92e_result_sha256") != g92e_sha
+        ):
+            raise ValueError(f"margin_g3/{unit_id}: failed, unpinned, or mismatched receipt")
+        unit_docs[unit_id] = {}
+        for mesh_case in meshes:
+            fname = f"margin_{mesh_case}.json"
+            verify_file(u_dir / fname, rec["outputs_sha256"][fname])
+            unit_docs[unit_id][mesh_case] = json.loads((u_dir / fname).read_bytes())
+        receipts[unit_id] = rec
+
+    if "default" not in unit_docs:
+        raise ValueError("summarize_g3_margins requires the 'default' arm")
+
+    by_ambient = {}
+    for amb_name in ambients:
+        rows = {}
+        shifts = {}
+        vs_default = {}
+        for unit_id in units:
+            rows[unit_id] = {}
+            for mesh_case in meshes:
+                a = unit_docs[unit_id][mesh_case]["ambients"][amb_name]
+                rows[unit_id][mesh_case] = {
+                    "s_star_stack": a["stack"]["s_star"],
+                    "s_star_bottom": a["bottom"]["s_star"],
+                    "s_star_upper": a["upper"]["s_star"],
+                    "bottom_peak_K": a["nominal"]["bottom_peak_K"],
+                    "upper_peak_K": a["nominal"]["upper_peak_K"],
+                    "rho_nominal": a["nominal"]["rho"],
+                }
+            if "n16" in meshes and "n16v2" in meshes:
+                shifts[unit_id] = _mesh_shift_summary(
+                    unit_docs[unit_id]["n16"]["ambients"],
+                    unit_docs[unit_id]["n16v2"]["ambients"],
+                    {amb_name: ambients[amb_name]},
+                )[amb_name]
+            vs_default[unit_id] = {}
+            for mesh_case in meshes:
+                u_a = unit_docs[unit_id][mesh_case]["ambients"][amb_name]
+                d_a = unit_docs["default"][mesh_case]["ambients"][amb_name]
+                vs_default[unit_id][mesh_case] = {
+                    scope: {
+                        "ratio_vs_default": u_a[scope]["s_star"] / d_a[scope]["s_star"],
+                        "diff_vs_default": u_a[scope]["s_star"] - d_a[scope]["s_star"],
+                    }
+                    for scope in ("stack", "bottom", "upper")
+                }
+        by_ambient[amb_name] = {
+            "T_amb_K": float(ambients[amb_name]),
+            "units": rows,
+            "mesh_shift_n16_to_n16v2": shifts,
+            "relative_to_default": vs_default,
+        }
+
+    summary = {
+        "status": "REPORTED_ONLY",
+        "bars": None,
+        "power_source": "G3 power dry v2 OpenSTA 32x32 maps coarsened 2x2 to 16x16 (dyn = internal + switching)",
+        "leakage_corner": G3_LEAKAGE_CORNER_NOTE,
+        "power_manifest_sha256": g3_manifest_sha,
+        "g92e_result_sha256": g92e_sha,
+        "units": list(units),
+        "meshes": list(meshes),
+        "ambients": by_ambient,
+        "receipts": receipts,
+    }
+    write_json_atomic(results_dir / "margin_g3_summary.json", summary)
+    return summary
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="stage", required=True)
@@ -541,6 +934,9 @@ def main(argv=None):
     p_proj = sub.add_parser("project")
     p_proj.add_argument("bundle", type=Path)
     p_proj.add_argument("mesh_case", choices=MESH_CASES)
+
+    p_proj_g3 = sub.add_parser("project-g3")
+    p_proj_g3.add_argument("unit_id", choices=G3_UNITS)
 
     p_op = sub.add_parser("operator")
     p_op.add_argument("bundle", type=Path)
@@ -557,6 +953,16 @@ def main(argv=None):
     p_m.add_argument("g92e_result", type=Path)
     p_m.add_argument("out_dir", type=Path)
 
+    p_g3u = sub.add_parser("margin-g3-unit")
+    p_g3u.add_argument("g3_record", type=Path)
+    p_g3u.add_argument("operators_dir", type=Path)
+    p_g3u.add_argument("g92e_result", type=Path)
+    p_g3u.add_argument("unit_id", choices=G3_UNITS)
+    p_g3u.add_argument("out_dir", type=Path)
+
+    p_g3s = sub.add_parser("summarize-g3")
+    p_g3s.add_argument("results_dir", type=Path)
+
     args = ap.parse_args(argv)
     if args.stage == "project":
         st = model.load(args.bundle / args.mesh_case / "stack.yaml")
@@ -566,6 +972,12 @@ def main(argv=None):
             f"projected_peak_GiB={p['projected_peak_gib']:.2f} (1.5x node-linear) "
             f"cap_GiB={p['cap_gib']:.2f} projected_wall_s={p['projected_wall_s']:.1f} exceeds_cap={p['exceeds_cap']}"
         )
+    elif args.stage == "project-g3":
+        p = project_g3_margin_cost()
+        print(
+            f"EXPECTED_COST margin_g3/{args.unit_id}: projected_wall_s={p['projected_wall_s']:.1f} "
+            f"projected_peak_GiB={p['projected_peak_gib']:.2f} (1.5x margin) cap_GiB={p['cap_gib']:.2f}"
+        )
     elif args.stage == "operator":
         ok = build_operator(args.bundle, args.mesh_case, args.out_dir, timeout=args.timeout)
         if ok:
@@ -574,8 +986,15 @@ def main(argv=None):
         return 2 if rec.get("status") == "refused-by-budget" else 1
     elif args.stage == "control":
         run_controls(args.out_dir)
-    else:
+    elif args.stage == "margin":
         run_margin(args.bundle, args.operators_dir, args.g92e_result, args.out_dir)
+    elif args.stage == "margin-g3-unit":
+        ok = run_g3_unit_margin(
+            args.g3_record, args.operators_dir, args.g92e_result, args.unit_id, args.out_dir
+        )
+        return 0 if ok else 1
+    else:
+        summarize_g3_margins(args.results_dir)
     return 0
 
 
