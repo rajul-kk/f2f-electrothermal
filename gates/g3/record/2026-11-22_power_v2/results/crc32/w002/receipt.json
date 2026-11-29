@@ -1,0 +1,116 @@
+{
+  "stage": "power",
+  "unit_id": "crc32/w002",
+  "arm": "vcd",
+  "status": "ok",
+  "ok": true,
+  "image": "openroad/orfs@sha256:55266bc72fd67238407fa0c60da5a7f83c25ea14123829df769437d0dd0649ed",
+  "liberty_sha256": {
+    "asap7sc7p5t_AO_RVT_FF_nldm_211120.bottom.lib": "b65b988020859408c5d8333ff42ffc713edb831cccf461afd07d30a4c477f3ae",
+    "asap7sc7p5t_AO_RVT_FF_nldm_211120.upper.lib": "869908629332611f99f38548ae931f9ebc774a3557c56260031e39202cdb746d",
+    "asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.bottom.lib": "6f7be2d7861954eeeea68d5bd99fa798ba96b94550f0188616bd0fd5a4c6a569",
+    "asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.upper.lib": "2176b1233cab3547e56a5e2d55237a01fe6fa065fab40542729470c77c2c0afe",
+    "asap7sc7p5t_OA_RVT_FF_nldm_211120.bottom.lib": "0368bb74f49de2893de0d453c34b88fd0c94a09daec5937e99de7854f4e9fc7f",
+    "asap7sc7p5t_OA_RVT_FF_nldm_211120.upper.lib": "99cb20b0e6fd9e45a7e4a424e0c6077e48872db29e077d2a8bea5b85d63a5cd2",
+    "asap7sc7p5t_SEQ_RVT_FF_nldm_220123.bottom.lib": "82955ffc2d92c8a7e3f9a6df9242eac1fecd738f4ef1b2cc4d238de097ef5413",
+    "asap7sc7p5t_SEQ_RVT_FF_nldm_220123.upper.lib": "a44833d5b839c0b455f43bb42b0a41f80610bb9106e944e94f176c4d20dfab14",
+    "asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.bottom.lib": "47c233f7552c99aabffa00f757eab216f90284aac04e15b0fdfe2bb065683968",
+    "asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.upper.lib": "303c4d3c114989b2d7414d7e90c0f8df6379087ca2eae7d603f1ed709d945d64"
+  },
+  "vcd_sha256": "2d5f72c21aaec073e5b551655a40716c0d850d84e847f5f7b9728a157f92ffe1",
+  "cost_projection": {
+    "basis": "FYP gates/g81b/runs/main/timing.json (8983 s / 419 windows); peak RAM prior is an unmeasured assumption",
+    "margin": 1.5,
+    "projected_wall_s": 32.15871121718377,
+    "projected_peak_bytes": 1610612736,
+    "projected_peak_gib": 1.5,
+    "cap_bytes": 6442450944,
+    "cap_gib": 6.0,
+    "exceeds_cap": false
+  },
+  "returncode": 0,
+  "meta": {
+    "design_total_W": {
+      "internal": 0.00522037875,
+      "switching": 0.00260991533,
+      "leakage": 2.08923143e-06,
+      "total": 0.00783238281
+    },
+    "instance_count": 22226,
+    "annotation": {
+      "annotated_pins": 73145,
+      "vcd_pins": 73145,
+      "unannotated_pins": 0,
+      "total_pins": 73145,
+      "coverage_fraction": 1.0,
+      "meets_99pct_proposal": true,
+      "unmatched_scopes": []
+    }
+  },
+  "tier_totals_W": {
+    "bottom": {
+      "internal": 0.0031507682895218925,
+      "switching": 0.0017817399704349271,
+      "leakage": 1.0498403647560014e-06,
+      "total": 0.004933558105680154
+    },
+    "upper": {
+      "internal": 0.0020696089589870583,
+      "switching": 0.0008281789293709035,
+      "leakage": 1.0393358364014522e-06,
+      "total": 0.002898827233404573
+    }
+  },
+  "leaf_total_W": 0.007832385339084726,
+  "design_minus_leaf_W": -2.5290847263659266e-09,
+  "conservation": {
+    "bottom": {
+      "internal": {
+        "leaf_W": 0.0031507682895218925,
+        "tile_W": 0.003150768289521915,
+        "rel_err": 7.157430542479058e-15
+      },
+      "switching": {
+        "leaf_W": 0.0017817399704349271,
+        "tile_W": 0.0017817399704349339,
+        "rel_err": 3.772746630233175e-15
+      },
+      "leakage": {
+        "leaf_W": 1.0498403647560014e-06,
+        "tile_W": 1.0498403647559483e-06,
+        "rel_err": 5.0627999479292747e-14
+      },
+      "total": {
+        "leaf_W": 0.004933558105680154,
+        "tile_W": 0.004933558105680243,
+        "rel_err": 1.810828150781233e-14
+      }
+    },
+    "upper": {
+      "internal": {
+        "leaf_W": 0.0020696089589870583,
+        "tile_W": 0.002069608958987062,
+        "rel_err": 1.8859252633203462e-15
+      },
+      "switching": {
+        "leaf_W": 0.0008281789293709035,
+        "tile_W": 0.0008281789293709063,
+        "rel_err": 3.403764027905911e-15
+      },
+      "leakage": {
+        "leaf_W": 1.0393358364014522e-06,
+        "tile_W": 1.039335836401347e-06,
+        "rel_err": 1.012606705266107e-13
+      },
+      "total": {
+        "leaf_W": 0.002898827233404573,
+        "tile_W": 0.0028988272334046945,
+        "rel_err": 4.1889575866775743e-14
+      }
+    }
+  },
+  "maps_sha256": "8ccc90a585b74d1fb49e55e56c35c1e72e363f65b0bc6d671e2ab644b78491b3",
+  "wall_s": 12.23547199800305,
+  "peak_container_bytes": 511377408,
+  "scratch_bytes": 1795736
+}
