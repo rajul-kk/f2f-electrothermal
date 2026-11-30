@@ -54,3 +54,7 @@ The n16→n16v2 stack shift is −0.11% to −0.28% at both ambients (`mesh_shif
 - The ambient set.
 - G4's bars.
 - An ICE-versus-PACT margin floor still needs a 3D-ICE operator.
+
+## Caveat added 22 Nov 2026
+
+The "FF 0.77 V" anchor above came from Pin-3D's tier set, which also holds 25 °C / 0.7 V SIMPLE and FAKE DFF libraries (see the G3 power v2 README caveat). The owner's decision (22 Nov) is TT throughout, with leakage anchored at 25 °C. Dry v3 re-runs the margins on TT power.
