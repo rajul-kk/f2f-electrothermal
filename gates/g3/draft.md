@@ -56,3 +56,12 @@ Keep a versioned manifest, exact program/window list, reference and VCD power re
 | A6–A8, A19–A21, A24, L2/L4/L27 | Keep the CLI thin, use the existing simulation and mapping contracts, pin model and converter inputs, and carry controls for pin names, coordinates and zero-delay scope. |
 | A10–A13, A16–A18, L11/L41/L67 | Measure build and per-window RAM/time and sizes on a small slice, verify completion, checkpoint by window and prove parity before a hosted batch. |
 | A14–A15, A25, L57/L76/L85 | Preserve prior attempts, separate replay noise from workload variation, verify artifact bytes and demonstrate the chosen bar can fail. Cite every measured claim. |
+
+## Owner decisions, 22 Nov 2026
+
+Delegated by the owner ("do your recoms"), after the power v2 record ([power v2](record/2026-11-22_power_v2/README.md)):
+
+- **Validity bar accepted:** ≥ 99% power-relevant pin annotation, plus the checksum, completeness and 0.1% conservation checks above.
+- **Windows:** the 8 windows `crc32` w000–w003 and `idle` w000–w003.
+- **Default vs VCD:** reported as a diagnostic, not a gated bar.
+- **Corner:** power is re-run at TT (see G4 decisions) so G3 and G4 share one corner.

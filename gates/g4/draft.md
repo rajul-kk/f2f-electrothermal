@@ -93,3 +93,11 @@ Keep a versioned, append-only dry record (`record/<date>_dry_vN/`) containing SH
 | A6–A8, A19–A21, A24, L4/L27/L45 | Reuse installed `opentsense.power.leaklib`, `opentsense.thermal.{response,electrothermal,runaway}` verbatim behind a thin G4 CLI; pass settings as parameters; verify the loop and per-tier scaling against `critical_scale_1tile` analytic controls and cross-check PACT against 3D-ICE. |
 | A10–A13, A16–A18, L11/L41/L67/L69/L72/L86 | Run a coarse 16/die cost probe before any finer mesh or full batch; isolate and checkpoint per window/tier; record failed-unit cost before cleanup; require positive completion markers and log checks (not exit code 0); honour slot grants and prove parity before any hosted run. |
 | A14–A15, A25, L9/L31/L42/L53/L62/L66/L76/L78/L85 | Append-only versioned records written atomically as strict UTF-8 JSON (`allow_nan=False`); hash every consumed artifact's bytes; stop positive-feedback divergence on overflow (`rho = inf`) and confirm every Newton runaway with `lowest_fixed_point` plus `upper_solution` Tarski certificates (L53/L78); test verifiers in both directions and ensure every proposed bar can fail on dry data (L62/L76); cite file:line for every reused function and figure (A25). |
+
+## Owner decisions, 22 Nov 2026
+
+Delegated by the owner ("do your recoms"), after the dry v2 record ([dry v2](record/2026-11-22_dry_v2/README.md)), which showed the margin moves about 18× with the leakage anchor:
+
+- **Corner (option b):** TT throughout. Build TT tier Liberties (`_bottom`/`_upper` cell names) with a converter validated by regenerating Pin-3D's FF tier libs from stock ORFS FF (A21), re-run G3 power at TT, and anchor leakage(T) at 25 °C to match G92e's tables.
+- **Ambients:** keep both, 300 K and 358.15 K.
+- **Bars:** a bar proposal follows once the TT margins are measured; the open decisions above stay open until then.

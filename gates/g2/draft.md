@@ -66,3 +66,11 @@ Open owner decisions before registration:
 | A6–A8, A19–A21, A24 | Keep a thin CLI and one adapter, use the installed converters and their native guards, and verify the pinned input bundle and a small independent geometry check. |
 | A10–A13, A16–A18, L11/L41/L67 | Measure a coarse slice before sizing the batch, isolate and checkpoint units, record positive completion, verify the slot grant and require parity before offload. |
 | A14–A15, A25, L76/L85 | Preserve earlier records, verify actual artifact bytes, measure replays/mesh floors and demonstrate a bar failure before registration. Tie numerical claims to records. |
+
+## Owner decisions, 22 Nov 2026
+
+Delegated by the owner ("do your recoms"), after the dry v4 record ([dry v4](record/2026-11-22_dry_v4/README.md)):
+
+- **Power:** keep the area-weighted placeholder package priors for G2; G3 workload maps enter at G4.
+- **Bars accepted as drafted:** for each die and all three solver pairs, peak-rise difference ≤ 1 K and ≤ 4% of the 3D-ICE peak rise, and die-field RMS difference ≤ 2% of the 3D-ICE mean rise.
+- **Mesh:** one more vertical refinement before registration, 3D-ICE and PACT only (sublayer factor 3 on 16 cells/die, `n16v3`). Factor 4 projects past the free-RAM budget; HotSpot stays at the meshes it already ran.
