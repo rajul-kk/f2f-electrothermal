@@ -2,19 +2,24 @@
 # Write-only G3 stage 2 (OpenSTA power per window) launch recipe; run under the heavy slot:
 # C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g3-power heavy 6 60 0 \
 #   gates/g3/power-v1.log bash gates/g3/run_g3_power.sh v1 \
-#   gates/g3/record/2026-11-22_dry_v1 D:/Work/open3d-thermal-ext/pin3d D:/Work/FYP-search/fyp/opentsense
-# Arguments: version (vN), G3 dry smoke record dir, pinned Pin-3D repo, OpenTSense repo.
+#   gates/g3/record/2026-11-22_dry_v1 D:/Work/open3d-thermal-ext/pin3d D:/Work/FYP-search/fyp/opentsense ff
+# Arguments: version (vN), G3 dry smoke record dir, pinned Pin-3D repo, OpenTSense repo, corner:
+#   ff                Pin-3D's FF tier libs (git objects at PIN_COMMIT), as power v1/v2;
+#   tt:<tierlib rec>  the TT tier set from a G4 tierlib record (results/tt); power.py checks the pinned sha256s.
 # Never launch outside the slot. Uses G81b's pinned ORFS image
 # (openroad/orfs@sha256:55266bc72fd67238407fa0c60da5a7f83c25ea14123829df769437d0dd0649ed).
 # Runs default vectorless activity + 8 VCD windows (crc32/w000..w003, idle/w000..w003)
 # one unit per container (A16/A17), keeping failed-unit cost receipts (L86).
 # Lints: A10/A14/A16/A17, L31/L42/L67/L72/L85/L86/L88. No live source tree is mounted.
 set -euo pipefail
-[[ $# == 4 && $1 =~ ^v[1-9][0-9]*$ ]] || { echo 'usage: run_g3_power.sh vN <smoke-record-dir> <pin3d-repo> <opentsense-repo>'; exit 2; }
+[[ $# == 5 && $1 =~ ^v[1-9][0-9]*$ && $5 =~ ^(ff|tt:.+)$ ]] || {
+    echo 'usage: run_g3_power.sh vN <smoke-record-dir> <pin3d-repo> <opentsense-repo> ff|tt:<tierlib-record>'; exit 2; }
 VERSION=$1
 SMOKE=$(cd "$2" && pwd)
 PIN=$(cd "$3" && pwd)
 OTR=$(cd "$4" && pwd)
+CORNER=${5%%:*}
+[[ $CORNER == tt ]] && TIERLIB=$(cd "${5#tt:}/results/tt" && pwd)
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)
 OUT="$ROOT/gates/g3/record/$(date +%F)_power_$VERSION"
@@ -74,16 +79,20 @@ LIB_PATHS=(
     platforms/asap7_3D/lib_upper/NLDM/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.upper.lib
     platforms/asap7_3D/lib_upper/NLDM/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.upper.lib
 )
-for P in "${LIB_PATHS[@]}"; do
-    git -C "$PIN" show "$PIN_COMMIT:$P" > "$LIBS/$(basename "$P")"
-done
+if [[ $CORNER == ff ]]; then
+    for P in "${LIB_PATHS[@]}"; do
+        git -C "$PIN" show "$PIN_COMMIT:$P" > "$LIBS/$(basename "$P")"
+    done
+else
+    cp "$TIERLIB"/*.lib "$LIBS/"
+fi
 tar -xzf "$S/flow_results.tgz" -C "$S" --strip-components=4 \
     results/asap7_3D/ibex/openroad/6_final.odb \
     results/asap7_3D/ibex/openroad/6_final.sdc \
     results/asap7_3D/ibex/openroad/6_final.spef
 
 export PYTHONDONTWRITEBYTECODE=1
-PYTHONPATH="$PKGHOST" python -B "$S/g3/power.py" verify "$SMOKE" "$S/flow_results.tgz" "$LIBS" "$OUT/power_manifest.json" >> "$OUT/run.log" 2>&1
+PYTHONPATH="$PKGHOST" python -B "$S/g3/power.py" verify "$SMOKE" "$S/flow_results.tgz" "$LIBS" "$OUT/power_manifest.json" --corner "$CORNER" >> "$OUT/run.log" 2>&1
 [[ -z $(find "$S" ! -type f ! -type d) ]] || { echo 'staged special file'; exit 2; }
 manifest "$S" > "$OUT/stage.sha256"
 
@@ -113,7 +122,7 @@ run_unit() {
         -v "$SHOST:/stage:ro" -v "$SMOKEHOST:/smoke:ro" -v "$OHOST:/out" \
         "$ORFS_IMG" python3 -B /stage/g3/power.py unit "$UNIT_ID" \
         /stage/6_final.odb /stage/6_final.sdc /stage/6_final.spef /stage/libs /stage/inventory.json \
-        "/out/results/$OUT_SUB" --timeout "$UNIT_CAP" "${EXTRA_ARGS[@]}" \
+        "/out/results/$OUT_SUB" --timeout "$UNIT_CAP" --corner "$CORNER" "${EXTRA_ARGS[@]}" \
         >> "$OUT/run.log" 2>&1 && RC=0 || RC=$?
     if (( RC != 0 )); then
         docker stop --time 5 "$ACTIVE_CONTAINER" >> "$OUT/run.log" 2>&1 || true
