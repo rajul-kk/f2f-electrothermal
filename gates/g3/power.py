@@ -181,12 +181,15 @@ def parse_annotation_coverage(report_text):
     annotated = int(m_ann.group(1))
     unannotated = int(m_unann.group(1))
     m_vcd = _ANN_VCD_RE.search(report_text)
-    vcd_pins = int(m_vcd.group(1)) if m_vcd else annotated
+    if m_vcd is None:
+        raise ValueError("OpenSTA VCD report missing the vcd annotation count")
+    vcd_pins = int(m_vcd.group(1))
     total_pins = annotated + unannotated
     if total_pins <= 0:
         raise ValueError("OpenSTA activity annotation reports zero pins")
     unmatched = [line.strip() for line in _UNMATCHED_RE.findall(report_text)]
-    coverage = annotated / total_pins
+    # Only pins annotated from the VCD count; the aggregate also includes default/propagated activity.
+    coverage = vcd_pins / total_pins
     return {
         "annotated_pins": annotated,
         "vcd_pins": vcd_pins,
