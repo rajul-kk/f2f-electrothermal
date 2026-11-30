@@ -35,6 +35,7 @@ Source: result.json `replicates[*]` (`reported_cpu`, `session_id`, `step_wall_s`
 
 - **Final files:** `6_final.odb`, `.def` and `.v` are byte-identical across the three, for both gcd and Ibex. `6_final.sdc` differs in all three (`final_outputs_sha256`). In G1 the SDC difference was only the timestamp comment (G1 README). For G1b this has not been checked.
 - **gcd metrics** also repeat exactly (result.json `cases.gcd`).
+- **Fresh sessions:** each session.json sets `fresh_cpu_session: true`. The evidence was checked: each replicate is its own kernel, pushed once at version 1 (`push_r*.log`), and the three container hostnames differ (`session_id` above, derived by the evaluator from each `record/machine.txt`).
 - **The CPU mix** (one Intel, two AMD) came from Kaggle's allocation, as the registration expected.
 
 ## What it supports
