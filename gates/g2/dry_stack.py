@@ -26,11 +26,10 @@ import time
 from decimal import Decimal
 from pathlib import Path
 
+import inspect_tiers
 import numpy as np
 import yaml
 from opentsense.stack import model
-
-import inspect_tiers
 
 ARCHIVE_SHA = "afa5157fb45e0c8038d9dcb4d0e5771ffc2264617829fea1f338df92bb0aee08"
 PIN3D_COMMIT = "51a19d6ffa8e4483a1a3357fb69c5038d720b0b8"
@@ -48,13 +47,51 @@ TOTAL_W = 0.0213  # r1 final summary, cited in gates/g2/draft.md
 GRIDS = (16, 32)
 CASE_SPECS = {"n16": (16, 1), "n32": (32, 1), "n16v2": (16, 2)}
 CASES = tuple(CASE_SPECS)
+
+
+@dataclasses.dataclass(frozen=True)
+class StackParams:
+    """Single source of truth for G2 stack material and boundary parameters (A9)."""
+
+    beol_thickness_scale: float = 1.0
+    beol_k: float = 2.0
+    hybrid_R_mm2K_W: float = 1.2
+    si_thickness_scale: float = 1.0
+    tim_R_scale: float = 1.0
+    lid_widths: int = 3
+    cooler_R_K_W: float = 0.5
+
+
+NOMINAL = StackParams()
+
+# 14 one-at-a-time sensitivity cases on n16 (gates/g2/draft.md lines 30-32 and 45).
+SENS_SPECS = {
+    "nominal": {},
+    "beol_t_0p5": {"beol_thickness_scale": 0.5},
+    "beol_t_2p0": {"beol_thickness_scale": 2.0},
+    "beol_k_1": {"beol_k": 1.0},
+    "beol_k_6": {"beol_k": 6.0},
+    "hybrid_R_2p5": {"hybrid_R_mm2K_W": 2.5},
+    "si_t_0p5": {"si_thickness_scale": 0.5},
+    "si_t_2p0": {"si_thickness_scale": 2.0},
+    "tim_R_0p5": {"tim_R_scale": 0.5},
+    "tim_R_2p0": {"tim_R_scale": 2.0},
+    "lid_w_2": {"lid_widths": 2},
+    "lid_w_4": {"lid_widths": 4},
+    "cooler_R_0p25": {"cooler_R_K_W": 0.25},
+    "cooler_R_1p0": {"cooler_R_K_W": 1.0},
+}
+SENS_CASES = tuple(SENS_SPECS)
+ALL_CASES = tuple(dict.fromkeys((*CASES, *SENS_CASES)))
+
 SOLVERS = ("ice", "pact", "hotspot")
 CONTAINER_MEM_CAP_BYTES = 6 * 1024**3  # 6 GiB container --memory cap
-# Measured n16 costs from gates/g2/record/2026-11-22_dry_v2/README.md (max of control/nominal).
-V2_COST_PRIOR = {
-    "ice": {"nodes": 73728, "peak_bytes": int(0.62 * 1024**3), "wall_s": 9.0},
-    "pact": {"nodes": 76032, "peak_bytes": int(0.85 * 1024**3), "wall_s": 21.1},
-    "hotspot": {"nodes": 78336, "peak_bytes": int(1.67 * 1024**3), "wall_s": 34.8},
+L88_RAM_MULTIPLIER = 1.5  # L88: 1.5x superlinear RAM margin over node-linear estimate
+# Measured n16 costs from gates/g2/record/2026-11-22_dry_v3/results/comparison.json (n16/nominal).
+V3_COST_PRIOR = {
+    "ice": {"nodes": 73728, "peak_bytes": 602603520, "wall_s": 8.81},
+    "pact": {"nodes": 76032, "peak_bytes": 878411776, "wall_s": 19.92},
+    "hotspot": {"nodes": 78336, "peak_bytes": 1789169664, "wall_s": 33.36},
 }
 
 
@@ -215,7 +252,27 @@ def stack_document(stack):
             "layers": [dataclasses.asdict(layer) for layer in stack.layers]}
 
 
-def build_stack(n, package_root, *, sublayer_factor=1):
+def die_slice(stack):
+    """A3/A9: single source of truth deriving (offset_cells, die_n, (row_slice, col_slice), footprint_um) from stack."""
+    need(len(stack.size_um) == 2 and math.isclose(stack.size_um[0], stack.size_um[1], rel_tol=0, abs_tol=1e-9),
+         "stack must be square")
+    side = stack.size_um[0]
+    lid_widths = round(side / PAD_UM)
+    need(lid_widths >= 1 and abs(lid_widths * PAD_UM - side) < 1e-9,
+         f"stack side {side} um is not an integer multiple of PAD_UM={PAD_UM}")
+    need(len(stack.grid) == 2 and stack.grid[0] == stack.grid[1] and stack.grid[0] % lid_widths == 0,
+         f"stack grid {stack.grid} is not divisible by lid_widths={lid_widths}")
+    n = stack.grid[0] // lid_widths
+    need(((lid_widths - 1) * n) % 2 == 0,
+         f"centred die offset ((lid_widths-1)*n)/2 is not an integer for lid_widths={lid_widths}, n={n}")
+    offset = ((lid_widths - 1) * n) // 2
+    offset_um = (lid_widths - 1) * PAD_UM / 2
+    foot = (offset_um, offset_um, PAD_UM, PAD_UM)
+    slc = (slice(offset, offset + n), slice(offset, offset + n))
+    return offset, n, slc, foot
+
+
+def build_stack(n, package_root, *, sublayer_factor=1, params=NOMINAL, name=None):
     """G71 bulk materials and subdivisions; G93 air/interface cv and subtract().
 
     A9: repeat only G93's packaging pattern: packaged() is coupled to its own
@@ -225,39 +282,57 @@ def build_stack(n, package_root, *, sublayer_factor=1):
     need(n in GRIDS, "only the nested 16/32 die grids are supported")
     need(isinstance(sublayer_factor, int) and not isinstance(sublayer_factor, bool) and sublayer_factor >= 1,
          "sublayer_factor must be a positive integer")
+    need(isinstance(params, StackParams), "params must be a StackParams instance")
+    need(isinstance(params.lid_widths, int) and not isinstance(params.lid_widths, bool) and params.lid_widths >= 2,
+         "lid_widths must be an integer >= 2")
+    need(((params.lid_widths - 1) * n) % 2 == 0,
+         f"centred die offset is not an integer for lid_widths={params.lid_widths}, n={n}")
+    need(all(math.isfinite(v) and v > 0 for v in (
+        params.beol_thickness_scale, params.beol_k, params.hybrid_R_mm2K_W,
+        params.si_thickness_scale, params.tim_R_scale, params.cooler_R_K_W,
+    )), "all physical stack parameters must be finite and positive")
+
     package_root = Path(package_root)
     priors = model.load(package_root / "configs/stacks/g71_3d.yaml")
     g93 = load_module(package_root / "gates/g93/stacks.py", "g2_g93_stacks")
-    mats = {name: dataclasses.replace(priors.materials[name]) for name in ("silicon", "tim", "copper")}
+    mats = {m_name: dataclasses.replace(priors.materials[m_name]) for m_name in ("silicon", "tim", "copper")}
+    if params.tim_R_scale != 1.0:
+        mats["tim"] = dataclasses.replace(mats["tim"], k=mats["tim"].k / params.tim_R_scale)
     mats.update(air=dataclasses.replace(g93.BULK["air"]),
-                beol=model.Material(2.0, g93.BEOL_CV),
-                hybrid=model.Material(1e-6 / 1.2e-6, g93.CV["hybrid_bond"]))
+                beol=model.Material(params.beol_k, g93.BEOL_CV),
+                hybrid=model.Material(1e-6 / (params.hybrid_R_mm2K_W * 1e-6), g93.CV["hybrid_bond"]))
     prior = {layer.name: layer for layer in priors.layers}
+    upper_t = 50 if params.si_thickness_scale == 1.0 else 50 * params.si_thickness_scale
+    bottom_t = 100 if params.si_thickness_scale == 1.0 else 100 * params.si_thickness_scale
+    upper_beol_t = 0.6 if params.beol_thickness_scale == 1.0 else 0.6 * params.beol_thickness_scale
+    bottom_beol_t = 0.7 if params.beol_thickness_scale == 1.0 else 0.7 * params.beol_thickness_scale
     layers = [model.Layer("lid", "copper", 500, n_sub=prior["spreader"].n_sub * sublayer_factor),
               model.Layer("tim", "tim", 25, n_sub=prior["tim"].n_sub * sublayer_factor),
-              model.Layer("upper", "silicon", 50, die=True, source_um=2, source_side="bottom",
+              model.Layer("upper", "silicon", upper_t, die=True, source_um=2, source_side="bottom",
                           n_sub=prior["top"].n_sub * sublayer_factor),
-              model.Layer("upper_beol", "beol", 0.6, n_sub=sublayer_factor),
+              model.Layer("upper_beol", "beol", upper_beol_t, n_sub=sublayer_factor),
               model.Layer("hybrid", "hybrid", 1, n_sub=sublayer_factor),
-              model.Layer("bottom_beol", "beol", 0.7, n_sub=sublayer_factor),
-              model.Layer("bottom", "silicon", 100, die=True, source_um=2, source_side="top",
+              model.Layer("bottom_beol", "beol", bottom_beol_t, n_sub=sublayer_factor),
+              model.Layer("bottom", "silicon", bottom_t, die=True, source_um=2, source_side="top",
                           n_sub=prior["bot"].n_sub * sublayer_factor)]
-    foot = [PAD_UM, PAD_UM, PAD_UM, PAD_UM]
+    offset_um = (params.lid_widths - 1) * PAD_UM / 2
+    foot = [offset_um, offset_um, PAD_UM, PAD_UM]
     for layer in layers[1:]:
         layer.regions = [model.Region(layer.material, tuple(rect)) for rect in g93.subtract(foot, [])]
         layer.material = "air"
-    side = 3 * PAD_UM
-    name = f"g2_ibex_n{n}" if sublayer_factor == 1 else f"g2_ibex_n{n}v{sublayer_factor}"
-    stack = model.Stack(name, (side, side), (3 * n, 3 * n), 300,
-                        1 / (0.5 * side**2 * 1e-12), mats, layers).validate()
+    side = params.lid_widths * PAD_UM
+    grid_n = params.lid_widths * n
+    stack_name = name or (f"g2_ibex_n{n}" if sublayer_factor == 1 else f"g2_ibex_n{n}v{sublayer_factor}")
+    stack = model.Stack(stack_name, (side, side), (grid_n, grid_n), 300,
+                        1 / (params.cooler_R_K_W * side**2 * 1e-12), mats, layers).validate()
     # Match the 3D-ICE writer's floor-to-nm arithmetic exactly (A19/A22).
-    pitch = math.floor(side / (3 * n) * 1000) / 1000
-    need(abs(pitch * 3 * n - side) < 1e-10, "3D-ICE effective grid differs from the common grid")
+    pitch = math.floor(side / grid_n * 1000) / 1000
+    need(abs(pitch * grid_n - side) < 1e-10, "3D-ICE effective grid differs from the common grid")
     return stack
 
 
 def embed(stack, local):
-    foot = (PAD_UM, PAD_UM, PAD_UM, PAD_UM)
+    _, _, _, foot = die_slice(stack)
     maps = {tier: stack.place(value, foot) for tier, value in local.items()}
     stack.check_steady(maps)
     for die in stack.dies:
@@ -285,8 +360,8 @@ def validate_fields(fields, stack):
 
 def check_control(fields, stack):
     validate_fields(fields, stack)
-    n = stack.grid[0] // 3
-    expected = (n + 2, n + 1)
+    offset, _, _, _ = die_slice(stack)
+    expected = (offset + 2, offset + 1)
     peak = float(fields["bottom"].max())
     need(peak > stack.ambient_K and peak > float(fields["upper"].max()), "control peak is on the wrong tier")
     hits = np.argwhere(fields["bottom"] == peak)
@@ -319,21 +394,32 @@ def coarsen_die_field(fine, n_coarse):
     return (f_blocks * w_blocks).sum(axis=(1, 3)) / w_sum
 
 
-def project_cost(stack, solver, *, mem_cap_bytes=CONTAINER_MEM_CAP_BYTES, prior=V2_COST_PRIOR):
-    """A10/L86: project solver peak RAM and wall time by node ratio against dry v2."""
+def project_cost(
+    stack,
+    solver,
+    *,
+    mem_cap_bytes=CONTAINER_MEM_CAP_BYTES,
+    ram_multiplier=L88_RAM_MULTIPLIER,
+    prior=V3_COST_PRIOR,
+):
+    """A10/L86/L88: project solver peak RAM at 1.5x node-linear v3 estimate and wall time by node ratio."""
     need(solver in SOLVERS and solver in prior, f"unknown solver {solver!r}")
-    need(mem_cap_bytes > 0, "mem_cap_bytes must be positive")
+    need(mem_cap_bytes > 0 and ram_multiplier > 0, "mem_cap_bytes and ram_multiplier must be positive")
     planes = sum(1 for _ in stack.sublayers())
     solver_nodes = math.prod(stack.grid) * (planes + {"ice": 0, "pact": 1, "hotspot": 2}[solver])
     ref = prior[solver]
     scale = solver_nodes / ref["nodes"]
-    projected_peak_bytes = round(ref["peak_bytes"] * scale)
+    node_linear_peak_bytes = round(ref["peak_bytes"] * scale)
+    projected_peak_bytes = round(node_linear_peak_bytes * ram_multiplier)
     projected_wall_s = float(ref["wall_s"] * scale)
     return {
-        "basis": "gates/g2/record/2026-11-22_dry_v2/README.md (node-scaled)",
+        "basis": "gates/g2/record/2026-11-22_dry_v3/results/comparison.json (L88 1.5x node-scaled)",
         "solver_grid_nodes": solver_nodes,
-        "v2_reference_nodes": ref["nodes"],
+        "v3_reference_nodes": ref["nodes"],
         "node_scale": scale,
+        "ram_multiplier": float(ram_multiplier),
+        "node_linear_peak_bytes": node_linear_peak_bytes,
+        "node_linear_peak_gib": node_linear_peak_bytes / (1024**3),
         "projected_peak_bytes": projected_peak_bytes,
         "projected_peak_gib": projected_peak_bytes / (1024**3),
         "cap_bytes": int(mem_cap_bytes),
@@ -350,12 +436,12 @@ def pairwise(fields, stack, *, solvers=SOLVERS):
          "comparison requires 3D-ICE and every expected solver")
     for value in fields.values():
         validate_fields(value, stack)
-    n = stack.grid[0] // 3
+    _, n, (sy, sx), _ = die_slice(stack)
     weights = support_areas(n)["active_area_um2"]
     support = weights > 0
     out = []
     for die in stack.dies:
-        crop = {key: value[die.name][n:2*n, n:2*n] - stack.ambient_K for key, value in fields.items()}
+        crop = {key: value[die.name][sy, sx] - stack.ambient_K for key, value in fields.items()}
         reference = float(crop["ice"][support].max())
         mean_rise = float(np.average(crop["ice"], weights=weights))
         need(reference > 0 and mean_rise > 0, "unresolved reference rise")
@@ -375,7 +461,7 @@ def mesh_comparison(fields_by_case, stacks_by_case, refused_by_case):
     if "n16" not in fields_by_case:
         return []
     base_stack = stacks_by_case["n16"]
-    n_base = base_stack.grid[0] // 3
+    _, n_base, (sy_b, sx_b), _ = die_slice(base_stack)
     weights = support_areas(n_base)["active_area_um2"]
     support_base = weights > 0
     rows = []
@@ -383,7 +469,7 @@ def mesh_comparison(fields_by_case, stacks_by_case, refused_by_case):
         if target not in fields_by_case:
             continue
         target_stack = stacks_by_case[target]
-        n_target = target_stack.grid[0] // 3
+        _, n_target, (sy_t, sx_t), _ = die_slice(target_stack)
         support_target = support_areas(n_target)["active_area_um2"] > 0
         transition = f"n16->{target}"
         for solver in SOLVERS:
@@ -397,8 +483,8 @@ def mesh_comparison(fields_by_case, stacks_by_case, refused_by_case):
                         "cost_projection": refusal["cost_projection"],
                     })
                     continue
-                crop_base = fields_by_case["n16"][solver][die.name][n_base:2*n_base, n_base:2*n_base] - base_stack.ambient_K
-                crop_target = fields_by_case[target][solver][die.name][n_target:2*n_target, n_target:2*n_target] - target_stack.ambient_K
+                crop_base = fields_by_case["n16"][solver][die.name][sy_b, sx_b] - base_stack.ambient_K
+                crop_target = fields_by_case[target][solver][die.name][sy_t, sx_t] - target_stack.ambient_K
                 peak_base = float(crop_base[support_base].max())
                 peak_target = float(crop_target[support_target].max())
                 mean_base = float(np.average(crop_base, weights=weights))
@@ -422,6 +508,52 @@ def mesh_comparison(fields_by_case, stacks_by_case, refused_by_case):
                     "support_um2": float(weights.sum()),
                 })
     return rows
+
+
+def sensitivity_comparison(fields_by_case, stacks_by_case, refused_by_case, cases):
+    """Per-case peak rise per solver/die and delta vs nominal (K and %), separate from mesh error."""
+    need("nominal" in fields_by_case, "sensitivity comparison requires the nominal reference case")
+    peaks = {}
+    for case_name in cases:
+        stack = stacks_by_case[case_name]
+        _, n, (sy, sx), _ = die_slice(stack)
+        support = support_areas(n)["active_area_um2"] > 0
+        peaks[case_name] = {}
+        for die in stack.dies:
+            peaks[case_name][die.name] = {}
+            for solver in SOLVERS:
+                if solver not in fields_by_case[case_name]:
+                    refusal = refused_by_case.get((case_name, solver))
+                    need(refusal is not None, f"missing {case_name}/{solver} field without budget refusal")
+                    peaks[case_name][die.name][solver] = None
+                else:
+                    crop = fields_by_case[case_name][solver][die.name][sy, sx] - stack.ambient_K
+                    peaks[case_name][die.name][solver] = float(crop[support].max())
+
+    deltas = []
+    for case_name in cases:
+        if case_name == "nominal":
+            continue
+        for die in stacks_by_case["nominal"].dies:
+            for solver in SOLVERS:
+                base_val = peaks["nominal"][die.name][solver]
+                val = peaks[case_name][die.name][solver]
+                if val is None or base_val is None:
+                    refusal = refused_by_case.get((case_name, solver)) or refused_by_case.get(("nominal", solver))
+                    deltas.append({
+                        "case": case_name, "die": die.name, "solver": solver,
+                        "status": "unmeasured", "reason": "refused-by-budget",
+                        "cost_projection": refusal["cost_projection"] if refusal else None,
+                    })
+                else:
+                    dk = val - base_val
+                    deltas.append({
+                        "case": case_name, "die": die.name, "solver": solver,
+                        "status": "measured",
+                        "nominal_peak_rise_K": base_val, "case_peak_rise_K": val,
+                        "delta_peak_rise_K": dk, "delta_peak_rise_pct": 100.0 * dk / base_val,
+                    })
+    return peaks, deltas
 
 
 def prepare(stage, bundle):
@@ -495,6 +627,68 @@ def prepare(stage, bundle):
     return tree_hashes(bundle)
 
 
+def prepare_sensitivity(stage, bundle):
+    """Build the 14-case one-at-a-time material and boundary sensitivity bundle on n16."""
+    stage, bundle = Path(stage), Path(bundle)
+    bundle.mkdir(parents=True, exist_ok=False)
+    initial = tree_hashes(stage)
+    seal = (stage / "complete.txt").read_text(encoding="utf-8").splitlines()
+    need(seal[0] == "G1 artifacts complete: g1-v1-r1", "not the r1 completion seal")
+    sealed = hash_listing("\n".join(seal[1:]))
+    need(sealed["flow_results.tgz"] == ARCHIVE_SHA, "seal differs from pinned r1 archive")
+    verify_digest(stage / "final_outputs.sha256", sealed["record/final_outputs.sha256"])
+    members = copy_members(stage / "flow_results.tgz", bundle / "members")
+    finals = hash_listing((stage / "final_outputs.sha256").read_text(encoding="utf-8"))
+    for name, receipt in members.items():
+        if not name.endswith(".spef"):
+            need(receipt["sha256"] == finals[name], f"member differs from sealed final inventory: {name}")
+    verify_digest(stage / "add_layers.py", ADD_LAYERS_SHA)
+    patcher = load_module(stage / "add_layers.py", "g2_add_layers")
+    patched = patcher.build(stage / "pin3d", True, view="direct")
+    for name, text in patched.items():
+        atomic_bytes(bundle / "reconstructed" / name, text.encode("utf-8"))
+    verify_digest(bundle / "reconstructed" / patcher.a7_files("direct", "_add")["lef"], TECH_SHA)
+    verify_digest(bundle / "reconstructed" / patcher.CONFIG, CONFIG_SHA)
+    lefs = {}
+    for tier in inspect_tiers.TIERS:
+        path = stage / f"pin3d/platforms/asap7_3D/lef_{tier}/asap7sc7p5t_28_R_1x_220121a.{tier}.lef"
+        verify_digest(path, CELL_SHA[tier])
+        lefs[tier] = path.read_text(encoding="utf-8")
+    sizes = dimensions(lefs)
+    inventory = inspect_tiers.inspect((bundle / "members/6_final.def").read_text(encoding="utf-8"), sizes)
+    need(inventory["design"] == "ibex_core" and inventory["dbu_per_um"] == 1000
+         and inventory["diearea_um"] == [0, 0, DIE_UM, DIE_UM], "unexpected r1 design, units or outline")
+    rows = rectangles(inventory, sizes)
+    write_json(bundle / "inventory.json", {**inventory, "rectangles": rows})
+    local, shares = area_map(rows, 16)
+    control_local = asymmetric_control(16)
+    cases_meta = {}
+    for case_name, overrides in SENS_SPECS.items():
+        params = dataclasses.replace(NOMINAL, **overrides)
+        st_name = "g2_ibex_n16" if case_name == "nominal" else f"g2_ibex_n16_{case_name}"
+        stack = build_stack(16, stage / "pkg", sublayer_factor=1, params=params, name=st_name)
+        folder = bundle / case_name
+        atomic_bytes(folder / "stack.yaml", yaml.safe_dump(stack_document(stack), sort_keys=False).encode("utf-8"))
+        loaded = model.load(folder / "stack.yaml")
+        write_npz(folder / "power.npz", embed(loaded, local))
+        write_npz(folder / "control.npz", embed(loaded, control_local))
+        write_npz(folder / "support.npz", support_areas(16))
+        _, _, _, foot = die_slice(loaded)
+        cases_meta[case_name] = {
+            "n": 16, "sublayer_factor": 1, "params": dataclasses.asdict(params),
+            "grid": list(stack.grid), "die_grid": [16, 16], "pitch_um": PAD_UM / 16,
+            "footprint_um": list(foot), "tier_power_W": shares,
+            "thermal_planes": sum(1 for _ in stack.sublayers()),
+        }
+    write_json(bundle / "model.json", {
+        "sweep": "one-at-a-time material and boundary sensitivity on n16 (gates/g2/draft.md lines 30-32)",
+        "total_W": TOTAL_W, "die_um": DIE_UM, "padded_die_um": PAD_UM,
+        "cases": cases_meta, "members": members,
+    })
+    check_tree(stage, initial)
+    return tree_hashes(bundle)
+
+
 def cgroup_peak_bytes():
     """A private per-solver container cgroup, not host-wide /proc/meminfo or process RSS."""
     location = Path("/proc/self/cgroup").read_text(encoding="utf-8").strip()
@@ -517,8 +711,25 @@ def solve(
 ):
     from opentsense.thermal import run
 
-    need(mesh_case in CASES, f"unsupported mesh case {mesh_case!r}; expected one of {CASES}")
+    need(mesh_case in ALL_CASES, f"unsupported case {mesh_case!r}; expected one of {ALL_CASES}")
     bundle, output = Path(bundle), Path(output)
+    bundle_hashes = tree_hashes(bundle)
+    receipt_path = output / "receipt.json"
+    # A17: resume only if existing receipt is ok and matches current bundle, image, and artifact bytes.
+    if receipt_path.is_file():
+        prev = json.loads(receipt_path.read_text(encoding="utf-8"))
+        actual = tree_hashes(output)
+        actual.pop("receipt.json", None)
+        if (
+            prev.get("ok") is True
+            and prev.get("image") == IMAGE
+            and prev.get("mesh_case") == mesh_case
+            and prev.get("bundle_sha256") == bundle_hashes
+            and prev.get("artifacts_sha256") == actual
+        ):
+            print(f"RESUME {mesh_case}/{case}/{solver}: verified existing receipt matches bundle", flush=True)
+            return True
+
     output.mkdir(parents=True, exist_ok=False)
     case_dir = bundle / mesh_case
     stack = model.load(case_dir / "stack.yaml")
@@ -527,8 +738,8 @@ def solve(
     projection = project_cost(stack, solver, mem_cap_bytes=mem_cap_bytes)
     print(
         f"EXPECTED_COST {mesh_case}/{case}/{solver}: solver_nodes={projection['solver_grid_nodes']} "
-        f"projected_peak_GiB={projection['projected_peak_gib']:.2f} cap_GiB={projection['cap_gib']:.2f} "
-        f"projected_wall_s={projection['projected_wall_s']:.1f}",
+        f"projected_peak_GiB={projection['projected_peak_gib']:.2f} (1.5x node-linear) "
+        f"cap_GiB={projection['cap_gib']:.2f} projected_wall_s={projection['projected_wall_s']:.1f}",
         flush=True,
     )
     record = {"mesh_case": mesh_case, "solver": solver, "case": case, "status": "failed", "ok": False,
@@ -541,7 +752,7 @@ def solve(
                                   "pact": "PACT Solid virtual_node=bottom_center",
                                   "hotspot": "HotSpot detailed_3D source-layer grid node (center)"}[solver],
               "coordinate_frame": "lower-edge row-major [y,x], um, K; converters own row flips and all solver corrections",
-              "bundle_sha256": tree_hashes(bundle)}
+              "bundle_sha256": bundle_hashes}
     start = time.monotonic()
     try:
         need(record["image"] == IMAGE, "unpinned OpenTSense image")
@@ -581,17 +792,9 @@ def solve(
     return record["ok"]
 
 
-def summarize(bundle, results, *, cases=CASES, mem_cap_bytes=CONTAINER_MEM_CAP_BYTES):
-    bundle, results = Path(bundle), Path(results)
-    cases = tuple(cases)
-    need(cases and all(c in CASES for c in cases), f"cases must be a non-empty subset of {CASES}")
+def _collect_case_results(bundle, results, cases, *, mem_cap_bytes=CONTAINER_MEM_CAP_BYTES):
     bundle_hashes = tree_hashes(bundle)
-    receipts = {}
-    fields_by_case = {}
-    stacks_by_case = {}
-    refused_by_case = {}
-    pairwise_by_case = {}
-
+    receipts, fields_by_case, stacks_by_case, refused_by_case, pairwise_by_case = {}, {}, {}, {}, {}
     for mesh_case in cases:
         stack = model.load(bundle / mesh_case / "stack.yaml")
         stacks_by_case[mesh_case] = stack
@@ -628,11 +831,39 @@ def summarize(bundle, results, *, cases=CASES, mem_cap_bytes=CONTAINER_MEM_CAP_B
         present_solvers = tuple(s for s in SOLVERS if s in case_fields)
         pairwise_by_case[mesh_case] = pairwise(case_fields, stack, solvers=present_solvers)
         fields_by_case[mesh_case] = case_fields
+    return receipts, fields_by_case, stacks_by_case, refused_by_case, pairwise_by_case
 
+
+def summarize(bundle, results, *, cases=CASES, mem_cap_bytes=CONTAINER_MEM_CAP_BYTES):
+    bundle, results = Path(bundle), Path(results)
+    cases = tuple(cases)
+    need(cases and all(c in CASES for c in cases), f"cases must be a non-empty subset of {CASES}")
+    receipts, fields_by_case, stacks_by_case, refused_by_case, pairwise_by_case = _collect_case_results(
+        bundle, results, cases, mem_cap_bytes=mem_cap_bytes
+    )
     mesh_rows = mesh_comparison(fields_by_case, stacks_by_case, refused_by_case)
     write_json(results / "comparison.json", {
         "status": "REPORTED_ONLY", "bars": None, "cases": list(cases),
         "receipts": receipts, "pairwise": pairwise_by_case, "mesh": mesh_rows,
+    })
+
+
+def summarize_sensitivity(bundle, results, *, cases=SENS_CASES, mem_cap_bytes=CONTAINER_MEM_CAP_BYTES):
+    bundle, results = Path(bundle), Path(results)
+    cases = tuple(cases)
+    need(cases and all(c in SENS_CASES for c in cases), f"cases must be a non-empty subset of {SENS_CASES}")
+    receipts, fields_by_case, stacks_by_case, refused_by_case, pairwise_by_case = _collect_case_results(
+        bundle, results, cases, mem_cap_bytes=mem_cap_bytes
+    )
+    peaks, deltas = sensitivity_comparison(fields_by_case, stacks_by_case, refused_by_case, cases)
+    write_json(results / "sensitivity.json", {
+        "status": "REPORTED_ONLY", "bars": None,
+        "scope_note": "One-at-a-time material/boundary sensitivity on n16 (sublayer_factor=1), reported separately from v3 mesh error.",
+        "cases": list(cases),
+        "peak_rise_K": peaks,
+        "pairwise": pairwise_by_case,
+        "sensitivity_vs_nominal": deltas,
+        "receipts": receipts,
     })
 
 
@@ -642,13 +873,16 @@ def main(argv=None):
     prep = sub.add_parser("prepare")
     prep.add_argument("stage", type=Path)
     prep.add_argument("bundle", type=Path)
+    prep_s = sub.add_parser("prepare-sensitivity")
+    prep_s.add_argument("stage", type=Path)
+    prep_s.add_argument("bundle", type=Path)
     proj = sub.add_parser("project")
     proj.add_argument("bundle", type=Path)
-    proj.add_argument("mesh_case", choices=CASES)
+    proj.add_argument("mesh_case", choices=ALL_CASES)
     proj.add_argument("solver", choices=SOLVERS)
     worker = sub.add_parser("solve")
     worker.add_argument("bundle", type=Path)
-    worker.add_argument("mesh_case", choices=CASES)
+    worker.add_argument("mesh_case", choices=ALL_CASES)
     worker.add_argument("solver", choices=SOLVERS)
     worker.add_argument("case", choices=("control", "nominal"))
     worker.add_argument("output", type=Path)
@@ -657,16 +891,22 @@ def main(argv=None):
     summary.add_argument("bundle", type=Path)
     summary.add_argument("results", type=Path)
     summary.add_argument("--cases", nargs="+", choices=CASES, default=list(CASES))
+    sum_s = sub.add_parser("summarize-sensitivity")
+    sum_s.add_argument("bundle", type=Path)
+    sum_s.add_argument("results", type=Path)
+    sum_s.add_argument("--cases", nargs="+", choices=SENS_CASES, default=list(SENS_CASES))
     args = parser.parse_args(argv)
     if args.command == "prepare":
         prepare(args.stage, args.bundle)
+    elif args.command == "prepare-sensitivity":
+        prepare_sensitivity(args.stage, args.bundle)
     elif args.command == "project":
         stack = model.load(args.bundle / args.mesh_case / "stack.yaml")
         p = project_cost(stack, args.solver)
         print(
             f"EXPECTED_COST {args.mesh_case}/{args.solver}: solver_nodes={p['solver_grid_nodes']} "
-            f"projected_peak_GiB={p['projected_peak_gib']:.2f} cap_GiB={p['cap_gib']:.2f} "
-            f"projected_wall_s={p['projected_wall_s']:.1f} exceeds_cap={p['exceeds_cap']}"
+            f"projected_peak_GiB={p['projected_peak_gib']:.2f} (1.5x node-linear) "
+            f"cap_GiB={p['cap_gib']:.2f} projected_wall_s={p['projected_wall_s']:.1f} exceeds_cap={p['exceeds_cap']}"
         )
     elif args.command == "solve":
         ok = solve(args.bundle, args.mesh_case, args.solver, args.case, args.output, args.timeout)
@@ -674,8 +914,10 @@ def main(argv=None):
             return 0
         receipt = json.loads((args.output / "receipt.json").read_text(encoding="utf-8"))
         return 2 if receipt.get("status") == "refused-by-budget" else 1
-    else:
+    elif args.command == "summarize":
         summarize(args.bundle, args.results, cases=args.cases)
+    else:
+        summarize_sensitivity(args.bundle, args.results, cases=args.cases)
     return 0
 
 
