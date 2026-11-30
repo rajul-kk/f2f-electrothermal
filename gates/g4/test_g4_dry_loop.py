@@ -190,7 +190,9 @@ def _write_synthetic_g3_record(tmp_path, units=("default", "crc32/w000")):
     g3_dir = tmp_path / "g3_power"
     g3_dir.mkdir()
     manifest_path = g3_dir / "power_manifest.json"
-    loop.write_json_atomic(manifest_path, {"units": list(units)})
+    libs = {"tier.lib": "c" * 64}
+    vcds = {u: {"vcd_sha256": f"{i:064x}"} for i, u in enumerate(units) if u != "default"}
+    loop.write_json_atomic(manifest_path, {"orfs_image": "orfs@sha256:test", "liberty_sha256": libs, "vcd_units": vcds})
     manifest_sha = loop.digest_file(manifest_path)
 
     for idx, unit_id in enumerate(units):
@@ -214,6 +216,8 @@ def _write_synthetic_g3_record(tmp_path, units=("default", "crc32/w000")):
         loop.write_npz_atomic(maps_path, **arrays)
         loop.write_json_atomic(u_dir / "receipt.json", {
             "unit_id": unit_id, "ok": True, "status": "ok", "maps_sha256": loop.digest_file(maps_path),
+            "image": "orfs@sha256:test", "liberty_sha256": libs,
+            "vcd_sha256": None if unit_id == "default" else vcds[unit_id]["vcd_sha256"],
         })
     return g3_dir, manifest_sha
 
@@ -276,7 +280,18 @@ def test_g3_loader_and_margin_stage_refuses_tampering_and_summarizes_vs_default(
         )
     summary = loop.summarize_g3_margins(
         res_dir, units=units, ambients={"nominal": 300.0}, g3_manifest_sha=g3_sha, g92e_sha=g92e_sha,
+        operator_pins=op_pins,
     )
+    # A unit receipt from a different operator, or one that doesn't match the manifest, must be refused.
+    with pytest.raises(ValueError, match="mismatched receipt"):
+        loop.summarize_g3_margins(res_dir, units=units, ambients={"nominal": 300.0}, g3_manifest_sha=g3_sha,
+                                  g92e_sha=g92e_sha)
+    swapped = json.loads(rec_path.read_bytes())
+    swapped["vcd_sha256"] = "d" * 64
+    loop.write_json_atomic(rec_path, swapped)
+    with pytest.raises(ValueError, match="pinned power manifest"):
+        loop.load_g3_unit_power(g3_dir, "crc32/w000", n_coarse=16, expected_manifest_sha=g3_sha)
+    rec_path.write_bytes(orig_rec)
     assert summary["status"] == "REPORTED_ONLY" and summary["bars"] is None
     assert "PLACEHOLDER" in summary["leakage_corner"]
     assert "PLACEHOLDER" not in summary["power_source"]

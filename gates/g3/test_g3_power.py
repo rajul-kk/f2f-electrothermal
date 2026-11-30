@@ -60,6 +60,12 @@ def test_coverage_parser_accepts_good_report_and_flags_low_or_unmatched():
     assert len(warn_cov["unmatched_scopes"]) == 1
     assert warn_cov["meets_99pct_proposal"] is False
 
+    # Pins annotated other than from the VCD don't count toward coverage.
+    fallback = pwr.parse_annotation_coverage("Annotated 1000 pin activities.\nvcd 0\nunannotated 0\n")
+    assert fallback["coverage_fraction"] == 0.0 and fallback["meets_99pct_proposal"] is False
+    with pytest.raises(ValueError, match="vcd annotation count"):
+        pwr.parse_annotation_coverage("Annotated 1000 pin activities.\nunannotated 0\n")
+
     # Missing annotation counts must raise.
     with pytest.raises(ValueError, match="missing activity annotation"):
         pwr.parse_annotation_coverage("Total 1 1 1 3\nPOWER_COMPLETE\n")
