@@ -45,8 +45,10 @@ DIE_UM = 52.323
 PAD_UM = 52.352
 TOTAL_W = 0.0213  # r1 final summary, cited in gates/g2/draft.md
 GRIDS = (16, 32)
-CASE_SPECS = {"n16": (16, 1), "n32": (32, 1), "n16v2": (16, 2)}
+CASE_SPECS = {"n16": (16, 1), "n32": (32, 1), "n16v2": (16, 2), "n16v3": (16, 3)}
 CASES = tuple(CASE_SPECS)
+# (base, refined): lateral n16->n32, vertical n16->n16v2->n16v3 (owner, 22 Nov: one more vertical step).
+MESH_TRANSITIONS = (("n16", "n32"), ("n16", "n16v2"), ("n16", "n16v3"), ("n16v2", "n16v3"))
 
 
 @dataclasses.dataclass(frozen=True)
@@ -456,39 +458,37 @@ def pairwise(fields, stack, *, solvers=SOLVERS):
     return out
 
 
-def mesh_comparison(fields_by_case, stacks_by_case, refused_by_case):
-    """Per-solver, per-die mesh changes from n16 to n32 (area-weighted coarsened) and n16 to n16v2."""
-    if "n16" not in fields_by_case:
-        return []
-    base_stack = stacks_by_case["n16"]
-    _, n_base, (sy_b, sx_b), _ = die_slice(base_stack)
-    weights = support_areas(n_base)["active_area_um2"]
-    support_base = weights > 0
+def mesh_comparison(fields_by_case, stacks_by_case, refused_by_case, *, solvers=SOLVERS):
+    """Per-solver, per-die change over each MESH_TRANSITIONS pair present (finer lateral grids area-weighted coarsened)."""
     rows = []
-    for target in ("n32", "n16v2"):
-        if target not in fields_by_case:
+    for base, target in MESH_TRANSITIONS:
+        if base not in fields_by_case or target not in fields_by_case:
             continue
+        base_stack = stacks_by_case[base]
+        _, n_base, (sy_b, sx_b), _ = die_slice(base_stack)
+        weights = support_areas(n_base)["active_area_um2"]
+        support_base = weights > 0
         target_stack = stacks_by_case[target]
         _, n_target, (sy_t, sx_t), _ = die_slice(target_stack)
         support_target = support_areas(n_target)["active_area_um2"] > 0
-        transition = f"n16->{target}"
-        for solver in SOLVERS:
+        transition = f"{base}->{target}"
+        for solver in solvers:
             for die in base_stack.dies:
-                if solver not in fields_by_case[target]:
-                    refusal = refused_by_case.get((target, solver))
-                    need(refusal is not None, f"missing {target}/{solver} field without budget refusal")
+                if solver not in fields_by_case[base] or solver not in fields_by_case[target]:
+                    refusal = refused_by_case.get((target, solver)) or refused_by_case.get((base, solver))
+                    need(refusal is not None, f"missing {base}/{target} {solver} field without budget refusal")
                     rows.append({
                         "solver": solver, "die": die.name, "transition": transition,
                         "status": "unmeasured", "reason": "refused-by-budget",
                         "cost_projection": refusal["cost_projection"],
                     })
                     continue
-                crop_base = fields_by_case["n16"][solver][die.name][sy_b, sx_b] - base_stack.ambient_K
+                crop_base = fields_by_case[base][solver][die.name][sy_b, sx_b] - base_stack.ambient_K
                 crop_target = fields_by_case[target][solver][die.name][sy_t, sx_t] - target_stack.ambient_K
                 peak_base = float(crop_base[support_base].max())
                 peak_target = float(crop_target[support_target].max())
                 mean_base = float(np.average(crop_base, weights=weights))
-                need(peak_base > 0 and mean_base > 0, "unresolved n16 reference rise")
+                need(peak_base > 0 and mean_base > 0, f"unresolved {base} reference rise")
                 if n_target > n_base:
                     projected = coarsen_die_field(crop_target, n_base)
                     coarsening = "area-weighted"
@@ -500,11 +500,11 @@ def mesh_comparison(fields_by_case, stacks_by_case, refused_by_case):
                 rows.append({
                     "solver": solver, "die": die.name, "transition": transition,
                     "status": "measured", "coarsening": coarsening,
-                    "n16_peak_rise_K": peak_base, "refined_peak_rise_K": peak_target,
+                    "base_peak_rise_K": peak_base, "refined_peak_rise_K": peak_target,
                     "signed_peak_rise_change_K": peak_target - peak_base,
                     "absolute_peak_rise_change_K": peak_diff,
                     "relative_peak_rise_change": peak_diff / peak_base,
-                    "field_rms_K": rms, "field_rms_over_n16_mean_rise": rms / mean_base,
+                    "field_rms_K": rms, "field_rms_over_base_mean_rise": rms / mean_base,
                     "support_um2": float(weights.sum()),
                 })
     return rows
@@ -794,7 +794,7 @@ def solve(
     return record["ok"]
 
 
-def _collect_case_results(bundle, results, cases, *, mem_cap_bytes=CONTAINER_MEM_CAP_BYTES):
+def _collect_case_results(bundle, results, cases, *, solvers=SOLVERS, mem_cap_bytes=CONTAINER_MEM_CAP_BYTES):
     bundle_hashes = tree_hashes(bundle)
     receipts, fields_by_case, stacks_by_case, refused_by_case, pairwise_by_case = {}, {}, {}, {}, {}
     for mesh_case in cases:
@@ -803,7 +803,7 @@ def _collect_case_results(bundle, results, cases, *, mem_cap_bytes=CONTAINER_MEM
         case_fields = {}
         control_ok = set()
         for kind in ("control", "nominal"):
-            for solver in SOLVERS:
+            for solver in solvers:
                 folder = results / mesh_case / kind / solver
                 receipt = json.loads((folder / "receipt.json").read_text(encoding="utf-8"))
                 need(receipt.get("image") == IMAGE, "unpinned image in receipt")
@@ -831,22 +831,25 @@ def _collect_case_results(bundle, results, cases, *, mem_cap_bytes=CONTAINER_MEM
                     need(solver in control_ok, f"{mesh_case}/{solver}: nominal present without passing control")
                     case_fields[solver] = maps
                 receipts[f"{mesh_case}/{kind}/{solver}"] = receipt
-        present_solvers = tuple(s for s in SOLVERS if s in case_fields)
+        present_solvers = tuple(s for s in solvers if s in case_fields)
         pairwise_by_case[mesh_case] = pairwise(case_fields, stack, solvers=present_solvers)
         fields_by_case[mesh_case] = case_fields
     return receipts, fields_by_case, stacks_by_case, refused_by_case, pairwise_by_case
 
 
-def summarize(bundle, results, *, cases=CASES, mem_cap_bytes=CONTAINER_MEM_CAP_BYTES):
+def summarize(bundle, results, *, cases=CASES, solvers=SOLVERS, mem_cap_bytes=CONTAINER_MEM_CAP_BYTES):
     bundle, results = Path(bundle), Path(results)
-    cases = tuple(cases)
-    need(cases and all(c in CASES for c in cases), f"cases must be a non-empty subset of {CASES}")
+    cases, solvers = tuple(cases), tuple(solvers)
+    need(cases and all(c in CASES for c in cases) and len(set(cases)) == len(cases),
+         f"cases must be a non-empty subset of {CASES} without repeats")
+    need("ice" in solvers and len(set(solvers)) == len(solvers) >= 2 and set(solvers) <= set(SOLVERS),
+         f"solvers must include ice and at least one more of {SOLVERS}")
     receipts, fields_by_case, stacks_by_case, refused_by_case, pairwise_by_case = _collect_case_results(
-        bundle, results, cases, mem_cap_bytes=mem_cap_bytes
+        bundle, results, cases, solvers=solvers, mem_cap_bytes=mem_cap_bytes
     )
-    mesh_rows = mesh_comparison(fields_by_case, stacks_by_case, refused_by_case)
+    mesh_rows = mesh_comparison(fields_by_case, stacks_by_case, refused_by_case, solvers=solvers)
     write_json(results / "comparison.json", {
-        "status": "REPORTED_ONLY", "bars": None, "cases": list(cases),
+        "status": "REPORTED_ONLY", "bars": None, "cases": list(cases), "solvers": list(solvers),
         "receipts": receipts, "pairwise": pairwise_by_case, "mesh": mesh_rows,
     })
 
@@ -854,7 +857,8 @@ def summarize(bundle, results, *, cases=CASES, mem_cap_bytes=CONTAINER_MEM_CAP_B
 def summarize_sensitivity(bundle, results, *, cases=SENS_CASES, mem_cap_bytes=CONTAINER_MEM_CAP_BYTES):
     bundle, results = Path(bundle), Path(results)
     cases = tuple(cases)
-    need(cases and all(c in SENS_CASES for c in cases), f"cases must be a non-empty subset of {SENS_CASES}")
+    need(cases and all(c in SENS_CASES for c in cases) and len(set(cases)) == len(cases),
+         f"cases must be a non-empty subset of {SENS_CASES} without repeats")
     receipts, fields_by_case, stacks_by_case, refused_by_case, pairwise_by_case = _collect_case_results(
         bundle, results, cases, mem_cap_bytes=mem_cap_bytes
     )
@@ -894,6 +898,7 @@ def main(argv=None):
     summary.add_argument("bundle", type=Path)
     summary.add_argument("results", type=Path)
     summary.add_argument("--cases", nargs="+", choices=CASES, default=list(CASES))
+    summary.add_argument("--solvers", nargs="+", choices=SOLVERS, default=list(SOLVERS))
     sum_s = sub.add_parser("summarize-sensitivity")
     sum_s.add_argument("bundle", type=Path)
     sum_s.add_argument("results", type=Path)
@@ -918,7 +923,7 @@ def main(argv=None):
         receipt = json.loads((args.output / "receipt.json").read_text(encoding="utf-8"))
         return 2 if receipt.get("status") == "refused-by-budget" else 1
     elif args.command == "summarize":
-        summarize(args.bundle, args.results, cases=args.cases)
+        summarize(args.bundle, args.results, cases=args.cases, solvers=args.solvers)
     else:
         summarize_sensitivity(args.bundle, args.results, cases=args.cases)
     return 0
