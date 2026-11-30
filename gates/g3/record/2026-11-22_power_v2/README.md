@@ -61,3 +61,7 @@ Both projections were conservative. The 21.4 s/window G81b prior includes its ow
 
 - Feed these tier maps to G4 in place of the area-weighted placeholder.
 - The owner fixes G3's bars: annotation coverage, default-versus-VCD reporting, and the window set.
+
+## Caveat added 22 Nov 2026: mixed library corners
+
+These units used Pin-3D's tier Liberties as shipped (commit 51a19d6f). Their headers are not one corner. The SIMPLE and the FAKE DFF tier libs say `nom_temperature 25`, `nom_voltage 0.7`. The AO, INVBUF, OA and SEQ tier libs say `0`, `0.77` (checked with `git show` on `platforms/asap7_3D/lib_bottom/NLDM/*.bottom.lib`). The power numbers above therefore mix TT-labelled and FF cells. Owner decision (22 Nov, "do your recoms"): G3 power is re-run at TT throughout (v3) from converted stock ORFS TT libraries.
