@@ -34,7 +34,7 @@ The 73,145 / 0 count was checked against the raw `report_activity_annotation` ou
 ## Checks
 
 - **Join:** all 22,226 placed instances matched one-to-one, in every unit (`join_power_to_tiers` raises otherwise).
-- **Conservation:** the 32×32 tile sums equal the leaf sums to at most 1.0e-13 relative error, in every tier, category and unit (`conservation.*.rel_err`; the bar is 1e-3).
+- **Conservation:** the 32×32 tile sums equal the leaf sums to at most 1.02e-13 relative error, in every tier, category and unit (`conservation.*.rel_err`; the bar is 1e-3).
 - **Leaf total against the design total:** they agree to within 0.17 µW in every unit, and within 0.01 µW in the VCD units (`design_minus_leaf_W`).
 - **Default against r1:** the default arm's 21.28 mW reproduces the 0.0213 W that G2 took from r1's report. That is the expected cross-check, since both use the same activity script.
 - **Annotation:** every VCD window annotates every pin OpenSTA counts. This meets the proposed ≥ 99% rule (`meets_99pct_proposal: true`).
