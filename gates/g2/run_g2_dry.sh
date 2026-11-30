@@ -8,19 +8,24 @@
 #   C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g2-dry heavy 6 60 0 \
 #     gates/g2/dry-v4.log bash gates/g2/run_g2_dry.sh v4 \
 #     D:/Work/FYP-search/fyp/opentsense D:/Work/open3d-thermal-ext/pin3d sensitivity
-# Arguments: version, OpenTSense repo, pinned Pin-3D repo, [mesh|sensitivity].
+# Vertical mode (v5, owner 22 Nov): n16, n16v2, n16v3, 3D-ICE and PACT only (HotSpot n16v2 peaked 4.54 GiB).
+# Claim 5 GB: a power law through the measured n16/n16v2 PACT peaks extrapolates to about 4 GiB at n16v3.
+#   C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g2-dry heavy 5 60 180 \
+#     gates/g2/dry-v5.log bash gates/g2/run_g2_dry.sh v5 \
+#     D:/Work/FYP-search/fyp/opentsense D:/Work/open3d-thermal-ext/pin3d vertical
+# Arguments: version, OpenTSense repo, pinned Pin-3D repo, [mesh|sensitivity|vertical].
 # Never launch outside the slot. Each unit has a private cgroup (6 GiB cap, L88 1.5x).
 # Lints: A3/A9/A10/A14/A15/A16/A17/A19/A22, L31/L42/L51/L67/L85/L86/L88/L89. No live source mounted.
 set -euo pipefail
 [[ ($# == 3 || $# == 4) && $1 =~ ^v[1-9][0-9]*$ ]] || {
-    echo 'usage: run_g2_dry.sh vN <opentsense-repo> <pin3d-repo> [mesh|sensitivity]'
+    echo 'usage: run_g2_dry.sh vN <opentsense-repo> <pin3d-repo> [mesh|sensitivity|vertical]'
     exit 2
 }
 VERSION=$1
 OTR=$(cd "$2" && pwd)
 PIN=$(cd "$3" && pwd)
 MODE=${4:-mesh}
-[[ $MODE == mesh || $MODE == sensitivity ]] || { echo "invalid mode: $MODE"; exit 2; }
+[[ $MODE == mesh || $MODE == sensitivity || $MODE == vertical ]] || { echo "invalid mode: $MODE"; exit 2; }
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)
 OUT="$ROOT/gates/g2/record/$(date +%F)_dry_$VERSION"
@@ -98,11 +103,18 @@ export PYTHONPATH="$(cd "$S/pkg" && pwd -W);$(cd "$S" && pwd -W)"
 if [[ $MODE == sensitivity ]]; then
     python -B "$S/dry_stack.py" prepare-sensitivity "$S" "$B" >> "$OUT/run.log" 2>&1
     CASE_LIST=(nominal beol_t_0p5 beol_t_2p0 beol_k_1 beol_k_6 hybrid_R_2p5 si_t_0p5 si_t_2p0 tim_R_0p5 tim_R_2p0 lid_w_2 lid_w_4 cooler_R_0p25 cooler_R_1p0)
-    SUM_CMD="summarize-sensitivity"
+    SOLVER_LIST=(ice pact hotspot)
+    SUM_ARGS=(summarize-sensitivity)
 else
     python -B "$S/dry_stack.py" prepare "$S" "$B" >> "$OUT/run.log" 2>&1
-    CASE_LIST=(n16 n16v2 n32)
-    SUM_CMD="summarize"
+    if [[ $MODE == vertical ]]; then
+        CASE_LIST=(n16 n16v2 n16v3)
+        SOLVER_LIST=(ice pact)
+    else
+        CASE_LIST=(n16 n16v2 n32)
+        SOLVER_LIST=(ice pact hotspot)
+    fi
+    SUM_ARGS=(summarize --cases "${CASE_LIST[@]}" --solvers "${SOLVER_LIST[@]}")
 fi
 manifest "$B" > "$OUT/bundle.sha256"
 [[ $(docker image inspect "$IMG" --format '{{.Id}}') == "$IMG" ]] || { echo 'image identity mismatch'; exit 2; }
@@ -116,7 +128,7 @@ for MESH_CASE in "${CASE_LIST[@]}"; do
     [[ $MESH_CASE == n32 ]] && UNIT_CAP=900
     for CASE in control nominal; do
         FAILED=0
-        for SOLVER in ice pact hotspot; do
+        for SOLVER in "${SOLVER_LIST[@]}"; do
             unchanged "$S" "$OUT/stage.sha256" && unchanged "$B" "$OUT/bundle.sha256" || exit 3
             python -B "$S/dry_stack.py" project "$B" "$MESH_CASE" "$SOLVER" >> "$OUT/run.log" 2>&1
             LEFT=$(( DEADLINE - $(date +%s) ))
@@ -151,5 +163,5 @@ for MESH_CASE in "${CASE_LIST[@]}"; do
     done
 done
 unchanged "$S" "$OUT/stage.sha256" && unchanged "$B" "$OUT/bundle.sha256" || exit 3
-python -B "$S/dry_stack.py" "$SUM_CMD" "$B" "$R" >> "$OUT/run.log" 2>&1
+python -B "$S/dry_stack.py" "${SUM_ARGS[0]}" "$B" "$R" "${SUM_ARGS[@]:1}" >> "$OUT/run.log" 2>&1
 STATUS=COMPLETE
