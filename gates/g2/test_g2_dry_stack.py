@@ -14,9 +14,8 @@ import pytest
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from opentsense.stack import model, to_3dice, to_hotspot, to_pact
-
 import dry_stack as dry
+from opentsense.stack import model, to_3dice, to_hotspot, to_pact
 
 PACKAGE = Path(os.environ.get("OPENTSENSE_ROOT", "D:/Work/FYP-search/fyp/opentsense"))
 LEFS = {"bottom": "MACRO wide_bottom\n ORIGIN 0 0 ;\n SIZE 3 BY 1 ;\nEND wide_bottom\n",
@@ -501,7 +500,9 @@ def test_budget_refusal_fires_for_hotspot_n32_and_writes_cost_receipt(tmp_path):
     assert receipt["ok"] is False
     assert receipt["refused_by_budget"] is True
     assert receipt["cost_projection"]["exceeds_cap"] is True
-    assert receipt["cost_projection"]["projected_peak_gib"] == pytest.approx(6.68, abs=0.05)
+    assert receipt["cost_projection"]["ram_multiplier"] == dry.L88_RAM_MULTIPLIER
+    assert receipt["cost_projection"]["node_linear_peak_gib"] == pytest.approx(6.67, abs=0.05)
+    assert receipt["cost_projection"]["projected_peak_gib"] == pytest.approx(10.0, abs=0.1)
     assert not (out / "source_fields_K.npz").exists()
 
 
@@ -565,3 +566,109 @@ def test_sha_guard_matches_actual_bytes(tmp_path):
     path.write_bytes(b"changed")
     with pytest.raises(ValueError, match="mismatch"):
         dry.verify_digest(path, pin)
+
+
+def test_all_14_sensitivity_cases_build_and_validate():
+    assert len(dry.SENS_SPECS) == 14
+    nom = dry.build_stack(16, PACKAGE, params=dry.NOMINAL)
+    nom_planes = sum(1 for _ in nom.sublayers())
+    for case_name, overrides in dry.SENS_SPECS.items():
+        params = dry.dataclasses.replace(dry.NOMINAL, **overrides)
+        st = dry.build_stack(16, PACKAGE, params=params, name=f"g2_ibex_n16_{case_name}")
+        assert st.validate() is st
+        side = params.lid_widths * dry.PAD_UM
+        assert st.size_um == pytest.approx((side, side))
+        assert st.htc == pytest.approx(1.0 / (params.cooler_R_K_W * side**2 * 1e-12), rel=1e-12)
+        for d in st.dies:
+            assert d.source_um == 2
+        if case_name in ("tim_R_0p5", "tim_R_2p0"):
+            # TIM area-resistance sweep keeps the exact mesh and changes only k_tim.
+            assert st.grid == nom.grid
+            assert sum(1 for _ in st.sublayers()) == nom_planes
+            assert st.materials["tim"].k == pytest.approx(nom.materials["tim"].k / params.tim_R_scale)
+            assert [l.thickness_um for l in st.layers] == [l.thickness_um for l in nom.layers]
+        if case_name == "hybrid_R_2p5":
+            assert st.materials["hybrid"].k == pytest.approx(1e-6 / 2.5e-6)
+
+
+@pytest.mark.parametrize(("case_name", "expected_lid_w", "expected_offset"), [
+    ("lid_w_2", 2, 8),
+    ("nominal", 3, 16),
+    ("lid_w_4", 4, 24),
+])
+def test_lid_width_cases_center_die_crop_where_power_sits(case_name, expected_lid_w, expected_offset):
+    params = dry.dataclasses.replace(dry.NOMINAL, **dry.SENS_SPECS[case_name])
+    st = dry.build_stack(16, PACKAGE, params=params)
+    offset, n, (sy, sx), _ = dry.die_slice(st)
+    assert n == 16 and offset == expected_offset
+    assert st.grid == (expected_lid_w * 16, expected_lid_w * 16)
+    _, rows = population()
+    local, shares = dry.area_map(rows, 16)
+    embedded = dry.embed(st, local)
+    for tier in dry.inspect_tiers.TIERS:
+        in_crop = float(embedded[tier][sy, sx].sum())
+        assert in_crop == pytest.approx(shares[tier], rel=1e-12)
+        mask = np.ones_like(embedded[tier], dtype=bool)
+        mask[sy, sx] = False
+        assert float(embedded[tier][mask].sum()) == 0.0
+    # Control peak check also follows die_slice(stack) on all lid widths.
+    ctrl_fields = {d.name: np.full(st.grid[::-1], 300.0) for d in st.dies}
+    ctrl_fields["bottom"][offset + 2, offset + 1] = 310.0
+    ctrl_fields["upper"][offset + 2, offset + 1] = 301.0
+    assert dry.check_control(ctrl_fields, st)["package_row_col"] == [offset + 2, offset + 1]
+
+
+def test_nominal_n16_and_n16v2_match_dry_v3_bundle_bytes_a15(tmp_path):
+    v3_bundle = Path(__file__).resolve().parent / "record/2026-11-22_dry_v3/bundle"
+    if not v3_bundle.is_dir():
+        pytest.skip("G2 dry v3 bundle not present on disk")
+    for case_name, sub_f in (("n16", 1), ("n16v2", 2)):
+        st = dry.build_stack(16, PACKAGE, sublayer_factor=sub_f, params=dry.NOMINAL)
+        rebuilt = tmp_path / f"{case_name}_stack.yaml"
+        dry.atomic_bytes(rebuilt, yaml.safe_dump(dry.stack_document(st), sort_keys=False).encode("utf-8"))
+        assert dry.digest(rebuilt) == dry.digest(v3_bundle / case_name / "stack.yaml")
+    inv_path = v3_bundle / "inventory.json"
+    if inv_path.is_file():
+        inv = json.loads(inv_path.read_text(encoding="utf-8"))
+        local, _ = dry.area_map(inv["rectangles"], 16)
+        st16 = dry.build_stack(16, PACKAGE, sublayer_factor=1, params=dry.NOMINAL)
+        emb = dry.embed(st16, local)
+        with np.load(v3_bundle / "n16/power.npz", allow_pickle=False) as v3_p:
+            for tier in dry.inspect_tiers.TIERS:
+                np.testing.assert_array_equal(emb[tier], v3_p[tier])
+
+
+def test_summarize_sensitivity_reports_peaks_pairwise_and_deltas_vs_nominal(tmp_path):
+    sens_cases = ("nominal", "lid_w_4", "tim_R_2p0")
+    bundle = tmp_path / "sens_bundle"
+    _, rows = population()
+    local, _ = dry.area_map(rows, 16)
+    ctrl_local = dry.asymmetric_control(16)
+    for cname in sens_cases:
+        params = dry.dataclasses.replace(dry.NOMINAL, **dry.SENS_SPECS[cname])
+        st = dry.build_stack(16, PACKAGE, params=params, name=f"g2_ibex_n16_{cname}")
+        folder = bundle / cname
+        folder.mkdir(parents=True)
+        dry.atomic_bytes(folder / "stack.yaml", yaml.safe_dump(dry.stack_document(st), sort_keys=False).encode("utf-8"))
+        dry.write_npz(folder / "power.npz", dry.embed(st, local))
+        dry.write_npz(folder / "control.npz", dry.embed(st, ctrl_local))
+
+    results = tmp_path / "sens_results"
+    for cname in sens_cases:
+        scale = 1.2 if cname == "tim_R_2p0" else 1.0
+        for kind in ("control", "nominal"):
+            for solver in dry.SOLVERS:
+                assert dry.solve(
+                    bundle, cname, solver, kind, results / cname / kind / solver, 600,
+                    run_solver=lambda st, p, wd, timeout, sc=scale: {
+                        k: 301.0 + v * 100.0 * sc for k, v in p.items()
+                    },
+                    memory_peak=lambda: 1234, image=dry.IMAGE,
+                )
+
+    dry.summarize_sensitivity(bundle, results, cases=sens_cases)
+    out = json.loads((results / "sensitivity.json").read_text(encoding="utf-8"))
+    assert out["status"] == "REPORTED_ONLY" and out["bars"] is None
+    assert set(out["pairwise"]) == set(sens_cases)
+    tim_deltas = [d for d in out["sensitivity_vs_nominal"] if d["case"] == "tim_R_2p0"]
+    assert len(tim_deltas) == 6 and all(d["delta_peak_rise_K"] > 0 and d["delta_peak_rise_pct"] > 0 for d in tim_deltas)
