@@ -724,6 +724,8 @@ def solve(
             prev.get("ok") is True
             and prev.get("image") == IMAGE
             and prev.get("mesh_case") == mesh_case
+            and prev.get("case") == case
+            and prev.get("solver") == solver
             and prev.get("bundle_sha256") == bundle_hashes
             and prev.get("artifacts_sha256") == actual
         ):
@@ -805,7 +807,8 @@ def _collect_case_results(bundle, results, cases, *, mem_cap_bytes=CONTAINER_MEM
                 folder = results / mesh_case / kind / solver
                 receipt = json.loads((folder / "receipt.json").read_text(encoding="utf-8"))
                 need(receipt.get("image") == IMAGE, "unpinned image in receipt")
-                need(receipt.get("mesh_case") == mesh_case, "receipt mesh_case differs from folder")
+                need(receipt.get("mesh_case") == mesh_case and receipt.get("case") == kind
+                     and receipt.get("solver") == solver, "receipt case or solver differs from folder")
                 need(receipt.get("bundle_sha256") == bundle_hashes, "input bundle differs from the one this unit solved")
                 actual = tree_hashes(folder)
                 del actual["receipt.json"]

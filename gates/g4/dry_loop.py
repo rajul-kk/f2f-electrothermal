@@ -594,6 +594,15 @@ def load_g3_unit_power(g3_record_dir, unit_id, n_coarse=16, *, expected_manifest
     rec = json.loads(rec_path.read_bytes())
     if rec.get("ok") is not True or rec.get("status") != "ok" or rec.get("unit_id") != unit_id:
         raise ValueError(f"G3 unit {unit_id!r}: failed or mismatched receipt (ok={rec.get('ok')}, unit_id={rec.get('unit_id')!r})")
+    # The receipt must come from the run the pinned manifest describes (same image, Liberties and VCD).
+    manifest = json.loads((g3_dir / "power_manifest.json").read_bytes())
+    expected_vcd = None if unit_id == "default" else manifest["vcd_units"][unit_id]["vcd_sha256"]
+    if (
+        rec.get("image") != manifest["orfs_image"]
+        or rec.get("liberty_sha256") != manifest["liberty_sha256"]
+        or rec.get("vcd_sha256") != expected_vcd
+    ):
+        raise ValueError(f"G3 unit {unit_id!r}: receipt does not match the pinned power manifest")
     maps_path = unit_dir / "maps_32x32.npz"
     maps_sha = verify_file(maps_path, rec["maps_sha256"])
 
@@ -843,8 +852,10 @@ def summarize_g3_margins(
     ambients=AMBIENTS_K,
     g3_manifest_sha=G3_POWER_V2_MANIFEST_SHA,
     g92e_sha=G92E_ASAP7_RESULT_SHA,
+    operator_pins=G4_DRY_V1_OPERATOR_PINS,
 ):
     """Aggregate verified per-unit G3 margin JSONs: s*, peak K, n16->n16v2 shift, and ratio vs default arm."""
+    expected_pins = {m: operator_pins[m] for m in meshes}
     results_dir = Path(results_dir)
     unit_docs = {}
     receipts = {}
@@ -858,6 +869,7 @@ def summarize_g3_margins(
             or rec.get("unit_id") != unit_id
             or rec.get("power_manifest_sha256") != g3_manifest_sha
             or rec.get("g92e_result_sha256") != g92e_sha
+            or rec.get("operator_pins") != expected_pins
         ):
             raise ValueError(f"margin_g3/{unit_id}: failed, unpinned, or mismatched receipt")
         unit_docs[unit_id] = {}
