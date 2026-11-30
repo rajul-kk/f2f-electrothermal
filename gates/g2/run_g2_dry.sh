@@ -1,18 +1,26 @@
 #!/bin/bash
 # Write-only launch recipe; run from Git Bash under the owner's heavy slot:
-# C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g2-dry heavy 6 60 0 \
-#   gates/g2/dry-v3.log bash gates/g2/run_g2_dry.sh v3 \
-#   D:/Work/FYP-search/fyp/opentsense D:/Work/open3d-thermal-ext/pin3d
-# Arguments: version, OpenTSense repo, pinned Pin-3D repo. Never launch this outside
-# the slot. Runs n16, n16v2 and n32 inside one 60 min heavy slot (n32 unit cap 900 s;
-# HotSpot n32 is refused-by-budget with a cost-projection receipt above the 6 GiB cap).
-# Each unit has a private cgroup: memory.peak measures its complete container.
-# Lints: A10/A14/A16/A17/A19/A22, L31/L42/L85/L86. No live source tree is mounted.
+# Mesh mode (v3):
+#   C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g2-dry heavy 6 60 0 \
+#     gates/g2/dry-v3.log bash gates/g2/run_g2_dry.sh v3 \
+#     D:/Work/FYP-search/fyp/opentsense D:/Work/open3d-thermal-ext/pin3d
+# Sensitivity sweep mode (v4, 14 one-at-a-time cases on n16):
+#   C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g2-dry heavy 6 60 0 \
+#     gates/g2/dry-v4.log bash gates/g2/run_g2_dry.sh v4 \
+#     D:/Work/FYP-search/fyp/opentsense D:/Work/open3d-thermal-ext/pin3d sensitivity
+# Arguments: version, OpenTSense repo, pinned Pin-3D repo, [mesh|sensitivity].
+# Never launch outside the slot. Each unit has a private cgroup (6 GiB cap, L88 1.5x).
+# Lints: A3/A9/A10/A14/A15/A16/A17/A19/A22, L31/L42/L51/L67/L85/L86/L88/L89. No live source mounted.
 set -euo pipefail
-[[ $# == 3 && $1 =~ ^v[1-9][0-9]*$ ]] || { echo 'usage: run_g2_dry.sh vN <opentsense-repo> <pin3d-repo>'; exit 2; }
+[[ ($# == 3 || $# == 4) && $1 =~ ^v[1-9][0-9]*$ ]] || {
+    echo 'usage: run_g2_dry.sh vN <opentsense-repo> <pin3d-repo> [mesh|sensitivity]'
+    exit 2
+}
 VERSION=$1
 OTR=$(cd "$2" && pwd)
 PIN=$(cd "$3" && pwd)
+MODE=${4:-mesh}
+[[ $MODE == mesh || $MODE == sensitivity ]] || { echo "invalid mode: $MODE"; exit 2; }
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)
 OUT="$ROOT/gates/g2/record/$(date +%F)_dry_$VERSION"
@@ -87,7 +95,15 @@ export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH="$(cd "$S/pkg" && pwd -W);$(cd "$S" && pwd -W)"
 # Host Python on Windows accepts native paths. Git Bash's MSYS conversion is
 # enabled for these host calls; it is disabled only for Docker below.
-python -B "$S/dry_stack.py" prepare "$S" "$B" >> "$OUT/run.log" 2>&1
+if [[ $MODE == sensitivity ]]; then
+    python -B "$S/dry_stack.py" prepare-sensitivity "$S" "$B" >> "$OUT/run.log" 2>&1
+    CASE_LIST=(nominal beol_t_0p5 beol_t_2p0 beol_k_1 beol_k_6 hybrid_R_2p5 si_t_0p5 si_t_2p0 tim_R_0p5 tim_R_2p0 lid_w_2 lid_w_4 cooler_R_0p25 cooler_R_1p0)
+    SUM_CMD="summarize-sensitivity"
+else
+    python -B "$S/dry_stack.py" prepare "$S" "$B" >> "$OUT/run.log" 2>&1
+    CASE_LIST=(n16 n16v2 n32)
+    SUM_CMD="summarize"
+fi
 manifest "$B" > "$OUT/bundle.sha256"
 [[ $(docker image inspect "$IMG" --format '{{.Id}}') == "$IMG" ]] || { echo 'image identity mismatch'; exit 2; }
 host_path() { (cd "$1" && pwd -W); }
@@ -95,18 +111,16 @@ SHOST=$(host_path "$S")
 BHOST=$(host_path "$B")
 RHOST=$(host_path "$R")
 DEADLINE=$(( $(date +%s) + 3600 ))
-for MESH_CASE in n16 n16v2 n32; do
+for MESH_CASE in "${CASE_LIST[@]}"; do
     UNIT_CAP=600
     [[ $MESH_CASE == n32 ]] && UNIT_CAP=900
     for CASE in control nominal; do
         FAILED=0
         for SOLVER in ice pact hotspot; do
             unchanged "$S" "$OUT/stage.sha256" && unchanged "$B" "$OUT/bundle.sha256" || exit 3
-            if [[ $MESH_CASE == n32 ]]; then
-                python -B "$S/dry_stack.py" project "$B" "$MESH_CASE" "$SOLVER" >> "$OUT/run.log" 2>&1
-            fi
+            python -B "$S/dry_stack.py" project "$B" "$MESH_CASE" "$SOLVER" >> "$OUT/run.log" 2>&1
             LEFT=$(( DEADLINE - $(date +%s) ))
-            (( LEFT > 20 )) || { echo "mesh slice budget exhausted before $MESH_CASE/$CASE/$SOLVER" >> "$OUT/run.log"; exit 124; }
+            (( LEFT > 20 )) || { echo "slice budget exhausted before $MESH_CASE/$CASE/$SOLVER" >> "$OUT/run.log"; exit 124; }
             UNIT_TIMEOUT=$UNIT_CAP
             (( UNIT_TIMEOUT > LEFT - 15 )) && UNIT_TIMEOUT=$(( LEFT - 15 ))
             ACTIVE_CONTAINER="g2-dry-${VERSION}-${MESH_CASE}-${CASE}-${SOLVER}-$$"
@@ -132,10 +146,10 @@ for MESH_CASE in n16 n16v2 n32; do
             fi
             ACTIVE_CONTAINER=''
         done
-        # No nominal comparisons until all budgeted controls for this mesh case pass. Keep failed costs.
+        # No nominal comparisons until all budgeted controls for this case pass. Keep failed costs.
         (( FAILED == 0 )) || exit 1
     done
 done
 unchanged "$S" "$OUT/stage.sha256" && unchanged "$B" "$OUT/bundle.sha256" || exit 3
-python -B "$S/dry_stack.py" summarize "$B" "$R" >> "$OUT/run.log" 2>&1
+python -B "$S/dry_stack.py" "$SUM_CMD" "$B" "$R" >> "$OUT/run.log" 2>&1
 STATUS=COMPLETE
