@@ -428,6 +428,9 @@ def test_bad_control_receipt_prevents_any_pairwise_output(bundle, tmp_path):
     assert not (results / "comparison.json").exists()
 
 
+MESH_V3 = ("n16", "n16v2", "n32")
+
+
 def _mesh_bundle(tmp_path):
     root = tmp_path / "mesh_bundle"
     _, rows = population()
@@ -509,7 +512,7 @@ def test_budget_refusal_fires_for_hotspot_n32_and_writes_cost_receipt(tmp_path):
 def test_mesh_slice_summarize_handles_refused_hotspot_n32_and_refuses_genuine_failure(tmp_path):
     mb = _mesh_bundle(tmp_path)
     results = tmp_path / "results"
-    for mesh_case in dry.CASES:
+    for mesh_case in MESH_V3:
         for kind in ("control", "nominal"):
             for solver in dry.SOLVERS:
                 ok = dry.solve(mb, mesh_case, solver, kind, results / mesh_case / kind / solver, 900,
@@ -519,10 +522,10 @@ def test_mesh_slice_summarize_handles_refused_hotspot_n32_and_refuses_genuine_fa
                 else:
                     assert ok is True
 
-    dry.summarize(mb, results)
+    dry.summarize(mb, results, cases=MESH_V3)
     comp = json.loads((results / "comparison.json").read_text(encoding="utf-8"))
     assert comp["status"] == "REPORTED_ONLY" and comp["bars"] is None
-    assert comp["cases"] == list(dry.CASES)
+    assert comp["cases"] == list(MESH_V3) and comp["solvers"] == list(dry.SOLVERS)
     # Pairwise at n32 must exclude hotspot completely.
     assert len(comp["pairwise"]["n16"]) == 6
     assert len(comp["pairwise"]["n16v2"]) == 6
@@ -545,7 +548,7 @@ def test_mesh_slice_summarize_handles_refused_hotspot_n32_and_refuses_genuine_fa
     spoof["ok"] = False
     dry.write_json(ice_rec_path, spoof)
     with pytest.raises(ValueError, match="without cap breach"):
-        dry.summarize(mb, results)
+        dry.summarize(mb, results, cases=MESH_V3)
     ice_rec_path.write_bytes(orig_ice)
 
     # Genuine failure on a budgeted unit (n32/nominal/pact) must fail summarize.
@@ -555,7 +558,61 @@ def test_mesh_slice_summarize_handles_refused_hotspot_n32_and_refuses_genuine_fa
     pact_rec["ok"] = False
     dry.write_json(pact_rec_path, pact_rec)
     with pytest.raises(ValueError, match="failed solver/control"):
-        dry.summarize(mb, results)
+        dry.summarize(mb, results, cases=MESH_V3)
+
+
+def test_vertical_mode_summarizes_ice_pact_over_three_sublayer_factors(tmp_path):
+    st3 = dry.build_stack(16, PACKAGE, sublayer_factor=3)
+    st1 = dry.build_stack(16, PACKAGE, sublayer_factor=1)
+    assert st3.name == "g2_ibex_n16v3"
+    assert [l3.n_sub for l3 in st3.layers] == [3 * l1.n_sub for l1 in st1.layers]
+    mb = _mesh_bundle(tmp_path)
+    results = tmp_path / "results"
+    cases, solvers = ("n16", "n16v2", "n16v3"), ("ice", "pact")
+    for mesh_case in cases:
+        for kind in ("control", "nominal"):
+            for solver in solvers:
+                assert dry.solve(mb, mesh_case, solver, kind, results / mesh_case / kind / solver, 600,
+                                 run_solver=fake_solver, memory_peak=lambda: 1234, image=dry.IMAGE)
+    dry.summarize(mb, results, cases=cases, solvers=solvers)
+    comp = json.loads((results / "comparison.json").read_text(encoding="utf-8"))
+    assert comp["cases"] == list(cases) and comp["solvers"] == list(solvers)
+    assert not any("hotspot" in key for key in comp["receipts"])
+    assert all(len(comp["pairwise"][c]) == 2 and comp["pairwise"][c][0]["pair"] == ["ice", "pact"] for c in cases)
+    transitions = sorted({row["transition"] for row in comp["mesh"]})
+    assert transitions == ["n16->n16v2", "n16->n16v3", "n16v2->n16v3"]
+    assert len(comp["mesh"]) == 3 * 2 * 2
+    assert all(r["status"] == "measured" and r["coarsening"] == "native" and r["base_peak_rise_K"] > 0
+               for r in comp["mesh"])
+    # The stepwise row compares against n16v2, not n16: perturb n16 only and the n16v2->n16v3 rows stay put.
+    path = results / "n16/nominal/pact/source_fields_K.npz"
+    with np.load(path, allow_pickle=False) as data:
+        maps = {key: data[key] + 1.0 for key in data.files}
+    dry.write_npz(path, maps)
+    rec_path = results / "n16/nominal/pact/receipt.json"
+    rec = json.loads(rec_path.read_text(encoding="utf-8"))
+    rec["artifacts_sha256"]["source_fields_K.npz"] = dry.digest(path)
+    dry.write_json(rec_path, rec)
+    dry.summarize(mb, results, cases=cases, solvers=solvers)
+    moved = json.loads((results / "comparison.json").read_text(encoding="utf-8"))["mesh"]
+    by_key = {(r["solver"], r["die"], r["transition"]): r for r in comp["mesh"]}
+    for r in moved:
+        before = by_key[(r["solver"], r["die"], r["transition"])]
+        if r["solver"] == "pact" and r["transition"].startswith("n16->"):
+            assert r["absolute_peak_rise_change_K"] != pytest.approx(before["absolute_peak_rise_change_K"])
+        else:
+            assert r == before
+    with pytest.raises(ValueError, match="solvers must include ice"):
+        dry.summarize(mb, results, cases=cases, solvers=("pact", "hotspot"))
+    with pytest.raises(ValueError, match="solvers must include ice"):
+        dry.summarize(mb, results, cases=cases, solvers=("ice", "ice"))
+    with pytest.raises(ValueError, match="solvers must include ice"):
+        dry.summarize(mb, results, cases=cases, solvers=("ice", "pact", "pact"))
+    with pytest.raises(ValueError, match="without repeats"):
+        dry.summarize(mb, results, cases=("n16", "n16v2", "n16v2"), solvers=solvers)
+    # Asking for a solver the run never produced fails on its missing receipt.
+    with pytest.raises(FileNotFoundError):
+        dry.summarize(mb, results, cases=cases, solvers=dry.SOLVERS)
 
 
 def test_sha_guard_matches_actual_bytes(tmp_path):
