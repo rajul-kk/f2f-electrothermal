@@ -25,9 +25,14 @@ out = root / "session.json"
 if out.exists():
     raise SystemExit(f"{out} exists; receipts are never rewritten")
 launch = json.loads((root / "launch.json").read_text(encoding="utf-8"))
-versions = re.findall(r"Kernel version (\d+) successfully pushed", (RUNS / f"push_r{n}.log").read_text(encoding="utf-8"))
+if launch["env"]["G1_RUN_ID"] != f"{PREFIX}-r{n}":
+    raise SystemExit(f"launch.json run id {launch['env']['G1_RUN_ID']!r} is not {PREFIX}-r{n}")
+push_log = (RUNS / f"push_r{n}.log").read_text(encoding="utf-8")
+versions = re.findall(r"Kernel version (\d+) successfully pushed", push_log)
 if len(versions) != 1 or int(versions[0]) < 1:
     raise SystemExit(f"push_r{n}.log does not hold exactly one positive push version: {versions}")
+if f"kaggle.com/code/{launch['kernel']}" not in push_log:
+    raise SystemExit(f"push_r{n}.log does not name kernel {launch['kernel']}")
 receipt = {"run_id": launch["env"]["G1_RUN_ID"], "kernel": launch["kernel"],
            "job_id": f"{launch['kernel']}@v{versions[0]}", "session_id_source": "record/machine.txt hostname",
            "image_id": None, "fresh_cpu_session": True,
