@@ -301,3 +301,73 @@ def test_check_stage_accepts_valid_fixture_and_rejects_truncated_log_vcd_or_plan
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         smoke.check(manifest_path, plan_dir, results_dir)
     plan_path.write_bytes(orig_plan)
+
+
+def test_prepare_run_and_check_for_four_test_programs(tmp_path):
+    tgz = tmp_path / "flow_results.tgz"
+    members = {
+        f"{adapter.MEMBER_ROOT}/6_final.v": NETLIST.encode("utf-8"),
+        f"{adapter.MEMBER_ROOT}/6_final.def": DEF.encode("utf-8"),
+        f"{adapter.MEMBER_ROOT}/6_final.sdc": SDC.encode("utf-8"),
+        f"{adapter.MEMBER_ROOT}/6_final.spef": b'*SPEF "IEEE 1481-1998"\n',
+        f"{adapter.MEMBER_ROOT}/6_final.odb": b"ODB-FAKE",
+    }
+    with tarfile.open(tgz, "w:gz") as tf:
+        for name, data in members.items():
+            info = tarfile.TarInfo(name=name)
+            info.size = len(data)
+            tf.addfile(info, io.BytesIO(data))
+    g81b = tmp_path / "g81b"
+    g81b.mkdir()
+    files = {
+        "ibex_tb_g81b.v": TB,
+        "main.cpp": "int main() { return 0; }\n",
+        "models.v": BASE_MODELS,
+        **{f"{p}.hex": "00000013\n" for p in smoke.TEST_PROGRAMS},
+    }
+    pins = {}
+    for name, content in files.items():
+        p = g81b / name
+        p.write_text(content, encoding="utf-8", newline="\n")
+        pins[name] = smoke.digest_file(p)
+    markers = {p: (1000, 21000) for p in smoke.TEST_PROGRAMS}
+    out = tmp_path / "test_run"
+    manifest = smoke.prepare(
+        tgz,
+        g81b,
+        out,
+        programs=smoke.TEST_PROGRAMS,
+        archive_sha=smoke.digest_file(tgz),
+        g81b_pins=pins,
+        program_markers=markers,
+    )
+    assert manifest["programs"] == list(smoke.TEST_PROGRAMS)
+    plan_dir, sim_dir, results_dir = out / "plan", out / "sim", out / "results"
+    manifest_path = out / "manifest.json"
+    plan_doc = json.loads((plan_dir / "dry_plan.json").read_bytes())
+
+    assert smoke.smoke_build(manifest_path, plan_dir, sim_dir, run_cmd=_fake_build, memory_peak=lambda: 2048, image=smoke.IMAGE)
+    for prog in smoke.TEST_PROGRAMS:
+        def _fake_test_sim(cmd, *, cwd, timeout, log_path, p=prog):
+            cwd = Path(cwd)
+            wins = plan_doc["programs"][p]["windows"]
+            for idx, sc in enumerate(wins):
+                s, e = adapter.expected_vcd_window_ticks(sc, 1000, 1200.0, 1.0)
+                (cwd / f"w{idx:03d}.vcd").write_text(f"$timescale 1ps $end\n#{s}\n0!\n#{e}\n1!\n", encoding="utf-8", newline="\n")
+            Path(log_path).write_text(
+                "MARK start cycle=1000\nMARK stop cycle=21000\n"
+                "RESULT result=00000000 done=1 done_cycle=21010 start=1000 stop=21000 cycles=21016\n"
+                "WINDOWS written=4 requested=4 truncated=0\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            return 0
+
+        assert smoke.smoke_program(
+            manifest_path, plan_dir, sim_dir, prog, results_dir / prog,
+            run_cmd=_fake_test_sim, memory_peak=lambda: 4096, image=smoke.IMAGE,
+        )
+    res = smoke.check(manifest_path, plan_dir, results_dir)
+    assert res["status"] == "COMPLETE"
+    assert list(res["programs"]) == list(smoke.TEST_PROGRAMS)
+    assert sum(len(v["windows"]) for v in res["programs"].values()) == 16
