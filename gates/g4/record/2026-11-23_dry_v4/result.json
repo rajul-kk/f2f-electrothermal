@@ -1,0 +1,2201 @@
+{
+  "gate": "G4",
+  "protocol": "gates/g4/registration.md",
+  "power_source": "v4-tt-test",
+  "power_label": "G3 power gated v4 (TT, 16 test windows + default) OpenSTA 32x32 maps coarsened 2x2 to 16x16 (dyn = internal + switching)",
+  "leakage_corner": "G3 OpenSTA leakage from the TT 25 C / 0.7 V tier Liberties (G4 tierlib v1), scaled in T by G92e's TT 0.7 V RVT curve normalised at 25 C, so anchor and curve share one corner (owner decision 22 Nov)",
+  "verdict": "PASS",
+  "pins": {
+    "image": "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98",
+    "power_manifest_sha256": "bb25013aa2dee34294f772afbd39897d5d777a27f4d28df3823e24de19c32b9b",
+    "g92e_result_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+    "operator_pins": {
+      "n16": {
+        "stack_sha256": "9dd5b6a708cfc7697f9cc127d486031d744fecf1d2dec4bed1c89c58035ab291",
+        "R_sha256": "e96fa5bc3c1e1e92f1966894ed6d3474c19a176fdba9d75b378608cd6886ab13"
+      },
+      "n16v2": {
+        "stack_sha256": "f5621bd0d4fd9768d6dc359e48f7b7fcd568045d561ab8e8c543acf977244082",
+        "R_sha256": "6eca54158eece06e08e9e2a7c2587e40d57cb7b0b33efda48962f763ca758d11"
+      }
+    }
+  },
+  "validity": {
+    "pass": true,
+    "issues": []
+  },
+  "bars": {
+    "B1_analytic_control": {
+      "pass": true,
+      "rtol_limit": 0.0001,
+      "failures": [],
+      "rtol": 0.0001,
+      "bracket_widths": {
+        "one_tile": 5.270337912288703e-05,
+        "uncoupled_stack": 5.270337912288703e-05,
+        "uncoupled_bottom": 5.270337912288703e-05,
+        "uncoupled_upper": 5.270337912288703e-05,
+        "coupled_stack": 5.270337912288703e-05
+      }
+    },
+    "B2_newton_vs_picard": {
+      "pass": true,
+      "limit_K": 1e-06,
+      "max_abs_K": 6.252776074688882e-13,
+      "failures": []
+    },
+    "B3_bisection_brackets": {
+      "pass": true,
+      "bracket_rel_limit": 0.0001,
+      "rho_lo_limit": 0.97,
+      "max_bracket_rel_width": 7.027178941165779e-05,
+      "min_rho_at_s_lo": 0.9882631194752804,
+      "not_converged_probes": 0,
+      "failures": []
+    },
+    "B4_mesh_stability": {
+      "pass": true,
+      "rel_limit": 0.01,
+      "max_abs_rel_shift": 0.0021058591746795363,
+      "failures": []
+    }
+  },
+  "test_window_count": 16,
+  "test_windows": {
+    "matmult-int/w000": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 315.44385943551185,
+              "upper_peak_K": 312.98886517744097,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 585.3016666097158,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9888406768634367
+                },
+                "bottom": {
+                  "s_star": 969.3842776859257,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9929206030615398
+                },
+                "upper": {
+                  "s_star": 1285.1772013459013,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9912871157995403
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 315.4392422412104,
+              "upper_peak_K": 313.006523408299,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 584.4796693493067,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9884747235427259
+                },
+                "bottom": {
+                  "s_star": 968.4991483628016,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9905787424467769
+                },
+                "upper": {
+                  "s_star": 1282.6510485142062,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9914666153995215
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162882185,
+            "bottom": -0.0009130840508749793,
+            "upper": -0.001965606633116068
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 373.7482171993766,
+              "upper_peak_K": 371.27463132659614,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.115907697472721e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.5013099543254,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9907749640484279
+                },
+                "bottom": {
+                  "s_star": 110.51246216246018,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9916707255741655
+                },
+                "upper": {
+                  "s_star": 143.45742212404676,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9907330182111033
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 373.7438173863391,
+              "upper_peak_K": 371.29253755435263,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.115907697472721e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.41724909413881,
+                  "bracket_rel_width": 7.02717894112137e-05,
+                  "rho_at_s_lo": 0.9979210607845149
+                },
+                "bottom": {
+                  "s_star": 110.41931381337795,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9891576844160387
+                },
+                "upper": {
+                  "s_star": 143.19556435948286,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9939231521727537
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0012640481855819008,
+            "bottom": -0.0008428764255138388,
+            "upper": -0.0018253343792660193
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 5.115907697472721e-13,
+      "max_bracket_rel_width": 7.027178941143575e-05,
+      "min_rho_at_s_lo": 0.9884747235427259,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.001965606633116068
+    },
+    "matmult-int/w001": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 315.40873633524194,
+              "upper_peak_K": 312.95687881656045,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 586.042452508483,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9914536085582988
+                },
+                "bottom": {
+                  "s_star": 970.8158111151179,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9920891388624247
+                },
+                "upper": {
+                  "s_star": 1286.3517486113738,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.992524287018321
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 315.404064306767,
+              "upper_peak_K": 312.9744811422978,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 585.2194148888643,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9908470326646767
+                },
+                "bottom": {
+                  "s_star": 969.9293746816512,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9898101529759921
+                },
+                "upper": {
+                  "s_star": 1283.8232870817826,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.99251615440712
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162881074,
+            "bottom": -0.0009130840508752014,
+            "upper": -0.0019656066331161792
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 373.7129423807284,
+              "upper_peak_K": 371.2425149239142,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.115907697472721e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.56676417105705,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9949231826934758
+                },
+                "bottom": {
+                  "s_star": 110.64455685100974,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9921108979230295
+                },
+                "upper": {
+                  "s_star": 143.54817671882333,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9894582740623836
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 373.70848737346523,
+              "upper_peak_K": 371.2603648835381,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.115907697472721e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.47794904915045,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9907182242982555
+                },
+                "bottom": {
+                  "s_star": 110.55129716242863,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9893861563778453
+                },
+                "upper": {
+                  "s_star": 143.28615329677748,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9919506043179203
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.00133422621653001,
+            "bottom": -0.0008428764255136167,
+            "upper": -0.0018253343792661303
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 5.115907697472721e-13,
+      "max_bracket_rel_width": 7.027178941143575e-05,
+      "min_rho_at_s_lo": 0.9893861563778453,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.0019656066331161792
+    },
+    "matmult-int/w002": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 315.3768452115599,
+              "upper_peak_K": 312.92827315033855,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 586.1660079459646,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9934438259817732
+                },
+                "bottom": {
+                  "s_star": 970.8840320793538,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9915369911691184
+                },
+                "upper": {
+                  "s_star": 1286.8037833334245,
+                  "bracket_rel_width": 7.027178941165779e-05,
+                  "rho_at_s_lo": 0.9911308308188302
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 315.3721388424223,
+              "upper_peak_K": 312.9458252852528,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 585.3427968051739,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9925277692910603
+                },
+                "bottom": {
+                  "s_star": 969.9975333544129,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9893159174377568
+                },
+                "upper": {
+                  "s_star": 1284.2744332813852,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.990962446218814
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162882185,
+            "bottom": -0.0009130840508750904,
+            "upper": -0.0019656066331162902
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 373.6810538052325,
+              "upper_peak_K": 371.2139091645584,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.115907697472721e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.56208673411527,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9927593251610288
+                },
+                "bottom": {
+                  "s_star": 110.62123455588967,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9899570691202987
+                },
+                "upper": {
+                  "s_star": 143.56835220217164,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9910741434092424
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 373.6765645547983,
+              "upper_peak_K": 371.2317088046346,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.115907697472721e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.47327785296768,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.989296630997947
+                },
+                "bottom": {
+                  "s_star": 110.53576152507664,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9961814374195843
+                },
+                "upper": {
+                  "s_star": 143.30629195312244,
+                  "bracket_rel_width": 7.02717894112137e-05,
+                  "rho_at_s_lo": 0.9940301085417911
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.001334226216529788,
+            "bottom": -0.000772663866536849,
+            "upper": -0.0018253343792660193
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 5.115907697472721e-13,
+      "max_bracket_rel_width": 7.027178941165779e-05,
+      "min_rho_at_s_lo": 0.989296630997947,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.0019656066331162902
+    },
+    "matmult-int/w003": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 315.34865051461753,
+              "upper_peak_K": 312.90240687721655,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 586.4544052787517,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9953165044201802
+                },
+                "bottom": {
+                  "s_star": 971.4299724058751,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.988440349130531
+                },
+                "upper": {
+                  "s_star": 1287.2559769042425,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9946524536116169
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 315.34391053596863,
+              "upper_peak_K": 312.9199108341288,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 585.6307891129441,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9939492085035139
+                },
+                "bottom": {
+                  "s_star": 970.6111769830968,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9936959108814957
+                },
+                "upper": {
+                  "s_star": 1284.725738017521,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9941504293674032
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162881074,
+            "bottom": -0.0008428764255136167,
+            "upper": -0.0019656066331161792
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 373.65281563327835,
+              "upper_peak_K": 371.1880065955427,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.115907697472721e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.57612003103925,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9883223715406568
+                },
+                "bottom": {
+                  "s_star": 110.66010777938344,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9892827992777162
+                },
+                "upper": {
+                  "s_star": 143.5885305211542,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9948070743724395
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 373.6482927100629,
+              "upper_peak_K": 371.20575790378973,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.115907697472721e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.49196460731092,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9922021294344197
+                },
+                "bottom": {
+                  "s_star": 110.57460471263524,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9945317560160453
+                },
+                "upper": {
+                  "s_star": 143.3163623426919,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9889281195357766
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0012640481855821228,
+            "bottom": -0.000772663866536849,
+            "upper": -0.0018954729704001583
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 5.115907697472721e-13,
+      "max_bracket_rel_width": 7.027178941143575e-05,
+      "min_rho_at_s_lo": 0.9883223715406568,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.0019656066331161792
+    },
+    "md5sum/w000": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 317.6928376023471,
+              "upper_peak_K": 315.0725984254098,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 557.5214700965494,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.992451852774988
+                },
+                "bottom": {
+                  "s_star": 902.3354960990076,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9915875362105568
+                },
+                "upper": {
+                  "s_star": 1265.0175702583833,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9965538511709857
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 317.69270955274567,
+              "upper_peak_K": 315.09442135585556,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 556.699367064442,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.991745104071577
+                },
+                "bottom": {
+                  "s_star": 901.4482415679844,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9894883914381858
+                },
+                "upper": {
+                  "s_star": 1262.3536214019239,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9920934613034258
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014745674852038038,
+            "bottom": -0.0009832867429675485,
+            "upper": -0.0021058591746795363
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 376.0023455689951,
+              "upper_peak_K": 373.3622788914432,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 64.53104184024946,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9968049308549544
+                },
+                "bottom": {
+                  "s_star": 104.83904863851045,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9927421594766909
+                },
+                "upper": {
+                  "s_star": 143.61880331731416,
+                  "bracket_rel_width": 7.02717894112137e-05,
+                  "rho_at_s_lo": 0.9969100492475371
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 376.0023968775638,
+              "upper_peak_K": 373.3843600309718,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 64.44041448920967,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9899277210178455
+                },
+                "bottom": {
+                  "s_star": 104.74332177528973,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9887815987756055
+                },
+                "upper": {
+                  "s_star": 143.33650524487345,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9925325842049897
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162877744,
+            "bottom": -0.0009130840508748683,
+            "upper": -0.001965606633116068
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 5.684341886080801e-13,
+      "max_bracket_rel_width": 7.027178941143575e-05,
+      "min_rho_at_s_lo": 0.9887815987756055,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.0021058591746795363
+    },
+    "md5sum/w001": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 317.5766507568469,
+              "upper_peak_K": 314.96162285582636,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 558.7372701344365,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9882634003171229
+                },
+                "bottom": {
+                  "s_star": 904.4938945213903,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9924744857701204
+                },
+                "upper": {
+                  "s_star": 1267.5089943452024,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9935442520921844
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 317.57646963609733,
+              "upper_peak_K": 314.98324822096174,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 557.9525798942748,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9958070551834197
+                },
+                "bottom": {
+                  "s_star": 903.6045176658124,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9899615595181215
+                },
+                "upper": {
+                  "s_star": 1264.839798900472,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9897345714236829
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162884405,
+            "bottom": -0.0009832867429674375,
+            "upper": -0.0021058591746793143
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 375.8857652120804,
+              "upper_peak_K": 373.25114996620806,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 64.60817529386067,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9903528475388066
+                },
+                "bottom": {
+                  "s_star": 104.9791145252982,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9894486197657463
+                },
+                "upper": {
+                  "s_star": 143.77026306131754,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9937028386763813
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 375.8858069655212,
+              "upper_peak_K": 373.273032799143,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 64.52197337258144,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9928435897966751
+                },
+                "bottom": {
+                  "s_star": 104.89063010449352,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.992892726091243
+                },
+                "upper": {
+                  "s_star": 143.48766727859936,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9901798800569575
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.001334226216529899,
+            "bottom": -0.0008428764255137278,
+            "upper": -0.001965606633116068
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 5.684341886080801e-13,
+      "max_bracket_rel_width": 7.027178941143575e-05,
+      "min_rho_at_s_lo": 0.9882634003171229,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.0021058591746793143
+    },
+    "md5sum/w002": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 316.2939624015887,
+              "upper_peak_K": 313.808845277115,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 566.645125598564,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9908769474490935
+                },
+                "bottom": {
+                  "s_star": 927.2756645700846,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9924500209052077
+                },
+                "upper": {
+                  "s_star": 1265.3731879342197,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9926831581757343
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 316.29283632959067,
+              "upper_peak_K": 313.82852723863624,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 565.8493295715955,
+                  "bracket_rel_width": 7.027178941165779e-05,
+                  "rho_at_s_lo": 0.9938820987987149
+                },
+                "bottom": {
+                  "s_star": 926.4289839500011,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9949056117805677
+                },
+                "upper": {
+                  "s_star": 1262.7972229821262,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9896464850000521
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162879964,
+            "bottom": -0.0009130840508749793,
+            "upper": -0.0020357353677604717
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 374.60241347966854,
+              "upper_peak_K": 372.09794632468225,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 6.252776074688882e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 64.84468570965724,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9915716308188162
+                },
+                "bottom": {
+                  "s_star": 106.472374219794,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.99135025903558
+                },
+                "upper": {
+                  "s_star": 142.17288374418024,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9915584491473388
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 374.6015070144835,
+              "upper_peak_K": 372.1178834836766,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 6.252776074688882e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 64.75816822998077,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9906725445465896
+                },
+                "bottom": {
+                  "s_star": 106.38263116559567,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9920968653984408
+                },
+                "upper": {
+                  "s_star": 141.90339888591933,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9902566440026515
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.00133422621653001,
+            "bottom": -0.0008428764255137278,
+            "upper": -0.0018954729703999362
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 6.252776074688882e-13,
+      "max_bracket_rel_width": 7.027178941165779e-05,
+      "min_rho_at_s_lo": 0.9896464850000521,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.0020357353677604717
+    },
+    "md5sum/w003": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 315.0815886111609,
+              "upper_peak_K": 312.6658019205897,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 598.6960887037504,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9926324511160596
+                },
+                "bottom": {
+                  "s_star": 986.980271332461,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9933254700063765
+                },
+                "upper": {
+                  "s_star": 1323.0211059068263,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9898921177944731
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 315.0783414961119,
+              "upper_peak_K": 312.6829990866209,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 597.8552803261103,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.98983849647164
+                },
+                "bottom": {
+                  "s_star": 986.0790753881793,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9891919662095244
+                },
+                "upper": {
+                  "s_star": 1320.420566845303,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9883555903009676
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162884405,
+            "bottom": -0.0009130840508748683,
+            "upper": -0.0019656066331162902
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 373.3828342208408,
+              "upper_peak_K": 370.9487302139377,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.115907697472721e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 67.83223974574139,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9894167885469557
+                },
+                "bottom": {
+                  "s_star": 112.2026338677098,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9906683717937305
+                },
+                "upper": {
+                  "s_star": 147.30861606205417,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9985599190579708
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 373.37979836800616,
+              "upper_peak_K": 370.9661673543073,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.115907697472721e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 67.74649652616681,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9918947533552671
+                },
+                "bottom": {
+                  "s_star": 112.11593894678995,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9948841335001539
+                },
+                "upper": {
+                  "s_star": 147.0293965620015,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9890329708224463
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0012640481855822339,
+            "bottom": -0.0007726638665369601,
+            "upper": -0.0018954729704001583
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 5.115907697472721e-13,
+      "max_bracket_rel_width": 7.027178941143575e-05,
+      "min_rho_at_s_lo": 0.9883555903009676,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.0019656066331162902
+    },
+    "nsichneu/w000": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 315.25322493303764,
+              "upper_peak_K": 312.74612504797597,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 581.4074478802213,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9963498890427203
+                },
+                "bottom": {
+                  "s_star": 970.952257837599,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9884775502017394
+                },
+                "upper": {
+                  "s_star": 1261.8215051971645,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9904465868410542
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 315.24771012611495,
+              "upper_peak_K": 312.76354493560183,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 580.5909196579335,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9936835231038186
+                },
+                "bottom": {
+                  "s_star": 970.1338650691683,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.991773467194101
+                },
+                "upper": {
+                  "s_star": 1259.3412604767407,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9894314492570971
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162882185,
+            "bottom": -0.0008428764255137278,
+            "upper": -0.001965606633115846
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 373.5588846339222,
+              "upper_peak_K": 371.03322224313587,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 65.92900752933737,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9913515934386764
+                },
+                "bottom": {
+                  "s_star": 110.5046967996777,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9934000050206395
+                },
+                "upper": {
+                  "s_star": 140.5636172768937,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9893664380928899
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 373.5535908704086,
+              "upper_peak_K": 371.05088990434876,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 65.8456700869927,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9973465243960848
+                },
+                "bottom": {
+                  "s_star": 110.4115549958367,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9889616169142934
+                },
+                "upper": {
+                  "s_star": 140.3070416738042,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9910404845926268
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0012640481855819008,
+            "bottom": -0.0008428764255138388,
+            "upper": -0.0018253343792659082
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 5.684341886080801e-13,
+      "max_bracket_rel_width": 7.027178941143575e-05,
+      "min_rho_at_s_lo": 0.9884775502017394,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.001965606633115846
+    },
+    "nsichneu/w001": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 315.2257066063856,
+              "upper_peak_K": 312.71877359443965,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 583.043950973033,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9916662480774809
+                },
+                "bottom": {
+                  "s_star": 970.6793835673261,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9941088952726264
+                },
+                "upper": {
+                  "s_star": 1270.898062972128,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9910892324597346
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 315.21981381517514,
+              "upper_peak_K": 312.7361087701627,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 582.2251244469205,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9899088452137874
+                },
+                "bottom": {
+                  "s_star": 969.7930717036777,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9896177728233656
+                },
+                "upper": {
+                  "s_star": 1268.3999773095354,
+                  "bracket_rel_width": 7.027178941165779e-05,
+                  "rho_at_s_lo": 0.9898459845378381
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162882185,
+            "bottom": -0.0009130840508748683,
+            "upper": -0.0019656066331161792
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 373.530939210258,
+              "upper_peak_K": 371.00543096863225,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.10528866976227,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9957985519338288
+                },
+                "bottom": {
+                  "s_star": 110.44259353751094,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9913470847739136
+                },
+                "upper": {
+                  "s_star": 141.54488015391877,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9919263069752777
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 373.52526663464175,
+              "upper_peak_K": 371.02301294158445,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.01708926056781,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9902720100714406
+                },
+                "bottom": {
+                  "s_star": 110.35725853615789,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9960152001304887
+                },
+                "upper": {
+                  "s_star": 141.2865134179647,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.994070394084754
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.001334226216529677,
+            "bottom": -0.0007726638665369601,
+            "upper": -0.0018253343792662413
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 5.684341886080801e-13,
+      "max_bracket_rel_width": 7.027178941165779e-05,
+      "min_rho_at_s_lo": 0.9896177728233656,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.0019656066331161792
+    },
+    "nsichneu/w002": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 315.213470135163,
+              "upper_peak_K": 312.7120961465122,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 583.4947963184605,
+                  "bracket_rel_width": 7.02717894112137e-05,
+                  "rho_at_s_lo": 0.9912836640992911
+                },
+                "bottom": {
+                  "s_star": 971.498236528324,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9890402176846205
+                },
+                "upper": {
+                  "s_star": 1271.702063469276,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9914869608109926
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 315.2076056393086,
+              "upper_peak_K": 312.7294532864854,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 582.6753366254532,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.989602032103998
+                },
+                "bottom": {
+                  "s_star": 970.6793835673261,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9926214570958907
+                },
+                "upper": {
+                  "s_star": 1269.2023974579736,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9901595775129866
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162882185,
+            "bottom": -0.0008428764255137278,
+            "upper": -0.001965606633115957
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 373.51859496680834,
+              "upper_peak_K": 370.9986592654703,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.1471084557098,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9882631194752804
+                },
+                "bottom": {
+                  "s_star": 110.5279945251213,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9896569404422987
+                },
+                "upper": {
+                  "s_star": 141.62447262380743,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9903350403492683
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 373.51295049765463,
+              "upper_peak_K": 371.0162629807531,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.115907697472721e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.06349532328487,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9913222980913021
+                },
+                "bottom": {
+                  "s_star": 110.44259353751094,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9931297555813803
+                },
+                "upper": {
+                  "s_star": 141.36596060498175,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9919983471813987
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0012640481855819008,
+            "bottom": -0.0007726638665369601,
+            "upper": -0.0018253343792662413
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 5.684341886080801e-13,
+      "max_bracket_rel_width": 7.027178941143575e-05,
+      "min_rho_at_s_lo": 0.9882631194752804,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.001965606633115957
+    },
+    "nsichneu/w003": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 315.42165540571955,
+              "upper_peak_K": 312.89705079270453,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 574.5437704363347,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9962315987387688
+                },
+                "bottom": {
+                  "s_star": 961.3120360025072,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9906317425146607
+                },
+                "upper": {
+                  "s_star": 1243.7749945176085,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9936789816546907
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 315.4162377615369,
+              "upper_peak_K": 312.91467993887187,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 573.7368815579562,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9947500171365593
+                },
+                "bottom": {
+                  "s_star": 960.501768749798,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9956485444574568
+                },
+                "upper": {
+                  "s_star": 1241.3302221382808,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9934510044991853
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162884405,
+            "bottom": -0.0008428764255138388,
+            "upper": -0.0019656066331161792
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 373.72900452108075,
+              "upper_peak_K": 371.18568956433774,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 65.23773906799484,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9940578064371258
+                },
+                "bottom": {
+                  "s_star": 109.5537064207745,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9987143989905465
+                },
+                "upper": {
+                  "s_star": 138.71889482509783,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9911887833677002
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 373.7238116056249,
+              "upper_peak_K": 371.20357121934944,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 65.1506971662232,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.990213349592826
+                },
+                "bottom": {
+                  "s_star": 109.46136618430478,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9912023363016642
+                },
+                "upper": {
+                  "s_star": 138.46568645731975,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9944799934872474
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.001334226216529677,
+            "bottom": -0.0008428764255137278,
+            "upper": -0.0018253343792663523
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 5.684341886080801e-13,
+      "max_bracket_rel_width": 7.027178941143575e-05,
+      "min_rho_at_s_lo": 0.990213349592826,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.0019656066331161792
+    },
+    "qrduino/w000": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 316.40871225877515,
+              "upper_peak_K": 313.87215728844853,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 569.3992229245262,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9883459582402974
+                },
+                "bottom": {
+                  "s_star": 939.5408110903181,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9969218069452177
+                },
+                "upper": {
+                  "s_star": 1256.6892651293133,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9901175348235078
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 316.4059827047052,
+              "upper_peak_K": 313.8921014209133,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 568.599559045156,
+                  "bracket_rel_width": 7.027178941165779e-05,
+                  "rho_at_s_lo": 0.9909864532407706
+                },
+                "bottom": {
+                  "s_star": 938.6169730662962,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.98842094898104
+                },
+                "upper": {
+                  "s_star": 1254.219108374009,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9987135597541774
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162881074,
+            "bottom": -0.0009832867429674375,
+            "upper": -0.0019656066331164013
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 374.7164909996914,
+              "upper_peak_K": 372.16069549560194,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 6.252776074688882e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 65.20107568146159,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9902878881453963
+                },
+                "bottom": {
+                  "s_star": 107.97169930099736,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9924207922680576
+                },
+                "upper": {
+                  "s_star": 141.2865134179647,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9929774945108247
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 374.7137785714578,
+              "upper_peak_K": 372.1808938159569,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 6.252776074688882e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 65.11408269694144,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9898986066096147
+                },
+                "bottom": {
+                  "s_star": 107.88069250103389,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.992031589042122
+                },
+                "upper": {
+                  "s_star": 141.0187086506989,
+                  "bracket_rel_width": 7.027178941165779e-05,
+                  "rho_at_s_lo": 0.9921634979790301
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.001334226216529788,
+            "bottom": -0.0008428764255137278,
+            "upper": -0.0018954729703999362
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 6.252776074688882e-13,
+      "max_bracket_rel_width": 7.027178941165779e-05,
+      "min_rho_at_s_lo": 0.9883459582402974,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.0019656066331164013
+    },
+    "qrduino/w001": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 315.8720140894212,
+              "upper_peak_K": 313.37078039243954,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 580.8357576444581,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9970843124315905
+                },
+                "bottom": {
+                  "s_star": 958.2770535612569,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9908444291390427
+                },
+                "upper": {
+                  "s_star": 1281.9302030059043,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9882830779712086
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 315.8689736423941,
+              "upper_peak_K": 313.389627241635,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 579.9792761219918,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9883088692778974
+                },
+                "bottom": {
+                  "s_star": 957.4020660673307,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9896514174305611
+                },
+                "upper": {
+                  "s_star": 1279.410432495684,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9902596014617557
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014745674852039148,
+            "bottom": -0.0009130840508749793,
+            "upper": -0.001965606633116068
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 374.17707063615757,
+              "upper_peak_K": 371.6570913642843,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.115907697472721e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.22152007649396,
+                  "bracket_rel_width": 7.027178941165779e-05,
+                  "rho_at_s_lo": 0.9959580535741068
+                },
+                "bottom": {
+                  "s_star": 109.64612455431028,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9924453986975046
+                },
+                "upper": {
+                  "s_star": 143.54817671882333,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.997942364938609
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 374.17424976018344,
+              "upper_peak_K": 371.6761857336798,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.115907697472721e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 66.13316558830945,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9922549074546513
+                },
+                "bottom": {
+                  "s_star": 109.5537064207745,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9903472335344117
+                },
+                "upper": {
+                  "s_star": 143.2760850299026,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9922666455296492
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.001334226216529677,
+            "bottom": -0.0008428764255137278,
+            "upper": -0.0018954729704000473
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 5.115907697472721e-13,
+      "max_bracket_rel_width": 7.027178941165779e-05,
+      "min_rho_at_s_lo": 0.9882830779712086,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.001965606633116068
+    },
+    "qrduino/w002": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 316.04598851560195,
+              "upper_peak_K": 313.5397293577372,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 572.48844269479,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9897007270992946
+                },
+                "bottom": {
+                  "s_star": 947.8963790185985,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9894504038017843
+                },
+                "upper": {
+                  "s_star": 1257.3075640877867,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9883977044202847
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 316.0417390627816,
+              "upper_peak_K": 313.5589370903583,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 571.6844403172864,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9914471500842144
+                },
+                "bottom": {
+                  "s_star": 947.0308699530343,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9891241798578622
+                },
+                "upper": {
+                  "s_star": 1254.8361919999488,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9914449372598655
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162884405,
+            "bottom": -0.0009130840508752014,
+            "upper": -0.001965606633115957
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 374.3533351196616,
+              "upper_peak_K": 371.82795816149655,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 65.3616302714757,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9937390994447204
+                },
+                "bottom": {
+                  "s_star": 108.60326840682947,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.990647877756713
+                },
+                "upper": {
+                  "s_star": 140.97907706541008,
+                  "bracket_rel_width": 7.02717894112137e-05,
+                  "rho_at_s_lo": 0.996348927065696
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 374.34910549790345,
+              "upper_peak_K": 371.847418335833,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 6.252776074688882e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 65.27442307081238,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.992018346096237
+                },
+                "bottom": {
+                  "s_star": 108.5117292721556,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.989529905293008
+                },
+                "upper": {
+                  "s_star": 140.71185503544064,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9926858499595015
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.001334226216529788,
+            "bottom": -0.0008428764255138388,
+            "upper": -0.0018954729704001583
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 6.252776074688882e-13,
+      "max_bracket_rel_width": 7.027178941143575e-05,
+      "min_rho_at_s_lo": 0.9883977044202847,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.001965606633115957
+    },
+    "qrduino/w003": {
+      "ambients": {
+        "nominal": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 315.8466693863069,
+              "upper_peak_K": 313.3486790499319,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 576.8901711267746,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.988541695949837
+                },
+                "bottom": {
+                  "s_star": 954.9160874702343,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.988378994871388
+                },
+                "upper": {
+                  "s_star": 1267.5089943452024,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9889108380441776
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 315.8436854243595,
+              "upper_peak_K": 313.3674402086508,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080802e-14,
+              "scopes": {
+                "stack": {
+                  "s_star": 576.0799869648708,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9891588240251304
+                },
+                "bottom": {
+                  "s_star": 954.1112112117619,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9953947435327051
+                },
+                "upper": {
+                  "s_star": 1265.0175702583833,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9908680628946152
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.0014043993162881074,
+            "bottom": -0.0008428764255136167,
+            "upper": -0.001965606633115957
+          }
+        },
+        "hot": {
+          "meshes": {
+            "n16": {
+              "bottom_peak_K": 374.15282506316424,
+              "upper_peak_K": 371.63602567553664,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 65.75781706771767,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9908395385267725
+                },
+                "bottom": {
+                  "s_star": 109.23853180976,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9979442948912983
+                },
+                "upper": {
+                  "s_star": 141.90339888591933,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9981687866320856
+                }
+              }
+            },
+            "n16v2": {
+              "bottom_peak_K": 374.15005939067555,
+              "upper_peak_K": 371.6550364702753,
+              "exceeds_leak_table_125C": false,
+              "newton_picard_max_abs_K": 5.684341886080801e-13,
+              "scopes": {
+                "stack": {
+                  "s_star": 65.67008126424413,
+                  "bracket_rel_width": 7.02717894112137e-05,
+                  "rho_at_s_lo": 0.9888575856550997
+                },
+                "bottom": {
+                  "s_star": 109.14645722653984,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9936151039668033
+                },
+                "upper": {
+                  "s_star": 141.63442482892316,
+                  "bracket_rel_width": 7.027178941143575e-05,
+                  "rho_at_s_lo": 0.9921787647429277
+                }
+              }
+            }
+          },
+          "mesh_shift_rel": {
+            "stack": -0.00133422621653001,
+            "bottom": -0.0008428764255136167,
+            "upper": -0.0018954729704001583
+          }
+        }
+      },
+      "b2_pass": true,
+      "b3_pass": true,
+      "b4_pass": true,
+      "b2_failures": [],
+      "b3_failures": [],
+      "b4_failures": [],
+      "max_newton_picard_K": 5.684341886080801e-13,
+      "max_bracket_rel_width": 7.027178941143575e-05,
+      "min_rho_at_s_lo": 0.988378994871388,
+      "not_converged_probes": 0,
+      "max_mesh_rel_shift": 0.001965606633115957
+    }
+  },
+  "reported_only_default_arm": {
+    "available": true,
+    "reported_only": true,
+    "ambients": {
+      "nominal": {
+        "meshes": {
+          "n16": {
+            "bottom_peak_K": 344.7374827112918,
+            "upper_peak_K": 343.9295958814038,
+            "exceeds_leak_table_125C": false,
+            "newton_picard_max_abs_K": 3.410605131648481e-13,
+            "scopes": {
+              "stack": {
+                "s_star": 244.45495943657525,
+                "bracket_rel_width": 7.027178941143575e-05,
+                "rho_at_s_lo": 0.9895607391054406
+              },
+              "bottom": {
+                "s_star": 380.2444345440751,
+                "bracket_rel_width": 7.02717894112137e-05,
+                "rho_at_s_lo": 0.9934811911119488
+              },
+              "upper": {
+                "s_star": 588.6012322802471,
+                "bracket_rel_width": 7.027178941143575e-05,
+                "rho_at_s_lo": 0.9886325987973439
+              }
+            }
+          },
+          "n16v2": {
+            "bottom_peak_K": 344.72819288422994,
+            "upper_peak_K": 344.25488458208605,
+            "exceeds_leak_table_125C": false,
+            "newton_picard_max_abs_K": 3.410605131648481e-13,
+            "scopes": {
+              "stack": {
+                "s_star": 243.83734433519982,
+                "bracket_rel_width": 7.027178941143575e-05,
+                "rho_at_s_lo": 0.9906252408961127
+              },
+              "bottom": {
+                "s_star": 379.5236914962518,
+                "bracket_rel_width": 7.027178941165779e-05,
+                "rho_at_s_lo": 0.9890024212680526
+              },
+              "upper": {
+                "s_star": 586.5368305756708,
+                "bracket_rel_width": 7.027178941143575e-05,
+                "rho_at_s_lo": 0.9925582652123618
+              }
+            }
+          }
+        },
+        "mesh_shift_rel": {
+          "stack": -0.002526498553348744,
+          "bottom": -0.0018954729703999362,
+          "upper": -0.0035073010237828273
+        }
+      },
+      "hot": {
+        "meshes": {
+          "n16": {
+            "bottom_peak_K": 403.19676470382177,
+            "upper_peak_K": 402.34941194121626,
+            "exceeds_leak_table_125C": true,
+            "newton_picard_max_abs_K": 6.821210263296962e-13,
+            "scopes": {
+              "stack": {
+                "s_star": 32.497958451694295,
+                "bracket_rel_width": 7.027178941143575e-05,
+                "rho_at_s_lo": 0.992746764158005
+              },
+              "bottom": {
+                "s_star": 50.35842555815529,
+                "bracket_rel_width": 7.027178941143575e-05,
+                "rho_at_s_lo": 0.992076872013085
+              },
+              "upper": {
+                "s_star": 76.5413070297685,
+                "bracket_rel_width": 7.027178941143575e-05,
+                "rho_at_s_lo": 0.9892202112908369
+              }
+            }
+          },
+          "n16v2": {
+            "bottom_peak_K": 403.1882996565665,
+            "upper_peak_K": 402.6754966971802,
+            "exceeds_leak_table_125C": true,
+            "newton_picard_max_abs_K": 6.821210263296962e-13,
+            "scopes": {
+              "stack": {
+                "s_star": 32.42040840666064,
+                "bracket_rel_width": 7.027178941143575e-05,
+                "rho_at_s_lo": 0.9896412837257699
+              },
+              "bottom": {
+                "s_star": 50.27003690992347,
+                "bracket_rel_width": 7.027178941143575e-05,
+                "rho_at_s_lo": 0.9899475843176413
+              },
+              "upper": {
+                "s_star": 76.28893424494561,
+                "bracket_rel_width": 7.027178941143575e-05,
+                "rho_at_s_lo": 0.9929225255249283
+              }
+            }
+          }
+        },
+        "mesh_shift_rel": {
+          "stack": -0.0023863051320262008,
+          "bottom": -0.0017551908593675947,
+          "upper": -0.0032972102857447005
+        }
+      }
+    },
+    "b2_pass": true,
+    "b3_pass": true,
+    "b4_pass": true,
+    "b2_failures": [],
+    "b3_failures": [],
+    "b4_failures": [],
+    "max_newton_picard_K": 6.821210263296962e-13,
+    "max_bracket_rel_width": 7.027178941165779e-05,
+    "min_rho_at_s_lo": 0.9886325987973439,
+    "not_converged_probes": 0,
+    "max_mesh_rel_shift": 0.0035073010237828273
+  },
+  "cost": {
+    "unit_count": 17,
+    "total_wall_s": 229.77462223802286,
+    "min_unit_wall_s": 11.795155376006733,
+    "max_unit_wall_s": 15.002276955012348,
+    "max_peak_container_bytes": 55369728,
+    "max_peak_container_gib": 0.05156707763671875
+  }
+}
