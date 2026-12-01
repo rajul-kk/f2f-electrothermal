@@ -1,19 +1,29 @@
 #!/bin/bash
-# Write-only G3 dry-smoke launch recipe; run from Git Bash under the owner's heavy slot:
-# C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g3-dry heavy 6 90 0 \
-#   gates/g3/dry-v1.log bash gates/g3/run_g3_dry.sh v1 \
-#   D:/Work/FYP-search/fyp/opentsense
-# Arguments: version (vN), OpenTSense repo (holding pinned gates/g81b inputs).
+# Write-only G3 Verilator simulation launch recipe; run from Git Bash under the owner's heavy slot:
+# Dry (default crc32 idle):
+#   C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g3-dry heavy 6 90 0 \
+#     gates/g3/dry-v1.log bash gates/g3/run_g3_dry.sh v1 \
+#     D:/Work/FYP-search/fyp/opentsense
+# Gated test set:
+#   C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g3-sim heavy 6 90 0 \
+#     gates/g3/dry-v2.log bash gates/g3/run_g3_dry.sh v2 \
+#     D:/Work/FYP-search/fyp/opentsense matmult-int md5sum nsichneu qrduino
+# Arguments: version (vN), OpenTSense repo (holding pinned gates/g81b inputs), [programs... (default: crc32 idle)].
 # Never launch outside the slot. Builds Verilator simv once in opentsense:g93a
-# (sha256:76e26852...), then runs crc32 and idle one unit at a time (A16/A17),
+# (sha256:76e26852...), then runs each program one unit at a time (A16/A17),
 # retaining failed-unit cost receipts (L86).
-# Prior cost (G81b): build 1,129 s, crc32 670 s, idle 348 s; G3 r1 flat netlist
-# has 22,226 routed instances and is expected to be slower.
+# Prior cost (G81b): build 1,129 s, crc32 670 s, idle 348 s, test programs 668-969 s;
+# dry v1 measured build 561 s, crc32 122 s, idle 44 s (0.03 GiB peak per run).
 # Lints: A10/A14/A16/A17, L31/L42/L67/L72/L85/L86. No live source tree is mounted.
 set -euo pipefail
-[[ $# == 2 && $1 =~ ^v[1-9][0-9]*$ ]] || { echo 'usage: run_g3_dry.sh vN <opentsense-repo>'; exit 2; }
+[[ $# -ge 2 && $1 =~ ^v[1-9][0-9]*$ ]] || { echo 'usage: run_g3_dry.sh vN <opentsense-repo> [prog1 prog2 ...]'; exit 2; }
 VERSION=$1
 OTR=$(cd "$2" && pwd)
+if [[ $# -ge 3 ]]; then
+    PROGS=("${@:3}")
+else
+    PROGS=(crc32 idle)
+fi
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)
 OUT="$ROOT/gates/g3/record/$(date +%F)_dry_$VERSION"
@@ -58,13 +68,14 @@ cp gates/g1/runs/g1-v1-r1/flow_results.tgz "$S/"
 cp "$OTR/gates/g81b/tb/ibex_tb_g81b.v" "$G81B/ibex_tb_g81b.v"
 cp "$OTR/gates/g81b/tb/main.cpp" "$G81B/main.cpp"
 cp "$OTR/gates/g81b/runs/main/sim/models.v" "$G81B/models.v"
-cp "$OTR/gates/g81b/runs/main/sw/crc32.hex" "$G81B/crc32.hex"
-cp "$OTR/gates/g81b/runs/main/sw/idle.hex" "$G81B/idle.hex"
+for PROG in "${PROGS[@]}"; do
+    cp "$OTR/gates/g81b/runs/main/sw/${PROG}.hex" "$G81B/${PROG}.hex"
+done
 [[ -z $(find "$S" ! -type f ! -type d) ]] || { echo 'staged special file'; exit 2; }
 manifest "$S" > "$OUT/stage.sha256"
 
 export PYTHONDONTWRITEBYTECODE=1
-python -B "$S/smoke.py" prepare "$S/flow_results.tgz" "$G81B" "$OUT" >> "$OUT/run.log" 2>&1
+python -B "$S/smoke.py" prepare "$S/flow_results.tgz" "$G81B" "$OUT" --programs "${PROGS[@]}" >> "$OUT/run.log" 2>&1
 manifest "$OUT/plan" > "$OUT/plan.sha256"
 
 [[ $(docker image inspect "$IMG" --format '{{.Id}}') == "$IMG" ]] || { echo 'image identity mismatch'; exit 2; }
@@ -93,7 +104,7 @@ printf 'build rc=%s\n' "$RC" >> "$OUT/run.log"
 
 # Stage 2b: per-program simulation units (A16: one unit per container; A17: resume).
 FAILED=0
-for PROG in crc32 idle; do
+for PROG in "${PROGS[@]}"; do
     unchanged "$S" "$OUT/stage.sha256" && unchanged "$OUT/plan" "$OUT/plan.sha256" || exit 3
     LEFT=$(( DEADLINE - $(date +%s) ))
     (( LEFT > 60 )) || { echo "budget exhausted before $PROG" >> "$OUT/run.log"; exit 124; }

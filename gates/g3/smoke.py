@@ -23,16 +23,25 @@ ARCHIVE_SHA = "afa5157fb45e0c8038d9dcb4d0e5771ffc2264617829fea1f338df92bb0aee08"
 # Pinned opentsense:g93a image ID from FYP gates/g81b/record/manifest.json:9 (Verilator 5.032).
 IMAGE = "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98"
 PROGRAMS = ("crc32", "idle")
+TEST_PROGRAMS = ("matmult-int", "md5sum", "nsichneu", "qrduino")
+ALL_PROGRAMS = PROGRAMS + TEST_PROGRAMS
 MAX_CYCLES = 6_000_000  # FYP gates/g81b/run.sh:13
 
 # Pinned G81b harness, functional models, and software images from FYP gates/g81b/.
-G81B_INPUT_PINS = {
+G81B_COMMON_PINS = {
     "ibex_tb_g81b.v": "6507d8e7fc25c6661b0319604c48a9cdc263beef5adcfa17426a760cb53184e4",
     "main.cpp": "048839c9e07d9164cedb785ca3ae81174368ce2d411833823879d1c1db502c4f",
     "models.v": "de2fcc583f2d4a4da353582145c0f1f825f041214b24c3b86cc162396c1e6b88",
-    "crc32.hex": "0ece44f4a9421d7c2b8a88a380f0619ba91f785b8ac6bc617044f166e2876850",
-    "idle.hex": "76db504e55a4859fb3750767a1c2b656c899dc1424720dcde7ee2fa70e3c368f",
 }
+G81B_HEX_PINS = {
+    "crc32": "0ece44f4a9421d7c2b8a88a380f0619ba91f785b8ac6bc617044f166e2876850",
+    "idle": "76db504e55a4859fb3750767a1c2b656c899dc1424720dcde7ee2fa70e3c368f",
+    "matmult-int": "352f4935813361bc2f728f35192895c4b5fff4041acf532355f2439e543cf864",
+    "md5sum": "7588031b2305b8e0de7a113507cda25c11c0fd9ae5ecf22eced1c5b51eee49dd",
+    "nsichneu": "3c580a14b7215b20ddffb85362f90858255ea327742ef04d951d96225eb241b4",
+    "qrduino": "dcc0a09931e88cbbbc298f9a1eb481c15d14b3b5a41daf350e94761567d008e0",
+}
+G81B_INPUT_PINS = {**G81B_COMMON_PINS, "crc32.hex": G81B_HEX_PINS["crc32"], "idle.hex": G81B_HEX_PINS["idle"]}
 
 # Measured G81b priors (gates/g81b/runs/main/{timing.json,sims.log}, dry/dry_run2.log).
 G81B_COST_PRIOR = {
@@ -45,15 +54,35 @@ G81B_COST_PRIOR = {
     "idle_main_s": 348,
     "idle_main_cycles": 370965,
     "idle_pass1_s": 153,
+    "matmult-int_main_s": 889,
+    "matmult-int_main_cycles": 1095382,
+    "md5sum_main_s": 877,
+    "md5sum_main_cycles": 1029272,
+    "nsichneu_main_s": 969,
+    "nsichneu_main_cycles": 1001164,
+    "qrduino_main_s": 668,
+    "qrduino_main_cycles": 836956,
     "note": "G3 r1 netlist is 22,226 flat routed instances; expect slower build and simulation than G81b.",
 }
 
-# Candidate spans from G81b runs/main/{result.json,idle_pass1/run.log}.
+# Candidate spans from G81b record/result.json and runs/main/idle_pass1/run.log.
 DEFAULT_CRC32_SPAN = (76, 983624)
 DEFAULT_IDLE_MARKERS = (
     1670, 18574, 38598, 55502, 75526, 92430, 112454, 129358, 149382, 166286,
     186310, 203214, 223238, 240142, 260166, 277070, 297094, 313998, 334022, 350926, 370947,
 )
+DEFAULT_PROGRAM_MARKERS = {
+    "crc32": DEFAULT_CRC32_SPAN,
+    "idle": DEFAULT_IDLE_MARKERS,
+    "matmult-int": (51391, 1072432),
+    "md5sum": (4728, 1029239),
+    "nsichneu": (138, 1000994),
+    "qrduino": (12412, 836576),
+}
+
+
+def pins_for_programs(programs):
+    return {**G81B_COMMON_PINS, **{f"{p}.hex": G81B_HEX_PINS[p] for p in programs}}
 
 
 def digest_file(path):
@@ -87,14 +116,19 @@ def prepare(
     g81b_dir,
     out_dir,
     *,
+    programs=PROGRAMS,
     archive_sha=ARCHIVE_SHA,
-    g81b_pins=G81B_INPUT_PINS,
+    g81b_pins=None,
     crc32_span=DEFAULT_CRC32_SPAN,
     idle_markers=DEFAULT_IDLE_MARKERS,
+    program_markers=None,
     window_len=adapter.DEFAULT_WINDOW_LEN,
     min_gap=adapter.DEFAULT_MIN_GAP,
 ):
-    """Stage 1: authenticate r1 archive and G81b inputs, build dry-smoke inputs, and pin dry_plan.json."""
+    """Stage 1: authenticate r1 archive and G81b inputs, build simulation inputs, and pin dry_plan.json."""
+    selected = tuple(programs)
+    if not selected or len(set(selected)) != len(selected) or any(p not in ALL_PROGRAMS for p in selected):
+        raise ValueError(f"programs must be a non-empty subset of {ALL_PROGRAMS}, got {programs!r}")
     tgz_path = Path(tgz_path)
     g81b_dir = Path(g81b_dir)
     out_dir = Path(out_dir)
@@ -102,10 +136,16 @@ def prepare(
     if manifest_path.exists():
         raise FileExistsError(f"G3 dry manifest already exists: {manifest_path}")
 
+    pins = pins_for_programs(selected) if g81b_pins is None else g81b_pins
     verify_file(tgz_path, archive_sha)
     g81b_hashes = {}
-    for name, expected in g81b_pins.items():
+    for name, expected in pins.items():
         g81b_hashes[name] = verify_file(g81b_dir / name, expected)
+
+    markers = {**DEFAULT_PROGRAM_MARKERS, "crc32": crc32_span, "idle": idle_markers}
+    if program_markers is not None:
+        markers.update(program_markers)
+    selected_spans = {p: markers[p] for p in selected}
 
     members, member_hashes = adapter.extract_archive_members(tgz_path)
     plan_dir = out_dir / "plan"
@@ -116,15 +156,14 @@ def prepare(
         tb_text=(g81b_dir / "ibex_tb_g81b.v").read_text(encoding="utf-8"),
         sdc_text=members[f"{adapter.MEMBER_ROOT}/6_final.sdc"].decode("utf-8"),
         base_models_text=(g81b_dir / "models.v").read_text(encoding="utf-8"),
-        crc32_span=crc32_span,
-        idle_phase_markers=idle_markers,
+        program_spans=selected_spans,
         member_hashes=member_hashes,
         window_len=window_len,
         min_gap=min_gap,
     )
     # Stage the flat netlist, C++ harness, and program hex files inside plan_dir so one tree hash covers all inputs.
     adapter.write_text_atomic(members[f"{adapter.MEMBER_ROOT}/6_final.v"].decode("utf-8"), plan_dir / "6_final.v")
-    for name in ("main.cpp", "crc32.hex", "idle.hex"):
+    for name in ("main.cpp", *(f"{p}.hex" for p in selected)):
         adapter.write_text_atomic((g81b_dir / name).read_text(encoding="utf-8"), plan_dir / name)
 
     plan_sha = digest_file(plan_dir / "dry_plan.json")
@@ -136,12 +175,12 @@ def prepare(
         "g81b_inputs_sha256": g81b_hashes,
         "dry_plan_sha256": plan_sha,
         "plan_tree_sha256": plan_tree,
-        "programs": list(PROGRAMS),
+        "programs": list(selected),
         "window_len_cycles": plan_doc["window_len_cycles"],
         "clock_period_ps": plan_doc["clock_period_ps"],
         "cost_prior": G81B_COST_PRIOR,
         # The windows were placed from G81b's markers; the routed netlist must reproduce them exactly.
-        "planned_markers": {"crc32": [int(v) for v in crc32_span], "idle": [int(v) for v in idle_markers]},
+        "planned_markers": {p: [int(v) for v in selected_spans[p]] for p in selected},
     }
     adapter.write_json_atomic(manifest, manifest_path)
     return manifest
@@ -262,9 +301,9 @@ def smoke_program(
     image=None,
 ):
     """Stage 2b: run one program in isolation (A16), resuming if valid receipt matches pins (A17)."""
-    if program not in PROGRAMS:
-        raise ValueError(f"unsupported G3 dry program {program!r}; expected one of {PROGRAMS}")
     manifest, plan_doc = load_manifest(manifest_path, plan_dir)
+    if program not in manifest["programs"]:
+        raise ValueError(f"unsupported G3 program {program!r}; expected one of {manifest['programs']}")
     plan_dir, sim_dir, out_dir = Path(plan_dir), Path(sim_dir), Path(out_dir)
     build_rec = json.loads((sim_dir / "build_receipt.json").read_bytes())
     simv_path = sim_dir / "obj/simv"
@@ -351,15 +390,16 @@ def smoke_program(
     return record["ok"]
 
 
-def check(manifest_path, plan_dir, results_dir, *, programs=PROGRAMS):
+def check(manifest_path, plan_dir, results_dir, *, programs=None):
     """Stage 3: verify positive completion markers and VCD timestamps against pinned dry_plan.json."""
     manifest, plan_doc = load_manifest(manifest_path, plan_dir)
+    selected = tuple(manifest["programs"]) if programs is None else tuple(programs)
     plan_dir, results_dir = Path(plan_dir), Path(results_dir)
     plan_sha = manifest["dry_plan_sha256"]
     checked_programs = {}
     receipts = {}
 
-    for program in programs:
+    for program in selected:
         prog_dir = results_dir / program
         receipt_path = prog_dir / "receipt.json"
         if not receipt_path.is_file():
@@ -401,10 +441,10 @@ def check(manifest_path, plan_dir, results_dir, *, programs=PROGRAMS):
                 )
             )
         planned = manifest["planned_markers"][program]
-        if program == "crc32":
-            observed = [log_report["start_marker_cycle"], log_report["stop_marker_cycle"]]
-        else:
+        if program == "idle":
             observed = [cycle for _, cycle in log_report["phase_markers"]]
+        else:
+            observed = [log_report["start_marker_cycle"], log_report["stop_marker_cycle"]]
         if observed != planned:
             raise ValueError(f"{program}: observed markers {observed} differ from the planned {planned}; "
                              "windows may straddle phases")
@@ -430,6 +470,7 @@ def main(argv=None):
     p_prep.add_argument("tgz", type=Path)
     p_prep.add_argument("g81b_dir", type=Path)
     p_prep.add_argument("out_dir", type=Path)
+    p_prep.add_argument("--programs", nargs="+", choices=ALL_PROGRAMS, default=list(PROGRAMS))
 
     p_build = sub.add_parser("build")
     p_build.add_argument("manifest", type=Path)
@@ -441,7 +482,7 @@ def main(argv=None):
     p_run.add_argument("manifest", type=Path)
     p_run.add_argument("plan_dir", type=Path)
     p_run.add_argument("sim_dir", type=Path)
-    p_run.add_argument("program", choices=PROGRAMS)
+    p_run.add_argument("program", choices=ALL_PROGRAMS)
     p_run.add_argument("out_dir", type=Path)
     p_run.add_argument("--timeout", type=float, default=2400.0)
     p_run.add_argument("--max-cycles", type=int, default=MAX_CYCLES)
@@ -453,7 +494,7 @@ def main(argv=None):
 
     args = ap.parse_args(argv)
     if args.stage == "prepare":
-        prepare(args.tgz, args.g81b_dir, args.out_dir)
+        prepare(args.tgz, args.g81b_dir, args.out_dir, programs=args.programs)
     elif args.stage == "build":
         return 0 if smoke_build(args.manifest, args.plan_dir, args.sim_dir, timeout=args.timeout) else 1
     elif args.stage == "run":
