@@ -300,3 +300,38 @@ def test_g3_loader_and_margin_stage_refuses_tampering_and_summarizes_vs_default(
     # crc32/w000 has lower dynamic power than default, so its margin must exceed default's.
     assert amb["relative_to_default"]["crc32/w000"]["n16"]["stack"]["ratio_vs_default"] > 1.0
     assert amb["mesh_shift_n16_to_n16v2"]["default"]["stack"]["signed_diff"] < 0
+    # New B2/B3/certificate fields are populated on per-unit margin JSONs and carried into new summaries.
+    u_doc = json.loads((res_dir / "crc32/w000/margin_n16.json").read_bytes())
+    assert u_doc["operator_positivity_ok"] is True
+    assert u_doc["operator_R_projected_min_K_per_W"] >= 0.0
+    assert u_doc["leakage_table_positive_nondecreasing"] is True
+    nom_a = u_doc["ambients"]["nominal"]
+    assert nom_a["nominal"]["picard_status"] == "converged"
+    assert nom_a["nominal"]["newton_picard_max_abs_K"] <= 1e-6
+    assert nom_a["nominal"]["upper_solution_certified"] is True
+    for scope in ("stack", "bottom", "upper"):
+        assert nom_a[scope]["s_lo_upper_solution_certified"] is True
+        assert nom_a[scope]["s_hi_tarski_runaway_certified"] is True
+        assert nom_a[scope]["not_converged_probes"] == 0
+        assert nom_a[scope]["rho_at_s_lo"] > 0.0
+    assert nom_a["certificates"]["all_converged_have_upper_solution"] is True
+    assert nom_a["certificates"]["all_runaway_have_tarski"] is True
+    assert nom_a["certificates"]["not_converged_probes"] == 0
+    assert "newton_picard_max_abs_K" in amb["units"]["crc32/w000"]["n16"]
+
+
+def test_power_source_table_carries_units_and_cli_enforces_row_membership(capsys):
+    assert len(loop.G3_POWER_SOURCES["v2-ff"][3]) == 9
+    assert len(loop.G3_POWER_SOURCES["v3-tt"][3]) == 9
+    assert len(loop.G3_POWER_SOURCES["v4-tt-test"][3]) == 17
+    assert loop.G3_POWER_SOURCES["v4-tt-test"][0] == loop.G3_POWER_V4_MANIFEST_SHA
+    assert loop.main(["list-units", "--power-source", "v4-tt-test"]) == 0
+    listed = capsys.readouterr().out.strip().splitlines()
+    assert tuple(listed) == loop.G3_TEST_UNITS
+    # A v2/v3 unit must be rejected when --power-source v4-tt-test is selected.
+    with pytest.raises(SystemExit) as exc:
+        loop.main([
+            "margin-g3-unit", "g3", "ops", "g92e.json", "crc32/w000", "out",
+            "--power-source", "v4-tt-test",
+        ])
+    assert exc.value.code == 2
