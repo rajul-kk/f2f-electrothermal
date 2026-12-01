@@ -57,12 +57,13 @@ G3_LEAKAGE_CORNER_NOTE = (
 )
 # Pinned G3 power dry v3 record (gates/g3/record/2026-11-23_power_v3/power_manifest.json), TT tier Liberties.
 G3_POWER_V3_MANIFEST_SHA = "6c35e75f382090e96f93c101fe6acd1ea6ae8df0bbbe805a1849b1c2223b672e"
-# Power source -> (pinned G3 power manifest sha256, leakage corner note written into every margin output).
+# Power source -> (pinned G3 power manifest sha256, leakage corner note, power label) written into every output.
 G3_POWER_SOURCES = {
-    "v2-ff": (G3_POWER_V2_MANIFEST_SHA, G3_LEAKAGE_CORNER_NOTE),
+    "v2-ff": (G3_POWER_V2_MANIFEST_SHA, G3_LEAKAGE_CORNER_NOTE, "G3 power dry v2 OpenSTA 32x32 maps coarsened 2x2 to 16x16 (dyn = internal + switching)"),
     "v3-tt": (G3_POWER_V3_MANIFEST_SHA, (
         "G3 OpenSTA leakage from the TT 25 C / 0.7 V tier Liberties (G4 tierlib v1), scaled in T by G92e's "
-        "TT 0.7 V RVT curve normalised at 25 C, so anchor and curve share one corner (owner decision 22 Nov)")),
+        "TT 0.7 V RVT curve normalised at 25 C, so anchor and curve share one corner (owner decision 22 Nov)"),
+        "G3 power dry v3 (TT) OpenSTA 32x32 maps coarsened 2x2 to 16x16 (dyn = internal + switching)"),
 }
 
 # Pinned G4 dry v1 operators (gates/g4/record/2026-11-22_dry_v1/operators/{n16,n16v2}/receipt.json).
@@ -862,6 +863,7 @@ def summarize_g3_margins(
     ambients=AMBIENTS_K,
     g3_manifest_sha=G3_POWER_V2_MANIFEST_SHA,
     leakage_corner=G3_LEAKAGE_CORNER_NOTE,
+    power_label=G3_POWER_SOURCES["v2-ff"][2],
     g92e_sha=G92E_ASAP7_RESULT_SHA,
     operator_pins=G4_DRY_V1_OPERATOR_PINS,
 ):
@@ -937,7 +939,7 @@ def summarize_g3_margins(
     summary = {
         "status": "REPORTED_ONLY",
         "bars": None,
-        "power_source": "G3 power dry v2 OpenSTA 32x32 maps coarsened 2x2 to 16x16 (dyn = internal + switching)",
+        "power_source": power_label,
         "leakage_corner": leakage_corner,
         "power_manifest_sha256": g3_manifest_sha,
         "g92e_result_sha256": g92e_sha,
@@ -1021,8 +1023,8 @@ def main(argv=None):
         )
         return 0 if ok else 1
     else:
-        sha, note = G3_POWER_SOURCES[args.power_source]
-        summarize_g3_margins(args.results_dir, g3_manifest_sha=sha, leakage_corner=note)
+        sha, note, label = G3_POWER_SOURCES[args.power_source]
+        summarize_g3_margins(args.results_dir, g3_manifest_sha=sha, leakage_corner=note, power_label=label)
     return 0
 
 
