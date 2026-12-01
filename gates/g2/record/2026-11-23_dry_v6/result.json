@@ -1,0 +1,2010 @@
+{
+  "gate": "G2",
+  "verdict": "PASS",
+  "mesh_case": "n16v2",
+  "expected_windows": 16,
+  "scored_windows": 16,
+  "bars": {
+    "peak_abs_limit_K": 1.0,
+    "peak_rel_limit": 0.04,
+    "rms_rel_limit": 0.02,
+    "all_windows_pass": true,
+    "worst_observed": {
+      "peak_abs_K": {
+        "value": 0.04899999999997817,
+        "case_id": "qrduino__w000",
+        "unit_id": "qrduino/w000",
+        "die": "upper",
+        "pair": [
+          "ice",
+          "pact"
+        ]
+      },
+      "peak_rel": {
+        "value": 0.0035178404767017206,
+        "case_id": "qrduino__w000",
+        "unit_id": "qrduino/w000",
+        "die": "upper",
+        "pair": [
+          "ice",
+          "pact"
+        ]
+      },
+      "rms_rel": {
+        "value": 0.0029141662301954826,
+        "case_id": "nsichneu__w003",
+        "unit_id": "nsichneu/w003",
+        "die": "upper",
+        "pair": [
+          "ice",
+          "pact"
+        ]
+      }
+    }
+  },
+  "validity": {
+    "pass": true,
+    "issues": [],
+    "control_checks": {
+      "ice": {
+        "tier": "bottom",
+        "package_row_col": [
+          18,
+          17
+        ],
+        "die_row_col": [
+          2,
+          1
+        ],
+        "peak_K": 390.398
+      },
+      "pact": {
+        "tier": "bottom",
+        "package_row_col": [
+          18,
+          17
+        ],
+        "die_row_col": [
+          2,
+          1
+        ],
+        "peak_K": 392.79
+      },
+      "hotspot": {
+        "tier": "bottom",
+        "package_row_col": [
+          18,
+          17
+        ],
+        "die_row_col": [
+          2,
+          1
+        ],
+        "peak_K": 390.397965
+      }
+    }
+  },
+  "bar_control": {
+    "case_id": "bar_control_1p10",
+    "base_case_id": "matmult-int__w000",
+    "base_unit_id": "matmult-int/w000",
+    "scale_factor": 1.1,
+    "solver": "pact",
+    "failed_peak_bar": true,
+    "status": "PASS",
+    "pairwise": [
+      {
+        "die": "upper",
+        "pair": [
+          "ice",
+          "pact"
+        ],
+        "absolute_peak_rise_difference_K": 1.259999999999991,
+        "relative_peak_rise_difference": 0.0966257668711648,
+        "relative_reference": "3D-ICE peak rise on this die",
+        "field_rms_K": 1.2593354786956943,
+        "field_rms_over_ice_mean_rise": 0.09684990027738816,
+        "support_um2": 2737.6963290000003,
+        "peak_abs_ok": false,
+        "peak_rel_ok": false,
+        "peak_bar_ok": false,
+        "rms_bar_ok": false,
+        "pass": false
+      },
+      {
+        "die": "bottom",
+        "pair": [
+          "ice",
+          "pact"
+        ],
+        "absolute_peak_rise_difference_K": 1.5130000000000337,
+        "relative_peak_rise_difference": 0.09788445364559968,
+        "relative_reference": "3D-ICE peak rise on this die",
+        "field_rms_K": 1.497125530223688,
+        "field_rms_over_ice_mean_rise": 0.09740389323296525,
+        "support_um2": 2737.6963290000003,
+        "peak_abs_ok": false,
+        "peak_rel_ok": false,
+        "peak_bar_ok": false,
+        "rms_bar_ok": false,
+        "pass": false
+      }
+    ]
+  },
+  "windows": {
+    "matmult-int__w000": {
+      "unit_id": "matmult-int/w000",
+      "program": "matmult-int",
+      "window_index": 0,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.040000000000020464,
+          "relative_peak_rise_difference": 0.0030674846625782515,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03738182204690762,
+          "field_rms_over_ice_mean_rise": 0.0028748699601314994,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 3.5999999965952156e-05,
+          "relative_peak_rise_difference": 2.760736193707983e-06,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00028710044048644754,
+          "field_rms_over_ice_mean_rise": 2.2079620165633094e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.040035999999986416,
+          "relative_peak_rise_difference": 0.0030702453987719596,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03739043134466386,
+          "field_rms_over_ice_mean_rise": 0.002875532062997063,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.026999999999986812,
+          "relative_peak_rise_difference": 0.001746781393542526,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03688761111296863,
+          "field_rms_over_ice_mean_rise": 0.0023999303077343838,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 2.0000000006348273e-05,
+          "relative_peak_rise_difference": 1.2939121437761714e-06,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00027555848571554777,
+          "field_rms_over_ice_mean_rise": 1.7928001881087762e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.02701999999999316,
+          "relative_peak_rise_difference": 0.0017480753056863022,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.036901514206153035,
+          "field_rms_over_ice_mean_rise": 0.0024008348513927503,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "matmult-int__w001": {
+      "unit_id": "matmult-int/w001",
+      "program": "matmult-int",
+      "window_index": 1,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.03799999999995407,
+          "relative_peak_rise_difference": 0.002921279212788601,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.037485508168340426,
+          "field_rms_over_ice_mean_rise": 0.0028899457238919894,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 9.599999998499698e-05,
+          "relative_peak_rise_difference": 7.380073799584649e-06,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00028042668068092223,
+          "field_rms_over_ice_mean_rise": 2.161949847550739e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.037903999999969074,
+          "relative_peak_rise_difference": 0.0029138991389890167,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0375137696093641,
+          "field_rms_over_ice_mean_rise": 0.0028921245400433037,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.022000000000048203,
+          "relative_peak_rise_difference": 0.0014265335235409263,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03677392282418036,
+          "field_rms_over_ice_mean_rise": 0.0023980547370193415,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.00023900000002186061,
+          "relative_peak_rise_difference": 1.5497341461669057e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.000289693909857892,
+          "field_rms_over_ice_mean_rise": 1.8891154368866437e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.021761000000026343,
+          "relative_peak_rise_difference": 0.0014110361820792573,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03677889817613445,
+          "field_rms_over_ice_mean_rise": 0.0023983791834043216,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "matmult-int__w002": {
+      "unit_id": "matmult-int/w002",
+      "program": "matmult-int",
+      "window_index": 2,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.03899999999998727,
+          "relative_peak_rise_difference": 0.003004853994913885,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03719456333660341,
+          "field_rms_over_ice_mean_rise": 0.002873832350108119,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.000160999999991418,
+          "relative_peak_rise_difference": 1.2404653670653994e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0002921178825862317,
+          "field_rms_over_ice_mean_rise": 2.2570444326072848e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.039160999999978685,
+          "relative_peak_rise_difference": 0.003017258648584539,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03718738508445694,
+          "field_rms_over_ice_mean_rise": 0.002873277723534093,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.029999999999972715,
+          "relative_peak_rise_difference": 0.0019493177387896517,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03669901052522494,
+          "field_rms_over_ice_mean_rise": 0.002398174041355533,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.00023399999997764098,
+          "relative_peak_rise_difference": 1.5204678361120285e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00027336824882001485,
+          "field_rms_over_ice_mean_rise": 1.7863823265762604e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.029765999999995074,
+          "relative_peak_rise_difference": 0.0019341130604285316,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.036700387109205056,
+          "field_rms_over_ice_mean_rise": 0.0023982639971314415,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "matmult-int__w003": {
+      "unit_id": "matmult-int/w003",
+      "program": "matmult-int",
+      "window_index": 3,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.04299999999994952,
+          "relative_peak_rise_difference": 0.0033196942793136423,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.037244532627521275,
+          "field_rms_over_ice_mean_rise": 0.0028834413848714273,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.00016800000003058813,
+          "relative_peak_rise_difference": 1.2969968349462553e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0002813479251612432,
+          "field_rms_over_ice_mean_rise": 2.1781727242247007e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.04316799999998011,
+          "relative_peak_rise_difference": 0.003332664247663105,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03723701856524782,
+          "field_rms_over_ice_mean_rise": 0.0028828596522895078,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.021000000000015007,
+          "relative_peak_rise_difference": 0.001367098496192632,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03660154650819079,
+          "field_rms_over_ice_mean_rise": 0.002396240912930819,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.00047399999999697684,
+          "relative_peak_rise_difference": 3.085736605670055e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00028612643701970666,
+          "field_rms_over_ice_mean_rise": 1.873221052297101e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.021474000000011984,
+          "relative_peak_rise_difference": 0.0013979558622493325,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03660071306925054,
+          "field_rms_over_ice_mean_rise": 0.0023961863491028506,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "md5sum__w000": {
+      "unit_id": "md5sum/w000",
+      "program": "md5sum",
+      "window_index": 0,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.04400000000003956,
+          "relative_peak_rise_difference": 0.0029073609092136595,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.04369373527739945,
+          "field_rms_over_ice_mean_rise": 0.002897517560740852,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.00041199999998298154,
+          "relative_peak_rise_difference": 2.7223470330578903e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00027616216813140993,
+          "field_rms_over_ice_mean_rise": 1.8313488803208886e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.044412000000022545,
+          "relative_peak_rise_difference": 0.002934584379544238,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.043688081458009925,
+          "field_rms_over_ice_mean_rise": 0.0028971426319126707,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.03699999999997772,
+          "relative_peak_rise_difference": 0.0020883896822248547,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.04260981714608048,
+          "field_rms_over_ice_mean_rise": 0.00241439716139092,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.00023100000004205867,
+          "relative_peak_rise_difference": 1.3038324775190997e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0002846311705363849,
+          "field_rms_over_ice_mean_rise": 1.6128036593783805e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.037231000000019776,
+          "relative_peak_rise_difference": 0.0021014280070000457,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.04261609615082363,
+          "field_rms_over_ice_mean_rise": 0.002414752948208222,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "md5sum__w001": {
+      "unit_id": "md5sum/w001",
+      "program": "md5sum",
+      "window_index": 1,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.043000000000006366,
+          "relative_peak_rise_difference": 0.0028622778406447646,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.043221390661743596,
+          "field_rms_over_ice_mean_rise": 0.0028874096034092024,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 7.900000002791785e-05,
+          "relative_peak_rise_difference": 5.258603476530501e-06,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0002834912100407768,
+          "field_rms_over_ice_mean_rise": 1.8938660460047605e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.04292099999997845,
+          "relative_peak_rise_difference": 0.002857019237168234,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.04322196334216885,
+          "field_rms_over_ice_mean_rise": 0.0028874478613859647,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.03000000000002956,
+          "relative_peak_rise_difference": 0.0017045454545471317,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.04249969335142236,
+          "field_rms_over_ice_mean_rise": 0.002425008709721652,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 5.599999997230043e-05,
+          "relative_peak_rise_difference": 3.1818181802443386e-06,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0002923275861928974,
+          "field_rms_over_ice_mean_rise": 1.668004841230126e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.03005600000000186,
+          "relative_peak_rise_difference": 0.001707727272727376,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.04249773051651742,
+          "field_rms_over_ice_mean_rise": 0.0024248967114608435,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "md5sum__w002": {
+      "unit_id": "md5sum/w002",
+      "program": "md5sum",
+      "window_index": 2,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.045000000000015916,
+          "relative_peak_rise_difference": 0.003245582401732123,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03983154466818832,
+          "field_rms_over_ice_mean_rise": 0.002882520872037348,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.0002959999999916363,
+          "relative_peak_rise_difference": 2.134871979744941e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00029086025282843965,
+          "field_rms_over_ice_mean_rise": 2.1048913784497006e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.04470400000002428,
+          "relative_peak_rise_difference": 0.0032242336819346736,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03982773917197143,
+          "field_rms_over_ice_mean_rise": 0.002882245476685121,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.03400000000004866,
+          "relative_peak_rise_difference": 0.002084099546404843,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03963042866783278,
+          "field_rms_over_ice_mean_rise": 0.002440689982542138,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.00012300000003051537,
+          "relative_peak_rise_difference": 7.539536596206645e-06,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0002905120226738586,
+          "field_rms_over_ice_mean_rise": 1.789154968499401e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.03387700000001814,
+          "relative_peak_rise_difference": 0.002076560009808637,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.039586592170942354,
+          "field_rms_over_ice_mean_rise": 0.002437990256537987,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "md5sum__w003": {
+      "unit_id": "md5sum/w003",
+      "program": "md5sum",
+      "window_index": 3,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.036000000000001364,
+          "relative_peak_rise_difference": 0.0028310789556465353,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03664960667659207,
+          "field_rms_over_ice_mean_rise": 0.0028901603584667295,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.0002660000000105356,
+          "relative_peak_rise_difference": 2.091852783977158e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0002689369407624291,
+          "field_rms_over_ice_mean_rise": 2.120816444164807e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.03573399999999083,
+          "relative_peak_rise_difference": 0.0028101604278067635,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.036626644493985415,
+          "field_rms_over_ice_mean_rise": 0.002888349578053743,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.02600000000001046,
+          "relative_peak_rise_difference": 0.0017223105458406501,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03629992229146821,
+          "field_rms_over_ice_mean_rise": 0.0024171706775470004,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.0004930000000058499,
+          "relative_peak_rise_difference": 3.265765765804516e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0002715167751625768,
+          "field_rms_over_ice_mean_rise": 1.8079994279749656e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.02649300000001631,
+          "relative_peak_rise_difference": 0.001754968203498695,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.036282350054826835,
+          "field_rms_over_ice_mean_rise": 0.0024160005622280915,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "nsichneu__w000": {
+      "unit_id": "nsichneu/w000",
+      "program": "nsichneu",
+      "window_index": 0,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.036000000000001364,
+          "relative_peak_rise_difference": 0.002813379180994169,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03708301023976934,
+          "field_rms_over_ice_mean_rise": 0.00290623806781565,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.0004319999999893298,
+          "relative_peak_rise_difference": 3.376055017109488e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0002881489484261715,
+          "field_rms_over_ice_mean_rise": 2.25825637590525e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.036431999999990694,
+          "relative_peak_rise_difference": 0.002847139731165264,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03710058441498535,
+          "field_rms_over_ice_mean_rise": 0.0029076153760949127,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.02400000000000091,
+          "relative_peak_rise_difference": 0.0015723270440252159,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03632328225472889,
+          "field_rms_over_ice_mean_rise": 0.0023939351175593666,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.0004250000000070031,
+          "relative_peak_rise_difference": 2.784329140507094e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00028885036181554215,
+          "field_rms_over_ice_mean_rise": 1.9037074348641255e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.024425000000007913,
+          "relative_peak_rise_difference": 0.0016001703354302868,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03632944185007973,
+          "field_rms_over_ice_mean_rise": 0.0023943410740342504,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "nsichneu__w001": {
+      "unit_id": "nsichneu/w001",
+      "program": "nsichneu",
+      "window_index": 1,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.03899999999998727,
+          "relative_peak_rise_difference": 0.0030542720651568055,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0365610421082921,
+          "field_rms_over_ice_mean_rise": 0.0028714446580435063,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 7.700000003296736e-05,
+          "relative_peak_rise_difference": 6.030229464560054e-06,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00028102345659781965,
+          "field_rms_over_ice_mean_rise": 2.207112425413373e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.0389229999999543,
+          "relative_peak_rise_difference": 0.0030482418356922456,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03652932711679079,
+          "field_rms_over_ice_mean_rise": 0.0028689538143017827,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.02600000000001046,
+          "relative_peak_rise_difference": 0.0017064846416389129,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.036448288101883865,
+          "field_rms_over_ice_mean_rise": 0.0024069191481797167,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.0002780000000370819,
+          "relative_peak_rise_difference": 1.824625886302718e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00029845872156484003,
+          "field_rms_over_ice_mean_rise": 1.9709183868049005e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.02627800000004754,
+          "relative_peak_rise_difference": 0.00172473090050194,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03646013507432309,
+          "field_rms_over_ice_mean_rise": 0.0024077014813508168,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "nsichneu__w002": {
+      "unit_id": "nsichneu/w002",
+      "program": "nsichneu",
+      "window_index": 2,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.04199999999997317,
+          "relative_peak_rise_difference": 0.0032910202162649404,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0363678082961871,
+          "field_rms_over_ice_mean_rise": 0.0028578325063302787,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.000279999999975189,
+          "relative_peak_rise_difference": 2.1940134773169485e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00027729403713243036,
+          "field_rms_over_ice_mean_rise": 2.179014766781254e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.04227999999994836,
+          "relative_peak_rise_difference": 0.00331296035103811,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.036384287640644726,
+          "field_rms_over_ice_mean_rise": 0.002859127475933354,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.02400000000000091,
+          "relative_peak_rise_difference": 0.0015764582238571286,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.036382066212876055,
+          "field_rms_over_ice_mean_rise": 0.00240445708914845,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 7.900000002791785e-05,
+          "relative_peak_rise_difference": 5.189174988696657e-06,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0002942187830295556,
+          "field_rms_over_ice_mean_rise": 1.9444647109285792e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.024079000000028827,
+          "relative_peak_rise_difference": 0.0015816473988458253,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03637476551631505,
+          "field_rms_over_ice_mean_rise": 0.0024039745928685764,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "nsichneu__w003": {
+      "unit_id": "nsichneu/w003",
+      "program": "nsichneu",
+      "window_index": 3,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.03799999999995407,
+          "relative_peak_rise_difference": 0.0029348161878246935,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.037624680449428446,
+          "field_rms_over_ice_mean_rise": 0.0029141662301954826,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.00010799999995469989,
+          "relative_peak_rise_difference": 8.341056530329014e-06,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00029326696179340407,
+          "field_rms_over_ice_mean_rise": 2.2714576344085592e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.03789199999999937,
+          "relative_peak_rise_difference": 0.0029264751312943647,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0375878482124998,
+          "field_rms_over_ice_mean_rise": 0.0029113134415536157,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.022999999999967713,
+          "relative_peak_rise_difference": 0.0014903129657207104,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.036699961186672875,
+          "field_rms_over_ice_mean_rise": 0.002392147720129691,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.00019100000002936213,
+          "relative_peak_rise_difference": 1.2376077238991915e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0002816073690010009,
+          "field_rms_over_ice_mean_rise": 1.8355507851929038e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.023190999999997075,
+          "relative_peak_rise_difference": 0.0015026890429597024,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03670585906357957,
+          "field_rms_over_ice_mean_rise": 0.0023925321508576746,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "qrduino__w000": {
+      "unit_id": "qrduino/w000",
+      "program": "qrduino",
+      "window_index": 0,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.04899999999997817,
+          "relative_peak_rise_difference": 0.0035178404767017206,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.04033783368519033,
+          "field_rms_over_ice_mean_rise": 0.0029062135765648245,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 8.199999996350016e-05,
+          "relative_peak_rise_difference": 5.886998346148346e-06,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00027347257525333273,
+          "field_rms_over_ice_mean_rise": 1.970283573535516e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.04891800000001467,
+          "relative_peak_rise_difference": 0.003511953478355572,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.04034936556670299,
+          "field_rms_over_ice_mean_rise": 0.002907044412223402,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.02600000000001046,
+          "relative_peak_rise_difference": 0.001582856447096705,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03930463435713287,
+          "field_rms_over_ice_mean_rise": 0.002404777860987728,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.0003399999999942338,
+          "relative_peak_rise_difference": 2.0698892000136007e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0002937398059921933,
+          "field_rms_over_ice_mean_rise": 1.7971900614123525e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.026340000000004693,
+          "relative_peak_rise_difference": 0.001603555339096841,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.039276650767852,
+          "field_rms_over_ice_mean_rise": 0.002403065739323851,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "qrduino__w001": {
+      "unit_id": "qrduino/w001",
+      "program": "qrduino",
+      "window_index": 1,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.045000000000015916,
+          "relative_peak_rise_difference": 0.0033519553072637524,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03860812735772234,
+          "field_rms_over_ice_mean_rise": 0.0028852415925356596,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.0003530000000182554,
+          "relative_peak_rise_difference": 2.6294227189441718e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0002872116879618107,
+          "field_rms_over_ice_mean_rise": 2.1463747782733088e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.04464699999999766,
+          "relative_peak_rise_difference": 0.003325661080074311,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03856436281509466,
+          "field_rms_over_ice_mean_rise": 0.0028819710045193668,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.027999999999963165,
+          "relative_peak_rise_difference": 0.0017623363544790537,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.038209333996737274,
+          "field_rms_over_ice_mean_rise": 0.0024173835515131667,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.0002910000000042601,
+          "relative_peak_rise_difference": 1.831570997005668e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00029181985434956036,
+          "field_rms_over_ice_mean_rise": 1.8462517979764665e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.028290999999967426,
+          "relative_peak_rise_difference": 0.0017806520644491105,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03819554251173568,
+          "field_rms_over_ice_mean_rise": 0.00241651100793529,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "qrduino__w002": {
+      "unit_id": "qrduino/w002",
+      "program": "qrduino",
+      "window_index": 2,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.045000000000015916,
+          "relative_peak_rise_difference": 0.0033100404560511823,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03909078889255485,
+          "field_rms_over_ice_mean_rise": 0.0028849762718837304,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.0004230000000120526,
+          "relative_peak_rise_difference": 3.1114380287756655e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00029776065878508144,
+          "field_rms_over_ice_mean_rise": 2.1975315915382747e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.044577000000003864,
+          "relative_peak_rise_difference": 0.0032789260757634256,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03907151127064982,
+          "field_rms_over_ice_mean_rise": 0.002883553545882287,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.03100000000000591,
+          "relative_peak_rise_difference": 0.0019301413361562762,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03844785449999233,
+          "field_rms_over_ice_mean_rise": 0.0024063058477625954,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.0002479999999991378,
+          "relative_peak_rise_difference": 1.544113068919358e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.0003045217094617514,
+          "field_rms_over_ice_mean_rise": 1.9058862445721667e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.03124800000000505,
+          "relative_peak_rise_difference": 0.0019455824668454698,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03847306634260275,
+          "field_rms_over_ice_mean_rise": 0.002407883761669504,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    },
+    "qrduino__w003": {
+      "unit_id": "qrduino/w003",
+      "program": "qrduino",
+      "window_index": 3,
+      "pass": true,
+      "pairwise": [
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.04199999999997317,
+          "relative_peak_rise_difference": 0.0031338606178162374,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03860329143075161,
+          "field_rms_over_ice_mean_rise": 0.0028895634682545835,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.00030200000003333116,
+          "relative_peak_rise_difference": 2.253395015918008e-05,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00029019405128243286,
+          "field_rms_over_ice_mean_rise": 2.172182988061308e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "upper",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.0423020000000065,
+          "relative_peak_rise_difference": 0.0031563945679754174,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03859378863290352,
+          "field_rms_over_ice_mean_rise": 0.0028888521574701826,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "pact"
+          ],
+          "absolute_peak_rise_difference_K": 0.023000000000024556,
+          "relative_peak_rise_difference": 0.001449914896301113,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.037685687908562006,
+          "field_rms_over_ice_mean_rise": 0.002387987924952349,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "ice",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 3.299999997352643e-05,
+          "relative_peak_rise_difference": 2.080312675630488e-06,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.00029110993181393537,
+          "field_rms_over_ice_mean_rise": 1.8446445868046388e-05,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        },
+        {
+          "die": "bottom",
+          "pair": [
+            "pact",
+            "hotspot"
+          ],
+          "absolute_peak_rise_difference_K": 0.02296700000005103,
+          "relative_peak_rise_difference": 0.0014478345836254826,
+          "relative_reference": "3D-ICE peak rise on this die",
+          "field_rms_K": 0.03768250949527328,
+          "field_rms_over_ice_mean_rise": 0.002387786521900548,
+          "support_um2": 2737.6963290000003,
+          "peak_abs_ok": true,
+          "peak_rel_ok": true,
+          "peak_bar_ok": true,
+          "rms_bar_ok": true,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "reported": {
+    "placeholder_nominal": null,
+    "n16v3_status": "skipped-for-budget (~61 min extra over 1.5 h heavy-slot budget)",
+    "cost": {
+      "verified_units": 54,
+      "total_wall_s": 6847.370972390068,
+      "wall_s_by_solver": {
+        "ice": 1307.5490802040295,
+        "pact": 1685.7133024300274,
+        "hotspot": 3854.1085897560115
+      },
+      "peak_container_bytes_by_solver": {
+        "ice": 1782530048,
+        "pact": 2294300672,
+        "hotspot": 4878802944
+      }
+    }
+  }
+}
