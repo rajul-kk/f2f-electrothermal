@@ -27,7 +27,22 @@ REQUIRED_MEMBERS = (
     f"{MEMBER_ROOT}/6_final.spef",
     f"{MEMBER_ROOT}/6_final.odb",
 )
-EXPECTED_RESULTS = {"crc32": "00000000", "idle": "9c2704d8"}
+EXPECTED_RESULTS = {
+    "crc32": "00000000",
+    "idle": "9c2704d8",
+    "matmult-int": "00000000",
+    "md5sum": "00000000",
+    "nsichneu": "00000000",
+    "qrduino": "00000000",
+}
+PROGRAM_SPLITS = {
+    "crc32": "train",
+    "idle": "train",
+    "matmult-int": "test",
+    "md5sum": "test",
+    "nsichneu": "test",
+    "qrduino": "test",
+}
 DEFAULT_WINDOW_LEN = 1000
 DEFAULT_MIN_GAP = 1
 
@@ -528,21 +543,21 @@ def check_sim_log(log_text, program, expected_result_hex, expected_windows):
         "windows_requested": requested,
         "windows_truncated": truncated,
     }
-    if program == "crc32":
-        starts = [int(v) for v in _SIM_MARK_START.findall(log_text)]
-        stops = [int(v) for v in _SIM_MARK_STOP.findall(log_text)]
-        if len(starts) != 1 or len(stops) != 1:
-            raise ValueError(f"crc32 requires one MARK start and one MARK stop, found {len(starts)} and {len(stops)}")
-        if starts[0] != int(start_cyc) or stops[0] != int(stop_cyc) or not (0 <= starts[0] < stops[0]):
-            raise ValueError(f"crc32 MARK start/stop ({starts[0]}, {stops[0]}) disagree with RESULT ({start_cyc}, {stop_cyc})")
-        out["start_marker_cycle"] = starts[0]
-        out["stop_marker_cycle"] = stops[0]
-    elif program == "idle":
+    if program == "idle":
         phases = [(int(p), int(c)) for p, c in _SIM_MARK_PHASE.findall(log_text)]
         phase_cycles = [c for _, c in phases]
         if len(phases) < 3 or any(b <= a for a, b in pairwise(phase_cycles)):
             raise ValueError(f"idle requires >= 3 strictly increasing MARK phase lines, found {len(phases)}")
         out["phase_markers"] = phases
+    elif program in EXPECTED_RESULTS:
+        starts = [int(v) for v in _SIM_MARK_START.findall(log_text)]
+        stops = [int(v) for v in _SIM_MARK_STOP.findall(log_text)]
+        if len(starts) != 1 or len(stops) != 1:
+            raise ValueError(f"{program} requires one MARK start and one MARK stop, found {len(starts)} and {len(stops)}")
+        if starts[0] != int(start_cyc) or stops[0] != int(stop_cyc) or not (0 <= starts[0] < stops[0]):
+            raise ValueError(f"{program} MARK start/stop ({starts[0]}, {stops[0]}) disagree with RESULT ({start_cyc}, {stop_cyc})")
+        out["start_marker_cycle"] = starts[0]
+        out["stop_marker_cycle"] = stops[0]
     else:
         raise ValueError(f"unsupported G3 dry program {program!r}")
     return out
@@ -556,33 +571,63 @@ def build_dry_smoke_inputs(
     tb_text,
     sdc_text,
     base_models_text,
-    crc32_span,
-    idle_phase_markers,
+    crc32_span=None,
+    idle_phase_markers=None,
+    program_spans=None,
     member_hashes=None,
     window_len=DEFAULT_WINDOW_LEN,
     min_gap=DEFAULT_MIN_GAP,
     omit_regions=True,
 ):
-    """Build and hash all G3 Verilator dry-smoke inputs without invoking any simulator."""
+    """Build and hash all G3 Verilator simulation inputs without invoking any simulator."""
     out = Path(out_dir)
     plan_path = out / "dry_plan.json"
     if plan_path.exists():
         raise FileExistsError(f"G3 dry plan already exists: {plan_path}")
 
+    if program_spans is None:
+        if crc32_span is None or idle_phase_markers is None:
+            raise ValueError("pass either program_spans or both crc32_span and idle_phase_markers")
+        spans = {"crc32": crc32_span, "idle": idle_phase_markers}
+    else:
+        spans = dict(program_spans)
+        if not spans or any(p not in EXPECTED_RESULTS for p in spans):
+            raise ValueError(f"program_spans must be a non-empty subset of {sorted(EXPECTED_RESULTS)}")
+
     join_report = verify_def_tb_join(netlist_text, def_text, tb_text, sdc_text)
     tier_text, model_report = generate_tier_models(netlist_text, base_models_text)
     patched_tb = build_testbench_for_clock(tb_text, join_report["clock_period_ps"], omit_regions=omit_regions)
 
-    crc32_windows = schedule_crc32_windows(*crc32_span, window_len=window_len, min_gap=min_gap)
-    idle_windows = schedule_idle_windows(idle_phase_markers, window_len=window_len, min_gap=min_gap)
-
-    crc32_txt = "\n".join(map(str, crc32_windows)) + "\n"
-    idle_txt = "\n".join(map(str, idle_windows["all"])) + "\n"
-
     write_text_atomic(tier_text, out / "tier_models.v")
     write_text_atomic(patched_tb, out / "ibex_tb_g3.v")
-    write_text_atomic(crc32_txt, out / "windows_crc32.txt")
-    write_text_atomic(idle_txt, out / "windows_idle.txt")
+
+    programs_doc = {}
+    for prog, markers in spans.items():
+        win_file = f"windows_{prog}.txt"
+        if prog == "idle":
+            idle_w = schedule_idle_windows(markers, window_len=window_len, min_gap=min_gap)
+            win_txt = "\n".join(map(str, idle_w["all"])) + "\n"
+            write_text_atomic(win_txt, out / win_file)
+            programs_doc[prog] = {
+                "split": PROGRAM_SPLITS[prog],
+                "expected_result": EXPECTED_RESULTS[prog],
+                "compute_windows": idle_w["compute"],
+                "sleep_windows": idle_w["sleep"],
+                "windows": idle_w["all"],
+                "windows_file": win_file,
+                "windows_sha256": sha256_bytes(win_txt.encode("utf-8")),
+            }
+        else:
+            win = schedule_crc32_windows(*markers, window_len=window_len, min_gap=min_gap)
+            win_txt = "\n".join(map(str, win)) + "\n"
+            write_text_atomic(win_txt, out / win_file)
+            programs_doc[prog] = {
+                "split": PROGRAM_SPLITS[prog],
+                "expected_result": EXPECTED_RESULTS[prog],
+                "windows": win,
+                "windows_file": win_file,
+                "windows_sha256": sha256_bytes(win_txt.encode("utf-8")),
+            }
 
     doc = {
         "join": join_report,
@@ -590,24 +635,7 @@ def build_dry_smoke_inputs(
         "clock_period_ps": join_report["clock_period_ps"],
         "window_len_cycles": window_len,
         "min_gap_cycles": min_gap,
-        "programs": {
-            "crc32": {
-                "split": "train",
-                "expected_result": EXPECTED_RESULTS["crc32"],
-                "windows": crc32_windows,
-                "windows_file": "windows_crc32.txt",
-                "windows_sha256": sha256_bytes(crc32_txt.encode("utf-8")),
-            },
-            "idle": {
-                "split": "train",
-                "expected_result": EXPECTED_RESULTS["idle"],
-                "compute_windows": idle_windows["compute"],
-                "sleep_windows": idle_windows["sleep"],
-                "windows": idle_windows["all"],
-                "windows_file": "windows_idle.txt",
-                "windows_sha256": sha256_bytes(idle_txt.encode("utf-8")),
-            },
-        },
+        "programs": programs_doc,
         "artifacts": {
             "tier_models_file": "tier_models.v",
             "tier_models_sha256": model_report["tier_models_sha256"],
