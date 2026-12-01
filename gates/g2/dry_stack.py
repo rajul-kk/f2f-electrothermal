@@ -381,6 +381,86 @@ def support_areas(n):
     return {"active_area_um2": area, "padding_area_um2": pitch**2 - area}
 
 
+def coarsen_power_map(fine, n_coarse=16):
+    """Exact conservative block sum of a nested finer W/cell die map onto the n_coarse die grid."""
+    fine = np.asarray(fine, dtype=float)
+    need(
+        fine.ndim == 2 and fine.shape[0] == fine.shape[1] and fine.shape[0] >= n_coarse and fine.shape[0] % n_coarse == 0,
+        "fine power map must be a nested integer multiple of n_coarse",
+    )
+    need(np.isfinite(fine).all() and np.all(fine >= 0), "fine power map must be finite and nonnegative")
+    factor = fine.shape[0] // n_coarse
+    coarse = fine.reshape(n_coarse, factor, n_coarse, factor).sum(axis=(1, 3))
+    fine_sum = float(fine.sum())
+    coarse_sum = float(coarse.sum())
+    need(
+        abs(coarse_sum - fine_sum) <= 1e-12 * max(1.0, fine_sum),
+        f"power coarsening conservation failed: fine={fine_sum:.6e}, coarse={coarse_sum:.6e}",
+    )
+    return coarse
+
+
+def load_g3_workload_maps(g3_power_dir, *, expected_corner="tt", n_coarse=16):
+    """Authenticate a G3 power record (power_manifest + per-unit receipts + maps_32x32.npz) and coarsen to n_coarse."""
+    g3_dir = Path(g3_power_dir)
+    man_path = g3_dir / "power_manifest.json"
+    man_sha = digest(man_path)
+    man = json.loads(man_path.read_text(encoding="utf-8"))
+    need(man.get("corner") == expected_corner, f"G3 power corner {man.get('corner')!r} != {expected_corner!r}")
+    need(man.get("archive_sha256") == ARCHIVE_SHA, "G3 power_manifest archive_sha256 differs from pinned r1 archive")
+    vcd_units = man.get("vcd_units") or {}
+    need(vcd_units, "G3 power_manifest has no vcd_units")
+
+    cases = []
+    maps_by_case = {}
+    for unit_id, meta in vcd_units.items():
+        unit_dir = g3_dir / "results" / unit_id
+        rec = json.loads((unit_dir / "receipt.json").read_text(encoding="utf-8"))
+        need(
+            rec.get("ok") is True
+            and rec.get("status") == "ok"
+            and rec.get("unit_id") == unit_id
+            and rec.get("vcd_sha256") == meta.get("vcd_sha256")
+            and rec.get("liberty_sha256") == man.get("liberty_sha256"),
+            f"G3 power unit {unit_id!r} receipt is failed or disagrees with power_manifest",
+        )
+        maps_path = unit_dir / "maps_32x32.npz"
+        maps_sha = verify_digest(maps_path, rec["maps_sha256"])
+        local = {}
+        tier_power = {}
+        with np.load(maps_path, allow_pickle=False) as npz:
+            for tier in inspect_tiers.TIERS:
+                fine = np.asarray(npz[f"{tier}_total_W"], dtype=float)
+                coarse = coarsen_power_map(fine, n_coarse)
+                leaf_w = float(rec["tier_totals_W"][tier]["total"])
+                coarse_w = float(coarse.sum())
+                rel_err = abs(coarse_w - leaf_w) / leaf_w if leaf_w > 0 else abs(coarse_w)
+                need(rel_err <= 1e-3, f"G3 {unit_id}/{tier}: coarsened sum {coarse_w:.6e} vs leaf {leaf_w:.6e}")
+                local[tier] = coarse
+                tier_power[tier] = coarse_w
+        case_id = unit_id.replace("/", "__")
+        need(case_id not in maps_by_case and case_id not in ("control", "nominal", "bar_control_1p10"),
+             f"duplicate or reserved workload case_id {case_id!r}")
+        maps_by_case[case_id] = local
+        cases.append({
+            "case_id": case_id,
+            "unit_id": unit_id,
+            "program": meta["program"],
+            "window_index": meta["window_index"],
+            "vcd_sha256": meta["vcd_sha256"],
+            "maps_sha256": maps_sha,
+            "tier_power_W": tier_power,
+        })
+    provenance = {
+        "power_manifest_sha256": man_sha,
+        "corner": man["corner"],
+        "orfs_image": man["orfs_image"],
+        "dry_plan_sha256": man["dry_plan_sha256"],
+        "liberty_sha256": man["liberty_sha256"],
+    }
+    return cases, maps_by_case, provenance
+
+
 def coarsen_die_field(fine, n_coarse):
     """Area-weighted projection of a nested finer die crop onto the n_coarse die grid."""
     fine = np.asarray(fine, dtype=float)
@@ -689,6 +769,88 @@ def prepare_sensitivity(stage, bundle):
     return tree_hashes(bundle)
 
 
+def prepare_workload(stage, g3_power_dir, bundle, *, expected_corner="tt"):
+    """Build the G2 gated workload bundle at n16v2: 16 G3 test-window maps, 1.10x PACT control, and placeholder."""
+    stage, bundle = Path(stage), Path(bundle)
+    bundle.mkdir(parents=True, exist_ok=False)
+    initial = tree_hashes(stage)
+    seal = (stage / "complete.txt").read_text(encoding="utf-8").splitlines()
+    need(seal[0] == "G1 artifacts complete: g1-v1-r1", "not the r1 completion seal")
+    sealed = hash_listing("\n".join(seal[1:]))
+    need(sealed["flow_results.tgz"] == ARCHIVE_SHA, "seal differs from pinned r1 archive")
+    verify_digest(stage / "final_outputs.sha256", sealed["record/final_outputs.sha256"])
+    members = copy_members(stage / "flow_results.tgz", bundle / "members")
+    finals = hash_listing((stage / "final_outputs.sha256").read_text(encoding="utf-8"))
+    for name, receipt in members.items():
+        if not name.endswith(".spef"):
+            need(receipt["sha256"] == finals[name], f"member differs from sealed final inventory: {name}")
+    verify_digest(stage / "add_layers.py", ADD_LAYERS_SHA)
+    patcher = load_module(stage / "add_layers.py", "g2_add_layers")
+    patched = patcher.build(stage / "pin3d", True, view="direct")
+    for name, text in patched.items():
+        atomic_bytes(bundle / "reconstructed" / name, text.encode("utf-8"))
+    verify_digest(bundle / "reconstructed" / patcher.a7_files("direct", "_add")["lef"], TECH_SHA)
+    verify_digest(bundle / "reconstructed" / patcher.CONFIG, CONFIG_SHA)
+    lefs = {}
+    for tier in inspect_tiers.TIERS:
+        path = stage / f"pin3d/platforms/asap7_3D/lef_{tier}/asap7sc7p5t_28_R_1x_220121a.{tier}.lef"
+        verify_digest(path, CELL_SHA[tier])
+        lefs[tier] = path.read_text(encoding="utf-8")
+    sizes = dimensions(lefs)
+    inventory = inspect_tiers.inspect((bundle / "members/6_final.def").read_text(encoding="utf-8"), sizes)
+    need(inventory["design"] == "ibex_core" and inventory["dbu_per_um"] == 1000
+         and inventory["diearea_um"] == [0, 0, DIE_UM, DIE_UM], "unexpected r1 design, units or outline")
+    rows = rectangles(inventory, sizes)
+    write_json(bundle / "inventory.json", {**inventory, "rectangles": rows})
+
+    workload_cases, maps_by_case, g3_prov = load_g3_workload_maps(g3_power_dir, expected_corner=expected_corner, n_coarse=16)
+    placeholder_local, placeholder_shares = area_map(rows, 16)
+    stack = build_stack(16, stage / "pkg", sublayer_factor=2)
+    folder = bundle / "n16v2"
+    atomic_bytes(folder / "stack.yaml", yaml.safe_dump(stack_document(stack), sort_keys=False).encode("utf-8"))
+    loaded = model.load(folder / "stack.yaml")
+    write_npz(folder / "power.npz", embed(loaded, placeholder_local))
+    write_npz(folder / "control.npz", embed(loaded, asymmetric_control(16)))
+    write_npz(folder / "support.npz", support_areas(16))
+
+    cases_dir = folder / "cases"
+    for entry in workload_cases:
+        cid = entry["case_id"]
+        write_npz(cases_dir / f"{cid}.npz", embed(loaded, maps_by_case[cid]))
+
+    # Bar-can-fail control (registration.md): first test window scaled by 1.10 in PACT only.
+    base_entry = workload_cases[0]
+    scaled_local = {t: 1.10 * v for t, v in maps_by_case[base_entry["case_id"]].items()}
+    write_npz(cases_dir / "bar_control_1p10.npz", embed(loaded, scaled_local))
+
+    # shortcut: n16v3 ICE/PACT skipped in workload mode (~61 min extra over the 1.5 h budget); add n16v3 dir if a 2.5 h slot is booked.
+    write_json(bundle / "model.json", {
+        "mode": "workload",
+        "mesh_case": "n16v2",
+        "n": 16,
+        "sublayer_factor": 2,
+        "grid": list(stack.grid),
+        "die_grid": [16, 16],
+        "die_um": DIE_UM,
+        "padded_die_um": PAD_UM,
+        "thermal_planes": sum(1 for _ in stack.sublayers()),
+        "g3_source": g3_prov,
+        "workload_cases": workload_cases,
+        "bar_control": {
+            "case_id": "bar_control_1p10",
+            "base_case_id": base_entry["case_id"],
+            "base_unit_id": base_entry["unit_id"],
+            "scale_factor": 1.10,
+            "solver": "pact",
+        },
+        "placeholder_nominal": {"case_id": "nominal", "total_W": TOTAL_W, "tier_power_W": placeholder_shares},
+        "n16v3_status": "skipped-for-budget (~61 min extra over 1.5 h heavy-slot budget)",
+        "members": members,
+    })
+    check_tree(stage, initial)
+    return tree_hashes(bundle)
+
+
 def cgroup_peak_bytes():
     """A private per-solver container cgroup, not host-wide /proc/meminfo or process RSS."""
     location = Path("/proc/self/cgroup").read_text(encoding="utf-8").strip()
@@ -735,7 +897,15 @@ def solve(
     output.mkdir(parents=True, exist_ok=False)
     case_dir = bundle / mesh_case
     stack = model.load(case_dir / "stack.yaml")
-    with np.load(case_dir / ("control.npz" if case == "control" else "power.npz"), allow_pickle=False) as data:
+    if case == "control":
+        power_path = case_dir / "control.npz"
+    elif case == "nominal":
+        power_path = case_dir / "power.npz"
+    else:
+        need("/" not in case and "\\" not in case and ".." not in case, f"invalid case name {case!r}")
+        power_path = case_dir / "cases" / f"{case}.npz"
+        need(power_path.is_file(), f"missing workload power map {power_path}")
+    with np.load(power_path, allow_pickle=False) as data:
         power = {name: data[name] for name in data.files}
     projection = project_cost(stack, solver, mem_cap_bytes=mem_cap_bytes)
     print(
@@ -874,6 +1044,81 @@ def summarize_sensitivity(bundle, results, *, cases=SENS_CASES, mem_cap_bytes=CO
     })
 
 
+def _load_verified_unit(results, bundle_hashes, mesh_case, case, solver):
+    folder = results / mesh_case / case / solver
+    receipt = json.loads((folder / "receipt.json").read_text(encoding="utf-8"))
+    need(receipt.get("image") == IMAGE, "unpinned image in receipt")
+    need(
+        receipt.get("mesh_case") == mesh_case and receipt.get("case") == case and receipt.get("solver") == solver,
+        "receipt case or solver differs from folder",
+    )
+    need(receipt.get("bundle_sha256") == bundle_hashes, "input bundle differs from the one this unit solved")
+    actual = tree_hashes(folder)
+    del actual["receipt.json"]
+    need(actual == receipt["artifacts_sha256"], "solver artifacts changed since receipt")
+    need(receipt.get("ok") is True and receipt.get("status") == "ok", f"missing or failed receipt {mesh_case}/{case}/{solver}")
+    with np.load(folder / "source_fields_K.npz", allow_pickle=False) as data:
+        maps = {key: data[key] for key in data.files}
+    return receipt, maps
+
+
+def summarize_workload(bundle, results):
+    """Aggregate G2 workload mode (16 test windows, 1.10x PACT control, placeholder nominal) into comparison.json."""
+    bundle, results = Path(bundle), Path(results)
+    bundle_hashes = tree_hashes(bundle)
+    model_doc = json.loads((bundle / "model.json").read_text(encoding="utf-8"))
+    need(model_doc.get("mode") == "workload", "bundle model.json is not a workload bundle")
+    mesh_case = model_doc["mesh_case"]
+    stack = model.load(bundle / mesh_case / "stack.yaml")
+
+    receipts = {}
+    control_checks = {}
+    for solver in SOLVERS:
+        rec, maps = _load_verified_unit(results, bundle_hashes, mesh_case, "control", solver)
+        control_checks[solver] = check_control(maps, stack)
+        receipts[f"{mesh_case}/control/{solver}"] = rec
+
+    pairwise_by_window = {}
+    fields_by_window = {}
+    for entry in model_doc["workload_cases"]:
+        cid = entry["case_id"]
+        case_fields = {}
+        for solver in SOLVERS:
+            rec, maps = _load_verified_unit(results, bundle_hashes, mesh_case, cid, solver)
+            case_fields[solver] = maps
+            receipts[f"{mesh_case}/{cid}/{solver}"] = rec
+        pairwise_by_window[cid] = pairwise(case_fields, stack, solvers=SOLVERS)
+        fields_by_window[cid] = case_fields
+
+    bc = model_doc["bar_control"]
+    bc_rec, bc_maps = _load_verified_unit(results, bundle_hashes, mesh_case, bc["case_id"], bc["solver"])
+    receipts[f"{mesh_case}/{bc['case_id']}/{bc['solver']}"] = bc_rec
+    bc_pairwise = pairwise({"ice": fields_by_window[bc["base_case_id"]]["ice"], "pact": bc_maps}, stack, solvers=("ice", "pact"))
+
+    nom_fields = {}
+    for solver in SOLVERS:
+        rec, maps = _load_verified_unit(results, bundle_hashes, mesh_case, "nominal", solver)
+        nom_fields[solver] = maps
+        receipts[f"{mesh_case}/nominal/{solver}"] = rec
+    nom_pairwise = pairwise(nom_fields, stack, solvers=SOLVERS)
+
+    write_json(results / "comparison.json", {
+        "status": "REPORTED_ONLY",
+        "mode": "workload",
+        "bars": None,
+        "mesh_case": mesh_case,
+        "solvers": list(SOLVERS),
+        "g3_source": model_doc["g3_source"],
+        "workload_cases": model_doc["workload_cases"],
+        "control_checks": control_checks,
+        "pairwise": pairwise_by_window,
+        "bar_control": {**bc, "pairwise": bc_pairwise},
+        "placeholder_nominal": {"pairwise": nom_pairwise},
+        "n16v3_status": model_doc["n16v3_status"],
+        "receipts": receipts,
+    })
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -883,6 +1128,10 @@ def main(argv=None):
     prep_s = sub.add_parser("prepare-sensitivity")
     prep_s.add_argument("stage", type=Path)
     prep_s.add_argument("bundle", type=Path)
+    prep_w = sub.add_parser("prepare-workload")
+    prep_w.add_argument("stage", type=Path)
+    prep_w.add_argument("g3_power_dir", type=Path)
+    prep_w.add_argument("bundle", type=Path)
     proj = sub.add_parser("project")
     proj.add_argument("bundle", type=Path)
     proj.add_argument("mesh_case", choices=ALL_CASES)
@@ -891,7 +1140,7 @@ def main(argv=None):
     worker.add_argument("bundle", type=Path)
     worker.add_argument("mesh_case", choices=ALL_CASES)
     worker.add_argument("solver", choices=SOLVERS)
-    worker.add_argument("case", choices=("control", "nominal"))
+    worker.add_argument("case")
     worker.add_argument("output", type=Path)
     worker.add_argument("--timeout", type=float, required=True)
     summary = sub.add_parser("summarize")
@@ -903,11 +1152,16 @@ def main(argv=None):
     sum_s.add_argument("bundle", type=Path)
     sum_s.add_argument("results", type=Path)
     sum_s.add_argument("--cases", nargs="+", choices=SENS_CASES, default=list(SENS_CASES))
+    sum_w = sub.add_parser("summarize-workload")
+    sum_w.add_argument("bundle", type=Path)
+    sum_w.add_argument("results", type=Path)
     args = parser.parse_args(argv)
     if args.command == "prepare":
         prepare(args.stage, args.bundle)
     elif args.command == "prepare-sensitivity":
         prepare_sensitivity(args.stage, args.bundle)
+    elif args.command == "prepare-workload":
+        prepare_workload(args.stage, args.g3_power_dir, args.bundle)
     elif args.command == "project":
         stack = model.load(args.bundle / args.mesh_case / "stack.yaml")
         p = project_cost(stack, args.solver)
@@ -924,8 +1178,10 @@ def main(argv=None):
         return 2 if receipt.get("status") == "refused-by-budget" else 1
     elif args.command == "summarize":
         summarize(args.bundle, args.results, cases=args.cases, solvers=args.solvers)
-    else:
+    elif args.command == "summarize-sensitivity":
         summarize_sensitivity(args.bundle, args.results, cases=args.cases)
+    else:
+        summarize_workload(args.bundle, args.results)
     return 0
 
 
