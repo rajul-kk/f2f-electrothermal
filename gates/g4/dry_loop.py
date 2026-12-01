@@ -55,6 +55,15 @@ G3_LEAKAGE_CORNER_NOTE = (
     "PLACEHOLDER: G3 OpenSTA leakage from the FF 0.77 V tier Liberties, scaled in T by G92e's "
     "TT 0.7 V RVT relative curve; corner and anchor temperature are an open owner decision"
 )
+# Pinned G3 power dry v3 record (gates/g3/record/2026-11-23_power_v3/power_manifest.json), TT tier Liberties.
+G3_POWER_V3_MANIFEST_SHA = "6c35e75f382090e96f93c101fe6acd1ea6ae8df0bbbe805a1849b1c2223b672e"
+# Power source -> (pinned G3 power manifest sha256, leakage corner note written into every margin output).
+G3_POWER_SOURCES = {
+    "v2-ff": (G3_POWER_V2_MANIFEST_SHA, G3_LEAKAGE_CORNER_NOTE),
+    "v3-tt": (G3_POWER_V3_MANIFEST_SHA, (
+        "G3 OpenSTA leakage from the TT 25 C / 0.7 V tier Liberties (G4 tierlib v1), scaled in T by G92e's "
+        "TT 0.7 V RVT curve normalised at 25 C, so anchor and curve share one corner (owner decision 22 Nov)")),
+}
 
 # Pinned G4 dry v1 operators (gates/g4/record/2026-11-22_dry_v1/operators/{n16,n16v2}/receipt.json).
 G4_DRY_V1_OPERATOR_PINS = {
@@ -733,6 +742,7 @@ def run_g3_unit_margin(
     meshes=MESH_CASES,
     operator_pins=G4_DRY_V1_OPERATOR_PINS,
     g3_manifest_sha=G3_POWER_V2_MANIFEST_SHA,
+    leakage_corner=G3_LEAKAGE_CORNER_NOTE,
     g92e_sha=G92E_ASAP7_RESULT_SHA,
     ambients=AMBIENTS_K,
     rtol=1e-4,
@@ -812,7 +822,7 @@ def run_g3_unit_margin(
                     "unit_id": unit_id,
                     "mesh_case": mesh_case,
                     "power_source": "G3 OpenSTA 32x32 tier maps coarsened 2x2 to 16x16 (dyn = internal + switching)",
-                    "leakage_corner": G3_LEAKAGE_CORNER_NOTE,
+                    "leakage_corner": leakage_corner,
                     "power_manifest_sha256": g3_meta["power_manifest_sha256"],
                     "maps_sha256": g3_meta["maps_sha256"],
                     "coarsening_rel_err": g3_meta["coarsening_rel_err"],
@@ -851,6 +861,7 @@ def summarize_g3_margins(
     meshes=MESH_CASES,
     ambients=AMBIENTS_K,
     g3_manifest_sha=G3_POWER_V2_MANIFEST_SHA,
+    leakage_corner=G3_LEAKAGE_CORNER_NOTE,
     g92e_sha=G92E_ASAP7_RESULT_SHA,
     operator_pins=G4_DRY_V1_OPERATOR_PINS,
 ):
@@ -927,7 +938,7 @@ def summarize_g3_margins(
         "status": "REPORTED_ONLY",
         "bars": None,
         "power_source": "G3 power dry v2 OpenSTA 32x32 maps coarsened 2x2 to 16x16 (dyn = internal + switching)",
-        "leakage_corner": G3_LEAKAGE_CORNER_NOTE,
+        "leakage_corner": leakage_corner,
         "power_manifest_sha256": g3_manifest_sha,
         "g92e_result_sha256": g92e_sha,
         "units": list(units),
@@ -971,9 +982,11 @@ def main(argv=None):
     p_g3u.add_argument("g92e_result", type=Path)
     p_g3u.add_argument("unit_id", choices=G3_UNITS)
     p_g3u.add_argument("out_dir", type=Path)
+    p_g3u.add_argument("--power-source", choices=sorted(G3_POWER_SOURCES), required=True)
 
     p_g3s = sub.add_parser("summarize-g3")
     p_g3s.add_argument("results_dir", type=Path)
+    p_g3s.add_argument("--power-source", choices=sorted(G3_POWER_SOURCES), required=True)
 
     args = ap.parse_args(argv)
     if args.stage == "project":
@@ -1002,11 +1015,14 @@ def main(argv=None):
         run_margin(args.bundle, args.operators_dir, args.g92e_result, args.out_dir)
     elif args.stage == "margin-g3-unit":
         ok = run_g3_unit_margin(
-            args.g3_record, args.operators_dir, args.g92e_result, args.unit_id, args.out_dir
+            args.g3_record, args.operators_dir, args.g92e_result, args.unit_id, args.out_dir,
+            g3_manifest_sha=G3_POWER_SOURCES[args.power_source][0],
+            leakage_corner=G3_POWER_SOURCES[args.power_source][1],
         )
         return 0 if ok else 1
     else:
-        summarize_g3_margins(args.results_dir)
+        sha, note = G3_POWER_SOURCES[args.power_source]
+        summarize_g3_margins(args.results_dir, g3_manifest_sha=sha, leakage_corner=note)
     return 0
 
 
