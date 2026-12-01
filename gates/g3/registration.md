@@ -21,9 +21,10 @@ unmatched scopes, map conservation within 6.0e-14 relative ([power v2](record/20
 
 - Programs: G84's test groups `matmult-int`, `md5sum`, `nsichneu`, `qrduino` (pinned G84 `programs_by_split`),
   G81b's software images and expected results.
-- Windows: per program, 4 disjoint 1,000-cycle windows with starts evenly spaced over the G81b-marked compute
-  interval `[start, stop - 1,000]` (start of window i = start + round(i × (stop - 1,000 - start) / 3)), at least
-  one cycle apart. The list is hashed and written before any power run. 16 windows.
+- Windows: per program, 4 disjoint 1,000-cycle windows centred in four equal parts of the MARK start/stop compute
+  interval, the dry crc32 rule (`dry_adapter.schedule_crc32_windows`: stride = (stop - start) / 4, start of window i
+  = int(start + (i + 0.5) × stride - 500), clamped inside the interval, at least one cycle apart). The list is
+  hashed and written before any power run. 16 windows.
 - Plus the vectorless default unit, as in power v3.
 - Everything else as power v3: r1 archive, Verilator smoke image and build, TT tier Liberties (tierlib v1 pins),
   OpenSTA build, 32 × 32 maps on G2's footprint.
