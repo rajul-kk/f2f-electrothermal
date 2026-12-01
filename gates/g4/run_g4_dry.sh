@@ -4,17 +4,19 @@
 # C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g4-dry heavy 6 30 0 \
 #   gates/g4/dry-v2.log bash gates/g4/run_g4_dry.sh v2 \
 #   D:/Work/FYP-search/fyp/opentsense \
-#   gates/g3/record/2026-11-22_power_v2 gates/g4/record/2026-11-22_dry_v1
-# Arguments: version (vN), OpenTSense repo, G3 power record dir, G4 v1 record dir (operators).
+#   gates/g3/record/2026-11-22_power_v2 gates/g4/record/2026-11-22_dry_v1 v2-ff
+# Arguments: version (vN), OpenTSense repo, G3 power record dir, G4 v1 record dir (operators),
+#   power source (dry_loop.G3_POWER_SOURCES: v2-ff or v3-tt; pins the G3 manifest and the leakage corner note).
 # Never launch outside the slot. Reuses G4 dry v1 verified operators (n16, n16v2) without
 # rebuilding them. Runs one private-cgroup container per G3 unit (9 units) on the same pinned
 # image as v1 (sha256:76e26852...), with L88 1.5x expected-cost lines and failed-unit receipts.
 # Lints: A3/A5/A7/A10/A14/A15/A16/A17, L31/L42/L67/L85/L86/L88/L89. No live source tree mounted.
 set -euo pipefail
-[[ $# == 4 && $1 =~ ^v[1-9][0-9]*$ ]] || {
-    echo 'usage: run_g4_dry.sh vN <opentsense-repo> <g3-power-record> <g4-v1-record>'
+[[ $# == 5 && $1 =~ ^v[1-9][0-9]*$ && $5 =~ ^(v2-ff|v3-tt)$ ]] || {
+    echo 'usage: run_g4_dry.sh vN <opentsense-repo> <g3-power-record> <g4-v1-record> v2-ff|v3-tt'
     exit 2
 }
+PSRC=$5
 VERSION=$1
 OTR=$(cd "$2" && pwd)
 G3REC=$(cd "$3" && pwd)
@@ -103,6 +105,7 @@ for U in "${UNITS[@]}"; do
         -v "$SHOST:/stage:ro" -v "$RHOST:/results" \
         "$IMG" python -B /stage/dry_loop.py margin-g3-unit \
         /stage/g3_power /stage/operators /stage/g92e_asap7_result.json "$U" "/results/$U" \
+        --power-source "$PSRC" \
         >> "$OUT/run.log" 2>&1 && RC=0 || RC=$?
     if (( RC != 0 )); then
         docker stop --time 5 "$ACTIVE_CONTAINER" >> "$OUT/run.log" 2>&1 || true
@@ -114,5 +117,5 @@ done
 (( FAILED == 0 )) || exit 1
 
 unchanged "$S" "$OUT/stage.sha256" || exit 3
-python -B "$S/dry_loop.py" summarize-g3 "$R" >> "$OUT/run.log" 2>&1
+python -B "$S/dry_loop.py" summarize-g3 "$R" --power-source "$PSRC" >> "$OUT/run.log" 2>&1
 STATUS=COMPLETE
