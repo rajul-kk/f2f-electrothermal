@@ -8,7 +8,7 @@
 #   tt:<tierlib rec>  the TT tier set from a G4 tierlib record (results/tt); power.py checks the pinned sha256s.
 # Never launch outside the slot. Uses G81b's pinned ORFS image
 # (openroad/orfs@sha256:55266bc72fd67238407fa0c60da5a7f83c25ea14123829df769437d0dd0649ed).
-# Runs default vectorless activity + 8 VCD windows (crc32/w000..w003, idle/w000..w003)
+# Runs default vectorless activity + every VCD window listed in the smoke record's manifest
 # one unit per container (A16/A17), keeping failed-unit cost receipts (L86).
 # Lints: A10/A14/A16/A17, L31/L42/L67/L72/L85/L86/L88. No live source tree is mounted.
 set -euo pipefail
@@ -133,11 +133,14 @@ run_unit() {
 }
 
 run_unit default default
-for PROG in crc32 idle; do
-    for IDX in 000 001 002 003; do
-        SHA=$(python -B -c "import json; m=json.load(open(r'$OHOST/power_manifest.json')); print(m['vcd_units']['$PROG/w$IDX']['vcd_sha256'])")
-        run_unit "$PROG/w$IDX" "$PROG/w$IDX" --vcd "/smoke/results/$PROG/w$IDX.vcd" --vcd-sha256 "$SHA"
-    done
-done
+while IFS=$'\t' read -r UNIT_ID PROG IDX SHA; do
+    run_unit "$UNIT_ID" "$UNIT_ID" --vcd "/smoke/results/$PROG/w$IDX.vcd" --vcd-sha256 "$SHA"
+done < <(python -B - "$OHOST/power_manifest.json" <<'PY' | tr -d '\r'
+import json, sys
+m = json.load(open(sys.argv[1], encoding="utf-8"))
+for k, v in m["vcd_units"].items():
+    print(f"{k}\t{v['program']}\t{v['window_index']:03d}\t{v['vcd_sha256']}")
+PY
+)
 (( FAILED == 0 )) || exit 1
 STATUS=COMPLETE
