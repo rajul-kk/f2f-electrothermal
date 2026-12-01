@@ -1,0 +1,2509 @@
+{
+  "gate": "G3",
+  "verdict": "PASS",
+  "corner": "tt",
+  "programs": [
+    "matmult-int",
+    "md5sum",
+    "nsichneu",
+    "qrduino"
+  ],
+  "expected_windows": 16,
+  "sim_record_dir": "gates/g3/record/2026-11-23_dry_v2",
+  "power_record_dir": "gates/g3/record/2026-11-23_power_v4",
+  "bars": {
+    "V1": {
+      "name": "Program result and markers",
+      "status": "PASS",
+      "by_program": {
+        "matmult-int": {
+          "status": "PASS",
+          "result": "00000000",
+          "expected_result": "00000000",
+          "done": 1,
+          "done_cycle": 1095376,
+          "cycles": 1095382,
+          "expected_markers": [
+            51391,
+            1072432
+          ],
+          "observed_markers": [
+            51391,
+            1072432
+          ],
+          "reasons": []
+        },
+        "md5sum": {
+          "status": "PASS",
+          "result": "00000000",
+          "expected_result": "00000000",
+          "done": 1,
+          "done_cycle": 1029266,
+          "cycles": 1029272,
+          "expected_markers": [
+            4728,
+            1029239
+          ],
+          "observed_markers": [
+            4728,
+            1029239
+          ],
+          "reasons": []
+        },
+        "nsichneu": {
+          "status": "PASS",
+          "result": "00000000",
+          "expected_result": "00000000",
+          "done": 1,
+          "done_cycle": 1001158,
+          "cycles": 1001164,
+          "expected_markers": [
+            138,
+            1000994
+          ],
+          "observed_markers": [
+            138,
+            1000994
+          ],
+          "reasons": []
+        },
+        "qrduino": {
+          "status": "PASS",
+          "result": "00000000",
+          "expected_result": "00000000",
+          "done": 1,
+          "done_cycle": 836950,
+          "cycles": 836956,
+          "expected_markers": [
+            12412,
+            836576
+          ],
+          "observed_markers": [
+            12412,
+            836576
+          ],
+          "reasons": []
+        }
+      }
+    },
+    "V2": {
+      "name": "Window completeness",
+      "status": "PASS",
+      "expected_windows": 16
+    },
+    "V3": {
+      "name": "Annotation",
+      "status": "PASS",
+      "min_coverage_fraction": 0.99,
+      "observed_min_coverage": 1.0
+    },
+    "V4": {
+      "name": "Conservation",
+      "status": "PASS",
+      "max_rel_limit": 0.001,
+      "default_unit": {
+        "status": "PASS",
+        "max_rel_err": 4.827317148120011e-15,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.0027904357335975833,
+              "tile_W": 0.0027904357335975854,
+              "rel_err": 7.770844957519887e-16
+            },
+            "switching": {
+              "leaf_W": 0.002411950511567942,
+              "tile_W": 0.002411950511567938,
+              "rel_err": 1.6182454002385402e-15
+            },
+            "leakage": {
+              "leaf_W": 1.0527996250474352e-06,
+              "tile_W": 1.0527996250474302e-06,
+              "rel_err": 4.827317148120011e-15
+            },
+            "total": {
+              "leaf_W": 0.0052034390844648655,
+              "tile_W": 0.005203439084464868,
+              "rel_err": 5.000702750098237e-16
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0067501217883280855,
+              "tile_W": 0.006750121788328107,
+              "rel_err": 3.2123929211477137e-15
+            },
+            "switching": {
+              "leaf_W": 0.00488690047007573,
+              "tile_W": 0.004886900470075718,
+              "rel_err": 2.3073321551962185e-15
+            },
+            "leakage": {
+              "leaf_W": 9.87977359104614e-07,
+              "tile_W": 9.87977359104617e-07,
+              "rel_err": 3.2150266632449114e-15
+            },
+            "total": {
+              "leaf_W": 0.011638010180533306,
+              "tile_W": 0.01163801018053328,
+              "rel_err": 2.235850608137182e-15
+            }
+          }
+        },
+        "reasons": []
+      },
+      "observed_max_rel_err": 5.450282561723442e-14
+    },
+    "V5": {
+      "name": "Inputs",
+      "status": "PASS",
+      "issues": []
+    }
+  },
+  "windows": {
+    "matmult-int/w000": {
+      "program": "matmult-int",
+      "window_index": 0,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 178521,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 214224600,
+        "expected_end_tick": 215424600,
+        "observed_start_tick": 214224600,
+        "observed_end_tick": 215424600,
+        "timestamp_count": 2001,
+        "vcd_sha256": "a6c27e2a3effccd50348b41b4dd4eb92768be88c7d912c3b15e4f3069152ac41",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 4.394707519582672e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.002301807616930177,
+              "tile_W": 0.002301807616930189,
+              "rel_err": 5.275447106232248e-15
+            },
+            "switching": {
+              "leaf_W": 0.0012276029768624962,
+              "tile_W": 0.0012276029768624984,
+              "rel_err": 1.7663726675810202e-15
+            },
+            "leakage": {
+              "leaf_W": 1.308440655863281e-06,
+              "tile_W": 1.308440655863331e-06,
+              "rel_err": 3.819427626622571e-14
+            },
+            "total": {
+              "leaf_W": 0.0035307190825547333,
+              "tile_W": 0.003530719082554831,
+              "rel_err": 2.7636918497942476e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0014003093369369748,
+              "tile_W": 0.001400309336936976,
+              "rel_err": 7.742590468310947e-16
+            },
+            "switching": {
+              "leaf_W": 0.0004189889426002679,
+              "tile_W": 0.0004189889426002676,
+              "rel_err": 6.469157430246772e-16
+            },
+            "leakage": {
+              "leaf_W": 1.394441411009644e-06,
+              "tile_W": 1.3944414110096182e-06,
+              "rel_err": 1.852677687802653e-14
+            },
+            "total": {
+              "leaf_W": 0.0018206927303555458,
+              "tile_W": 0.0018206927303554658,
+              "rel_err": 4.394707519582672e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "matmult-int/w001": {
+      "program": "matmult-int",
+      "window_index": 1,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 433781,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 520536600,
+        "expected_end_tick": 521736600,
+        "observed_start_tick": 520536600,
+        "observed_end_tick": 521736600,
+        "timestamp_count": 2001,
+        "vcd_sha256": "6799e91579dba514b40741f74a81227faf15b85eb348163da526722a16caaf98",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 4.497737757888216e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.002299423489775497,
+              "tile_W": 0.0022994234897755093,
+              "rel_err": 5.280916884528839e-15
+            },
+            "switching": {
+              "leaf_W": 0.0012248089264350439,
+              "tile_W": 0.0012248089264350458,
+              "rel_err": 1.5933619263815895e-15
+            },
+            "leakage": {
+              "leaf_W": 1.3084797931092799e-06,
+              "tile_W": 1.308479793109331e-06,
+              "rel_err": 3.9002310422236246e-14
+            },
+            "total": {
+              "leaf_W": 0.0035255409475388566,
+              "tile_W": 0.0035255409475389507,
+              "rel_err": 2.6693420945071742e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.001396472955361049,
+              "tile_W": 0.0013964729553610548,
+              "rel_err": 4.192484866209265e-15
+            },
+            "switching": {
+              "leaf_W": 0.00041486554303735623,
+              "tile_W": 0.0004148655430373566,
+              "rel_err": 9.14683725217829e-16
+            },
+            "leakage": {
+              "leaf_W": 1.3950856058534604e-06,
+              "tile_W": 1.395085605853418e-06,
+              "rel_err": 3.035774090494317e-14
+            },
+            "total": {
+              "leaf_W": 0.0018127335954151082,
+              "tile_W": 0.0018127335954150267,
+              "rel_err": 4.497737757888216e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "matmult-int/w002": {
+      "program": "matmult-int",
+      "window_index": 2,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 689041,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 826848600,
+        "expected_end_tick": 828048600,
+        "observed_start_tick": 826848600,
+        "observed_end_tick": 828048600,
+        "timestamp_count": 2001,
+        "vcd_sha256": "79b640da94068bff840511f28c2b8645a21da15566fad7499bad2f8d1e89aae5",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 4.526101212385445e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.0022976907282954806,
+              "tile_W": 0.0022976907282954923,
+              "rel_err": 5.096152984666452e-15
+            },
+            "switching": {
+              "leaf_W": 0.001221364113333844,
+              "tile_W": 0.0012213641133338477,
+              "rel_err": 3.0181723420615324e-15
+            },
+            "leakage": {
+              "leaf_W": 1.3101747122100743e-06,
+              "tile_W": 1.3101747122101308e-06,
+              "rel_err": 4.315412952357378e-14
+            },
+            "total": {
+              "leaf_W": 0.003520365066221214,
+              "tile_W": 0.0035203650662213146,
+              "rel_err": 2.8580547674464505e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0013932734173861562,
+              "tile_W": 0.0013932734173861604,
+              "rel_err": 2.9570421742303554e-15
+            },
+            "switching": {
+              "leaf_W": 0.00041149502114633897,
+              "tile_W": 0.00041149502114633864,
+              "rel_err": 7.904364209305456e-16
+            },
+            "leakage": {
+              "leaf_W": 1.3962815907318435e-06,
+              "tile_W": 1.396281590731818e-06,
+              "rel_err": 1.819904279072401e-14
+            },
+            "total": {
+              "leaf_W": 0.0018061647313963173,
+              "tile_W": 0.0018061647313962355,
+              "rel_err": 4.526101212385445e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "matmult-int/w003": {
+      "program": "matmult-int",
+      "window_index": 3,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 944301,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 1133160600,
+        "expected_end_tick": 1134360600,
+        "observed_start_tick": 1133160600,
+        "observed_end_tick": 1134360600,
+        "timestamp_count": 2001,
+        "vcd_sha256": "541b139519bf99f282c271523b4e955c088a28acde2d0bcb33e8a72e46ece3ad",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 4.434767798290535e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.0022959289216516196,
+              "tile_W": 0.0022959289216516313,
+              "rel_err": 5.100063574450764e-15
+            },
+            "switching": {
+              "leaf_W": 0.0012193198877020286,
+              "tile_W": 0.0012193198877020336,
+              "rel_err": 4.090255595545654e-15
+            },
+            "leakage": {
+              "leaf_W": 1.310984294472981e-06,
+              "tile_W": 1.3109842944730309e-06,
+              "rel_err": 3.7958643639735644e-14
+            },
+            "total": {
+              "leaf_W": 0.0035165598410233563,
+              "tile_W": 0.0035165598410234495,
+              "rel_err": 2.6514943879532886e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0013899245165845976,
+              "tile_W": 0.0013899245165846052,
+              "rel_err": 5.460307460471075e-15
+            },
+            "switching": {
+              "leaf_W": 0.00040803454179790417,
+              "tile_W": 0.0004080345417979046,
+              "rel_err": 1.0628533238467835e-15
+            },
+            "leakage": {
+              "leaf_W": 1.3973666712142452e-06,
+              "tile_W": 1.397366671214218e-06,
+              "rel_err": 1.939723829865257e-14
+            },
+            "total": {
+              "leaf_W": 0.001799356438136231,
+              "tile_W": 0.0017993564381361513,
+              "rel_err": 4.434767798290535e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "md5sum/w000": {
+      "program": "md5sum",
+      "window_index": 0,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 132291,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 158748600,
+        "expected_end_tick": 159948600,
+        "observed_start_tick": 158748600,
+        "observed_end_tick": 159948600,
+        "timestamp_count": 2001,
+        "vcd_sha256": "a04b2c75a2fb9a5992fb973b3acefecf880630544f2a8d108c58361f2308f354",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 3.487128163498144e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.0024277445313518123,
+              "tile_W": 0.0024277445313518223,
+              "rel_err": 4.108611865068261e-15
+            },
+            "switching": {
+              "leaf_W": 0.0014039711884857571,
+              "tile_W": 0.0014039711884857604,
+              "rel_err": 2.316718850167138e-15
+            },
+            "leakage": {
+              "leaf_W": 1.2752393272015863e-06,
+              "tile_W": 1.2752393272016308e-06,
+              "rel_err": 3.487128163498144e-14
+            },
+            "total": {
+              "leaf_W": 0.0038329910103450287,
+              "tile_W": 0.0038329910103451245,
+              "rel_err": 2.500487785884246e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.001640333706967873,
+              "tile_W": 0.0016403337069678787,
+              "rel_err": 3.437014842148241e-15
+            },
+            "switching": {
+              "leaf_W": 0.0007310733090251265,
+              "tile_W": 0.0007310733090251291,
+              "rel_err": 3.5592671512451275e-15
+            },
+            "leakage": {
+              "leaf_W": 1.2962933960493428e-06,
+              "tile_W": 1.2962933960493178e-06,
+              "rel_err": 1.9276092912418666e-14
+            },
+            "total": {
+              "leaf_W": 0.0023727033161269574,
+              "tile_W": 0.002372703316126922,
+              "rel_err": 1.498789630200092e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "md5sum/w001": {
+      "program": "md5sum",
+      "window_index": 1,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 388419,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 466102200,
+        "expected_end_tick": 467302200,
+        "observed_start_tick": 466102200,
+        "observed_end_tick": 467302200,
+        "timestamp_count": 2001,
+        "vcd_sha256": "7e4a6653c41bf809264fa14f39137241d9cf5eda40f077cdd26961968b7f9f62",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 3.841403938547789e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.0024212344946071052,
+              "tile_W": 0.002421234494607117,
+              "rel_err": 4.836121197233948e-15
+            },
+            "switching": {
+              "leaf_W": 0.0013926944013660058,
+              "tile_W": 0.00139269440136601,
+              "rel_err": 2.9582715715693985e-15
+            },
+            "leakage": {
+              "leaf_W": 1.2789051015374817e-06,
+              "tile_W": 1.2789051015375308e-06,
+              "rel_err": 3.841403938547789e-14
+            },
+            "total": {
+              "leaf_W": 0.003815207849907112,
+              "tile_W": 0.0038152078499071995,
+              "rel_err": 2.2961667878451662e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0016294838558685205,
+              "tile_W": 0.0016294838558685303,
+              "rel_err": 5.988288572008336e-15
+            },
+            "switching": {
+              "leaf_W": 0.0007141246685795758,
+              "tile_W": 0.0007141246685795772,
+              "rel_err": 1.973692950608522e-15
+            },
+            "leakage": {
+              "leaf_W": 1.2998747123134562e-06,
+              "tile_W": 1.2998747123134179e-06,
+              "rel_err": 2.948610393000282e-14
+            },
+            "total": {
+              "leaf_W": 0.002344908408242425,
+              "tile_W": 0.0023449084082423875,
+              "rel_err": 1.590533540772971e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "md5sum/w002": {
+      "program": "md5sum",
+      "window_index": 2,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 644547,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 773455800,
+        "expected_end_tick": 774655800,
+        "observed_start_tick": 773455800,
+        "observed_end_tick": 774655800,
+        "timestamp_count": 2001,
+        "vcd_sha256": "2237e02cf337f9a87aec25ecbc8bbe51c015526dee1f4eef3e09a3792ab54b5e",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 3.662759136545832e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.0023485866571553867,
+              "tile_W": 0.0023485866571554,
+              "rel_err": 5.724339316099065e-15
+            },
+            "switching": {
+              "leaf_W": 0.0012591604685562117,
+              "tile_W": 0.0012591604685562154,
+              "rel_err": 2.9275755382294638e-15
+            },
+            "leakage": {
+              "leaf_W": 1.3181559636767827e-06,
+              "tile_W": 1.318155963676831e-06,
+              "rel_err": 3.662759136545832e-14
+            },
+            "total": {
+              "leaf_W": 0.003609065329722422,
+              "tile_W": 0.0036090653297225234,
+              "rel_err": 2.8118450089804354e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.001526624237218518,
+              "tile_W": 0.0015266242372185212,
+              "rel_err": 2.130587500289334e-15
+            },
+            "switching": {
+              "leaf_W": 0.0005496839596711822,
+              "tile_W": 0.0005496839596711829,
+              "rel_err": 1.3806870427760847e-15
+            },
+            "leakage": {
+              "leaf_W": 1.367754838491461e-06,
+              "tile_W": 1.367754838491418e-06,
+              "rel_err": 3.1428821060188935e-14
+            },
+            "total": {
+              "leaf_W": 0.0020776759690142544,
+              "tile_W": 0.0020776759690142306,
+              "rel_err": 1.1480350232860325e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "md5sum/w003": {
+      "program": "md5sum",
+      "window_index": 3,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 900675,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 1080809400,
+        "expected_end_tick": 1082009400,
+        "observed_start_tick": 1080809400,
+        "observed_end_tick": 1082009400,
+        "timestamp_count": 2001,
+        "vcd_sha256": "c5ca56344990323127fd9d22ed12f6dfec98f82693279f146e9917df7000c0ab",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 4.351383290924179e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.002286463200432657,
+              "tile_W": 0.002286463200432672,
+              "rel_err": 6.6385631799911945e-15
+            },
+            "switching": {
+              "leaf_W": 0.0011969443503645066,
+              "tile_W": 0.00119694435036451,
+              "rel_err": 2.898586681074237e-15
+            },
+            "leakage": {
+              "leaf_W": 1.3046178806446804e-06,
+              "tile_W": 1.3046178806447308e-06,
+              "rel_err": 3.863082141471673e-14
+            },
+            "total": {
+              "leaf_W": 0.003484712217930847,
+              "tile_W": 0.0034847122179309433,
+              "rel_err": 2.7628437269887455e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0013641385625240057,
+              "tile_W": 0.0013641385625240093,
+              "rel_err": 2.7022822224379752e-15
+            },
+            "switching": {
+              "leaf_W": 0.0003686601330416229,
+              "tile_W": 0.00036866013304162355,
+              "rel_err": 1.7645556033525782e-15
+            },
+            "leakage": {
+              "leaf_W": 1.3733059056365592e-06,
+              "tile_W": 1.3733059056365181e-06,
+              "rel_err": 2.991401826295324e-14
+            },
+            "total": {
+              "leaf_W": 0.0017341720128948752,
+              "tile_W": 0.0017341720128947998,
+              "rel_err": 4.351383290924179e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "nsichneu/w000": {
+      "program": "nsichneu",
+      "window_index": 0,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 124745,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 149693400,
+        "expected_end_tick": 150893400,
+        "observed_start_tick": 149693400,
+        "observed_end_tick": 150893400,
+        "timestamp_count": 2001,
+        "vcd_sha256": "b6bf3eea579630dc409c780f956c987799589c54c36d576a3e9a47749abd7793",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 5.2718489849948333e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.00233234892229741,
+              "tile_W": 0.0023323489222974204,
+              "rel_err": 4.462600238050326e-15
+            },
+            "switching": {
+              "leaf_W": 0.0012643840892302715,
+              "tile_W": 0.0012643840892302759,
+              "rel_err": 3.429977272635698e-15
+            },
+            "leakage": {
+              "leaf_W": 1.3172590635565755e-06,
+              "tile_W": 1.317259063556631e-06,
+              "rel_err": 4.211825872380783e-14
+            },
+            "total": {
+              "leaf_W": 0.0035980503183820436,
+              "tile_W": 0.003598050318382144,
+              "rel_err": 2.7963467073439507e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0013339747781354082,
+              "tile_W": 0.0013339747781354145,
+              "rel_err": 4.71401161662564e-15
+            },
+            "switching": {
+              "leaf_W": 0.0003180870317914556,
+              "tile_W": 0.0003180870317914556,
+              "rel_err": 0.0
+            },
+            "leakage": {
+              "leaf_W": 1.4349848672038458e-06,
+              "tile_W": 1.434984867203818e-06,
+              "rel_err": 1.9331443596776064e-14
+            },
+            "total": {
+              "leaf_W": 0.001653496807589605,
+              "tile_W": 0.0016534968075895178,
+              "rel_err": 5.2718489849948333e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "nsichneu/w001": {
+      "program": "nsichneu",
+      "window_index": 1,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 374959,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 449950200,
+        "expected_end_tick": 451150200,
+        "observed_start_tick": 449950200,
+        "observed_end_tick": 451150200,
+        "timestamp_count": 2001,
+        "vcd_sha256": "8bd489241855775bd5d44e9fe8b29b1ad2aeacda1bc82f5e5c88c44f7ad41f4e",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 5.3869720724627295e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.0023303310797924146,
+              "tile_W": 0.00233033107979243,
+              "rel_err": 6.699696630738849e-15
+            },
+            "switching": {
+              "leaf_W": 0.0012623637309575717,
+              "tile_W": 0.001262363730957576,
+              "rel_err": 3.43546680214926e-15
+            },
+            "leakage": {
+              "leaf_W": 1.319391643854083e-06,
+              "tile_W": 1.3193916438541308e-06,
+              "rel_err": 3.6272293933946364e-14
+            },
+            "total": {
+              "leaf_W": 0.003594014251589705,
+              "tile_W": 0.0035940142515898067,
+              "rel_err": 2.823620504558544e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0013293422609322889,
+              "tile_W": 0.0013293422609322925,
+              "rel_err": 2.7730160206186955e-15
+            },
+            "switching": {
+              "leaf_W": 0.0003155687519148055,
+              "tile_W": 0.0003155687519148066,
+              "rel_err": 3.4357082756349966e-15
+            },
+            "leakage": {
+              "leaf_W": 1.4264055041550632e-06,
+              "tile_W": 1.4264055041550181e-06,
+              "rel_err": 3.162109534063339e-14
+            },
+            "total": {
+              "leaf_W": 0.0016463374325378565,
+              "tile_W": 0.0016463374325377679,
+              "rel_err": 5.3869720724627295e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "nsichneu/w002": {
+      "program": "nsichneu",
+      "window_index": 2,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 625173,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 750207000,
+        "expected_end_tick": 751407000,
+        "observed_start_tick": 750207000,
+        "observed_end_tick": 751407000,
+        "timestamp_count": 2001,
+        "vcd_sha256": "47bd77a2d5199f0c0fb16ba443bdd1b496cdff5365cfd52748f05fe16cb18bdb",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 5.450282561723442e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.0023274007913054286,
+              "tile_W": 0.0023274007913054386,
+              "rel_err": 4.285750878890051e-15
+            },
+            "switching": {
+              "leaf_W": 0.001257689354836079,
+              "tile_W": 0.001257689354836084,
+              "rel_err": 3.9654704671356185e-15
+            },
+            "leakage": {
+              "leaf_W": 1.3189062162332848e-06,
+              "tile_W": 1.3189062162333308e-06,
+              "rel_err": 3.4840640542115695e-14
+            },
+            "total": {
+              "leaf_W": 0.003586409102669499,
+              "tile_W": 0.0035864091026695986,
+              "rel_err": 2.7812387547873797e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0013318632741271706,
+              "tile_W": 0.0013318632741271764,
+              "rel_err": 4.395865435405571e-15
+            },
+            "switching": {
+              "leaf_W": 0.0003177954584467356,
+              "tile_W": 0.0003177954584467366,
+              "rel_err": 3.070471680137307e-15
+            },
+            "leakage": {
+              "leaf_W": 1.425931510884254e-06,
+              "tile_W": 1.425931510884218e-06,
+              "rel_err": 2.5245883118175844e-14
+            },
+            "total": {
+              "leaf_W": 0.001651084678586671,
+              "tile_W": 0.001651084678586581,
+              "rel_err": 5.450282561723442e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "nsichneu/w003": {
+      "program": "nsichneu",
+      "window_index": 3,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 875387,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 1050463800,
+        "expected_end_tick": 1051663800,
+        "observed_start_tick": 1050463800,
+        "observed_end_tick": 1051663800,
+        "timestamp_count": 2001,
+        "vcd_sha256": "ac30c3fedb5c7003dffdff86da64ab2852b5a002978271b8ac619edd563d59c8",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 5.2119260285811466e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.002343202981228749,
+              "tile_W": 0.0023432029812287623,
+              "rel_err": 5.737491393840033e-15
+            },
+            "switching": {
+              "leaf_W": 0.001280040547617754,
+              "tile_W": 0.0012800405476177576,
+              "rel_err": 2.879820794201525e-15
+            },
+            "leakage": {
+              "leaf_W": 1.3209052966026805e-06,
+              "tile_W": 1.320905296602731e-06,
+              "rel_err": 3.815448427018488e-14
+            },
+            "total": {
+              "leaf_W": 0.00362456448252988,
+              "tile_W": 0.003624564482529981,
+              "rel_err": 2.7878561124430486e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0013551519833215407,
+              "tile_W": 0.0013551519833215485,
+              "rel_err": 5.7604281571149944e-15
+            },
+            "switching": {
+              "leaf_W": 0.00033255091713478287,
+              "tile_W": 0.0003325509171347836,
+              "rel_err": 2.282181409327625e-15
+            },
+            "leakage": {
+              "leaf_W": 1.4464684500725506e-06,
+              "tile_W": 1.446468450072518e-06,
+              "rel_err": 2.2545094894848832e-14
+            },
+            "total": {
+              "leaf_W": 0.0016891493839905766,
+              "tile_W": 0.0016891493839904885,
+              "rel_err": 5.2119260285811466e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "qrduino/w000": {
+      "program": "qrduino",
+      "window_index": 0,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 114932,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 137917800,
+        "expected_end_tick": 139117800,
+        "observed_start_tick": 137917800,
+        "observed_end_tick": 139117800,
+        "timestamp_count": 2001,
+        "vcd_sha256": "bc1a579515310f39b765269def1561adf9ba6a36deb11fcd095109946c037550",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 4.382496304853415e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.0023626031902554876,
+              "tile_W": 0.0023626031902554976,
+              "rel_err": 4.2218938956854615e-15
+            },
+            "switching": {
+              "leaf_W": 0.001312516473783121,
+              "tile_W": 0.0013125164737831235,
+              "rel_err": 1.9825162319411595e-15
+            },
+            "leakage": {
+              "leaf_W": 1.2949516330039742e-06,
+              "tile_W": 1.294951633004031e-06,
+              "rel_err": 4.382496304853415e-14
+            },
+            "total": {
+              "leaf_W": 0.003676414663092652,
+              "tile_W": 0.0036764146630927424,
+              "rel_err": 2.4536302081580677e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0015049144556933643,
+              "tile_W": 0.00150491445569337,
+              "rel_err": 3.7462935355532066e-15
+            },
+            "switching": {
+              "leaf_W": 0.0005294576169970881,
+              "tile_W": 0.0005294576169970889,
+              "rel_err": 1.6382080645242165e-15
+            },
+            "leakage": {
+              "leaf_W": 1.3735016540447565e-06,
+              "tile_W": 1.3735016540447178e-06,
+              "rel_err": 2.8213841041083658e-14
+            },
+            "total": {
+              "leaf_W": 0.0020357455886897756,
+              "tile_W": 0.0020357455886896893,
+              "rel_err": 4.2393555171789034e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "qrduino/w001": {
+      "program": "qrduino",
+      "window_index": 1,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 320973,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 385167000,
+        "expected_end_tick": 386367000,
+        "observed_start_tick": 385167000,
+        "observed_end_tick": 386367000,
+        "timestamp_count": 2001,
+        "vcd_sha256": "cfb87d6d3a566cffcd74da37c0f5061f6e77400f95a8dac5e5cd3dd4fee3b780",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 4.725920424243205e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.00233805217911825,
+              "tile_W": 0.0023380521791182586,
+              "rel_err": 3.7097621076853466e-15
+            },
+            "switching": {
+              "leaf_W": 0.0012773082861249367,
+              "tile_W": 0.0012773082861249395,
+              "rel_err": 2.2069266120666077e-15
+            },
+            "leakage": {
+              "leaf_W": 1.2991310849525797e-06,
+              "tile_W": 1.299131084952631e-06,
+              "rel_err": 3.944597577753727e-14
+            },
+            "total": {
+              "leaf_W": 0.0036166596449805654,
+              "tile_W": 0.0036166596449806556,
+              "rel_err": 2.4941694714344265e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0014379867377177084,
+              "tile_W": 0.001437986737717712,
+              "rel_err": 2.5635058305901923e-15
+            },
+            "switching": {
+              "leaf_W": 0.0004510263640689802,
+              "tile_W": 0.0004510263640689808,
+              "rel_err": 1.322120484238095e-15
+            },
+            "leakage": {
+              "leaf_W": 1.375442494633956e-06,
+              "tile_W": 1.375442494633918e-06,
+              "rel_err": 2.7712160104946725e-14
+            },
+            "total": {
+              "leaf_W": 0.001890388559115697,
+              "tile_W": 0.0018903885591156078,
+              "rel_err": 4.725920424243205e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "qrduino/w002": {
+      "program": "qrduino",
+      "window_index": 2,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 527014,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 632416200,
+        "expected_end_tick": 633616200,
+        "observed_start_tick": 632416200,
+        "observed_end_tick": 633616200,
+        "timestamp_count": 2001,
+        "vcd_sha256": "18dafcb65ef9ea6625210b843d2f9ad368e2281373219871a2cccd1464a8a220",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 4.7488143325122126e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.002341560871030957,
+              "tile_W": 0.0023415608710309664,
+              "rel_err": 4.074623570930991e-15
+            },
+            "switching": {
+              "leaf_W": 0.0012791577416854636,
+              "tile_W": 0.0012791577416854656,
+              "rel_err": 1.5256632132816224e-15
+            },
+            "leakage": {
+              "leaf_W": 1.3037311973267801e-06,
+              "tile_W": 1.303731197326831e-06,
+              "rel_err": 3.898194423778869e-14
+            },
+            "total": {
+              "leaf_W": 0.0036220223935783053,
+              "tile_W": 0.0036220223935784063,
+              "rel_err": 2.7898127481155908e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0014837942377977052,
+              "tile_W": 0.001483794237797704,
+              "rel_err": 8.768349234956285e-16
+            },
+            "switching": {
+              "leaf_W": 0.0004691477154399319,
+              "tile_W": 0.00046914771543993185,
+              "rel_err": 1.1555019206145128e-16
+            },
+            "leakage": {
+              "leaf_W": 1.3923068827844495e-06,
+              "tile_W": 1.3923068827844181e-06,
+              "rel_err": 2.2509562680414518e-14
+            },
+            "total": {
+              "leaf_W": 0.0019543342709644777,
+              "tile_W": 0.001954334270964385,
+              "rel_err": 4.7488143325122126e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    },
+    "qrduino/w003": {
+      "program": "qrduino",
+      "window_index": 3,
+      "V1": "PASS",
+      "V2": {
+        "status": "PASS",
+        "start_cycle": 733055,
+        "window_len_cycles": 1000,
+        "expected_start_tick": 879665400,
+        "expected_end_tick": 880865400,
+        "observed_start_tick": 879665400,
+        "observed_end_tick": 880865400,
+        "timestamp_count": 2001,
+        "vcd_sha256": "5aa66c515f1f87be4a1a9932a091cc0aa84d35a261cff41d2778e9a26a5c34da",
+        "reasons": []
+      },
+      "V3": {
+        "status": "PASS",
+        "vcd_pins": 73145,
+        "total_pins": 73145,
+        "unannotated_pins": 0,
+        "coverage_fraction": 1.0,
+        "unmatched_scopes": [],
+        "reasons": []
+      },
+      "V4": {
+        "status": "PASS",
+        "max_rel_err": 4.932245510046397e-14,
+        "limit_rel": 0.001,
+        "by_tier_category": {
+          "bottom": {
+            "internal": {
+              "leaf_W": 0.002336651503058049,
+              "tile_W": 0.0023366515030580613,
+              "rel_err": 5.196780228436136e-15
+            },
+            "switching": {
+              "leaf_W": 0.0012741352662018132,
+              "tile_W": 0.001274135266201816,
+              "rel_err": 2.2124225921989475e-15
+            },
+            "leakage": {
+              "leaf_W": 1.3050399228083762e-06,
+              "tile_W": 1.305039922808431e-06,
+              "rel_err": 4.202582800432006e-14
+            },
+            "total": {
+              "leaf_W": 0.0036120918594207485,
+              "tile_W": 0.0036120918594208466,
+              "rel_err": 2.7134380909240562e-14
+            }
+          },
+          "upper": {
+            "internal": {
+              "leaf_W": 0.0014467037869531237,
+              "tile_W": 0.0014467037869531235,
+              "rel_err": 1.4988585531650854e-16
+            },
+            "switching": {
+              "leaf_W": 0.0004379523906392612,
+              "tile_W": 0.0004379523906392627,
+              "rel_err": 3.4658631255879535e-15
+            },
+            "leakage": {
+              "leaf_W": 1.3923933335183495e-06,
+              "tile_W": 1.392393333518318e-06,
+              "rel_err": 2.2660247306338372e-14
+            },
+            "total": {
+              "leaf_W": 0.0018860485798968512,
+              "tile_W": 0.0018860485798967582,
+              "rel_err": 4.932245510046397e-14
+            }
+          }
+        },
+        "reasons": []
+      },
+      "V5": {
+        "status": "PASS",
+        "issues": []
+      }
+    }
+  },
+  "reported": {
+    "default_totals_W": {
+      "bottom": {
+        "internal": 0.0027904357335975833,
+        "switching": 0.002411950511567942,
+        "leakage": 1.0527996250474352e-06,
+        "total": 0.0052034390844648655
+      },
+      "upper": {
+        "internal": 0.0067501217883280855,
+        "switching": 0.00488690047007573,
+        "leakage": 9.87977359104614e-07,
+        "total": 0.011638010180533306
+      }
+    },
+    "default_leaf_total_W": 0.01684144926499817,
+    "default_vs_vcd": {
+      "per_window": {
+        "matmult-int/w000": {
+          "bottom": {
+            "total_W": 0.003530719082554831,
+            "dynamic_W": 0.003529410593792673,
+            "leakage_W": 1.308440655863281e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0016727200019100372,
+            "total_ratio_vcd_over_default": 0.6785356809683758,
+            "default_over_vcd_ratio": 1.4737618493000173,
+            "peak_tile_W": 3.020483185535908e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.157715104467516e-05,
+            "peak_tile_ratio_vcd_over_default": 0.29676010424187677,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.337213768781892,
+            "map_rms_W": 6.848201699993718e-06
+          },
+          "upper": {
+            "total_W": 0.0018206927303554658,
+            "dynamic_W": 0.0018192982795372428,
+            "leakage_W": 1.394441411009644e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009817317450177814,
+            "total_ratio_vcd_over_default": 0.1564436447564645,
+            "default_over_vcd_ratio": 6.392078128559954,
+            "peak_tile_W": 7.590044175786471e-06,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007711137774876331,
+            "peak_tile_ratio_vcd_over_default": 0.009747023148766732,
+            "peak_tile_indices": [
+              [
+                23,
+                16
+              ]
+            ],
+            "shape_distance": 0.7174668269587205,
+            "map_rms_W": 5.060794379710922e-05
+          }
+        },
+        "matmult-int/w001": {
+          "bottom": {
+            "total_W": 0.0035255409475389507,
+            "dynamic_W": 0.0035242324162105413,
+            "leakage_W": 1.3084797931092799e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0016778981369259174,
+            "total_ratio_vcd_over_default": 0.6775405439192385,
+            "default_over_vcd_ratio": 1.475926435657256,
+            "peak_tile_W": 3.020474730737341e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.157723559266083e-05,
+            "peak_tile_ratio_vcd_over_default": 0.296759273564548,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.33806410138144616,
+            "map_rms_W": 6.852819969291548e-06
+          },
+          "upper": {
+            "total_W": 0.0018127335954150267,
+            "dynamic_W": 0.001811338498398405,
+            "leakage_W": 1.3950856058534604e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009825276585118253,
+            "total_ratio_vcd_over_default": 0.15575975336807646,
+            "default_over_vcd_ratio": 6.420143704496605,
+            "peak_tile_W": 7.553224408678769e-06,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007711505972547407,
+            "peak_tile_ratio_vcd_over_default": 0.00969973974513703,
+            "peak_tile_indices": [
+              [
+                23,
+                16
+              ]
+            ],
+            "shape_distance": 0.7177585051743686,
+            "map_rms_W": 5.060957345748025e-05
+          }
+        },
+        "matmult-int/w002": {
+          "bottom": {
+            "total_W": 0.0035203650662213146,
+            "dynamic_W": 0.0035190548416293246,
+            "leakage_W": 1.3101747122100743e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0016830740182435535,
+            "total_ratio_vcd_over_default": 0.6765458399871622,
+            "default_over_vcd_ratio": 1.4780964435742823,
+            "peak_tile_W": 3.02004347367749e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.158154816325934e-05,
+            "peak_tile_ratio_vcd_over_default": 0.29671690289662006,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.33898786439244666,
+            "map_rms_W": 6.858119455227295e-06
+          },
+          "upper": {
+            "total_W": 0.0018061647313962355,
+            "dynamic_W": 0.0018047684385324953,
+            "leakage_W": 1.3962815907318435e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009831845449137044,
+            "total_ratio_vcd_over_default": 0.15519532148351092,
+            "default_over_vcd_ratio": 6.443493208693454,
+            "peak_tile_W": 7.4964772577710584e-06,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007712073444056485,
+            "peak_tile_ratio_vcd_over_default": 0.009626865888185242,
+            "peak_tile_indices": [
+              [
+                23,
+                16
+              ]
+            ],
+            "shape_distance": 0.7178088310944315,
+            "map_rms_W": 5.0610354964292495e-05
+          }
+        },
+        "matmult-int/w003": {
+          "bottom": {
+            "total_W": 0.0035165598410234495,
+            "dynamic_W": 0.0035152488093536482,
+            "leakage_W": 1.310984294472981e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0016868792434414186,
+            "total_ratio_vcd_over_default": 0.6758145495586405,
+            "default_over_vcd_ratio": 1.479695873154962,
+            "peak_tile_W": 3.0200434874345903e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.158154802568834e-05,
+            "peak_tile_ratio_vcd_over_default": 0.2967169042482444,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.3396359260744805,
+            "map_rms_W": 6.861994175756297e-06
+          },
+          "upper": {
+            "total_W": 0.0017993564381361513,
+            "dynamic_W": 0.0017979590583825018,
+            "leakage_W": 1.3973666712142452e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.00983865374239713,
+            "total_ratio_vcd_over_default": 0.15461031655960458,
+            "default_over_vcd_ratio": 6.467873698547698,
+            "peak_tile_W": 7.4608270768323075e-06,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007712429945865872,
+            "peak_tile_ratio_vcd_over_default": 0.00958108444991954,
+            "peak_tile_indices": [
+              [
+                23,
+                16
+              ]
+            ],
+            "shape_distance": 0.7179803080567615,
+            "map_rms_W": 5.061163266518633e-05
+          }
+        },
+        "md5sum/w000": {
+          "bottom": {
+            "total_W": 0.0038329910103451245,
+            "dynamic_W": 0.003831715719837569,
+            "leakage_W": 1.2752393272015863e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0013704480741197436,
+            "total_ratio_vcd_over_default": 0.7366264787818337,
+            "default_over_vcd_ratio": 1.3575401221711574,
+            "peak_tile_W": 3.019699542605331e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.158498747398093e-05,
+            "peak_tile_ratio_vcd_over_default": 0.2966831119384996,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.2742730355376529,
+            "map_rms_W": 6.456320214284886e-06
+          },
+          "upper": {
+            "total_W": 0.002372703316126922,
+            "dynamic_W": 0.0023714070159929993,
+            "leakage_W": 1.2962933960493428e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009265306864406358,
+            "total_ratio_vcd_over_default": 0.20387534289115042,
+            "default_over_vcd_ratio": 4.904958028857382,
+            "peak_tile_W": 1.0450471521287503e-05,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007682533501421321,
+            "peak_tile_ratio_vcd_over_default": 0.013420341894513686,
+            "peak_tile_indices": [
+              [
+                17,
+                9
+              ]
+            ],
+            "shape_distance": 0.7109063723652667,
+            "map_rms_W": 5.0522759248686134e-05
+          }
+        },
+        "md5sum/w001": {
+          "bottom": {
+            "total_W": 0.0038152078499071995,
+            "dynamic_W": 0.003813928895973111,
+            "leakage_W": 1.2789051015374817e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0013882312345576686,
+            "total_ratio_vcd_over_default": 0.7332089004938477,
+            "default_over_vcd_ratio": 1.3638677862836321,
+            "peak_tile_W": 3.0207053923921383e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.157492897611286e-05,
+            "peak_tile_ratio_vcd_over_default": 0.29678193589124136,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.2790301231132221,
+            "map_rms_W": 6.491117659152332e-06
+          },
+          "upper": {
+            "total_W": 0.0023449084082423875,
+            "dynamic_W": 0.0023436085244480966,
+            "leakage_W": 1.2998747123134562e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009293101772290892,
+            "total_ratio_vcd_over_default": 0.2014870559371635,
+            "default_over_vcd_ratio": 4.963097978422314,
+            "peak_tile_W": 1.0101378156092913e-05,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007686024435073266,
+            "peak_tile_ratio_vcd_over_default": 0.012972041326977138,
+            "peak_tile_indices": [
+              [
+                17,
+                9
+              ]
+            ],
+            "shape_distance": 0.7134420358823402,
+            "map_rms_W": 5.054522667914653e-05
+          }
+        },
+        "md5sum/w002": {
+          "bottom": {
+            "total_W": 0.0036090653297225234,
+            "dynamic_W": 0.0036077471257115984,
+            "leakage_W": 1.3181559636767827e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0015943737547423446,
+            "total_ratio_vcd_over_default": 0.6935923090745064,
+            "default_over_vcd_ratio": 1.441769158793511,
+            "peak_tile_W": 3.038358275037551e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.139840014965873e-05,
+            "peak_tile_ratio_vcd_over_default": 0.2985163177673294,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.3181438837901416,
+            "map_rms_W": 6.743356092312946e-06
+          },
+          "upper": {
+            "total_W": 0.0020776759690142306,
+            "dynamic_W": 0.0020763081968897,
+            "leakage_W": 1.367754838491461e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009560334211519049,
+            "total_ratio_vcd_over_default": 0.17852501731692305,
+            "default_over_vcd_ratio": 5.601455835317297,
+            "peak_tile_W": 8.743427300068668e-06,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007699603943633509,
+            "peak_tile_ratio_vcd_over_default": 0.011228180801002739,
+            "peak_tile_indices": [
+              [
+                23,
+                16
+              ]
+            ],
+            "shape_distance": 0.7276899381727995,
+            "map_rms_W": 5.061537254589284e-05
+          }
+        },
+        "md5sum/w003": {
+          "bottom": {
+            "total_W": 0.0034847122179309433,
+            "dynamic_W": 0.0034834075507971635,
+            "leakage_W": 1.3046178806446804e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0017187268665339248,
+            "total_ratio_vcd_over_default": 0.6696940545215045,
+            "default_over_vcd_ratio": 1.493219169631868,
+            "peak_tile_W": 3.0266991241325588e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.151499165870865e-05,
+            "peak_tile_ratio_vcd_over_default": 0.29737081533430615,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.3377216027139647,
+            "map_rms_W": 6.849769853451715e-06
+          },
+          "upper": {
+            "total_W": 0.0017341720128947998,
+            "dynamic_W": 0.0017327986955656286,
+            "leakage_W": 1.3733059056365592e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009903838167638481,
+            "total_ratio_vcd_over_default": 0.14900932255545907,
+            "default_over_vcd_ratio": 6.710989506229148,
+            "peak_tile_W": 6.5487009469228105e-06,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007721551207164968,
+            "peak_tile_ratio_vcd_over_default": 0.008409745483120753,
+            "peak_tile_indices": [
+              [
+                16,
+                9
+              ]
+            ],
+            "shape_distance": 0.7347367865121717,
+            "map_rms_W": 5.0681942296927815e-05
+          }
+        },
+        "nsichneu/w000": {
+          "bottom": {
+            "total_W": 0.003598050318382144,
+            "dynamic_W": 0.0035967330115276815,
+            "leakage_W": 1.3172590635565755e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0016053887660827239,
+            "total_ratio_vcd_over_default": 0.6914754376820335,
+            "default_over_vcd_ratio": 1.446182966892076,
+            "peak_tile_W": 3.038799623305035e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.139398666698389e-05,
+            "peak_tile_ratio_vcd_over_default": 0.2985596798884936,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.3341783452497701,
+            "map_rms_W": 6.855084829999066e-06
+          },
+          "upper": {
+            "total_W": 0.0016534968075895178,
+            "dynamic_W": 0.0016520618099268639,
+            "leakage_W": 1.4349848672038458e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009984513372943763,
+            "total_ratio_vcd_over_default": 0.14207727798307793,
+            "default_over_vcd_ratio": 7.038423132790485,
+            "peak_tile_W": 7.090193489544184e-06,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007716136281738753,
+            "peak_tile_ratio_vcd_over_default": 0.00910512224583481,
+            "peak_tile_indices": [
+              [
+                13,
+                5
+              ]
+            ],
+            "shape_distance": 0.7725427152401468,
+            "map_rms_W": 5.085014334968351e-05
+          }
+        },
+        "nsichneu/w001": {
+          "bottom": {
+            "total_W": 0.0035940142515898067,
+            "dynamic_W": 0.0035926948107499863,
+            "leakage_W": 1.319391643854083e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0016094248328750614,
+            "total_ratio_vcd_over_default": 0.6906997839793915,
+            "default_over_vcd_ratio": 1.4478070258522584,
+            "peak_tile_W": 3.040474013171048e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.137724276832376e-05,
+            "peak_tile_ratio_vcd_over_default": 0.2987241873797317,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.33580520176497175,
+            "map_rms_W": 6.867055949449061e-06
+          },
+          "upper": {
+            "total_W": 0.0016463374325377679,
+            "dynamic_W": 0.0016449110128470943,
+            "leakage_W": 1.4264055041550632e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009991672747995513,
+            "total_ratio_vcd_over_default": 0.1414621062363024,
+            "default_over_vcd_ratio": 7.069030898844182,
+            "peak_tile_W": 7.459667432799944e-06,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007712441542306196,
+            "peak_tile_ratio_vcd_over_default": 0.009579595252101189,
+            "peak_tile_indices": [
+              [
+                13,
+                5
+              ]
+            ],
+            "shape_distance": 0.769077603004646,
+            "map_rms_W": 5.082185522672788e-05
+          }
+        },
+        "nsichneu/w002": {
+          "bottom": {
+            "total_W": 0.0035864091026695986,
+            "dynamic_W": 0.0035850901461415077,
+            "leakage_W": 1.3189062162332848e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0016170299817952695,
+            "total_ratio_vcd_over_default": 0.6892382219630485,
+            "default_over_vcd_ratio": 1.450877168639687,
+            "peak_tile_W": 3.040473790307648e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.137724499695776e-05,
+            "peak_tile_ratio_vcd_over_default": 0.2987241654835775,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.33665124919549844,
+            "map_rms_W": 6.8695497488183385e-06
+          },
+          "upper": {
+            "total_W": 0.001651084678586581,
+            "dynamic_W": 0.001649658732573906,
+            "leakage_W": 1.425931510884254e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009986925501946698,
+            "total_ratio_vcd_over_default": 0.14187001497458085,
+            "default_over_vcd_ratio": 7.048705818344856,
+            "peak_tile_W": 7.565760457879493e-06,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007711380612055401,
+            "peak_tile_ratio_vcd_over_default": 0.009715838355227251,
+            "peak_tile_indices": [
+              [
+                13,
+                5
+              ]
+            ],
+            "shape_distance": 0.768904173282994,
+            "map_rms_W": 5.081941730864346e-05
+          }
+        },
+        "nsichneu/w003": {
+          "bottom": {
+            "total_W": 0.003624564482529981,
+            "dynamic_W": 0.003623243528846503,
+            "leakage_W": 1.3209052966026805e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.001578874601934887,
+            "total_ratio_vcd_over_default": 0.6965709454255556,
+            "default_over_vcd_ratio": 1.4356039489833596,
+            "peak_tile_W": 3.031611707617416e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.146586582386008e-05,
+            "peak_tile_ratio_vcd_over_default": 0.2978534728091249,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.3299392602227492,
+            "map_rms_W": 6.846397595708361e-06
+          },
+          "upper": {
+            "total_W": 0.0016891493839904885,
+            "dynamic_W": 0.0016877029004563236,
+            "leakage_W": 1.4464684500725506e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009948860796542792,
+            "total_ratio_vcd_over_default": 0.14514073778831219,
+            "default_over_vcd_ratio": 6.889864384308838,
+            "peak_tile_W": 7.407186834587368e-06,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007712966348288322,
+            "peak_tile_ratio_vcd_over_default": 0.009512200439397597,
+            "peak_tile_indices": [
+              [
+                13,
+                5
+              ]
+            ],
+            "shape_distance": 0.7674900167217646,
+            "map_rms_W": 5.081752242794865e-05
+          }
+        },
+        "qrduino/w000": {
+          "bottom": {
+            "total_W": 0.0036764146630927424,
+            "dynamic_W": 0.0036751196640386085,
+            "leakage_W": 1.2949516330039742e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0015270244213721256,
+            "total_ratio_vcd_over_default": 0.7065355437846607,
+            "default_over_vcd_ratio": 1.4153569608732692,
+            "peak_tile_W": 3.011604556464296e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.166593733539127e-05,
+            "peak_tile_ratio_vcd_over_default": 0.2958877858984297,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.31076759470539245,
+            "map_rms_W": 6.6867401579287985e-06
+          },
+          "upper": {
+            "total_W": 0.0020357455886896893,
+            "dynamic_W": 0.002034372072690452,
+            "leakage_W": 1.3735016540447565e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.00960226459184359,
+            "total_ratio_vcd_over_default": 0.17492213506522356,
+            "default_over_vcd_ratio": 5.716829374550728,
+            "peak_tile_W": 1.0239685214161773e-05,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007684641364492578,
+            "peak_tile_ratio_vcd_over_default": 0.013149653217687287,
+            "peak_tile_indices": [
+              [
+                13,
+                5
+              ]
+            ],
+            "shape_distance": 0.7499619188846889,
+            "map_rms_W": 5.073986618608943e-05
+          }
+        },
+        "qrduino/w001": {
+          "bottom": {
+            "total_W": 0.0036166596449806556,
+            "dynamic_W": 0.0036153604652431866,
+            "leakage_W": 1.2991310849525797e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0015867794394842124,
+            "total_ratio_vcd_over_default": 0.6950517890712657,
+            "default_over_vcd_ratio": 1.4387417106518188,
+            "peak_tile_W": 3.0198909208626642e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.15830736914076e-05,
+            "peak_tile_ratio_vcd_over_default": 0.2967019147021991,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.3195732809965635,
+            "map_rms_W": 6.740565625484995e-06
+          },
+          "upper": {
+            "total_W": 0.0018903885591156078,
+            "dynamic_W": 0.0018890131017866886,
+            "leakage_W": 1.375442494633956e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009747621621417672,
+            "total_ratio_vcd_over_default": 0.1624322826489387,
+            "default_over_vcd_ratio": 6.156411667016204,
+            "peak_tile_W": 7.83402845204209e-06,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007708697932113774,
+            "peak_tile_ratio_vcd_over_default": 0.010060344169504031,
+            "peak_tile_indices": [
+              [
+                13,
+                5
+              ]
+            ],
+            "shape_distance": 0.7493059153874744,
+            "map_rms_W": 5.075146259836089e-05
+          }
+        },
+        "qrduino/w002": {
+          "bottom": {
+            "total_W": 0.0036220223935784063,
+            "dynamic_W": 0.0036207186127164203,
+            "leakage_W": 1.3037311973267801e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0015814166908864617,
+            "total_ratio_vcd_over_default": 0.6960824052677274,
+            "default_over_vcd_ratio": 1.4366115167289422,
+            "peak_tile_W": 3.027196560090252e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.151001729913172e-05,
+            "peak_tile_ratio_vcd_over_default": 0.297419688027048,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.31600690126040965,
+            "map_rms_W": 6.70784018712373e-06
+          },
+          "upper": {
+            "total_W": 0.001954334270964385,
+            "dynamic_W": 0.0019529419532376372,
+            "leakage_W": 1.3923068827844495e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009683675909568895,
+            "total_ratio_vcd_over_default": 0.1679268397817154,
+            "default_over_vcd_ratio": 5.9549742096015095,
+            "peak_tile_W": 1.0576394244281096e-05,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.0007681274274191385,
+            "peak_tile_ratio_vcd_over_default": 0.013582050004183168,
+            "peak_tile_indices": [
+              [
+                13,
+                5
+              ]
+            ],
+            "shape_distance": 0.7497246019214311,
+            "map_rms_W": 5.0758776107189255e-05
+          }
+        },
+        "qrduino/w003": {
+          "bottom": {
+            "total_W": 0.0036120918594208466,
+            "dynamic_W": 0.0036107867692598624,
+            "leakage_W": 1.3050399228083762e-06,
+            "default_total_W": 0.005203439084464868,
+            "total_diff_W": -0.0015913472250440215,
+            "total_ratio_vcd_over_default": 0.6941739493414905,
+            "default_over_vcd_ratio": 1.4405611172079034,
+            "peak_tile_W": 3.0267399600907858e-05,
+            "default_peak_tile_W": 0.00010178198290003424,
+            "peak_tile_diff_W": -7.151458329912637e-05,
+            "peak_tile_ratio_vcd_over_default": 0.2973748274351774,
+            "peak_tile_indices": [
+              [
+                22,
+                22
+              ]
+            ],
+            "shape_distance": 0.3168242562521545,
+            "map_rms_W": 6.707539922734031e-06
+          },
+          "upper": {
+            "total_W": 0.0018860485798967582,
+            "dynamic_W": 0.001884656177592385,
+            "leakage_W": 1.3923933335183495e-06,
+            "default_total_W": 0.01163801018053328,
+            "total_diff_W": -0.009751961600636521,
+            "total_ratio_vcd_over_default": 0.16205936845213648,
+            "default_over_vcd_ratio": 6.170578162504351,
+            "peak_tile_W": 8.194007151169527e-06,
+            "default_peak_tile_W": 0.0007787038216634195,
+            "peak_tile_diff_W": -0.00077050981451225,
+            "peak_tile_ratio_vcd_over_default": 0.010522623522851075,
+            "peak_tile_indices": [
+              [
+                13,
+                5
+              ]
+            ],
+            "shape_distance": 0.748613344971365,
+            "map_rms_W": 5.0756854020914954e-05
+          }
+        }
+      },
+      "spread": {
+        "bottom": {
+          "total_W": {
+            "by_program": {
+              "matmult-int": {
+                "n": 4,
+                "mean": 0.0035232962343346363,
+                "std": 6.1673374703953035e-06,
+                "min": 0.0035165598410234495,
+                "max": 0.003530719082554831,
+                "range": 1.41592415313814e-05
+              },
+              "md5sum": {
+                "n": 4,
+                "mean": 0.0036854941019764478,
+                "std": 0.0001680631989953631,
+                "min": 0.0034847122179309433,
+                "max": 0.0038329910103451245,
+                "range": 0.0003482787924141812
+              },
+              "nsichneu": {
+                "n": 4,
+                "mean": 0.003600759538792883,
+                "std": 1.6587637343725e-05,
+                "min": 0.0035864091026695986,
+                "max": 0.003624564482529981,
+                "range": 3.815537986038252e-05
+              },
+              "qrduino": {
+                "n": 4,
+                "mean": 0.003631797140268163,
+                "std": 3.002060888068783e-05,
+                "min": 0.0036120918594208466,
+                "max": 0.0036764146630927424,
+                "range": 6.432280367189586e-05
+              }
+            },
+            "within_program": {
+              "max_range": 0.0003482787924141812,
+              "mean_range": 0.00011622905436946024,
+              "max_std": 0.0001680631989953631,
+              "mean_std": 5.520969567254281e-05
+            },
+            "between_program": {
+              "n": 4,
+              "mean": 0.0036103367538430323,
+              "std": 6.776663448524801e-05,
+              "min": 0.0035232962343346363,
+              "max": 0.0036854941019764478,
+              "range": 0.00016219786764181147
+            }
+          },
+          "peak_tile_W": {
+            "by_program": {
+              "matmult-int": {
+                "n": 4,
+                "mean": 3.0202612193463322e-05,
+                "std": 2.514467903258404e-09,
+                "min": 3.02004347367749e-05,
+                "max": 3.020483185535908e-05,
+                "range": 4.397118584176853e-09
+              },
+              "md5sum": {
+                "n": 4,
+                "mean": 3.026365583541895e-05,
+                "std": 8.571459701733647e-08,
+                "min": 3.019699542605331e-05,
+                "max": 3.038358275037551e-05,
+                "range": 1.8658732432220055e-07
+              },
+              "nsichneu": {
+                "n": 4,
+                "mean": 3.037839783600287e-05,
+                "std": 4.226400338866787e-08,
+                "min": 3.031611707617416e-05,
+                "max": 3.040474013171048e-05,
+                "range": 8.8623055536319e-08
+              },
+              "qrduino": {
+                "n": 4,
+                "mean": 3.0213579993769995e-05,
+                "std": 7.310637462986396e-08,
+                "min": 3.011604556464296e-05,
+                "max": 3.027196560090252e-05,
+                "range": 1.5592003625955705e-07
+              }
+            },
+            "within_program": {
+              "max_range": 1.8658732432220055e-07,
+              "mean_range": 1.0888188367556336e-07,
+              "max_std": 8.571459701733647e-08,
+              "mean_std": 5.0899860734781674e-08
+            },
+            "between_program": {
+              "n": 4,
+              "mean": 3.0264561464663784e-05,
+              "std": 8.040804723563003e-08,
+              "min": 3.0202612193463322e-05,
+              "max": 3.037839783600287e-05,
+              "range": 1.7578564253954758e-07
+            }
+          },
+          "shape_distance": {
+            "by_program": {
+              "matmult-int": {
+                "n": 4,
+                "mean": 0.33847541515756635,
+                "std": 0.0010599245895007155,
+                "min": 0.337213768781892,
+                "max": 0.3396359260744805,
+                "range": 0.0024221572925884893
+              },
+              "md5sum": {
+                "n": 4,
+                "mean": 0.3022921612887453,
+                "std": 0.03072846809230462,
+                "min": 0.2742730355376529,
+                "max": 0.3377216027139647,
+                "range": 0.06344856717631175
+              },
+              "nsichneu": {
+                "n": 4,
+                "mean": 0.3341435141082474,
+                "std": 0.0029847895000310234,
+                "min": 0.3299392602227492,
+                "max": 0.33665124919549844,
+                "range": 0.006711988972749217
+              },
+              "qrduino": {
+                "n": 4,
+                "mean": 0.31579300830363,
+                "std": 0.003681234665823665,
+                "min": 0.31076759470539245,
+                "max": 0.3195732809965635,
+                "range": 0.008805686291171066
+              }
+            },
+            "within_program": {
+              "max_range": 0.06344856717631175,
+              "mean_range": 0.02034709993320513,
+              "max_std": 0.03072846809230462,
+              "mean_std": 0.009613604211915006
+            },
+            "between_program": {
+              "n": 4,
+              "mean": 0.32267602471454726,
+              "std": 0.01677301259404812,
+              "min": 0.3022921612887453,
+              "max": 0.33847541515756635,
+              "range": 0.03618325386882104
+            }
+          }
+        },
+        "upper": {
+          "total_W": {
+            "by_program": {
+              "matmult-int": {
+                "n": 4,
+                "mean": 0.0018097368738257198,
+                "std": 9.12002886007836e-06,
+                "min": 0.0017993564381361513,
+                "max": 0.0018206927303554658,
+                "range": 2.1336292219314556e-05
+              },
+              "md5sum": {
+                "n": 4,
+                "mean": 0.0021323649265695853,
+                "std": 0.00029692072548965966,
+                "min": 0.0017341720128947998,
+                "max": 0.002372703316126922,
+                "range": 0.000638531303232122
+              },
+              "nsichneu": {
+                "n": 4,
+                "mean": 0.0016600170756760888,
+                "std": 1.964794847477686e-05,
+                "min": 0.0016463374325377679,
+                "max": 0.0016891493839904885,
+                "range": 4.281195145272067e-05
+              },
+              "qrduino": {
+                "n": 4,
+                "mean": 0.0019416292496666101,
+                "std": 7.008119590278359e-05,
+                "min": 0.0018860485798967582,
+                "max": 0.0020357455886896893,
+                "range": 0.00014969700879293108
+              }
+            },
+            "within_program": {
+              "max_range": 0.000638531303232122,
+              "mean_range": 0.0002130941389242721,
+              "max_std": 0.00029692072548965966,
+              "mean_std": 9.894247468182462e-05
+            },
+            "between_program": {
+              "n": 4,
+              "mean": 0.0018859370314345011,
+              "std": 0.0002005613963368881,
+              "min": 0.0016600170756760888,
+              "max": 0.0021323649265695853,
+              "range": 0.0004723478508934964
+            }
+          },
+          "peak_tile_W": {
+            "by_program": {
+              "matmult-int": {
+                "n": 4,
+                "mean": 7.525143229767151e-06,
+                "std": 5.761652217344128e-08,
+                "min": 7.4608270768323075e-06,
+                "max": 7.590044175786471e-06,
+                "range": 1.292170989541635e-07
+              },
+              "md5sum": {
+                "n": 4,
+                "mean": 8.960994481092974e-06,
+                "std": 1.7687577894039142e-06,
+                "min": 6.5487009469228105e-06,
+                "max": 1.0450471521287503e-05,
+                "range": 3.901770574364692e-06
+              },
+              "nsichneu": {
+                "n": 4,
+                "mean": 7.380702053702748e-06,
+                "std": 2.0459619866164358e-07,
+                "min": 7.090193489544184e-06,
+                "max": 7.565760457879493e-06,
+                "range": 4.7556696833530877e-07
+              },
+              "qrduino": {
+                "n": 4,
+                "mean": 9.211028765413622e-06,
+                "std": 1.3967605148221995e-06,
+                "min": 7.83402845204209e-06,
+                "max": 1.0576394244281096e-05,
+                "range": 2.7423657922390062e-06
+              }
+            },
+            "within_program": {
+              "max_range": 3.901770574364692e-06,
+              "mean_range": 1.8122301084732927e-06,
+              "max_std": 1.7687577894039142e-06,
+              "mean_std": 8.569327562652996e-07
+            },
+            "between_program": {
+              "n": 4,
+              "mean": 8.269467132494123e-06,
+              "std": 9.502052093970614e-07,
+              "min": 7.380702053702748e-06,
+              "max": 9.211028765413622e-06,
+              "range": 1.8303267117108742e-06
+            }
+          },
+          "shape_distance": {
+            "by_program": {
+              "matmult-int": {
+                "n": 4,
+                "mean": 0.7177536178210704,
+                "std": 0.0002134711951392694,
+                "min": 0.7174668269587205,
+                "max": 0.7179803080567615,
+                "range": 0.0005134810980409465
+              },
+              "md5sum": {
+                "n": 4,
+                "mean": 0.7216937832331445,
+                "std": 0.011409548284528715,
+                "min": 0.7109063723652667,
+                "max": 0.7347367865121717,
+                "range": 0.02383041414690501
+              },
+              "nsichneu": {
+                "n": 4,
+                "mean": 0.7695036270623878,
+                "std": 0.00214720942057853,
+                "min": 0.7674900167217646,
+                "max": 0.7725427152401468,
+                "range": 0.005052698518382193
+              },
+              "qrduino": {
+                "n": 4,
+                "mean": 0.7494014452912399,
+                "std": 0.0005912667004802787,
+                "min": 0.748613344971365,
+                "max": 0.7499619188846889,
+                "range": 0.0013485739133238805
+              }
+            },
+            "within_program": {
+              "max_range": 0.02383041414690501,
+              "mean_range": 0.0076862919191630075,
+              "max_std": 0.011409548284528715,
+              "mean_std": 0.0035903739001816983
+            },
+            "between_program": {
+              "n": 4,
+              "mean": 0.7395881183519606,
+              "std": 0.02441441984974435,
+              "min": 0.7177536178210704,
+              "max": 0.7695036270623878,
+              "range": 0.05175000924131745
+            }
+          }
+        }
+      }
+    }
+  }
+}
