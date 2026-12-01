@@ -729,3 +729,57 @@ def test_summarize_sensitivity_reports_peaks_pairwise_and_deltas_vs_nominal(tmp_
     assert set(out["pairwise"]) == set(sens_cases)
     tim_deltas = [d for d in out["sensitivity_vs_nominal"] if d["case"] == "tim_R_2p0"]
     assert len(tim_deltas) == 6 and all(d["delta_peak_rise_K"] > 0 and d["delta_peak_rise_pct"] > 0 for d in tim_deltas)
+
+
+def test_coarsen_power_map_conserves_total_and_refuses_bad_input():
+    rng = np.random.default_rng(42)
+    fine = rng.uniform(0.0, 1e-5, size=(32, 32))
+    coarse = dry.coarsen_power_map(fine, 16)
+    assert coarse.shape == (16, 16)
+    assert float(coarse.sum()) == pytest.approx(float(fine.sum()), rel=1e-14)
+    np.testing.assert_allclose(coarse[0, 0], fine[:2, :2].sum(), rtol=0, atol=1e-18)
+    with pytest.raises(ValueError):
+        dry.coarsen_power_map(-fine, 16)
+    with pytest.raises(ValueError):
+        dry.coarsen_power_map(np.ones((15, 15)), 16)
+
+
+def test_workload_solve_and_summarize_pipeline(tmp_path):
+    # Minimal 2-window synthetic workload bundle on n16v2 verifying solve + summarize_workload.
+    bundle = tmp_path / "w_bundle"
+    st = dry.build_stack(16, PACKAGE, sublayer_factor=2)
+    folder = bundle / "n16v2"
+    (folder / "cases").mkdir(parents=True)
+    dry.atomic_bytes(folder / "stack.yaml", yaml.safe_dump(dry.stack_document(st), sort_keys=False).encode("utf-8"))
+    _, rows = population()
+    nom_local, nom_shares = dry.area_map(rows, 16)
+    dry.write_npz(folder / "power.npz", dry.embed(st, nom_local))
+    dry.write_npz(folder / "control.npz", dry.embed(st, dry.asymmetric_control(16)))
+    w_local = {"bottom": np.full((16, 16), 0.004 / 256), "upper": np.full((16, 16), 0.002 / 256)}
+    dry.write_npz(folder / "cases/p0__w000.npz", dry.embed(st, w_local))
+    dry.write_npz(folder / "cases/bar_control_1p10.npz", dry.embed(st, {t: 1.10 * v for t, v in w_local.items()}))
+    dry.write_json(bundle / "model.json", {
+        "mode": "workload",
+        "mesh_case": "n16v2",
+        "g3_source": {"power_manifest_sha256": "a" * 64, "corner": "tt"},
+        "workload_cases": [{"case_id": "p0__w000", "unit_id": "p0/w000", "program": "p0", "window_index": 0}],
+        "bar_control": {"case_id": "bar_control_1p10", "base_case_id": "p0__w000", "base_unit_id": "p0/w000",
+                        "scale_factor": 1.10, "solver": "pact"},
+        "placeholder_nominal": {"case_id": "nominal", "tier_power_W": nom_shares},
+        "n16v3_status": "skipped-for-budget",
+    })
+
+    results = tmp_path / "w_results"
+    for case in ("control", "p0__w000", "nominal"):
+        for solver in dry.SOLVERS:
+            assert dry.solve(bundle, "n16v2", solver, case, results / "n16v2" / case / solver, 600,
+                             run_solver=fake_solver, memory_peak=lambda: 1234, image=dry.IMAGE)
+    assert dry.solve(bundle, "n16v2", "pact", "bar_control_1p10", results / "n16v2/bar_control_1p10/pact", 600,
+                     run_solver=fake_solver, memory_peak=lambda: 1234, image=dry.IMAGE)
+
+    dry.summarize_workload(bundle, results)
+    comp = json.loads((results / "comparison.json").read_text(encoding="utf-8"))
+    assert comp["mode"] == "workload" and comp["bars"] is None
+    assert len(comp["pairwise"]["p0__w000"]) == 6
+    assert len(comp["bar_control"]["pairwise"]) == 2
+    assert len(comp["placeholder_nominal"]["pairwise"]) == 6
