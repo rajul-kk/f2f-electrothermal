@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "ok": true,
+  "ff_byte_validation_passed": true,
+  "orfs_ff_audit_passed": true,
+  "inventory_coverage_passed": true,
+  "tt_output_count": 10,
+  "wall_s": 24.984,
+  "peak_container_bytes": 208293888,
+  "error": null
+}
+tierlib build-record rc=0
