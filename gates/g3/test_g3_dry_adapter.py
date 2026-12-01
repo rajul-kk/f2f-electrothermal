@@ -334,3 +334,35 @@ def test_build_dry_smoke_inputs_end_to_end_and_refuses_overwrite(tmp_path):
             crc32_span=(1000, 21000),
             idle_phase_markers=markers,
         )
+
+
+def test_program_spans_generalises_to_test_programs_and_check_sim_log(tmp_path):
+    out = tmp_path / "g3-test-plan"
+    spans = {
+        "matmult-int": (1000, 21000),
+        "md5sum": (1000, 21000),
+        "nsichneu": (1000, 21000),
+        "qrduino": (1000, 21000),
+    }
+    doc = adapter.build_dry_smoke_inputs(
+        out,
+        netlist_text=NETLIST,
+        def_text=DEF,
+        tb_text=TB,
+        sdc_text=SDC,
+        base_models_text=BASE_MODELS,
+        program_spans=spans,
+    )
+    assert list(doc["programs"]) == list(spans)
+    for prog in spans:
+        assert doc["programs"][prog]["split"] == "test"
+        assert len(doc["programs"][prog]["windows"]) == 4
+        assert (out / f"windows_{prog}.txt").is_file()
+    log = (
+        "MARK start cycle=1000\n"
+        "MARK stop cycle=21000\n"
+        "RESULT result=00000000 done=1 done_cycle=21010 start=1000 stop=21000 cycles=21016\n"
+        "WINDOWS written=4 requested=4 truncated=0\n"
+    )
+    checked = adapter.check_sim_log(log, "matmult-int", "00000000", expected_windows=4)
+    assert checked["start_marker_cycle"] == 1000 and checked["stop_marker_cycle"] == 21000
