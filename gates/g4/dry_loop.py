@@ -57,13 +57,47 @@ G3_LEAKAGE_CORNER_NOTE = (
 )
 # Pinned G3 power dry v3 record (gates/g3/record/2026-11-23_power_v3/power_manifest.json), TT tier Liberties.
 G3_POWER_V3_MANIFEST_SHA = "6c35e75f382090e96f93c101fe6acd1ea6ae8df0bbbe805a1849b1c2223b672e"
-# Power source -> (pinned G3 power manifest sha256, leakage corner note, power label) written into every output.
+# Pinned G3 power gated v4 record (gates/g3/record/2026-11-23_power_v4/power_manifest.json), TT test windows + default.
+G3_POWER_V4_MANIFEST_SHA = "bb25013aa2dee34294f772afbd39897d5d777a27f4d28df3823e24de19c32b9b"
+G3_TEST_UNITS = (
+    "default",
+    "matmult-int/w000", "matmult-int/w001", "matmult-int/w002", "matmult-int/w003",
+    "md5sum/w000", "md5sum/w001", "md5sum/w002", "md5sum/w003",
+    "nsichneu/w000", "nsichneu/w001", "nsichneu/w002", "nsichneu/w003",
+    "qrduino/w000", "qrduino/w001", "qrduino/w002", "qrduino/w003",
+)
+G3_TT_LEAKAGE_CORNER_NOTE = (
+    "G3 OpenSTA leakage from the TT 25 C / 0.7 V tier Liberties (G4 tierlib v1), scaled in T by G92e's "
+    "TT 0.7 V RVT curve normalised at 25 C, so anchor and curve share one corner (owner decision 22 Nov)"
+)
+# L90: Power source -> (pinned G3 power manifest sha256, leakage corner note, power label, unit tuple).
 G3_POWER_SOURCES = {
-    "v2-ff": (G3_POWER_V2_MANIFEST_SHA, G3_LEAKAGE_CORNER_NOTE, "G3 power dry v2 OpenSTA 32x32 maps coarsened 2x2 to 16x16 (dyn = internal + switching)"),
-    "v3-tt": (G3_POWER_V3_MANIFEST_SHA, (
-        "G3 OpenSTA leakage from the TT 25 C / 0.7 V tier Liberties (G4 tierlib v1), scaled in T by G92e's "
-        "TT 0.7 V RVT curve normalised at 25 C, so anchor and curve share one corner (owner decision 22 Nov)"),
-        "G3 power dry v3 (TT) OpenSTA 32x32 maps coarsened 2x2 to 16x16 (dyn = internal + switching)"),
+    "v2-ff": (
+        G3_POWER_V2_MANIFEST_SHA,
+        G3_LEAKAGE_CORNER_NOTE,
+        "G3 power dry v2 OpenSTA 32x32 maps coarsened 2x2 to 16x16 (dyn = internal + switching)",
+        G3_UNITS,
+    ),
+    "v3-tt": (
+        G3_POWER_V3_MANIFEST_SHA,
+        G3_TT_LEAKAGE_CORNER_NOTE,
+        "G3 power dry v3 (TT) OpenSTA 32x32 maps coarsened 2x2 to 16x16 (dyn = internal + switching)",
+        G3_UNITS,
+    ),
+    "v4-tt-test": (
+        G3_POWER_V4_MANIFEST_SHA,
+        G3_TT_LEAKAGE_CORNER_NOTE,
+        "G3 power gated v4 (TT, 16 test windows + default) OpenSTA 32x32 maps coarsened 2x2 to 16x16 (dyn = internal + switching)",
+        G3_TEST_UNITS,
+    ),
+}
+ALL_G3_UNITS = tuple(dict.fromkeys(u for row in G3_POWER_SOURCES.values() for u in row[3]))
+RUNAWAY_API_CITATIONS = {
+    "operator": "opentsense/thermal/runaway.py:48-55",
+    "upper_solution": "opentsense/thermal/runaway.py:58-77",
+    "lowest_fixed_point": "opentsense/thermal/runaway.py:80-108",
+    "classify": "opentsense/thermal/runaway.py:111-147",
+    "critical_scale": "opentsense/thermal/runaway.py:158-183",
 }
 
 # Pinned G4 dry v1 operators (gates/g4/record/2026-11-22_dry_v1/operators/{n16,n16v2}/receipt.json).
@@ -421,8 +455,36 @@ def load_g92e_rvt_curve(g92e_result_path, *, expected_sha=G92E_ASAP7_RESULT_SHA)
     return rel_curve, leak_share, sha
 
 
-def _bracket_dict(lo, hi, n_probes):
-    return {"s_lo": float(lo), "s_hi": float(hi), "s_star": float(math.sqrt(lo * hi)), "probes": int(n_probes)}
+def _certified_bracket(r_op, dyn, make_leak, t_amb, *, lo, hi, rtol, max_it=400, t_cap=1000.0):
+    """Bisect with runaway.critical_scale (runaway.py:158-183) and audit endpoints with runaway.classify (G95 pattern)."""
+    s_lo, s_hi, n_probes = runaway.critical_scale(
+        r_op, dyn, make_leak, t_amb, lo=lo, hi=hi, rtol=rtol, max_it=max_it, T_cap=t_cap
+    )
+    # As in gates/g95/sweep.py:107, classify s_lo and s_hi via the same runaway.classify API (runaway.py:111-147).
+    lk_lo = make_leak(s_lo)
+    o_lo = runaway.classify(r_op, dyn, lk_lo, t_amb, max_it=max_it, T_cap=t_cap)
+    o_hi = runaway.classify(r_op, dyn, make_leak(s_hi), t_amb, max_it=max_it, T_cap=t_cap)
+    lo_upper_cert = bool(
+        o_lo.status == "converged" and runaway.upper_solution(r_op, dyn, lk_lo, t_amb, o_lo.T, t_cap)
+    )
+    # runaway.classify returns "runaway" solely via by_fixed_point -> lowest_fixed_point hitting Tn > T_cap
+    # (runaway.py:99-100, 117-124), which sets picard_it > 0 as the Tarski monotone runaway certificate.
+    hi_tarski_cert = bool(o_hi.status == "runaway" and o_hi.picard_it > 0)
+    # critical_scale raises RuntimeError on any not_converged bisection probe (runaway.py:170-171).
+    not_conv = int(o_lo.status == "not_converged") + int(o_hi.status == "not_converged")
+    return {
+        "s_lo": float(s_lo),
+        "s_hi": float(s_hi),
+        "s_star": float(math.sqrt(s_lo * s_hi)),
+        "probes": int(n_probes),
+        "bracket_rel_width": float(s_hi / s_lo - 1.0),
+        "rho_at_s_lo": float(o_lo.rho),
+        "s_lo_status": o_lo.status,
+        "s_hi_status": o_hi.status,
+        "s_lo_upper_solution_certified": lo_upper_cert,
+        "s_hi_tarski_runaway_certified": hi_tarski_cert,
+        "not_converged_probes": not_conv,
+    }
 
 
 def two_tier_margins(
@@ -438,12 +500,27 @@ def two_tier_margins(
     lo=1e-2,
     hi=1e6,
     rtol=1e-4,
+    t_cap=1000.0,
 ):
-    """Compute nominal fixed point plus certified whole-stack, bottom-tier, and upper-tier s*."""
+    """Compute nominal fixed point (with Picard B2 check & certificates) plus certified stack/bottom/upper s*."""
     r_op = runaway.operator(r_mat)
     n_tiles = len(dyn)
-    nominal = runaway.classify(r_op, dyn, et.LeakModel(temps_c, leak_w, tile, n_tiles, 1.0), t_amb, max_it=400)
+    leak_nom = et.LeakModel(temps_c, leak_w, tile, n_tiles, 1.0)
+    nominal = runaway.classify(r_op, dyn, leak_nom, t_amb, max_it=400, T_cap=t_cap)
     half = n_tiles // 2
+
+    pic_status, pic_iters, pic_diff_k = None, int(nominal.picard_it), None
+    nom_upper_cert, nom_tarski_cert = False, False
+    if nominal.status == "converged":
+        # B2: compare Newton fixed point against monotone Picard (runaway.lowest_fixed_point, runaway.py:80-108).
+        pic_status, pic_t, pic_iters = runaway.lowest_fixed_point(
+            r_op, dyn, leak_nom, t_amb, tol=1e-9, max_it=100_000, T_cap=t_cap
+        )
+        if pic_status == "converged":
+            pic_diff_k = float(np.abs(pic_t - nominal.T).max())
+        nom_upper_cert = bool(runaway.upper_solution(r_op, dyn, leak_nom, t_amb, nominal.T, t_cap))
+    elif nominal.status == "runaway":
+        nom_tarski_cert = bool(nominal.picard_it > 0)
 
     def make_scaled(mask):
         def _mk(s):
@@ -452,9 +529,9 @@ def two_tier_margins(
         return _mk
 
     all_mask = np.ones(len(leak_w), dtype=bool)
-    s_lo, s_hi, s_n = runaway.critical_scale(r_op, dyn, make_scaled(all_mask), t_amb, lo=lo, hi=hi, rtol=rtol, max_it=400)
-    b_lo, b_hi, b_n = runaway.critical_scale(r_op, dyn, make_scaled(bottom_mask), t_amb, lo=lo, hi=hi, rtol=rtol, max_it=400)
-    u_lo, u_hi, u_n = runaway.critical_scale(r_op, dyn, make_scaled(upper_mask), t_amb, lo=lo, hi=hi, rtol=rtol, max_it=400)
+    stack_b = _certified_bracket(r_op, dyn, make_scaled(all_mask), t_amb, lo=lo, hi=hi, rtol=rtol, t_cap=t_cap)
+    bot_b = _certified_bracket(r_op, dyn, make_scaled(bottom_mask), t_amb, lo=lo, hi=hi, rtol=rtol, t_cap=t_cap)
+    up_b = _certified_bracket(r_op, dyn, make_scaled(upper_mask), t_amb, lo=lo, hi=hi, rtol=rtol, t_cap=t_cap)
 
     nom_summary = {
         "status": nominal.status,
@@ -466,13 +543,32 @@ def two_tier_margins(
         "upper_peak_K": float(nominal.T[half:].max()) if half > 0 else float(nominal.T.max()),
         "bottom_mean_K": float(nominal.T[:half].mean()) if half > 0 else float(nominal.T.mean()),
         "upper_mean_K": float(nominal.T[half:].mean()) if half > 0 else float(nominal.T.mean()),
+        "picard_status": pic_status,
+        "picard_iterations": int(pic_iters),
+        "newton_picard_max_abs_K": pic_diff_k,
+        "upper_solution_certified": nom_upper_cert,
+        "tarski_runaway_certified": nom_tarski_cert,
     }
+    brackets = (stack_b, bot_b, up_b)
+    all_conv_cert = (nominal.status != "converged" or nom_upper_cert) and all(
+        b["s_lo_upper_solution_certified"] for b in brackets
+    )
+    all_runaway_cert = (nominal.status != "runaway" or nom_tarski_cert) and all(
+        b["s_hi_tarski_runaway_certified"] for b in brackets
+    )
+    total_not_conv = int(nominal.status == "not_converged") + sum(b["not_converged_probes"] for b in brackets)
     return {
         "T_amb_K": float(t_amb),
         "nominal": nom_summary,
-        "stack": _bracket_dict(s_lo, s_hi, s_n),
-        "bottom": _bracket_dict(b_lo, b_hi, b_n),
-        "upper": _bracket_dict(u_lo, u_hi, u_n),
+        "stack": stack_b,
+        "bottom": bot_b,
+        "upper": up_b,
+        "certificates": {
+            "all_converged_have_upper_solution": bool(all_conv_cert),
+            "all_runaway_have_tarski": bool(all_runaway_cert),
+            "not_converged_probes": int(total_not_conv),
+            "api_citations": RUNAWAY_API_CITATIONS,
+        },
     }
 
 
@@ -744,6 +840,7 @@ def run_g3_unit_margin(
     operator_pins=G4_DRY_V1_OPERATOR_PINS,
     g3_manifest_sha=G3_POWER_V2_MANIFEST_SHA,
     leakage_corner=G3_LEAKAGE_CORNER_NOTE,
+    power_label=None,
     g92e_sha=G92E_ASAP7_RESULT_SHA,
     ambients=AMBIENTS_K,
     rtol=1e-4,
@@ -761,6 +858,13 @@ def run_g3_unit_margin(
         g3_record_dir, unit_id, n_coarse=16, expected_manifest_sha=g3_manifest_sha
     )
     op_pins_used = {m: operator_pins[m] for m in meshes}
+    leak_table_ok = bool(
+        np.all(np.isfinite(rel_curve) & (rel_curve > 0))
+        and np.all(np.diff(rel_curve) >= 0)
+        and np.all(np.isfinite(leak_anchor) & (leak_anchor >= 0))
+        and np.any(leak_anchor > 0)
+    )
+    src_label = power_label or "G3 OpenSTA 32x32 tier maps coarsened 2x2 to 16x16 (dyn = internal + switching)"
 
     # A17: resume only if existing receipt is ok and matches image, G3 maps, G92e, operator pins, and outputs.
     if receipt_path.is_file():
@@ -816,13 +920,14 @@ def run_g3_unit_margin(
                 )
                 if die_n != 16:
                     raise ValueError(f"operator/{mesh_case}: expected die_n=16, got {die_n}")
+                r_proj = runaway.operator(r_mat)
                 amb_results = compute_mesh_margins(r_mat, dyn, leak_anchor, rel_curve, ambients=ambients, rtol=rtol)
                 mesh_doc = {
                     "status": "REPORTED_ONLY",
                     "bars": None,
                     "unit_id": unit_id,
                     "mesh_case": mesh_case,
-                    "power_source": "G3 OpenSTA 32x32 tier maps coarsened 2x2 to 16x16 (dyn = internal + switching)",
+                    "power_source": src_label,
                     "leakage_corner": leakage_corner,
                     "power_manifest_sha256": g3_meta["power_manifest_sha256"],
                     "maps_sha256": g3_meta["maps_sha256"],
@@ -830,6 +935,10 @@ def run_g3_unit_margin(
                     "stack_sha256": op_rec["stack_sha256"],
                     "R_sha256": op_rec["R_sha256"],
                     "g92e_result_sha256": verified_g92e_sha,
+                    "operator_R_min_K_per_W": float(r_mat.min()),
+                    "operator_R_projected_min_K_per_W": float(r_proj.min()),
+                    "operator_positivity_ok": bool(op_rec["positivity_ok"] and float(r_proj.min()) >= 0.0),
+                    "leakage_table_positive_nondecreasing": leak_table_ok,
                     "ambients": amb_results,
                 }
                 fname = f"margin_{mesh_case}.json"
@@ -904,7 +1013,7 @@ def summarize_g3_margins(
             rows[unit_id] = {}
             for mesh_case in meshes:
                 a = unit_docs[unit_id][mesh_case]["ambients"][amb_name]
-                rows[unit_id][mesh_case] = {
+                row = {
                     "s_star_stack": a["stack"]["s_star"],
                     "s_star_bottom": a["bottom"]["s_star"],
                     "s_star_upper": a["upper"]["s_star"],
@@ -912,6 +1021,19 @@ def summarize_g3_margins(
                     "upper_peak_K": a["nominal"]["upper_peak_K"],
                     "rho_nominal": a["nominal"]["rho"],
                 }
+                # Carry B2/B3/certificate fields only when present on per-unit JSONs (keeps v2/v3 A15 identical).
+                if "newton_picard_max_abs_K" in a["nominal"] and "rho_at_s_lo" in a["stack"]:
+                    certs = a.get("certificates", {})
+                    row.update(
+                        newton_picard_max_abs_K=a["nominal"]["newton_picard_max_abs_K"],
+                        rho_at_s_lo_stack=a["stack"]["rho_at_s_lo"],
+                        rho_at_s_lo_bottom=a["bottom"]["rho_at_s_lo"],
+                        rho_at_s_lo_upper=a["upper"]["rho_at_s_lo"],
+                        not_converged_probes=certs.get("not_converged_probes"),
+                        all_converged_have_upper_solution=certs.get("all_converged_have_upper_solution"),
+                        all_runaway_have_tarski=certs.get("all_runaway_have_tarski"),
+                    )
+                rows[unit_id][mesh_case] = row
             if "n16" in meshes and "n16v2" in meshes:
                 shifts[unit_id] = _mesh_shift_summary(
                     unit_docs[unit_id]["n16"]["ambients"],
@@ -961,7 +1083,10 @@ def main(argv=None):
     p_proj.add_argument("mesh_case", choices=MESH_CASES)
 
     p_proj_g3 = sub.add_parser("project-g3")
-    p_proj_g3.add_argument("unit_id", choices=G3_UNITS)
+    p_proj_g3.add_argument("unit_id", choices=ALL_G3_UNITS)
+
+    p_lu = sub.add_parser("list-units")
+    p_lu.add_argument("--power-source", choices=sorted(G3_POWER_SOURCES), required=True)
 
     p_op = sub.add_parser("operator")
     p_op.add_argument("bundle", type=Path)
@@ -982,7 +1107,7 @@ def main(argv=None):
     p_g3u.add_argument("g3_record", type=Path)
     p_g3u.add_argument("operators_dir", type=Path)
     p_g3u.add_argument("g92e_result", type=Path)
-    p_g3u.add_argument("unit_id", choices=G3_UNITS)
+    p_g3u.add_argument("unit_id", choices=ALL_G3_UNITS)
     p_g3u.add_argument("out_dir", type=Path)
     p_g3u.add_argument("--power-source", choices=sorted(G3_POWER_SOURCES), required=True)
 
@@ -1005,6 +1130,9 @@ def main(argv=None):
             f"EXPECTED_COST margin_g3/{args.unit_id}: projected_wall_s={p['projected_wall_s']:.1f} "
             f"projected_peak_GiB={p['projected_peak_gib']:.2f} (1.5x margin) cap_GiB={p['cap_gib']:.2f}"
         )
+    elif args.stage == "list-units":
+        for u in G3_POWER_SOURCES[args.power_source][3]:
+            print(u)
     elif args.stage == "operator":
         ok = build_operator(args.bundle, args.mesh_case, args.out_dir, timeout=args.timeout)
         if ok:
@@ -1016,15 +1144,21 @@ def main(argv=None):
     elif args.stage == "margin":
         run_margin(args.bundle, args.operators_dir, args.g92e_result, args.out_dir)
     elif args.stage == "margin-g3-unit":
+        sha, note, label, row_units = G3_POWER_SOURCES[args.power_source]
+        if args.unit_id not in row_units:
+            ap.error(f"unit {args.unit_id!r} is not in power source {args.power_source!r}")
         ok = run_g3_unit_margin(
             args.g3_record, args.operators_dir, args.g92e_result, args.unit_id, args.out_dir,
-            g3_manifest_sha=G3_POWER_SOURCES[args.power_source][0],
-            leakage_corner=G3_POWER_SOURCES[args.power_source][1],
+            g3_manifest_sha=sha,
+            leakage_corner=note,
+            power_label=label,
         )
         return 0 if ok else 1
     else:
-        sha, note, label = G3_POWER_SOURCES[args.power_source]
-        summarize_g3_margins(args.results_dir, g3_manifest_sha=sha, leakage_corner=note, power_label=label)
+        sha, note, label, row_units = G3_POWER_SOURCES[args.power_source]
+        summarize_g3_margins(
+            args.results_dir, units=row_units, g3_manifest_sha=sha, leakage_corner=note, power_label=label
+        )
     return 0
 
 
