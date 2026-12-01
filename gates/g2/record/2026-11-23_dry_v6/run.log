@@ -1,0 +1,112 @@
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/control/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/control/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/control/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/matmult-int__w000/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/matmult-int__w000/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/matmult-int__w000/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/matmult-int__w001/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/matmult-int__w001/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/matmult-int__w001/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/matmult-int__w002/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/matmult-int__w002/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/matmult-int__w002/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/matmult-int__w003/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/matmult-int__w003/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/matmult-int__w003/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/md5sum__w000/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/md5sum__w000/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/md5sum__w000/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/md5sum__w001/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/md5sum__w001/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/md5sum__w001/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/md5sum__w002/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/md5sum__w002/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/md5sum__w002/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/md5sum__w003/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/md5sum__w003/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/md5sum__w003/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/nsichneu__w000/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/nsichneu__w000/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/nsichneu__w000/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/nsichneu__w001/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/nsichneu__w001/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/nsichneu__w001/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/nsichneu__w002/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/nsichneu__w002/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/nsichneu__w002/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/nsichneu__w003/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/nsichneu__w003/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/nsichneu__w003/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/qrduino__w000/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/qrduino__w000/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/qrduino__w000/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/qrduino__w001/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/qrduino__w001/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/qrduino__w001/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/qrduino__w002/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/qrduino__w002/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/qrduino__w002/hotspot rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/qrduino__w003/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/qrduino__w003/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+n16v2/qrduino__w003/hotspot rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/bar_control_1p10/pact rc=0
+EXPECTED_COST n16v2/ice: solver_nodes=142848 projected_peak_GiB=1.63 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=17.1 exceeds_cap=False
+n16v2/nominal/ice rc=0
+EXPECTED_COST n16v2/pact: solver_nodes=145152 projected_peak_GiB=2.34 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=38.0 exceeds_cap=False
+n16v2/nominal/pact rc=0
+EXPECTED_COST n16v2/hotspot: solver_nodes=147456 projected_peak_GiB=4.70 (1.5x node-linear) cap_GiB=6.00 projected_wall_s=62.8 exceeds_cap=False
+Flag --time has been deprecated, use --timeout instead
+Error response from daemon: No such container: g2-dry-v6-n16v2-nominal-hotspot-5681
+n16v2/nominal/hotspot rc=1
