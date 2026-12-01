@@ -1,0 +1,27 @@
+EXPECTED_COST power/default: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/default: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/default rc=0
+EXPECTED_COST power/crc32/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/crc32/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/crc32/w000 rc=0
+EXPECTED_COST power/crc32/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/crc32/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/crc32/w001 rc=0
+EXPECTED_COST power/crc32/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/crc32/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/crc32/w002 rc=0
+EXPECTED_COST power/crc32/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/crc32/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/crc32/w003 rc=0
+EXPECTED_COST power/idle/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/idle/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/idle/w000 rc=0
+EXPECTED_COST power/idle/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/idle/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/idle/w001 rc=0
+EXPECTED_COST power/idle/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/idle/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/idle/w002 rc=0
+EXPECTED_COST power/idle/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/idle/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/idle/w003 rc=0
