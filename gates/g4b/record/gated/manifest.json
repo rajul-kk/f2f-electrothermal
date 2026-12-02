@@ -1,0 +1,67 @@
+{
+ "gate": "G4b",
+ "protocol": "gates/g4b/registration.md",
+ "runner_sha256": "f42033da3b04fedd8653bae0c60d5a995dbe1ba7213e4a0f4e6babdf373df0df",
+ "dry_perron_sha256": "1b24f203b0fd9d717840549b33c95ae02cdf475bb799da3f014ffa5ee2387afd",
+ "dry_loop_sha256": "56ad517ce41d19b07562c1643989ae2a4fb037d0e5dcca39eb60ed5eab43cbca",
+ "opentsense_solver_sha256": "0ba30a2036ff128060a03f7ce9802867b92f781600253a6da47598f1dc99d7aa",
+ "opentsense_git_head": "9987e5c53ebe341dc2ae94af0df81d703ec71768",
+ "runtime": {
+  "python": "3.14.4",
+  "numpy": "2.3.4",
+  "container_image_env": "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98",
+  "expected_image": "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98"
+ },
+ "settings": {
+  "source": "v4-tt-test",
+  "mesh": "n16",
+  "power_manifest_sha256": "bb25013aa2dee34294f772afbd39897d5d777a27f4d28df3823e24de19c32b9b",
+  "stack_sha256": "9dd5b6a708cfc7697f9cc127d486031d744fecf1d2dec4bed1c89c58035ab291",
+  "R_sha256": "e96fa5bc3c1e1e92f1966894ed6d3474c19a176fdba9d75b378608cd6886ab13",
+  "g92e_result_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+  "dry_perron_sha256": "1b24f203b0fd9d717840549b33c95ae02cdf475bb799da3f014ffa5ee2387afd",
+  "dry_loop_sha256": "56ad517ce41d19b07562c1643989ae2a4fb037d0e5dcca39eb60ed5eab43cbca",
+  "opentsense_solver_sha256": "0ba30a2036ff128060a03f7ce9802867b92f781600253a6da47598f1dc99d7aa",
+  "opentsense_git_head": "9987e5c53ebe341dc2ae94af0df81d703ec71768",
+  "K": 26,
+  "scale": 1.1,
+  "power_frac": 0.01,
+  "rtol": 1e-05,
+  "max_it": 400,
+  "t_cap": 1000.0,
+  "base_bracket_bounds": [
+   0.01,
+   1000000.0
+  ],
+  "rebracket_factors": [
+   0.5,
+   1.5
+  ]
+ },
+ "requested_units": [
+  "default",
+  "matmult-int/w000",
+  "matmult-int/w001",
+  "matmult-int/w002",
+  "matmult-int/w003",
+  "md5sum/w000",
+  "md5sum/w001",
+  "md5sum/w002",
+  "md5sum/w003",
+  "nsichneu/w000",
+  "nsichneu/w001",
+  "nsichneu/w002",
+  "nsichneu/w003",
+  "qrduino/w000",
+  "qrduino/w001",
+  "qrduino/w002",
+  "qrduino/w003"
+ ],
+ "requested_ambients": [
+  "nominal",
+  "hot"
+ ],
+ "complete": true,
+ "end_marker": "G4B_GATED_COMPLETE",
+ "summary_sha256": "5d7a74276c43f62288cb66404388f6356de3ded5befd263df59e4660d1e07da1"
+}
