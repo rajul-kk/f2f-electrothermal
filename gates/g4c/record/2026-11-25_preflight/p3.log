@@ -1,0 +1,135 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+BTERM BOT_VDD layer=M6 boxes=9
+BTERM BOT_VSS layer=M6 boxes=9
+BTERM TOP_VDD layer=M6_m boxes=9
+BTERM TOP_VSS layer=M6_m boxes=9
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           1.53312518e-03 1.27329360e-04 3.68342114e-07 1.66082289e-03  10.9%
+Combinational        7.31610786e-03 4.98064468e-03 1.56510566e-06 1.22983186e-02  80.8%
+Clock                8.40618159e-04 4.26306186e-04 1.07370695e-07 1.26703165e-03   8.3%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                9.68967471e-03 5.53460792e-03 2.04076468e-06 1.52263232e-02 100.0%
+                              63.6%          36.3%           0.0%
+[INFO PSM-0040] All shapes on net BOT_VDD are connected.
+CHECK_OK BOT_VDD
+[INFO PSM-0040] All shapes on net BOT_VSS are connected.
+CHECK_OK BOT_VSS
+[INFO PSM-0040] All shapes on net TOP_VDD are connected.
+CHECK_OK TOP_VDD
+[INFO PSM-0040] All shapes on net TOP_VSS are connected.
+CHECK_OK TOP_VSS
+== IR FULL BOT_VDD
+[INFO PSM-0040] All shapes on net BOT_VDD are connected.
+########## IR report #################
+Net              : BOT_VDD
+Corner           : default
+Total power      : 4.40e-03 W
+Supply voltage   : 7.00e-01 V
+Worstcase voltage: 6.94e-01 V
+Average voltage  : 7.00e-01 V
+Average IR drop  : 4.68e-04 V
+Worstcase IR drop: 5.88e-03 V
+Percentage drop  : 0.84 %
+######################################
+== IR FULL BOT_VSS
+[INFO PSM-0040] All shapes on net BOT_VSS are connected.
+########## IR report #################
+Net              : BOT_VSS
+Corner           : default
+Total power      : 4.40e-03 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 5.07e-03 V
+Average voltage  : 4.58e-04 V
+Average IR drop  : 4.58e-04 V
+Worstcase IR drop: 5.07e-03 V
+Percentage drop  : 0.72 %
+######################################
+== IR FULL TOP_VDD
+[INFO PSM-0040] All shapes on net TOP_VDD are connected.
+########## IR report #################
+Net              : TOP_VDD
+Corner           : default
+Total power      : 1.08e-02 W
+Supply voltage   : 7.00e-01 V
+Worstcase voltage: 6.67e-01 V
+Average voltage  : 6.99e-01 V
+Average IR drop  : 1.03e-03 V
+Worstcase IR drop: 3.27e-02 V
+Percentage drop  : 4.66 %
+######################################
+== IR FULL TOP_VSS
+[INFO PSM-0040] All shapes on net TOP_VSS are connected.
+########## IR report #################
+Net              : TOP_VSS
+Corner           : default
+Total power      : 1.08e-02 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 3.95e-02 V
+Average voltage  : 1.03e-03 V
+Average IR drop  : 1.03e-03 V
+Worstcase IR drop: 3.95e-02 V
+Percentage drop  : 5.64 %
+######################################
+== IR BUMPS BOT_VDD
+[INFO PSM-0040] All shapes on net BOT_VDD are connected.
+########## IR report #################
+Net              : BOT_VDD
+Corner           : default
+Total power      : 4.40e-03 W
+Supply voltage   : 7.00e-01 V
+Worstcase voltage: 6.94e-01 V
+Average voltage  : 7.00e-01 V
+Average IR drop  : 4.68e-04 V
+Worstcase IR drop: 5.88e-03 V
+Percentage drop  : 0.84 %
+######################################
+== IR BUMPS BOT_VSS
+[INFO PSM-0040] All shapes on net BOT_VSS are connected.
+########## IR report #################
+Net              : BOT_VSS
+Corner           : default
+Total power      : 4.40e-03 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 5.07e-03 V
+Average voltage  : 4.58e-04 V
+Average IR drop  : 4.58e-04 V
+Worstcase IR drop: 5.07e-03 V
+Percentage drop  : 0.72 %
+######################################
+== IR BUMPS TOP_VDD
+[INFO PSM-0040] All shapes on net TOP_VDD are connected.
+########## IR report #################
+Net              : TOP_VDD
+Corner           : default
+Total power      : 1.08e-02 W
+Supply voltage   : 7.00e-01 V
+Worstcase voltage: 6.67e-01 V
+Average voltage  : 6.99e-01 V
+Average IR drop  : 1.03e-03 V
+Worstcase IR drop: 3.27e-02 V
+Percentage drop  : 4.66 %
+######################################
+== IR BUMPS TOP_VSS
+[INFO PSM-0040] All shapes on net TOP_VSS are connected.
+########## IR report #################
+Net              : TOP_VSS
+Corner           : default
+Total power      : 1.08e-02 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 3.95e-02 V
+Average voltage  : 1.03e-03 V
+Average IR drop  : 1.03e-03 V
+Worstcase IR drop: 3.95e-02 V
+Percentage drop  : 5.64 %
+######################################
+EXPLORE3_DONE
+WALL_S=13
+PEAK_BYTES=519380992
+rc=0
