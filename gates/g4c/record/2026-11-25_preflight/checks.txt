@@ -1,0 +1,24 @@
+C2 BOT_VDD bot2: avg x2.00002 max x2.00029
+C2 BOT_VDD top2: avg x1.00000 max x1.00000
+C2 BOT_VDD restored: avg x1.00000 max x1.00000
+C2 BOT_VSS bot2: avg x2.00001 max x1.99963
+C2 BOT_VSS top2: avg x1.00000 max x1.00000
+C2 BOT_VSS restored: avg x1.00000 max x1.00000
+C2 TOP_VDD bot2: avg x1.00000 max x1.00000
+C2 TOP_VDD top2: avg x1.99996 max x1.99843
+C2 TOP_VDD restored: avg x1.00000 max x1.00000
+C2 TOP_VSS bot2: avg x1.00000 max x1.00000
+C2 TOP_VSS top2: avg x1.99995 max x2.00000
+C2 TOP_VSS restored: avg x1.00000 max x1.00000
+base rows 104 tiers: 0 bottom / 104 upper
+bot110: max |delta - expected| ps {'derated_cell': 0.0, 'other_cell': 0.0, 'net': 0.0}; arrival 1706.3553 -> 1718.9420
+up110: max |delta - expected| ps {'derated_cell': 0.00010000000000331966, 'other_cell': 0.0, 'net': 9.999999999976694e-05}; arrival 1706.3553 -> 1855.5330
+reset: max |delta - expected| ps {'derated_cell': 0.0, 'other_cell': 0.0, 'net': 0.0}; arrival 1706.3553 -> 1706.3553
+v_FULL_BOT_VDD.csv n 11316 mV quantiles 50/90/99/99.9/max: [0.434, 0.817, 1.695, 4.854, 5.884]
+  count > 5 mV: 10 > 10 mV: 0
+v_base_BOT_VDD.csv n 11316 mV quantiles 50/90/99/99.9/max: [0.387, 0.7, 1.316, 2.27, 3.465]
+  count > 5 mV: 0 > 10 mV: 0
+v_FULL_TOP_VDD.csv n 10910 mV quantiles 50/90/99/99.9/max: [0.332, 4.134, 13.688, 30.309, 32.652]
+  count > 5 mV: 872 > 10 mV: 264
+v_base_TOP_VDD.csv n 10910 mV quantiles 50/90/99/99.9/max: [0.261, 0.386, 0.527, 0.602, 0.638]
+  count > 5 mV: 0 > 10 mV: 0
