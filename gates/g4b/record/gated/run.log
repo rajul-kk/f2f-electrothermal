@@ -1,0 +1,36 @@
+default nominal 28.8 s {'z': 0.02808, 'w': 0.02805, 'leak': 0.02747, 'hot': 0.02804, 'slope': 0.02747, 'zlow': 0.02418}
+default hot 24.6 s {'z': 0.02685, 'w': 0.02667, 'leak': 0.02623, 'hot': 0.02681, 'slope': 0.02623, 'zlow': 0.02281}
+matmult-int/w000 nominal 24.7 s {'z': 0.01699, 'w': 0.01698, 'leak': 0.01653, 'hot': 0.01698, 'slope': 0.01653, 'zlow': 0.01457}
+matmult-int/w000 hot 23.5 s {'z': 0.01572, 'w': 0.01571, 'leak': 0.01522, 'hot': 0.01571, 'slope': 0.01522, 'zlow': 0.01349}
+matmult-int/w001 nominal 25.4 s {'z': 0.01698, 'w': 0.01696, 'leak': 0.01651, 'hot': 0.01696, 'slope': 0.01651, 'zlow': 0.01455}
+matmult-int/w001 hot 24.2 s {'z': 0.01572, 'w': 0.01571, 'leak': 0.01522, 'hot': 0.01571, 'slope': 0.01522, 'zlow': 0.01349}
+matmult-int/w002 nominal 26.3 s {'z': 0.01695, 'w': 0.01693, 'leak': 0.01649, 'hot': 0.01693, 'slope': 0.01649, 'zlow': 0.01453}
+matmult-int/w002 hot 26.0 s {'z': 0.01574, 'w': 0.01573, 'leak': 0.01524, 'hot': 0.01573, 'slope': 0.01524, 'zlow': 0.01351}
+matmult-int/w003 nominal 22.5 s {'z': 0.01694, 'w': 0.01693, 'leak': 0.01648, 'hot': 0.01693, 'slope': 0.01648, 'zlow': 0.01453}
+matmult-int/w003 hot 23.1 s {'z': 0.01569, 'w': 0.01567, 'leak': 0.01519, 'hot': 0.01568, 'slope': 0.01519, 'zlow': 0.01347}
+md5sum/w000 nominal 27.8 s {'z': 0.01801, 'w': 0.01801, 'leak': 0.01781, 'hot': 0.01801, 'slope': 0.01781, 'zlow': 0.01539}
+md5sum/w000 hot 24.0 s {'z': 0.01656, 'w': 0.01655, 'leak': 0.01628, 'hot': 0.01656, 'slope': 0.01628, 'zlow': 0.01417}
+md5sum/w001 nominal 22.9 s {'z': 0.01794, 'w': 0.01792, 'leak': 0.01773, 'hot': 0.01793, 'slope': 0.01773, 'zlow': 0.01533}
+md5sum/w001 hot 21.9 s {'z': 0.01653, 'w': 0.01651, 'leak': 0.01625, 'hot': 0.01652, 'slope': 0.01625, 'zlow': 0.01414}
+md5sum/w002 nominal 22.6 s {'z': 0.01737, 'w': 0.01735, 'leak': 0.01717, 'hot': 0.01736, 'slope': 0.01717, 'zlow': 0.01486}
+md5sum/w002 hot 21.5 s {'z': 0.01609, 'w': 0.01607, 'leak': 0.01581, 'hot': 0.01608, 'slope': 0.01581, 'zlow': 0.01378}
+md5sum/w003 nominal 23.5 s {'z': 0.01684, 'w': 0.01683, 'leak': 0.01647, 'hot': 0.01683, 'slope': 0.01647, 'zlow': 0.01443}
+md5sum/w003 hot 24.0 s {'z': 0.01562, 'w': 0.01561, 'leak': 0.01528, 'hot': 0.01561, 'slope': 0.01528, 'zlow': 0.01339}
+nsichneu/w000 nominal 22.8 s {'z': 0.01684, 'w': 0.01675, 'leak': 0.01639, 'hot': 0.01683, 'slope': 0.01639, 'zlow': 0.01445}
+nsichneu/w000 hot 21.2 s {'z': 0.01565, 'w': 0.01548, 'leak': 0.01523, 'hot': 0.01563, 'slope': 0.01523, 'zlow': 0.01344}
+nsichneu/w001 nominal 23.4 s {'z': 0.01687, 'w': 0.01668, 'leak': 0.01642, 'hot': 0.01686, 'slope': 0.01642, 'zlow': 0.01447}
+nsichneu/w001 hot 22.3 s {'z': 0.01566, 'w': 0.01548, 'leak': 0.01524, 'hot': 0.01565, 'slope': 0.01524, 'zlow': 0.01344}
+nsichneu/w002 nominal 23.3 s {'z': 0.01684, 'w': 0.01665, 'leak': 0.01639, 'hot': 0.01683, 'slope': 0.01639, 'zlow': 0.01444}
+nsichneu/w002 hot 31.1 s {'z': 0.01562, 'w': 0.01543, 'leak': 0.01519, 'hot': 0.0156, 'slope': 0.01519, 'zlow': 0.0134}
+nsichneu/w003 nominal 28.2 s {'z': 0.01692, 'w': 0.01672, 'leak': 0.01637, 'hot': 0.0169, 'slope': 0.01637, 'zlow': 0.01452}
+nsichneu/w003 hot 20.7 s {'z': 0.01572, 'w': 0.01555, 'leak': 0.01522, 'hot': 0.01571, 'slope': 0.01522, 'zlow': 0.01351}
+qrduino/w000 nominal 21.5 s {'z': 0.0174, 'w': 0.01738, 'leak': 0.01701, 'hot': 0.01739, 'slope': 0.01701, 'zlow': 0.0149}
+qrduino/w000 hot 23.9 s {'z': 0.01609, 'w': 0.01607, 'leak': 0.01573, 'hot': 0.01608, 'slope': 0.01573, 'zlow': 0.0138}
+qrduino/w001 nominal 30.6 s {'z': 0.01717, 'w': 0.01715, 'leak': 0.0167, 'hot': 0.01716, 'slope': 0.0167, 'zlow': 0.0147}
+qrduino/w001 hot 26.6 s {'z': 0.01587, 'w': 0.01577, 'leak': 0.01544, 'hot': 0.01586, 'slope': 0.01544, 'zlow': 0.01361}
+qrduino/w002 nominal 25.6 s {'z': 0.01726, 'w': 0.01716, 'leak': 0.01689, 'hot': 0.01725, 'slope': 0.01689, 'zlow': 0.0148}
+qrduino/w002 hot 21.0 s {'z': 0.01596, 'w': 0.01578, 'leak': 0.01562, 'hot': 0.01595, 'slope': 0.01562, 'zlow': 0.0137}
+qrduino/w003 nominal 39.0 s {'z': 0.01715, 'w': 0.01713, 'leak': 0.01677, 'hot': 0.01714, 'slope': 0.01677, 'zlow': 0.0147}
+qrduino/w003 hot 29.5 s {'z': 0.01586, 'w': 0.01577, 'leak': 0.01543, 'hot': 0.01585, 'slope': 0.01543, 'zlow': 0.01362}
+wrote gates/g4b/runs/gated/summary.json complete=True
+rc=0
