@@ -1,6 +1,6 @@
 # G4b draft: does the left-Perron ranking separate from the leakage ranking on two tiers?
 
-Written 24 Nov 2026. Status: **DRAFT + dry probe and identity check done**. The bars below are proposals; the owner fixes them before
+Written 24 Nov 2026. Status: **bars fixed by the owner (see the end); registered in registration.md**. The bars below were proposals; the owner fixed them before
 registration. The dry probe reads only G3's dry (train) units (`v3-tt`: default, crc32 w000-w003, idle w000-w003),
 never the sealed v4 test windows.
 
@@ -165,3 +165,17 @@ even on two tiers, and G5 loses its reason to place sensors by `x`/`z`.
    175 °C (a leaklib run; the 5-temperature RVT table took 4,171-4,427 s, G92e README line 7, and more
    temperatures cost more)?
 4. Keep the `zlow` control in the gated run (2 extra brackets per case)?
+
+## Owner decisions (24-25 Nov 2026)
+
+The owner wrote "do recommended" in the Neon review thread on 24 Nov, accepting the recommended answer to each
+question above. On 25 Nov the owner answered one more question directly.
+1. Bar (a): keep the split. a1 requires `z` to beat `leak` by at least 2e-5 in every gated case. a2 requires that
+   `z` never loses to `hot`, `w` or `slope` by more than 2e-5. `z − hot` is reported, not gated.
+2. Bar (b) tolerance: 0.10.
+3. Ambient: gate 300 K only; report 358.15 K with the table-extrapolation caveat.
+4. Keep `zlow` in the gated run.
+5. (25 Nov) A can-fail control that does not fail makes the verdict **INCONCLUSIVE**: if `zlow` beats `leak` by
+   2e-5 or more in any gated case, the verdict is INCONCLUSIVE. The same rule applies to F44's Control 2.
+
+These are fixed in [registration.md](registration.md).
