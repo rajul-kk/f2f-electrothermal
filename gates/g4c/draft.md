@@ -1,6 +1,6 @@
 # G4c draft: per-tier timing, static IR drop, and coupled power-temperature-IR fixed point
 
-Written 24 Nov 2026. Status: **DRAFT (no runs executed)**. Every proposed bar below is an **owner decision** to fix before registration. Any dry probe built from this draft must read only G3's dry (train) units (`v3-tt`: `default`, `crc32/w000-w003`, `idle/w000-w003`), never the sealed `v4` test windows.
+Written 24 Nov 2026. Status: **DRAFT (no runs executed); owner answered the open questions 24 Nov (see the end)**. Bars are fixed in a registration after the dry pre-flight probe. Any dry probe built from this draft must read only G3's dry (train) units (`v3-tt`: `default`, `crc32/w000-w003`, `idle/w000-w003`), never the sealed `v4` test windows.
 
 ## Question
 
@@ -72,6 +72,114 @@ Mark every item below as an explicit pre-flight check in the dry probe before an
 - **[UNVERIFIED-3] OpenDB `$layer setResistance` on mirrored `M*_m` layers and vias:** Following `stretch_tir/sta_ir.tcl`, whether scaling routing and via layer resistance (`M1-M7` + `V1-V6` by `wf_bot`; `M1_m-M6_m`, `M2_add-M3_add` + mirrored vias by `wf_up`) propagates directly into `analyze_power_grid` for both `BOT_VDD` and `TOP_VDD` (verified quantitatively by Control 2).
 - **[UNVERIFIED-4] PDNSim `analyze_power_grid` on `TOP_VDD` (`M6_m` mirrored stack) and voltage-source (`-vsrc`) layer selection:** Because the upper tier is mirrored in the folded LEF, automatic bump/vsrc placement in PDNSim may pick the wrong layer (`M1_m` instead of `M6_m`) or fail on a non-monotone via stack. The dry probe must test `set_pdnsim_net_voltage -net BOT_VDD -voltage 0.70` and `TOP_VDD` with explicit `-vsrc` pad files on `M6` (bottom) and `M6_m` (upper), plus `BOT_VSS`/`TOP_VSS` at `0.0 V`, and confirm PDNSim resolves connected current sources for all cells on each tier.
 - **[UNVERIFIED-5] `ngspice` availability for `derate_probe.py`:** Confirm whether `derate_probe.py` runs inside the pinned `ngspice` environment used by G92e / `stretch_tir` and pin its image/binary version and BSIM-CMG model SHA256.
+
+### Pre-flight probe results (25 Nov 2026, `record/2026-11-25_preflight/`)
+
+Run on dry unit `crc32/w000` (G3 `v3-tt` stage, VCD sha256 `a7731e2d…` as in G3's receipt), pinned ORFS image
+`55266bc7…`. Each probe took 0–17 s with a peak of at most 0.67 GB (`p*.log`, `WALL_S` / `PEAK_BYTES`).
+
+| Item | Result | Evidence |
+|---|---|---|
+| PG defect (item 4 above) | Confirmed: each PG net holds only 178 iterms. Rebuilding by **master** suffix with an OpenDB loop over POWER/GROUND iterms connects all 11,316 `*_bottom` and 10,910 `*_upper` instances; no instance is left untiered. | `p1.log` `NET`, `COUNTS`, `CONNECTED` |
+| [UNVERIFIED-4] PDNSim sources | PDNSim refuses (PSM-0025, no terminals) until each PG net gets a block terminal. One BTerm per net, with pins on that tier's top-layer straps (9 straps on `M6` for BOT, 9 on `M6_m` for TOP), makes `check_power_grid` pass on all four nets and `analyze_power_grid -source_type FULL` run. BUMPS gives the same numbers as FULL. **Modelling assumption:** supply enters each tier at its top PDN metal. | `p3.log`, `p8.log` |
+| Order of operations | **All OpenDB edits (PG rebuild, BTerms) must come before `read_liberty`/`read_sdc`/`read_spef`/`read_vcd`.** Adding BTerms after STA has loaded drops the VCD annotation (power 6.08 → 33.4 mW) and, after re-reading the VCD, the SPEF too (5.45 mW). With edits first, power matches G3 exactly. | `p5.log`, `p6.log`, `p7.log`, `p8.log` |
+| C1 power | `report_power` total 6.07992010e-3 W = G3 `crc32/w000` `design_total_W`, before and after timing and after all IR runs. PDNSim tier totals 3.81 / 2.27 mW = G3 tier totals. | `p8.log` |
+| C4 | Count: 100% of instances on their tier's nets (above). Current: PDNSim per-tier power equals OpenSTA's tier power (it reads the same STA power), so "within 5%" holds by construction. It checks the hookup, not an independent current. | `p1.log`, `p8.log` |
+| [UNVERIFIED-3] / C2 | `$layer setResistance` on per-tier layer lists reaches PDNSim within one session (no `-allow_reuse`). `wf_bot = 2`: BOT IR ×2.00002 avg / ×2.00029 max (VDD), TOP ×1.00000. `wf_up = 2`: TOP ×1.99996 / ×1.99843, BOT ×1.00000. Restoring returns the baseline exactly. All inside `2.000 ± 0.002` / `1.000 ± 0.001`. | `checks.txt` (C2 lines) |
+| [UNVERIFIED-1] / C3 | `set_timing_derate -cell_delay -late 1.10 [get_cells -filter "ref_name =~ *_upper"]` scales every upper-cell arc on the fixed worst reg-to-reg path by 1.10 (within 1e-4 ps print rounding); wire increments are unchanged. The bottom-cell derate leaves that path's data cells unchanged but moves arrival 1706.36 → 1718.94 ps through the bottom-tier clock tree. `unset_timing_derate` restores the baseline exactly (`reset_timing_derate` does not exist in this build). The worst path is all upper-tier, so the dry script must pick a path crossing both tiers for C3. | `p9.log`, `checks.txt` |
+| Derate edges | A tier slowdown must use the same factor on `-early` and `-late`. With a 1.10 derate on bottom cells, `-late` alone gives `period_min` 1624.01 ps (+49.18) and both edges give 1610.96 ps (+36.13). `-late` alone slows the launch clock but not the capture clock, so it overstates the shift by 36%. On upper cells both settings give 1724.01 ps, because the clock tree is mostly on the bottom tier. All cells with both edges: 1723.48 ps. The dry script derates both edges, as goal 14's `sta_ir.tcl` does. | `p10.log` `SLACK` / `period_min` lines |
+| [UNVERIFIED-2] | `set_timing_derate -net_delay` accepts a list of net objects, so intra-tier and cross-tier nets can be derated separately. | `p8.log` `DERATE_NETS_OK` |
+| [UNVERIFIED-5] | `derate_probe.py` runs in `opentsense:g94b` (`sha256:bc6e5483…`) and reproduces goal 14's `runs/derate.json` byte for byte (sha256 `b988d898…`), 8 s, 58 MiB. Delay rises with T at 0.7 V (INVx1 ×1.083, NAND2x1 ×1.091 at 125 °C), so there is no inversion; B2's sign check will expect slowdown. The (T, V) grid still needs a supply-voltage parameter in the probe. | `derate.log` |
+| Hot-leakage share at `T*` | Calculation, not a probe. G3 `crc32/w000` leakage is 2.61 µW of 6.08 mW (0.043%). G92e's TT 0.7 V RVT curve scales it ×2.36 at the 300 K peak (317.4 K) and ×25.6 at the 358.15 K peak (375.7 K), giving about 0.1% and about 1.1% of total power. PDNSim reads OpenSTA's 25 °C power, so it understates hot current by at most about 1.1%. That is about 0.04 mV on the 3.47 mV worst drop, above the 1e-5 V loop tolerance. The dry script therefore scales each tier's IR by its current ratio `(P(T, V)/V) / (P_0/V_nom)`. This is exact for a linear resistive grid under a uniform per-tier scale (C2 shows linearity in R). Spreading the extra leakage uniformly instead of by its own map changes the result by under 1% of 1% of IR. A linearity control (one global activity on every pin with the clock period stretched 2×, which halves every toggle rate exactly) checks the IR scaling in current. | G4 `record/2026-11-23_dry_v3/stage/g3_power/results/crc32/w000/receipt.json` `tier_totals_W`; `margin_n16.json` peaks; `g92e_asap7_result.json` `b.windows.k0.design_leak_W` |
+| Linearity perturbation | The first linearity design (propagated vectorless activity, clock period stretched 2×) did not perturb current uniformly. Sequential and clock power halved (×0.5001, ×0.5000) but combinational power fell only ×0.518, so tier power fell ×0.504 (bottom) and ×0.520 (upper) and the IR ratio missed the power ratio by −1.36e-3 and +1.53e-3, outside the 1e-3 bar. With one global activity on every pin, every power group scales ×0.5000–0.5002 (dynamic power ×0.5000; leakage stays) and the IR ratio matches the tier power ratio to −4.3e-6 (bottom) and +3.3e-5 (upper). The control keeps its 1e-3 bar and uses the global activity. | `runs/smoke2/lin1`, `lin2`, `glin1`, `glin2` logs; `runs/explore/lin_ratio.py` |
+| C3 restructured | Full-clock-expanded report on the picked cross-tier path (133 rows, 105 NETTIER pins). Bottom-cell derate moves 15 rows, upper-cell 51, bottom-net 3, upper-net 46; worst error against the expected ×1.10 / ×1.00 is 1.4e-4 ps (4-digit print rounding). | `runs/smoke2/c3/log.txt`, `runs/smoke2b.log` |
+| Baseline timing at TT 25 °C | WNS −374.83 ps, TNS −449,280 ps, `period_min` 1574.83 ps (`f_max` 635 MHz) against the 1200 ps clock. Pin-3D signed off at FF (−10.93 ps). Timing bars must use `period_min`/shifts, not "WNS ≥ 0". | `p8.log`, `p9.log` |
+| IR scale on `crc32/w000` (25 °C) | Worst static drop 3.47 mV on BOT_VDD and 0.64 mV on TOP_VDD (averages 0.41 / 0.24 mV). With vectorless activity (0.2/0.5) the upper tier reaches 32.7 mV (VDD) / 39.5 mV (VSS) worst-case in a lower-left cluster (x 4–20, y 0–20 µm) on an otherwise uniform 5.4 µm strap grid. Activity, not the grid, sets the hotspot, so the `default` arm will carry far larger IR than the workload windows. | `p3.log`, `checks.txt` (IR lines), `irmap.py` |
+
+### Dry script design (25 Nov 2026, after the pre-flight)
+
+**Files.**
+- `sta_ir.py`: renders the Tcl for one state, runs it, and parses the log and the voltage CSVs.
+- `coupled.py`: the pure models, `df(T, V)`, `wf(T)`, power at `(T, V)`, the IR current scale, and the outer loop. The loop takes an `evaluate_state` callable, so tests drive it with fakes.
+- `dry_probe.py`: the CLI. It checks pins, loops over units, ambients and arms, writes one JSON per case, and writes the summary.
+
+**Orchestration.**
+- The orchestrator runs on the host (numpy and OpenTSense, as in G4b's evaluation).
+- Each state is one `docker run` of the pinned ORFS image: stateless, about 17 s (design review, 25 Nov).
+- Thermal solves use G4's `load_g3_unit_power`, `load_verified_operator`, `load_g92e_rvt_curve` and `runaway.classify` on the n16 mesh.
+- **C0 (new, can fail):** at `V = V_nom`, the host fixed point must reproduce G4 dry v3's `margin_n16.json` nominal tier peaks and means within 1e-6 K. This shows the host solve matches the pinned image (A18).
+
+**One state's Tcl, in this order:**
+1. Read the DB, rebuild PG by master, add BTerms (all OpenDB edits first, L102).
+2. Read liberty, SDC and SPEF, then the VCD (or G3's vectorless 0.2/0.5 settings for `default`).
+3. Report annotation and `report_power` (per-call C1 guard).
+4. Set layer resistances to `wf`, run `analyze_power_grid` on the four nets to CSVs. Nothing is restored: each state runs in its own container.
+5. Apply `set_timing_derate -cell_delay` and `-cell_check` (setup/hold arcs) with `df`, and `-net_delay` with `wf` (intra-tier nets by tier, cross-tier nets at `wf_hb`), each on `-early` and `-late` (both edges, per p10).
+6. Report WNS, TNS and `period_min`, then write a positive end marker.
+
+PDNSim runs before the derate so the current it reads cannot depend on the derate.
+
+**Per-call guards (abort the case; validity, not a bar):**
+- End marker present; no `ERROR`.
+- VCD units: 0 unannotated pins and VCD-annotated pins equal to G3's receipt.
+- Total power within 1e-6 relative of G3's `design_total_W.total`.
+- Four CSVs with the baseline node counts.
+
+**Loop.**
+- `k = 0` solves T at `V_nom`.
+- Each state uses tier means for `df(T̄, V)` and `wf(T̄)`, with `wf_hb` at the mean of the two.
+- `IR_tier = (mean VDD drop + mean VSS bounce) × s_tier × arm`, where `s_tier = (P_tier(T, V) / V_tier) / (P0_tier / V_nom)` (IR follows current, and current is P/V), `P = Σ dyn·(V/V_nom)² + Σ leak(T_tile)·(V/V_nom)`, and `arm` is 1 or 10.
+- Then `V_tier = V_nom − IR_tier`, and T is re-solved with the V-scaled power.
+- Stop when `max|ΔT| ≤ 1e-4 K` and `max|ΔV| ≤ 1e-5 V`, with `K_max = 10`.
+- `k = 0` is the single pass, recorded separately (A1).
+- The worst-node `IR_max` is reported.
+- Leakage in `V` is first order (`V/V_nom`), stated as a model choice.
+- `df` uses bilinear interpolation in `(T, V)` on the 0.70 V-normalised mean of the INVx1 and NAND2x1 ratios (`derate_tv.json`, sha `7b54fba0…`). Outside the grid it extrapolates linearly from the edge segment and flags `out_of_grid`.
+- The 10× arm scales PDN current only; thermal power is unchanged. Whether thermal power should also scale is an owner question.
+
+**Per unit:**
+- One 25 °C state (C1 timing baseline; B2's first point).
+- Per ambient: the coupled 1× loop and the coupled 10× loop.
+- Two uniform-T bound states at the single-pass `T*` (`T̄_up` on both tiers, `T̄_bot` on both tiers; B3).
+
+**One-off controls on `crc32/w000`:**
+- C2: `wf = 2` per tier and on both tiers.
+- C3: on a reg-to-reg path whose cells cover both tiers, reported with launch and capture clocks expanded, four states: a both-edge 1.10 cell derate per tier and a both-edge 1.10 net derate per tier. Cell states: every derated-tier cell arc (clock buffers on both sides included) ×1.10 within 1e-3 ps, all other rows unchanged. Net states: data-path wire rows on nets of the derated tier ×1.10, other data-path wires and all cell arcs unchanged (clock-path wires carry no printed tier and are not checked). Each state must move at least one row.
+- Linearity: one global activity (0.2, duty 0.5) on every pin at the SDC clock period against the period stretched 2×. Each tier's IR ratio must equal its tier power ratio within 1e-3, and tier power must drop by at least 25% (else the control tested nothing). Node counts are checked as in every call.
+
+**Cost and outputs.**
+- About 24 calls per unit (measured on the 25 Nov slice: about 6 min per unit), about 55 min for the 9 units plus controls at about 0.7 GB peak.
+- One JSON per case, written atomically, holding the settings hash and the input pins. Resume skips a case only when its settings and input pins match.
+- `summary.json` carries `complete: true` and `expected_cases`.
+- Only `v3-tt` units are accepted; only that unit's VCD is mounted.
+
+**Lints checked.**
+
+| Lint | What the design does |
+|---|---|
+| A1 | Single pass, bounds and coupled results are separate records. |
+| A2 | Input and output inventory is checked against G3 receipts. |
+| A4 | Every arm uses the same DB, libraries and activity. |
+| A6/A8 | Logic lives in `coupled.py` and `sta_ir.py`; the CLI is thin; nothing runs at module level. |
+| A9 | Units come from G4's `G3_POWER_SOURCES`. |
+| A10 | Cost from p8/p10. |
+| A11/A17 | Detached slot, per-case resume with a settings hash, end marker. |
+| A14 | New run directory per attempt. |
+| A15 | `derate_probe` 0.70 V output unchanged (`b988d898`). |
+| A16 | One case fails alone. |
+| A18 | C0. |
+| A19 | PDNSim reads 25 °C power, which the s-scale accounts for. |
+| A21 | Ours: PG rebuild, BTerms, derate and R scale, each with a control. |
+| L5/L67/L72 | End markers. |
+| L42 | Atomic writes. |
+| L53 | Divergence stop: `T` above the cap or V below 0.5 V aborts. |
+| L62 | Guards tested both ways. |
+| L66 | Tolerances with reasons. |
+| L94 | Non-finite values give INCONCLUSIVE. |
+| L98 | One test per bar conjunct, at the evaluator stage. |
+| L100 | A missing pin is a failure. |
+| L101 | Load by path. |
+| L102 | Edit order and per-call guards. |
 
 ## Method and Coupled Outer Loop
 
@@ -159,3 +267,37 @@ All thresholds below are proposals for owner review prior to registration:
 3. **Mean vs peak tier temperature:** Use per-tier mean `T_tier*` as the primary STA/PDNSim temperature (with peak `T_tier*` reported as a bound), given intra-tier spread on workload windows is only `0.05-0.11 K` (`default` `0.46-3.12 K`)?
 4. **Scaled-current / timing-wall arm:** Keep G4c strictly at nominal RVT `1×` power (expecting tiny ~`1-3 mV` IR drop), or add a secondary scaled-current control arm (e.g., `10×` current) to exercise non-trivial `(T, V)` coupling and timing-wall vs runaway-wall ordering?
 5. **Bar thresholds:** Confirm `max|ΔT| <= 1e-4 K`, `max|ΔV| <= 1e-5 V`, `K_max = 10`, and control tolerances (`C1: 1e-6` power / `0 ps` timing; `C2: ±0.002` on `×2.000`; `C4: 100%` logic cells, `±5%` current closure).
+
+## Owner decisions (24 Nov 2026)
+
+The owner wrote "do recommended" in the review thread on 24 Nov, accepting the recommended answer to each
+question above. These are to be fixed in a registration after the dry pre-flight probe.
+1. PG connection: rebuild the `BOT_*`/`TOP_*` global connections by master suffix, in memory, on load of
+   `6_final.odb`. `flow_results.tgz` stays untouched and G1's PDN is not re-run. Control C4 checks the hookup.
+2. B2: gate on agreement with the timing sign that `derate_probe.py` measures on the extended (T, V) grid, plus
+   monotonic `IR(T)` growth on both tiers. Slowdown is not assumed.
+3. Temperature: per-tier mean `T_tier*` is primary for STA/PDNSim; peak `T_tier*` is reported as a bound.
+4. Add a secondary 10× scaled-current arm to exercise non-trivial (T, V) coupling and the timing-wall vs
+   runaway-wall ordering. The nominal 1× arm stays primary.
+5. The convergence settings (`max|ΔT| <= 1e-4 K`, `max|ΔV| <= 1e-5 V`, `K_max = 10`) and the C1-C4 tolerances
+   stand as drafted.
+
+6. (25 Nov, owner, in chat: "do the same for c") The F44/G4b rule applies to G4c too. A control that does not
+   behave as designed makes the verdict INCONCLUSIVE, never PASS or FAIL. This covers C1-C4, which the validity
+   rule above already lists, and any can-fail control added at registration. The bars are judged only when every
+   control holds.
+
+### Dry run v1 (25 Nov 2026)
+
+Run: `record/2026-11-25_dry_v1` (`run.sh`, `log.txt`, `summary.json`, `controls.json`, `results/`). All 9 v3-tt units, both ambients, 1x and 10x arms; 47 min (03:02-03:49) in one 2 GB slot, 0.61 GB container peak on the slice. `summary.json`: complete, no failures, `controls_ok`, `c0_all_ok`, `c1_all_ok` all true.
+
+| Unit | 300 K x1 period_min (ps) | 300 K x10 | 358.15 K x1 | 358.15 K x10 | iterations (x1 / x10) |
+|---|---|---|---|---|---|
+| default (vectorless 0.2/0.5) | 1659.61 | 1748.92 | 1746.73 | 1852.02 | 4 / 6 |
+| crc32/w000-w003 | 1606.45-1606.53 | 1622.35-1622.53 | 1702.30-1702.38 | 1721.01-1721.19 | 3 / 4-5 |
+| idle/w000, w002 | 1607.27, 1607.45 | 1623.35, 1623.74 | 1702.97, 1703.11 | 1721.93, 1722.33 | 3 / 4-5 |
+| idle/w001, w003 | 1587.58, 1587.57 | 1594.59 | 1685.60 | 1694.09 | 3 / 4 |
+
+Base (no derate) period_min is 1574.83 ps for every unit (C1). Controls on crc32/w000: C2 ok (all three states), C3 ok (rows moved 15/51/3/46), linearity ok (IR / power ratio deviation -4.3e-6 bottom, +3.3e-5 upper). C0: 0.0 K on every case.
+
+Out of grid: only `default` at 358.15 K. Its bottom-tier mean is 129.59 C at k = 0 and settles at 129.17 C (x1) and 125.78 C (x10), above the 125 C edge of `derate_tv.json`, so `df` there is a linear extrapolation over at most 4.6 K (`results/default/hot.json`, `out_of_grid` per iteration). Every VCD unit stays inside the grid.
