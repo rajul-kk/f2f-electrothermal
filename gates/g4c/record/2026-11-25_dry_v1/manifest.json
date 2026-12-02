@@ -1,0 +1,53 @@
+{
+ "settings_hash": "eab67aa8317f6baff918bf94ffa66e6edefc7fdb0007f93b85d0deffdc1f6b1d",
+ "settings": {
+  "source": "v3-tt",
+  "mesh": "n16",
+  "arms": [
+   1.0,
+   10.0
+  ],
+  "tol_T_K": 0.0001,
+  "tol_V": 1e-05,
+  "k_max": 10,
+  "tcr_per_K": 0.0039,
+  "v_nom": 0.7,
+  "timing_ref": {
+   "wns_ps": -374.8321,
+   "tns_ps": -449279.9062,
+   "period_min_ps": 1574.83
+  },
+  "pins": {
+   "power_manifest_sha256": "6c35e75f382090e96f93c101fe6acd1ea6ae8df0bbbe805a1849b1c2223b672e",
+   "stage": {
+    "6_final.odb": "f9eca7d7ccd6dfe33bd2a03591c5cda56172344454bf0982a5b331dd192eef0f",
+    "6_final.sdc": "aecd2c5e7fdf24977354504f71da8640a661f9f4bcfb9f6190d925daa93eef21",
+    "6_final.spef": "f95b1e00457df5c11ba0c34dd73e32c48a37b40faff5c04e4b31bc6697de348f",
+    "libs/asap7sc7p5t_AO_RVT_TT_nldm_211120.bottom.lib": "6c6b067f522012b67a00fc426a09d6a61d43c14440ce6367250676ee8b121694",
+    "libs/asap7sc7p5t_AO_RVT_TT_nldm_211120.upper.lib": "0a20db65a9ef4710b91b5e59ebfff7bbb3a630ff5269d18f7cef536a1b079df0",
+    "libs/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.bottom.lib": "1067a0280991f53fb78745016b80d4e07bcc434c1e4e99a91162dcda96196e17",
+    "libs/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.upper.lib": "7a2cc992622c9a58ba014a65465d6fc7771364951a42f12657c405c9a744cda9",
+    "libs/asap7sc7p5t_OA_RVT_TT_nldm_211120.bottom.lib": "34ed0c4273ea6d33fed8b73e3be39765df230049e74aee92e2fc52ee4b2d42ff",
+    "libs/asap7sc7p5t_OA_RVT_TT_nldm_211120.upper.lib": "a1d4ac4b8cd6a7b8dd1e9966495efc60571e89cbe51c3291b8b04843e86ddc0b",
+    "libs/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.bottom.lib": "dde8b7c3b833f47051677b819e932753c9c29cc60253a92e862d15a17eeff63c",
+    "libs/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.upper.lib": "ce58fdcb54bdeb59260af209426b15e6ecffe26dcc30c2664ab1d72ccef640e2",
+    "libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib": "ed5ab5b4c1d9e4c50644f85caf3a3bb84d6ae8d642ded6a84b94d7cc1e14176f",
+    "libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib": "1fdf21da331ea67eba070ef4175b30faaa9ad2d81966f20b8296b28d6ce59400"
+   },
+   "R_sha256": "e96fa5bc3c1e1e92f1966894ed6d3474c19a176fdba9d75b378608cd6886ab13",
+   "stack_sha256": "9dd5b6a708cfc7697f9cc127d486031d744fecf1d2dec4bed1c89c58035ab291",
+   "g92e_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+   "derate_tv_sha256": "7b54fba00825cde3cfd53e5a195d68dfaffdcbfc8320280acead076a8aff6bef",
+   "orfs_image": "openroad/orfs@sha256:55266bc72fd67238407fa0c60da5a7f83c25ea14123829df769437d0dd0649ed"
+  },
+  "code_sha256": {
+   "coupled.py": "2605801e084c8c564b166510fd6d01dfb0e757e0fe6b2d3a435648f43185df07",
+   "sta_ir.py": "62110aa31337cb321b95039e5b15b8dd336ac5472772627edcacf68827b12942",
+   "dry_probe.py": "07c8db714c7ee0789ac5f9dc14ce8afdf0817b3044037b753de779431890f645",
+   "dry_loop.py": "56ad517ce41d19b07562c1643989ae2a4fb037d0e5dcca39eb60ed5eab43cbca",
+   "runaway.py": "fc939f7328172ee07b202d68d67f4f5e7482feee2a0f3e99b3f39934f3e49759",
+   "electrothermal.py": "f695410e31fa2961f5a6cac872bf71afb3b23103c5787c4afc173af17fe21144"
+  },
+  "opentsense_head": "9987e5c53ebe341dc2ae94af0df81d703ec71768"
+ }
+}
