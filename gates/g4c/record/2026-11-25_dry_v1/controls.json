@@ -1,0 +1,64 @@
+{
+ "settings_hash": "eab67aa8317f6baff918bf94ffa66e6edefc7fdb0007f93b85d0deffdc1f6b1d",
+ "unit": "crc32/w000",
+ "c2": {
+  "bot2": {
+   "bot_avg": 2.000015682043799,
+   "bot_max": 2.0000000000000044,
+   "up_avg": 1.0,
+   "up_max": 1.0,
+   "ok": true
+  },
+  "up2": {
+   "bot_avg": 1.0,
+   "bot_max": 1.0,
+   "up_avg": 1.9999593179965918,
+   "up_max": 1.999253174010517,
+   "ok": true
+  },
+  "both2": {
+   "bot_avg": 2.000015682043799,
+   "bot_max": 2.0000000000000044,
+   "up_avg": 1.9999593179965918,
+   "up_max": 1.999253174010517,
+   "ok": true
+  }
+ },
+ "c2_ok": true,
+ "c3": {
+  "ok": true,
+  "rows": 133,
+  "nettier_pins": 105,
+  "bot110": {
+   "max_err_ps": 0.00010999999999938836,
+   "moved_rows": 15,
+   "checked_rows": 133
+  },
+  "up110": {
+   "max_err_ps": 0.00013000000000218392,
+   "moved_rows": 51,
+   "checked_rows": 133
+  },
+  "botnet110": {
+   "max_err_ps": 9.999999999976694e-05,
+   "moved_rows": 3,
+   "checked_rows": 117
+  },
+  "upnet110": {
+   "max_err_ps": 0.00013999999999998736,
+   "moved_rows": 46,
+   "checked_rows": 117
+  }
+ },
+ "linearity": {
+  "power_ratio": {
+   "bot": 0.5000959222449257,
+   "up": 0.5001629315044159
+  },
+  "ir_ratio": {
+   "bot": 0.5000937537060773,
+   "up": 0.5001792910424522
+  },
+  "ok": true
+ }
+}
