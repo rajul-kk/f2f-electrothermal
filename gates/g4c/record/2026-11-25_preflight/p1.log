@@ -1,0 +1,68 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+NET BOT_VDD exists=1 special=1 iterms=178 swires=1
+NET BOT_VSS exists=1 special=1 iterms=178 swires=1
+NET TOP_VDD exists=1 special=1 iterms=178 swires=1
+NET TOP_VSS exists=1 special=1 iterms=178 swires=1
+COUNTS bottom 11316 upper 10910 other 0 filler 0
+OTHER_MASTERS 
+CONNECTED TOP_VDD 10910 TOP_VSS 10910 BOT_VDD 11316 BOT_VSS 11316
+AFTER BOT_VDD iterms=11316
+AFTER BOT_VSS iterms=11316
+AFTER TOP_VDD iterms=10910
+AFTER TOP_VSS iterms=10910
+[ERROR PSM-0025] BOT_VDD does not contain any terminals
+CHECK_ERR BOT_VDD PSM-0025
+[ERROR PSM-0025] BOT_VSS does not contain any terminals
+CHECK_ERR BOT_VSS PSM-0025
+[ERROR PSM-0025] TOP_VDD does not contain any terminals
+CHECK_ERR TOP_VDD PSM-0025
+[ERROR PSM-0025] TOP_VSS does not contain any terminals
+CHECK_ERR TOP_VSS PSM-0025
+LAYER LVTN type=IMPLANT res=0.0
+LAYER LVTP type=IMPLANT res=0.0
+LAYER RVTN type=IMPLANT res=0.0
+LAYER RVTP type=IMPLANT res=0.0
+LAYER RVTN_m type=IMPLANT res=0.0
+LAYER RVTP_m type=IMPLANT res=0.0
+LAYER SLVTN type=IMPLANT res=0.0
+LAYER SLVTP type=IMPLANT res=0.0
+LAYER nwell type=MASTERSLICE res=0.0
+LAYER pwell type=MASTERSLICE res=0.0
+LAYER Gate type=MASTERSLICE res=0.0
+LAYER Active type=MASTERSLICE res=0.0
+LAYER M1 type=ROUTING res=1.2675150032001674
+LAYER V1 type=CUT res=17.2
+LAYER M2 type=ROUTING res=0.8321598021010015
+LAYER V2 type=CUT res=17.2
+LAYER M3 type=ROUTING res=0.653851801650817
+LAYER V3 type=CUT res=17.2
+LAYER M4 type=ROUTING res=0.4873992012305648
+LAYER V4 type=CUT res=11.799999999999999
+LAYER M5 type=ROUTING res=0.46321200116949796
+LAYER V5 type=CUT res=11.799999999999999
+LAYER M6 type=ROUTING res=0.37958080095834945
+LAYER V6 type=CUT res=8.200000000000001
+LAYER M7 type=ROUTING res=0.4009952010124156
+LAYER hb_layer type=CUT res=63.0
+LAYER M6_m type=ROUTING res=0.37958080095834945
+LAYER V5_m type=CUT res=11.799999999999999
+LAYER M5_m type=ROUTING res=0.46321200116949796
+LAYER V4_m type=CUT res=11.799999999999999
+LAYER M4_m type=ROUTING res=0.4873992012305648
+LAYER V3_m type=CUT res=17.2
+LAYER M3_m type=ROUTING res=0.653851801650817
+LAYER V2_m type=CUT res=17.2
+LAYER M2_m type=ROUTING res=0.8321598021010015
+LAYER V1_m type=CUT res=17.2
+LAYER M1_m type=ROUTING res=1.2675150032001674
+LAYER V1_add type=CUT res=17.2
+LAYER M2_add type=ROUTING res=0.8321598021010015
+LAYER V2_add type=CUT res=17.2
+LAYER M3_add type=ROUTING res=0.653851801650817
+EXPLORE1_DONE
+WALL_S=8
+PEAK_BYTES=484782080
+rc=0
