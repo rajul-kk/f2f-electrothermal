@@ -36,6 +36,6 @@ All 16 windows × 2 ambients × 2 meshes scored (`test_window_count`). Predictio
 
 ## Scope
 
-G4's thermal operator is G2's dry stack (G4 dry v1 operators, n16 and n16v2). G2's gated three-solver agreement on
-these maps is a separate result; G4's margins rest on the PACT operator and carry G2's verdict as their solver
-caveat. Steady state only; zero-delay power (G3); no silicon calibration.
+G4's thermal operator is G2's dry stack (G4 dry v1 operators, n16 and n16v2). G4's margins rest on the PACT
+operator. G2's gated run on these same 16 maps passed (23 Nov, [G2 README](../g2/README.md)): PACT agrees with
+3D-ICE and HotSpot within 0.049 K peak and 0.29% RMS. Steady state only; zero-delay power (G3); no silicon calibration.
