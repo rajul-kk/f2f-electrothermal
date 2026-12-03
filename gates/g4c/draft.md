@@ -337,3 +337,21 @@ Run: `record/2026-11-25_dry_v2` (`run.sh`, `log.txt`, `summary.json`, `controls.
 | B3 bracket, IR | the weak bracket (≤) holds and the strict one fails on all 18: each tier's raw IR depends only on that tier's `wf`, so the single pass equals one bound exactly on each tier (`bars_on_dry_v2.txt`, `ir_strict_ok=False`) | B3 as drafted asks for a non-zero difference from both bounds, so per-tier IR fails it by construction; the weak form cannot fail. Either way it tests nothing |
 
 B3 needs an owner decision before registration (see the report of 25 Nov).
+
+## Owner decisions (25–26 Nov 2026, after dry v2)
+
+The owner wrote "go ahead" in chat on 25 Nov, accepting the three recommendations from the dry v2 report. On 26 Nov
+the owner chose the single-pass reading of B3. The bars are fixed in [registration.md](registration.md).
+1. **B3 becomes "per-tier asymmetry observable".** The bracket is dropped because it fails on timing by construction
+   of the clock tree (see the dry v2 table above). B3 is now `|period_min(uniform hotter-tier bound) −
+   period_min(1× single pass)| > 0.1 ps`, both at `V_nom`. The coupled final-state gap is reported only, because the
+   final state also carries the IR supply drop, while the bounds are at 0.7 V. On dry v2 the single-pass gap is
+   1.00–4.85 ps on the workload windows, against 0.05–3.03 ps for the final state.
+2. **The per-tier IR equality becomes control C5, which can fail.** Each tier's single-pass raw IR must equal the
+   bound at that tier's own temperature and must differ from the other bound. On dry v2 the deviation is exactly 0.0,
+   and the other bound differs by at least 2.0e-3.
+3. **10× scope on the sealed windows.** A window's 10× arm is reported only, not gated, if its worst VDD drop or
+   worst VSS bounce exceeds 70 mV (10% of supply). On dry v2 the maximum over every iteration is 45.5 mV.
+   Registration review also routes a 10× arm whose `df` leaves the derate grid to reported only, for the same
+   reason.
+4. **B2** is gated on both the single pass and the final state, with the delay sign taken from the pinned table.
