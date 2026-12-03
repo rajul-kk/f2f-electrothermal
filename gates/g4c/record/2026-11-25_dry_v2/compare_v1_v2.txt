@@ -1,0 +1,74 @@
+crc32\w000\hot.json x1 status=converged iters=3 out_of_grid_k=[] period=1702.38 bot:vdd=4.5mV,vss=3.6mV up:vdd=0.8mV,vss=0.9mV
+crc32\w000\hot.json x10 status=converged iters=5 out_of_grid_k=[] period=1721.19 bot:vdd=44.7mV,vss=35.0mV up:vdd=8.3mV,vss=9.1mV
+crc32\w000\hot.json bound uniform_up T_K=373.013 oob=False period=1700.29
+crc32\w000\hot.json bound uniform_bot T_K=375.592 oob=False period=1703.69
+crc32\w000\nominal.json x1 status=converged iters=3 out_of_grid_k=[] period=1606.53 bot:vdd=3.7mV,vss=2.9mV up:vdd=0.7mV,vss=0.7mV
+crc32\w000\nominal.json x10 status=converged iters=4 out_of_grid_k=[] period=1622.53 bot:vdd=36.7mV,vss=28.8mV up:vdd=6.7mV,vss=7.4mV
+crc32\w000\nominal.json bound uniform_up T_K=314.723 oob=False period=1604.77
+crc32\w000\nominal.json bound uniform_bot T_K=317.282 oob=False period=1609.39
+crc32\w001\hot.json x1 status=converged iters=3 out_of_grid_k=[] period=1702.3 bot:vdd=4.5mV,vss=3.6mV up:vdd=0.8mV,vss=0.9mV
+crc32\w001\hot.json x10 status=converged iters=5 out_of_grid_k=[] period=1721.01 bot:vdd=44.7mV,vss=35.0mV up:vdd=8.2mV,vss=9.0mV
+crc32\w001\hot.json bound uniform_up T_K=372.974 oob=False period=1700.23
+crc32\w001\hot.json bound uniform_bot T_K=375.549 oob=False period=1703.64
+crc32\w001\nominal.json x1 status=converged iters=3 out_of_grid_k=[] period=1606.45 bot:vdd=3.7mV,vss=2.9mV up:vdd=0.7mV,vss=0.7mV
+crc32\w001\nominal.json x10 status=converged iters=4 out_of_grid_k=[] period=1622.35 bot:vdd=36.7mV,vss=28.7mV up:vdd=6.7mV,vss=7.4mV
+crc32\w001\nominal.json bound uniform_up T_K=314.684 oob=False period=1604.7
+crc32\w001\nominal.json bound uniform_bot T_K=317.240 oob=False period=1609.31
+crc32\w002\hot.json x1 status=converged iters=3 out_of_grid_k=[] period=1702.37 bot:vdd=4.5mV,vss=3.6mV up:vdd=0.8mV,vss=0.9mV
+crc32\w002\hot.json x10 status=converged iters=5 out_of_grid_k=[] period=1721.17 bot:vdd=44.7mV,vss=35.0mV up:vdd=8.3mV,vss=9.1mV
+crc32\w002\hot.json bound uniform_up T_K=373.009 oob=False period=1700.29
+crc32\w002\hot.json bound uniform_bot T_K=375.586 oob=False period=1703.69
+crc32\w002\nominal.json x1 status=converged iters=3 out_of_grid_k=[] period=1606.52 bot:vdd=3.7mV,vss=2.9mV up:vdd=0.7mV,vss=0.7mV
+crc32\w002\nominal.json x10 status=converged iters=4 out_of_grid_k=[] period=1622.51 bot:vdd=36.7mV,vss=28.8mV up:vdd=6.7mV,vss=7.4mV
+crc32\w002\nominal.json bound uniform_up T_K=314.718 oob=False period=1604.76
+crc32\w002\nominal.json bound uniform_bot T_K=317.277 oob=False period=1609.38
+crc32\w003\hot.json x1 status=converged iters=3 out_of_grid_k=[] period=1702.31 bot:vdd=4.5mV,vss=3.6mV up:vdd=0.8mV,vss=0.9mV
+crc32\w003\hot.json x10 status=converged iters=5 out_of_grid_k=[] period=1721.03 bot:vdd=44.7mV,vss=35.0mV up:vdd=8.2mV,vss=9.0mV
+crc32\w003\hot.json bound uniform_up T_K=372.979 oob=False period=1700.24
+crc32\w003\hot.json bound uniform_bot T_K=375.556 oob=False period=1703.65
+crc32\w003\nominal.json x1 status=converged iters=3 out_of_grid_k=[] period=1606.46 bot:vdd=3.7mV,vss=2.9mV up:vdd=0.7mV,vss=0.7mV
+crc32\w003\nominal.json x10 status=converged iters=4 out_of_grid_k=[] period=1622.37 bot:vdd=36.7mV,vss=28.8mV up:vdd=6.7mV,vss=7.4mV
+crc32\w003\nominal.json bound uniform_up T_K=314.689 oob=False period=1604.71
+crc32\w003\nominal.json bound uniform_bot T_K=317.246 oob=False period=1609.32
+default\hot.json x1 status=converged iters=4 out_of_grid_k=[] period=1746.66 bot:vdd=8.8mV,vss=7.6mV up:vdd=48.3mV,vss=56.4mV
+default\hot.json bound uniform_up T_K=399.229 oob=False period=1734.44
+default\hot.json bound uniform_bot T_K=402.736 oob=False period=1738.65
+default\nominal.json x1 status=converged iters=4 out_of_grid_k=[] period=1659.61 bot:vdd=7.3mV,vss=6.3mV up:vdd=40.2mV,vss=47.1mV
+default\nominal.json bound uniform_up T_K=340.810 oob=False period=1649.18
+default\nominal.json bound uniform_bot T_K=344.276 oob=False period=1654.92
+idle\w000\hot.json x1 status=converged iters=3 out_of_grid_k=[] period=1702.97 bot:vdd=4.5mV,vss=3.6mV up:vdd=0.9mV,vss=0.9mV
+idle\w000\hot.json x10 status=converged iters=5 out_of_grid_k=[] period=1721.93 bot:vdd=44.5mV,vss=35.0mV up:vdd=8.6mV,vss=9.0mV
+idle\w000\hot.json bound uniform_up T_K=373.423 oob=False period=1700.86
+idle\w000\hot.json bound uniform_bot T_K=376.102 oob=False period=1704.36
+idle\w000\nominal.json x1 status=converged iters=3 out_of_grid_k=[] period=1607.27 bot:vdd=3.7mV,vss=2.9mV up:vdd=0.7mV,vss=0.7mV
+idle\w000\nominal.json x10 status=converged iters=4 out_of_grid_k=[] period=1623.35 bot:vdd=36.6mV,vss=28.8mV up:vdd=7.0mV,vss=7.4mV
+idle\w000\nominal.json bound uniform_up T_K=315.127 oob=False period=1605.5
+idle\w000\nominal.json bound uniform_bot T_K=317.787 oob=False period=1610.3
+idle\w001\hot.json x1 status=converged iters=3 out_of_grid_k=[] period=1685.6 bot:vdd=2.2mV,vss=2.1mV up:vdd=0.6mV,vss=0.6mV
+idle\w001\hot.json x10 status=converged iters=4 out_of_grid_k=[] period=1694.09 bot:vdd=21.6mV,vss=21.3mV up:vdd=6.0mV,vss=5.7mV
+idle\w001\hot.json bound uniform_up T_K=363.039 oob=False period=1684.66
+idle\w001\hot.json bound uniform_bot T_K=363.675 oob=False period=1685.65
+idle\w001\nominal.json x1 status=converged iters=3 out_of_grid_k=[] period=1587.58 bot:vdd=1.7mV,vss=1.7mV up:vdd=0.5mV,vss=0.5mV
+idle\w001\nominal.json x10 status=converged iters=4 out_of_grid_k=[] period=1594.59 bot:vdd=17.3mV,vss=17.0mV up:vdd=4.8mV,vss=4.6mV
+idle\w001\nominal.json bound uniform_up T_K=304.776 oob=False period=1586.8
+idle\w001\nominal.json bound uniform_bot T_K=305.397 oob=False period=1587.92
+idle\w002\hot.json x1 status=converged iters=3 out_of_grid_k=[] period=1703.11 bot:vdd=4.5mV,vss=3.6mV up:vdd=0.9mV,vss=0.9mV
+idle\w002\hot.json x10 status=converged iters=5 out_of_grid_k=[] period=1722.33 bot:vdd=44.5mV,vss=35.0mV up:vdd=8.6mV,vss=9.1mV
+idle\w002\hot.json bound uniform_up T_K=373.512 oob=False period=1700.98
+idle\w002\hot.json bound uniform_bot T_K=376.198 oob=False period=1704.49
+idle\w002\nominal.json x1 status=converged iters=3 out_of_grid_k=[] period=1607.45 bot:vdd=3.7mV,vss=2.9mV up:vdd=0.7mV,vss=0.7mV
+idle\w002\nominal.json x10 status=converged iters=4 out_of_grid_k=[] period=1623.74 bot:vdd=36.6mV,vss=28.8mV up:vdd=7.0mV,vss=7.4mV
+idle\w002\nominal.json bound uniform_up T_K=315.216 oob=False period=1605.66
+idle\w002\nominal.json bound uniform_bot T_K=317.882 oob=False period=1610.47
+idle\w003\hot.json x1 status=converged iters=3 out_of_grid_k=[] period=1685.6 bot:vdd=2.2mV,vss=2.1mV up:vdd=0.6mV,vss=0.6mV
+idle\w003\hot.json x10 status=converged iters=4 out_of_grid_k=[] period=1694.09 bot:vdd=21.6mV,vss=21.3mV up:vdd=6.0mV,vss=5.7mV
+idle\w003\hot.json bound uniform_up T_K=363.039 oob=False period=1684.66
+idle\w003\hot.json bound uniform_bot T_K=363.674 oob=False period=1685.65
+idle\w003\nominal.json x1 status=converged iters=3 out_of_grid_k=[] period=1587.57 bot:vdd=1.7mV,vss=1.7mV up:vdd=0.5mV,vss=0.5mV
+idle\w003\nominal.json x10 status=converged iters=4 out_of_grid_k=[] period=1594.59 bot:vdd=17.3mV,vss=17.0mV up:vdd=4.8mV,vss=4.6mV
+idle\w003\nominal.json bound uniform_up T_K=304.776 oob=False period=1586.8
+idle\w003\nominal.json bound uniform_bot T_K=305.396 oob=False period=1587.92
+
+DIFFERING FILES vs dry v1:
+default\hot.json 48 values, e.g. ['.arms.x1.final.state.df_bot', '.arms.x1.final.state.df_up', '.arms.x1.final.timing.fmax_MHz', '.arms.x1.final.timing.period_min_ps']
+calls 178 max peak bytes 641843200

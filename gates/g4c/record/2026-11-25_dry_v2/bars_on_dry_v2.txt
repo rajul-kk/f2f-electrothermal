@@ -1,0 +1,37 @@
+B3 crc32/w000 nominal: T_up<T_bot=True period lo/sp/hi=1604.77/1604.74/1609.39 sp-lo=-0.03 ps (0.1003% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 crc32/w000 hot: T_up<T_bot=True period lo/sp/hi=1700.29/1700.27/1703.69 sp-lo=-0.02 ps (0.0159% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 crc32/w001 nominal: T_up<T_bot=True period lo/sp/hi=1604.7/1604.66/1609.31 sp-lo=-0.04 ps (0.1341% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 crc32/w001 hot: T_up<T_bot=True period lo/sp/hi=1700.23/1700.2/1703.64 sp-lo=-0.03 ps (0.0239% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 crc32/w002 nominal: T_up<T_bot=True period lo/sp/hi=1604.76/1604.73/1609.38 sp-lo=-0.03 ps (0.1003% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 crc32/w002 hot: T_up<T_bot=True period lo/sp/hi=1700.29/1700.26/1703.69 sp-lo=-0.03 ps (0.0239% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 crc32/w003 nominal: T_up<T_bot=True period lo/sp/hi=1604.71/1604.67/1609.32 sp-lo=-0.04 ps (0.1340% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 crc32/w003 hot: T_up<T_bot=True period lo/sp/hi=1700.24/1700.21/1703.65 sp-lo=-0.03 ps (0.0239% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 default nominal: T_up<T_bot=True period lo/sp/hi=1649.18/1649.14/1654.92 sp-lo=-0.04 ps (0.0538% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 default hot: T_up<T_bot=True period lo/sp/hi=1734.44/1734.4/1738.65 sp-lo=-0.04 ps (0.0251% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 idle/w000 nominal: T_up<T_bot=True period lo/sp/hi=1605.5/1605.46/1610.3 sp-lo=-0.04 ps (0.1306% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 idle/w000 hot: T_up<T_bot=True period lo/sp/hi=1700.86/1700.83/1704.36 sp-lo=-0.03 ps (0.0238% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 idle/w001 nominal: T_up<T_bot=True period lo/sp/hi=1586.8/1586.79/1587.92 sp-lo=-0.01 ps (0.0836% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 idle/w001 hot: T_up<T_bot=True period lo/sp/hi=1684.66/1684.65/1685.65 sp-lo=-0.01 ps (0.0091% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 idle/w002 nominal: T_up<T_bot=True period lo/sp/hi=1605.66/1605.62/1610.47 sp-lo=-0.04 ps (0.1299% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 idle/w002 hot: T_up<T_bot=True period lo/sp/hi=1700.98/1700.95/1704.49 sp-lo=-0.03 ps (0.0238% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 idle/w003 nominal: T_up<T_bot=True period lo/sp/hi=1586.8/1586.79/1587.92 sp-lo=-0.01 ps (0.0836% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+B3 idle/w003 hot: T_up<T_bot=True period lo/sp/hi=1684.66/1684.65/1685.65 sp-lo=-0.01 ps (0.0091% of shift) timing_ok=False ir_weak_ok=True ir_strict_ok=False
+unit arm B1 B2_timing_final B2_IR_final B2_timing_single_pass B3 period_min[base,300K,358.15K]
+crc32/w000 x1 True True True True False [1574.83, 1606.53, 1702.38]
+crc32/w000 x10 True True True True None [1574.83, 1622.53, 1721.19]
+crc32/w001 x1 True True True True False [1574.83, 1606.45, 1702.3]
+crc32/w001 x10 True True True True None [1574.83, 1622.35, 1721.01]
+crc32/w002 x1 True True True True False [1574.83, 1606.52, 1702.37]
+crc32/w002 x10 True True True True None [1574.83, 1622.51, 1721.17]
+crc32/w003 x1 True True True True False [1574.83, 1606.46, 1702.31]
+crc32/w003 x10 True True True True None [1574.83, 1622.37, 1721.03]
+default x1 True True True True False [1574.83, 1659.61, 1746.66]
+idle/w000 x1 True True True True False [1574.83, 1607.27, 1702.97]
+idle/w000 x10 True True True True None [1574.83, 1623.35, 1721.93]
+idle/w001 x1 True True True True False [1574.83, 1587.58, 1685.6]
+idle/w001 x10 True True True True None [1574.83, 1594.59, 1694.09]
+idle/w002 x1 True True True True False [1574.83, 1607.45, 1703.11]
+idle/w002 x10 True True True True None [1574.83, 1623.74, 1722.33]
+idle/w003 x1 True True True True False [1574.83, 1587.57, 1685.6]
+idle/w003 x10 True True True True None [1574.83, 1594.59, 1694.09]
+B1 True B2 timing True B2 IR True B2 timing single pass True B3 False
