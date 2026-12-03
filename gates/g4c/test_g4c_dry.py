@@ -460,8 +460,51 @@ def test_done_refuses_a_case_written_under_other_settings(tmp_path):
 
 
 def test_main_refuses_units_outside_v3_tt(tmp_path):
-    with pytest.raises(SystemExit, match="sealed"):
+    with pytest.raises(SystemExit, match="other sources are refused"):
         _dp().main([str(tmp_path), "md5sum/w000"])
+
+
+def test_gated_source_refuses_a_dry_unit(tmp_path):
+    dp = _dp()
+    with pytest.raises(SystemExit, match="v4-tt-test"):
+        dp.main([str(tmp_path), "crc32/w000"], source=dp.GATED)
+
+
+def test_gated_runner_refuses_to_start_without_registration(tmp_path, monkeypatch):
+    spec = importlib.util.spec_from_file_location("g4c_run_gated_test", HERE / "run_gated.py")
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    monkeypatch.setattr(rg, "REGISTRATION", tmp_path / "registration.md")
+    with pytest.raises(SystemExit, match="registration.md is missing"):
+        rg.main([str(tmp_path / "out")])
+    assert not (tmp_path / "out").exists()
+    (tmp_path / "registration.md").write_text("# reg\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="registered directory"):
+        rg.main([str(tmp_path / "out")])
+    assert not (tmp_path / "out").exists()
+
+
+def test_c0_reference_refuses_margins_on_other_power(tmp_path):
+    dp = _dp()
+    src = dp.Source("v4-tt-test", "gated", tmp_path, tmp_path, tmp_path, "M")
+    (tmp_path / "u").mkdir()
+    doc = {"power_manifest_sha256": src.manifest_sha, "maps_sha256": "m", "ambients": {}}
+    (tmp_path / "u/margin_n16.json").write_text(json.dumps(doc), encoding="utf-8")
+    assert dp.c0_reference(src, "u", "m") == doc
+    with pytest.raises(ValueError, match="other power inputs"):
+        dp.c0_reference(src, "u", "other maps")
+    doc["power_manifest_sha256"] = dp.DRY.manifest_sha
+    (tmp_path / "u/margin_n16.json").write_text(json.dumps(doc), encoding="utf-8")
+    with pytest.raises(ValueError, match="other power inputs"):
+        dp.c0_reference(src, "u", "m")
+
+
+def test_gated_summary_carries_the_gated_end_marker(tmp_path):
+    dp = _dp()
+    _write_case(tmp_path, "u", "base", "h")
+    _write_case(tmp_path, "u", "nominal", "h")
+    s = dp.summarize(tmp_path, ("u",), ("nominal",), "h", CONTROLS_OK, dp.GATED)
+    assert s["complete"] and s["stage"] == "gated" and s["end_marker"] == "G4C_GATED_COMPLETE"
 
 
 def test_render_puts_every_odb_edit_before_sta_loads():
