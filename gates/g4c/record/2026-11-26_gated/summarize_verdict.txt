@@ -1,0 +1,15 @@
+verdict PASS {'B1': True, 'B2': True, 'B3': True} delay_sign 1
+evaluator 7337d167 registration adaa7355
+gated arms 32 x10 reported only []
+x10 worst node V max 0.045628957888617705 min 0.044850002769090236 argmax md5sum/w002
+B1 all True arms 32
+loops 64 statuses ['converged'] iterations 3 5
+B2 ok 32 of 32
+B3 gap ps 3.4 4.67 final gap ps 1.18 3.13 hot bounds ['uniform_bot'] n 32
+C5 max dev 2.220446049250313e-16 min other 0.0071307081151188445
+reported {"default|nominal": {"status": "converged", "b3": {"hot_bound": "uniform_bot", "gap_ps": 5.779999999999973, "final_gap_ps": -4.689999999999827, "ok": true}, "period_min_ps_x1_final": 1659.61}, "default|hot": {"status": "converged", "b3": {"hot_bound": "uniform_bot", "gap_ps": 4.25, "final_gap_ps": -8.009999999999991, "ok": true}, "period_min_ps_x1_final": 1746.66}}
+period_min ps x1 final base 1574.83-1574.83 nominal 1602.31-1607.17 hot 1698.57-1702.93
+period_min ps x1 single_pass base 1574.83-1574.83 nominal 1600.97-1605.29 hot 1696.98-1700.7
+period_min ps x10 final base 1574.83-1574.83 nominal 1613.62-1623.99 hot 1711.98-1722.7
+period_min ps x10 single_pass base 1574.83-1574.83 nominal 1600.97-1605.29 hot 1696.98-1700.7
+tier peak K 314.77 376.0 bot-up mean K single pass 2.34 2.59
