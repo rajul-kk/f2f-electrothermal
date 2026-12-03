@@ -1,0 +1,6 @@
+verdict PASS {'B1': True, 'B2': True, 'B3': True} sign 1
+x10 reported only [] max x10 worst node V 0.045488817690871805
+B3 gap ps 1.0 4.850000000000136 final gap ps 0.0500000000001819 3.0299999999999727
+C5 max dev 0.0 min other 0.0020012521487166035
+B2 failing []
+reported {"default|nominal": {"status": "converged", "b3": {"hot_bound": "uniform_bot", "gap_ps": 5.779999999999973, "final_gap_ps": -4.689999999999827, "ok": true}, "period_min_ps_x1_final": 1659.61}, "default|hot": {"status": "converged", "b3": {"hot_bound": "uniform_bot", "gap_ps": 4.25, "final_gap_ps": -8.009999999999991, "ok": true}, "period_min_ps_x1_final": 1746.66}}
