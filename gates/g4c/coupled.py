@@ -155,9 +155,12 @@ def current_scale(case, t_k, v):
 
 
 def tier_ir(raw, scale, arm):
-    """Scaled IR per tier: (mean VDD drop + mean VSS bounce) for supply, plus the worst-node sum as a bound."""
+    """Scaled IR per tier: (mean VDD drop + mean VSS bounce) for supply; worst VDD drop and worst VSS bounce (each
+    its own node, so max_V, their sum, is a bound, not one node's supply loss)."""
     return {tier: {"avg_V": (raw[tier]["vdd_avg"] + raw[tier]["vss_avg"]) * scale[tier] * arm,
-                   "max_V": (raw[tier]["vdd_max"] + raw[tier]["vss_max"]) * scale[tier] * arm} for tier in TIERS}
+                   "max_V": (raw[tier]["vdd_max"] + raw[tier]["vss_max"]) * scale[tier] * arm,
+                   "vdd_max_V": raw[tier]["vdd_max"] * scale[tier] * arm,
+                   "vss_max_V": raw[tier]["vss_max"] * scale[tier] * arm} for tier in TIERS}
 
 
 def coupled_loop(case, evaluate_state, grid, *, arm=1.0, tol_t=TOL_T_K, tol_v=TOL_V, k_max=K_MAX):

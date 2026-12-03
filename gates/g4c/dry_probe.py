@@ -52,12 +52,17 @@ VCD_DIR = ROOT / "gates/g3/record/2026-11-22_dry_v1/results"
 OPS_DIR = ROOT / "gates/g4/record/2026-11-22_dry_v1/operators"
 G92E = Path("D:/Work/FYP-search/fyp/opentsense/gates/g92e/record/asap7/result.json")
 G4_DRY_V3 = ROOT / "gates/g4/record/2026-11-23_dry_v3/results"
-DERATE_TV = HERE / "record/2026-11-25_derate_tv/derate_tv.json"
-DERATE_TV_SHA = "7b54fba00825cde3cfd53e5a195d68dfaffdcbfc8320280acead076a8aff6bef"
+# Owner, 25 Nov ("extend the table"): 0-150 C; equal to the 0-125 C table (7b54fba0) at every shared node.
+DERATE_TV = HERE / "record/2026-11-25_derate_tv150/derate_tv150.json"
+DERATE_TV_SHA = "3d3ac25a4528d2c72b43fb977e95f04ce6b2ba80aba303f3a63d0ce728f9b4e0"
 # Un-derated TT timing of 6_final (activity-independent): pre-flight p8.log / p10.log and smoke base state.
 TIMING_REF = {"wns_ps": -374.8321, "tns_ps": -449279.9062, "period_min_ps": 1574.83}
 CONTROL_UNIT = "crc32/w000"
-ARMS = (1.0, 10.0)
+# Owner, 25 Nov ("real activity"): the 10x arm runs only on units with a VCD. At 10x the vectorless default's
+# upper-tier worst VDD drop (455 mV) plus worst VSS bounce (532 mV) exceeds the 0.7 V supply (dry v1).
+VECTORLESS_UNITS = ("default",)
+ARMS_VCD = (1.0, 10.0)
+ARMS_VECTORLESS = (1.0,)
 # C0: host fixed point vs G4 dry v3 (pinned image); both run runaway.classify on the same inputs, so only BLAS
 # round-off separates them (L66).
 C0_TOL_K = 1e-6
@@ -117,13 +122,18 @@ def verify_stage(stage_dir=STAGE_DIR, list_path=G3_DIR / "stage.sha256", expecte
 
 def unit_activity(unit, manifest):
     """(Tcl activity block, VCD host path or None) for a v3-tt unit; the VCD is checked against the manifest."""
-    if unit == "default":
+    if unit in VECTORLESS_UNITS:
         return si.vectorless_activity(), None
     entry = manifest["vcd_units"][unit]
     vcd = VCD_DIR / entry["program"] / f"w{entry['window_index']:03d}.vcd"
     if sha256(vcd) != entry["vcd_sha256"]:
         raise ValueError(f"{unit}: VCD does not match the power manifest")
     return si.vcd_activity(), vcd
+
+
+def arms_for(unit):
+    """Current-scale arms a unit runs: 1x always, 10x only with real activity (a VCD)."""
+    return ARMS_VECTORLESS if unit in VECTORLESS_UNITS else ARMS_VCD
 
 
 def load_receipt(unit):
@@ -216,7 +226,7 @@ def run_unit(unit, ambients, ctx, out_dir, runner, settings_hash):
         t0 = time.monotonic()
         c0 = c0_check(case, unit, amb_name)
         arms = {}
-        for arm in ARMS:
+        for arm in arms_for(unit):
             tagged = _tagged(evaluate, f"{amb_name}_x{arm:g}")
             arms[f"x{arm:g}"] = cp.coupled_loop(case, tagged, ctx["grid"], arm=arm)
         single = arms["x1"]["single_pass"]
@@ -334,7 +344,7 @@ def build_context(ops_dir=OPS_DIR, g92e=G92E, derate_path=DERATE_TV):
                                                  expected_r_sha=pins["R_sha256"])
     curve, _, g92e_sha = g4.load_g92e_rvt_curve(g92e)
     if sha256(derate_path) != DERATE_TV_SHA:
-        raise ValueError("derate_tv.json does not match its pin")
+        raise ValueError(f"{Path(derate_path).name} does not match its pin")
     grid = cp.derate_grid_from_json(json.loads(Path(derate_path).read_bytes()))
     return {"manifest": manifest, "r_op": runaway.operator(r_mat), "curve": curve, "grid": grid,
             "pins": {"power_manifest_sha256": manifest_sha, "stage": stage, "R_sha256": op_rec["R_sha256"],
@@ -346,7 +356,8 @@ def build_settings(ctx):
     """Everything that makes the scores (A17: code, image, models; not the registration or an evaluator)."""
     code = {p.name: sha256(p) for p in (HERE / "coupled.py", HERE / "sta_ir.py", HERE / "dry_probe.py",
                                          ROOT / "gates/g4/dry_loop.py", Path(runaway.__file__), Path(et.__file__))}
-    return {"source": SOURCE, "mesh": MESH, "arms": list(ARMS), "tol_T_K": cp.TOL_T_K, "tol_V": cp.TOL_V,
+    return {"source": SOURCE, "mesh": MESH, "arms": {"vcd": list(ARMS_VCD), "vectorless": list(ARMS_VECTORLESS),
+                                                    "vectorless_units": list(VECTORLESS_UNITS)}, "tol_T_K": cp.TOL_T_K, "tol_V": cp.TOL_V,
             "k_max": cp.K_MAX, "tcr_per_K": cp.TCR_PER_K, "v_nom": cp.V_NOM, "timing_ref": TIMING_REF,
             "pins": ctx["pins"], "code_sha256": code,
             "opentsense_head": os.environ.get("OPENTSENSE_GIT_HEAD", "unrecorded")}
@@ -357,7 +368,10 @@ def _arm_summary(r):
     return {"status": r["status"], "iterations": len(r["iterations"]),
             "out_of_grid": any(it["state"]["out_of_grid"] for it in r["iterations"]),
             "period_min_ps": final["timing"]["period_min_ps"] if final else None,
-            "ir_avg_V": {t: final["ir"][t]["avg_V"] for t in cp.TIERS} if final else None}
+            "ir_avg_V": {t: final["ir"][t]["avg_V"] for t in cp.TIERS} if final else None,
+            # worst VDD drop and worst VSS bounce per tier (their sum, max_V, is a bound): the 10x scope evidence
+            "ir_max_V": {t: {k: final["ir"][t][k] for k in ("vdd_max_V", "vss_max_V", "max_V")} for t in cp.TIERS}
+            if final else None}
 
 
 def _all_true(flags):
@@ -376,6 +390,8 @@ def summarize(out_dir, units, ambients, settings_hash, controls):
                 missing.append(f"{unit}|{name}")
             elif name == "base":
                 cases[f"{unit}|base"] = {"c1_ok": doc["c1_ok"], "period_min_ps": doc["timing"]["period_min_ps"]}
+            elif sorted(doc["arms"]) != sorted(f"x{a:g}" for a in arms_for(unit)):
+                missing.append(f"{unit}|{name}|arms")  # an arm absent, or one that must not run, is not a case
             else:
                 cases[f"{unit}|{name}"] = {"c0_ok": doc["c0"]["ok"],
                                            **{arm: _arm_summary(r) for arm, r in doc["arms"].items()}}

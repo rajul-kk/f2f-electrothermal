@@ -72,6 +72,19 @@ def test_derate_grid_reads_the_real_record():
     assert cp.df(g, 25.0, 0.63)[0] > 1.15
 
 
+def test_pinned_derate_table_covers_150_c():
+    dp = _dp()
+    assert dp.sha256(dp.DERATE_TV) == dp.DERATE_TV_SHA
+    g = cp.derate_grid_from_json(json.loads(dp.DERATE_TV.read_bytes()))
+    assert cp.df(g, 140.0, 0.7)[1] is False and cp.df(g, 150.0, 0.7)[0] == pytest.approx((1.0993 + 1.1052) / 2, abs=1e-3)
+
+
+def test_tier_ir_keeps_worst_vdd_and_vss_apart():
+    raw = {t: {"vdd_avg": 1.0, "vss_avg": 2.0, "vdd_max": 3.0, "vss_max": 4.0} for t in cp.TIERS}
+    ir = cp.tier_ir(raw, dict.fromkeys(cp.TIERS, 0.5), 10.0)
+    assert ir["up"] == {"avg_V": 15.0, "max_V": 35.0, "vdd_max_V": 15.0, "vss_max_V": 20.0}
+
+
 class FakeLeak:
     """LeakModel stand-in: leakage per tile = first table column times exp(0.03 (T - 25 C))."""
 
@@ -331,8 +344,9 @@ def _write_case(out, unit, name, settings_hash, **extra):
         doc = {"settings_hash": settings_hash, "c1_ok": True, "timing": {"period_min_ps": 1574.83}}
     else:
         arm = {"status": "converged", "iterations": [{"state": {"out_of_grid": False}}], "final": {"timing": {"period_min_ps": 1600.0},
-                                                                   "ir": {t: {"avg_V": 1e-3} for t in cp.TIERS}}}
-        doc = {"settings_hash": settings_hash, "c0": {"ok": True}, "arms": {"x1": arm, "x10": arm}}
+                                                                   "ir": {t: {"avg_V": 1e-3, "max_V": 2e-3, "vdd_max_V": 1.2e-3, "vss_max_V": 0.8e-3} for t in cp.TIERS}}}
+        arms = extra.pop("arms", ("x1", "x10"))
+        doc = {"settings_hash": settings_hash, "c0": {"ok": True}, "arms": dict.fromkeys(arms, arm)}
     doc.update(extra)
     p.write_text(json.dumps(doc), encoding="utf-8")
 
@@ -376,6 +390,29 @@ def test_summary_flags_need_every_expected_case(tmp_path):
     _write_case(tmp_path, "u", "nominal", "h")
     s = dp.summarize(tmp_path, ("u",), ("nominal", "hot"), "h", CONTROLS_OK)
     assert s["c1_all_ok"] and s["c0_all_ok"] is False and s["missing"] == ["u|hot"]
+
+
+def test_ten_x_arm_runs_only_with_real_activity():
+    dp = _dp()
+    assert dp.arms_for("default") == (1.0,)
+    assert dp.arms_for("crc32/w000") == (1.0, 10.0)
+
+
+@pytest.mark.parametrize(("unit", "arms"), [("u", ("x1",)), ("default", ("x1", "x10"))])
+def test_summary_refuses_a_case_with_the_wrong_arms(tmp_path, unit, arms):
+    dp = _dp()
+    _write_case(tmp_path, unit, "base", "h")
+    _write_case(tmp_path, unit, "nominal", "h", arms=arms)
+    s = dp.summarize(tmp_path, (unit,), ("nominal",), "h", CONTROLS_OK)
+    assert not s["complete"] and s["missing"] == [f"{unit}|nominal|arms"] and s["c0_all_ok"] is False
+
+
+def test_summary_accepts_default_with_one_arm_and_reports_the_worst_node(tmp_path):
+    dp = _dp()
+    _write_case(tmp_path, "default", "base", "h")
+    _write_case(tmp_path, "default", "nominal", "h", arms=("x1",))
+    s = dp.summarize(tmp_path, ("default",), ("nominal",), "h", CONTROLS_OK)
+    assert s["complete"] and s["cases"]["default|nominal"]["x1"]["ir_max_V"]["up"] == {"vdd_max_V": 1.2e-3, "vss_max_V": 0.8e-3, "max_V": 2e-3}
 
 
 def _lin(power, ir):
