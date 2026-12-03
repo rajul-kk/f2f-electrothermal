@@ -1,0 +1,1433 @@
+{
+ "gate": "G4c",
+ "evaluator_sha256": "7337d1674d1a68ad3ca6a8cd9ee4617b37ad6a245a3f521cad277cfe1df8328c",
+ "run_dir": "gates\\g4c\\runs\\gated_v1",
+ "registration_sha256": "adaa7355f9bb1ea64069a6333b518593b0cba36ca0e23a17ea87a9202e69c73c",
+ "settings_hash": "86ee85a1a0117495e19ed895b787cbb8ebcb0feda2862a4095a92b1514a79be0",
+ "verdict": "PASS",
+ "bars": {
+  "B1": true,
+  "B2": true,
+  "B3": true
+ },
+ "delay_sign": 1,
+ "gated_arms": [
+  "matmult-int/w000|x1",
+  "matmult-int/w001|x1",
+  "matmult-int/w002|x1",
+  "matmult-int/w003|x1",
+  "md5sum/w000|x1",
+  "md5sum/w001|x1",
+  "md5sum/w002|x1",
+  "md5sum/w003|x1",
+  "nsichneu/w000|x1",
+  "nsichneu/w001|x1",
+  "nsichneu/w002|x1",
+  "nsichneu/w003|x1",
+  "qrduino/w000|x1",
+  "qrduino/w001|x1",
+  "qrduino/w002|x1",
+  "qrduino/w003|x1",
+  "matmult-int/w000|x10",
+  "matmult-int/w001|x10",
+  "matmult-int/w002|x10",
+  "matmult-int/w003|x10",
+  "md5sum/w000|x10",
+  "md5sum/w001|x10",
+  "md5sum/w002|x10",
+  "md5sum/w003|x10",
+  "nsichneu/w000|x10",
+  "nsichneu/w001|x10",
+  "nsichneu/w002|x10",
+  "nsichneu/w003|x10",
+  "qrduino/w000|x10",
+  "qrduino/w001|x10",
+  "qrduino/w002|x10",
+  "qrduino/w003|x10"
+ ],
+ "x10_reported_only": [],
+ "x10_worst_node_V": {
+  "matmult-int/w000": 0.045158603593833946,
+  "matmult-int/w001": 0.04515868672570614,
+  "matmult-int/w002": 0.04514921267250818,
+  "matmult-int/w003": 0.04514946990238604,
+  "md5sum/w000": 0.04550181340414455,
+  "md5sum/w001": 0.04549288854471521,
+  "md5sum/w002": 0.045628957888617705,
+  "md5sum/w003": 0.04507694771768298,
+  "nsichneu/w000": 0.044858994402061016,
+  "nsichneu/w001": 0.04485960056901716,
+  "nsichneu/w002": 0.044850002769090236,
+  "nsichneu/w003": 0.044879736150653514,
+  "qrduino/w000": 0.04532412887223933,
+  "qrduino/w001": 0.045243534499415955,
+  "qrduino/w002": 0.045065136052148506,
+  "qrduino/w003": 0.04504371606901172
+ },
+ "B1": {
+  "matmult-int/w000|x1": true,
+  "matmult-int/w001|x1": true,
+  "matmult-int/w002|x1": true,
+  "matmult-int/w003|x1": true,
+  "md5sum/w000|x1": true,
+  "md5sum/w001|x1": true,
+  "md5sum/w002|x1": true,
+  "md5sum/w003|x1": true,
+  "nsichneu/w000|x1": true,
+  "nsichneu/w001|x1": true,
+  "nsichneu/w002|x1": true,
+  "nsichneu/w003|x1": true,
+  "qrduino/w000|x1": true,
+  "qrduino/w001|x1": true,
+  "qrduino/w002|x1": true,
+  "qrduino/w003|x1": true,
+  "matmult-int/w000|x10": true,
+  "matmult-int/w001|x10": true,
+  "matmult-int/w002|x10": true,
+  "matmult-int/w003|x10": true,
+  "md5sum/w000|x10": true,
+  "md5sum/w001|x10": true,
+  "md5sum/w002|x10": true,
+  "md5sum/w003|x10": true,
+  "nsichneu/w000|x10": true,
+  "nsichneu/w001|x10": true,
+  "nsichneu/w002|x10": true,
+  "nsichneu/w003|x10": true,
+  "qrduino/w000|x10": true,
+  "qrduino/w001|x10": true,
+  "qrduino/w002|x10": true,
+  "qrduino/w003|x10": true
+ },
+ "B2": {
+  "matmult-int/w000|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.55,
+     1697.49
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1602.97,
+     1699.18
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "matmult-int/w001|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.49,
+     1697.44
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1602.91,
+     1699.12
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "matmult-int/w002|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.44,
+     1697.4
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1602.85,
+     1699.07
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "matmult-int/w003|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.4,
+     1697.36
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1602.8,
+     1699.02
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "md5sum/w000|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1605.29,
+     1700.7
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1607.17,
+     1702.93
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "md5sum/w001|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1605.09,
+     1700.55
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1606.95,
+     1702.75
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "md5sum/w002|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1603.02,
+     1698.77
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1604.65,
+     1700.7
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "md5sum/w003|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1600.97,
+     1696.98
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1602.31,
+     1698.58
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "nsichneu/w000|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.11,
+     1697.11
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1602.38,
+     1698.62
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "nsichneu/w001|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.06,
+     1697.07
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1602.33,
+     1698.57
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "nsichneu/w002|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.05,
+     1697.06
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1602.32,
+     1698.57
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "nsichneu/w003|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.38,
+     1697.35
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1602.68,
+     1698.9
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "qrduino/w000|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1603.13,
+     1698.87
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1604.72,
+     1700.75
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "qrduino/w001|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1602.23,
+     1698.08
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1603.7,
+     1699.82
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "qrduino/w002|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1602.53,
+     1698.35
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1604.06,
+     1700.15
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "qrduino/w003|x1": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1602.19,
+     1698.05
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1603.66,
+     1699.79
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "matmult-int/w000|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.55,
+     1697.49
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1615.67,
+     1714.2
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "matmult-int/w001|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.49,
+     1697.44
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1615.54,
+     1714.08
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "matmult-int/w002|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.44,
+     1697.4
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1615.44,
+     1713.97
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "matmult-int/w003|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.4,
+     1697.36
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1615.34,
+     1713.86
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "md5sum/w000|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1605.29,
+     1700.7
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1623.99,
+     1722.7
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "md5sum/w001|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1605.09,
+     1700.55
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1623.55,
+     1722.25
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "md5sum/w002|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1603.02,
+     1698.77
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1619.23,
+     1717.89
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "md5sum/w003|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1600.97,
+     1696.98
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1614.33,
+     1712.81
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "nsichneu/w000|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.11,
+     1697.11
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1613.73,
+     1712.09
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "nsichneu/w001|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.06,
+     1697.07
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1613.62,
+     1711.98
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "nsichneu/w002|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.05,
+     1697.06
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1613.65,
+     1712.02
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "nsichneu/w003|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1601.38,
+     1697.35
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1614.3,
+     1712.68
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "qrduino/w000|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1603.13,
+     1698.87
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1618.94,
+     1717.52
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "qrduino/w001|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1602.23,
+     1698.08
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1616.84,
+     1715.36
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "qrduino/w002|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1602.53,
+     1698.35
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1617.68,
+     1716.24
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  },
+  "qrduino/w003|x10": {
+   "single_pass": {
+    "period_min_ps": [
+     1574.83,
+     1602.19,
+     1698.05
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final": {
+    "period_min_ps": [
+     1574.83,
+     1616.76,
+     1715.28
+    ],
+    "timing_ok": true,
+    "ir_ok": true
+   },
+   "final_converged": true,
+   "ok": true
+  }
+ },
+ "B3": {
+  "matmult-int/w000|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.309999999999945,
+   "final_gap_ps": 2.8899999999998727,
+   "ok": true
+  },
+  "matmult-int/w000|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.650000000000091,
+   "final_gap_ps": 1.9600000000000364,
+   "ok": true
+  },
+  "matmult-int/w001|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.309999999999945,
+   "final_gap_ps": 2.8899999999998727,
+   "ok": true
+  },
+  "matmult-int/w001|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.6499999999998636,
+   "final_gap_ps": 1.9700000000000273,
+   "ok": true
+  },
+  "matmult-int/w002|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.2999999999999545,
+   "final_gap_ps": 2.8900000000001,
+   "ok": true
+  },
+  "matmult-int/w002|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.6499999999998636,
+   "final_gap_ps": 1.9800000000000182,
+   "ok": true
+  },
+  "matmult-int/w003|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.289999999999964,
+   "final_gap_ps": 2.8900000000001,
+   "ok": true
+  },
+  "matmult-int/w003|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.650000000000091,
+   "final_gap_ps": 1.990000000000009,
+   "ok": true
+  },
+  "md5sum/w000|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.670000000000073,
+   "final_gap_ps": 2.7899999999999636,
+   "ok": true
+  },
+  "md5sum/w000|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.4099999999998545,
+   "final_gap_ps": 1.1799999999998363,
+   "ok": true
+  },
+  "md5sum/w001|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.650000000000091,
+   "final_gap_ps": 2.7899999999999636,
+   "ok": true
+  },
+  "md5sum/w001|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.400000000000091,
+   "final_gap_ps": 1.2000000000000455,
+   "ok": true
+  },
+  "md5sum/w002|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.400000000000091,
+   "final_gap_ps": 2.769999999999982,
+   "ok": true
+  },
+  "md5sum/w002|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.5,
+   "final_gap_ps": 1.5699999999999363,
+   "ok": true
+  },
+  "md5sum/w003|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.25,
+   "final_gap_ps": 2.910000000000082,
+   "ok": true
+  },
+  "md5sum/w003|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.6900000000000546,
+   "final_gap_ps": 2.0900000000001455,
+   "ok": true
+  },
+  "nsichneu/w000|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.400000000000091,
+   "final_gap_ps": 3.1299999999998818,
+   "ok": true
+  },
+  "nsichneu/w000|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.770000000000209,
+   "final_gap_ps": 2.2600000000002183,
+   "ok": true
+  },
+  "nsichneu/w001|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.3900000000001,
+   "final_gap_ps": 3.1200000000001182,
+   "ok": true
+  },
+  "nsichneu/w001|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.769999999999982,
+   "final_gap_ps": 2.269999999999982,
+   "ok": true
+  },
+  "nsichneu/w002|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.380000000000109,
+   "final_gap_ps": 3.1100000000001273,
+   "ok": true
+  },
+  "nsichneu/w002|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.769999999999982,
+   "final_gap_ps": 2.259999999999991,
+   "ok": true
+  },
+  "nsichneu/w003|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.429999999999836,
+   "final_gap_ps": 3.1299999999998818,
+   "ok": true
+  },
+  "nsichneu/w003|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.75,
+   "final_gap_ps": 2.199999999999818,
+   "ok": true
+  },
+  "qrduino/w000|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.489999999999782,
+   "final_gap_ps": 2.8999999999998636,
+   "ok": true
+  },
+  "qrduino/w000|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.540000000000191,
+   "final_gap_ps": 1.6600000000000819,
+   "ok": true
+  },
+  "qrduino/w001|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.420000000000073,
+   "final_gap_ps": 2.9500000000000455,
+   "ok": true
+  },
+  "qrduino/w001|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.630000000000109,
+   "final_gap_ps": 1.8900000000001,
+   "ok": true
+  },
+  "qrduino/w002|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.430000000000064,
+   "final_gap_ps": 2.900000000000091,
+   "ok": true
+  },
+  "qrduino/w002|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.5800000000001546,
+   "final_gap_ps": 1.7799999999999727,
+   "ok": true
+  },
+  "qrduino/w003|nominal": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 4.4099999999998545,
+   "final_gap_ps": 2.939999999999827,
+   "ok": true
+  },
+  "qrduino/w003|hot": {
+   "hot_bound": "uniform_bot",
+   "gap_ps": 3.6200000000001182,
+   "final_gap_ps": 1.8800000000001091,
+   "ok": true
+  }
+ },
+ "C5": {
+  "default|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.011583584613541476,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.01145539455863509,
+    "ok": true
+   }
+  },
+  "default|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.009805576058649068,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.00971541781789087,
+    "ok": true
+   }
+  },
+  "matmult-int/w000|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.0087277880143668,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.00864337074585897,
+    "ok": true
+   }
+  },
+  "matmult-int/w000|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007251622353561693,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007201273180674761,
+    "ok": true
+   }
+  },
+  "matmult-int/w001|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008721033569280445,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008669605827666738,
+    "ok": true
+   }
+  },
+  "matmult-int/w001|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007240352367170466,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.0071689663010274796,
+    "ok": true
+   }
+  },
+  "matmult-int/w002|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008713830228658903,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008629045172493188,
+    "ok": true
+   }
+  },
+  "matmult-int/w002|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007239527481682773,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.00718609409579829,
+    "ok": true
+   }
+  },
+  "matmult-int/w003|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.00869840431724156,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008621216765876905,
+    "ok": true
+   }
+  },
+  "matmult-int/w003|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007226351450485113,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.00715158204337385,
+    "ok": true
+   }
+  },
+  "md5sum/w000|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.00941359745179704,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.009344802849359457,
+    "ok": true
+   }
+  },
+  "md5sum/w000|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007808054210505011,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.00774521428151953,
+    "ok": true
+   }
+  },
+  "md5sum/w001|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.009369314750476532,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.009289793298295157,
+    "ok": true
+   }
+  },
+  "md5sum/w001|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.0077830569660439775,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007710991757084451,
+    "ok": true
+   }
+  },
+  "md5sum/w002|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008911022992021067,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008824584424156123,
+    "ok": true
+   }
+  },
+  "md5sum/w002|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007387259773405708,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007346849283031087,
+    "ok": true
+   }
+  },
+  "md5sum/w003|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008631095038876824,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008576752572349466,
+    "ok": true
+   }
+  },
+  "md5sum/w003|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007164852139978528,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.0071307081151188445,
+    "ok": true
+   }
+  },
+  "nsichneu/w000|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008928723837486663,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008823913960212426,
+    "ok": true
+   }
+  },
+  "nsichneu/w000|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007395094977777683,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007331055432550859,
+    "ok": true
+   }
+  },
+  "nsichneu/w001|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008901660405747469,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008837161138794403,
+    "ok": true
+   }
+  },
+  "nsichneu/w001|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007389954924407416,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 2.220446049250313e-16,
+    "other_bound_rel": 0.00732420574403958,
+    "ok": true
+   }
+  },
+  "nsichneu/w002|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008896301481770896,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008813188583536635,
+    "ok": true
+   }
+  },
+  "nsichneu/w002|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007368942206540607,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007334565984256636,
+    "ok": true
+   }
+  },
+  "nsichneu/w003|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008976283250127004,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008893736163708699,
+    "ok": true
+   }
+  },
+  "nsichneu/w003|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007437363913485484,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007370705704664471,
+    "ok": true
+   }
+  },
+  "qrduino/w000|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.009074938999978022,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.009024123693917918,
+    "ok": true
+   }
+  },
+  "qrduino/w000|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.0075331701983720745,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007470556821260632,
+    "ok": true
+   }
+  },
+  "qrduino/w001|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008946516419714667,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.00886246754607245,
+    "ok": true
+   }
+  },
+  "qrduino/w001|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007419844249281882,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007359732994530965,
+    "ok": true
+   }
+  },
+  "qrduino/w002|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008948515146574909,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.0088943525984021,
+    "ok": true
+   }
+  },
+  "qrduino/w002|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007424879423378217,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007370393386996854,
+    "ok": true
+   }
+  },
+  "qrduino/w003|nominal": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008917426065096379,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.008843938188263012,
+    "ok": true
+   }
+  },
+  "qrduino/w003|hot": {
+   "bot": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007409496926920278,
+    "ok": true
+   },
+   "up": {
+    "max_rel_dev": 0.0,
+    "other_bound_rel": 0.007356584566651114,
+    "ok": true
+   }
+  }
+ },
+ "reported": {
+  "default|nominal": {
+   "status": "converged",
+   "b3": {
+    "hot_bound": "uniform_bot",
+    "gap_ps": 5.779999999999973,
+    "final_gap_ps": -4.689999999999827,
+    "ok": true
+   },
+   "period_min_ps_x1_final": 1659.61
+  },
+  "default|hot": {
+   "status": "converged",
+   "b3": {
+    "hot_bound": "uniform_bot",
+    "gap_ps": 4.25,
+    "final_gap_ps": -8.009999999999991,
+    "ok": true
+   },
+   "period_min_ps_x1_final": 1746.66
+  }
+ }
+}
