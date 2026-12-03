@@ -1,0 +1,5 @@
+results\crc32\w000\base.json 18 leaves, 0 differ []
+results\crc32\w000\hot.json 423 leaves, 0 differ []
+results\crc32\w000\nominal.json 392 leaves, 0 differ []
+controls.json 37 leaves, 0 differ []
+TOTAL DIFFERING 0
