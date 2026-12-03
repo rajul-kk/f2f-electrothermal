@@ -1,0 +1,13 @@
+[10:45:23] default
+[10:48:39] crc32/w000
+[10:54:00] crc32/w001
+[10:59:15] crc32/w002
+[11:05:42] crc32/w003
+[11:14:53] idle/w000
+[11:24:09] idle/w001
+[11:32:31] idle/w002
+[11:38:07] idle/w003
+[11:42:55] controls
+{"complete": true, "controls_ok": true, "c0_all_ok": true, "c1_all_ok": true, "missing": []}
+G4C_DRY_COMPLETE
+rc=0
