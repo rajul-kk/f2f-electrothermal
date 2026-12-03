@@ -1,0 +1,21 @@
+[02:37:06] default
+[02:42:09] matmult-int/w000
+[02:48:03] matmult-int/w001
+[02:53:04] matmult-int/w002
+[02:58:00] matmult-int/w003
+[03:03:01] md5sum/w000
+[03:08:18] md5sum/w001
+[03:13:35] md5sum/w002
+[03:18:52] md5sum/w003
+[03:23:50] nsichneu/w000
+[03:28:48] nsichneu/w001
+[03:33:45] nsichneu/w002
+[03:38:41] nsichneu/w003
+[03:43:52] qrduino/w000
+[03:49:05] qrduino/w001
+[03:54:17] qrduino/w002
+[03:59:29] qrduino/w003
+[04:04:42] controls
+{"complete": true, "controls_ok": true, "c0_all_ok": true, "c1_all_ok": true, "missing": []}
+G4C_GATED_COMPLETE
+rc=0
