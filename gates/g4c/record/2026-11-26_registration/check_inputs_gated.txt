@@ -1,0 +1,75 @@
+{
+ "source": "v4-tt-test",
+ "units": 17,
+ "inputs": {
+  "default": {
+   "vcd": null,
+   "maps_sha256": "8696def161b93152b6a706bf7c99d2b01be87f4c4982de375a7a8b7ceb3d0fda"
+  },
+  "matmult-int/w000": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/matmult-int/w000.vcd",
+   "maps_sha256": "4d2086371e1c92daff66e6c3e6dd4e8c89d4616e4b44c22de012150b2094d935"
+  },
+  "matmult-int/w001": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/matmult-int/w001.vcd",
+   "maps_sha256": "2a9fae2897d9b424e5ee5df39290f9bbe93748e1e0077e9ce6a8669fc1117827"
+  },
+  "matmult-int/w002": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/matmult-int/w002.vcd",
+   "maps_sha256": "a161d0e736ec485bdadb038444ddeb66285780cc61f9580c91a605a77241bfa1"
+  },
+  "matmult-int/w003": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/matmult-int/w003.vcd",
+   "maps_sha256": "d8fd6bbb306a83c7ad66d240bb99ff492d9cffbda29424626436ae2822d35c89"
+  },
+  "md5sum/w000": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/md5sum/w000.vcd",
+   "maps_sha256": "0ac00b02790e6053607f8f8cfc1e6f1e01980e86f007fbbb1fc06f5bde311eb6"
+  },
+  "md5sum/w001": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/md5sum/w001.vcd",
+   "maps_sha256": "e7e1d87d20e07b2d21630857d530e787c4c22022117b2c2ee58cecfa2af1e7e9"
+  },
+  "md5sum/w002": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/md5sum/w002.vcd",
+   "maps_sha256": "23e11459550e4f083f3e19eccabcefb8137742805b0598129643c8eb05bd1fd5"
+  },
+  "md5sum/w003": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/md5sum/w003.vcd",
+   "maps_sha256": "8c97aa2faa883e78b9c44d76ce8c92e02a4204a33ce8953c162ec49361ddc39b"
+  },
+  "nsichneu/w000": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/nsichneu/w000.vcd",
+   "maps_sha256": "74741b4213662e72650c1a40b4c2cf0e6272faaea11dda879349ac0b80300e7a"
+  },
+  "nsichneu/w001": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/nsichneu/w001.vcd",
+   "maps_sha256": "33c622e73b0d0b8aea354f39276d8c1ea6e87ef65f8fc5ff081f2dffb54e9936"
+  },
+  "nsichneu/w002": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/nsichneu/w002.vcd",
+   "maps_sha256": "164135330b42f1dc3ec154ea10439e887566df2366d58da9469677ae644353e8"
+  },
+  "nsichneu/w003": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/nsichneu/w003.vcd",
+   "maps_sha256": "687e2c1eda93168ba60f54914ad3869ccaa772f3eee70b7c961335d6848e7ba1"
+  },
+  "qrduino/w000": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/qrduino/w000.vcd",
+   "maps_sha256": "6df8283c0bf7c2e087bc3203a099b24d94059fc2b69e804f2c479ec2394ba0e1"
+  },
+  "qrduino/w001": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/qrduino/w001.vcd",
+   "maps_sha256": "285ca53a094afa4f8b0bf013ddb46d3ce3b25c4d9dade514a4abbc0ad2b5772f"
+  },
+  "qrduino/w002": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/qrduino/w002.vcd",
+   "maps_sha256": "5a18e29090ecee76f79c7f6cbb315f0b9f969597cd960c875a0c7ccb035f4bff"
+  },
+  "qrduino/w003": {
+   "vcd": "gates/g3/record/2026-11-23_dry_v2/results/qrduino/w003.vcd",
+   "maps_sha256": "c51633f5c1d252fdfceb899ca2f6f92c04f33e68c1ae7af4ece5428fadc19498"
+  }
+ }
+}
+G4C_INPUTS_OK
