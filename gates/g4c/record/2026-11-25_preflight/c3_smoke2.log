@@ -1,0 +1,948 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+BTERM BOT_VDD boxes=9
+BTERM BOT_VSS boxes=9
+BTERM TOP_VDD boxes=9
+BTERM TOP_VSS boxes=9
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13178, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13211, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13244, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13277, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13310, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13343, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13376, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 14772, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 14805, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 14838, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13178, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13211, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13244, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13277, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13310, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13343, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13376, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 14772, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 14805, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 14838, timing group from output port.
+Annotated 73145 pin activities.
+vcd         73145
+unannotated     0
+== POWER
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           2.04974879e-03 2.65828621e-05 5.48003015e-07 2.07687984e-03  34.2%
+Combinational        8.98389728e-04 1.29013951e-03 1.96904080e-06 2.19049840e-03  36.0%
+Clock                1.07377279e-03 7.38679199e-04 9.67171445e-08 1.81254873e-03  29.8%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                4.02190397e-03 2.05540215e-03 2.61378659e-06 6.07992010e-03 100.0%
+                              66.2%          33.8%           0.0%
+NETTIERS bot=11276 up=11198 hb=386
+C3_PATH from=if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_/QN to=gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_/D
+NETTIER if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_/QN up
+NETTIER _32497_/A up
+NETTIER _32497_/Y up
+NETTIER place2347/A up
+NETTIER place2347/Y up
+NETTIER _15287__source_cone_d2_net2346__PIN3D_LTREE_upper_L1_B1/A up
+NETTIER _15287__source_cone_d2_net2346__PIN3D_LTREE_upper_L1_B1/Y up
+NETTIER place2345/A up
+NETTIER place2345/Y up
+NETTIER _35218_/B up
+NETTIER _35218_/Y up
+NETTIER _35219_/B up
+NETTIER _35219_/Y up
+NETTIER _35220_/B up
+NETTIER _35220_/Y up
+NETTIER _35221_/A up
+NETTIER _35221_/Y up
+NETTIER _35222_/B up
+NETTIER _35222_/Y up
+NETTIER _35227_/B2 up
+NETTIER _35227_/Y up
+NETTIER _35260_/A2 up
+NETTIER _35260_/Y up
+NETTIER _35266_/A up
+NETTIER _35266_/Y up
+NETTIER _20986_/A1 up
+NETTIER _20986_/Y up
+NETTIER place2202/A up
+NETTIER place2202/Y up
+NETTIER _21009_/B up
+NETTIER _21009_/Y up
+NETTIER _37304_/B up
+NETTIER _37304_/CON up
+NETTIER _37312_/A up
+NETTIER _37312_/SN up
+NETTIER _37716_/B up
+NETTIER _37716_/CON up
+NETTIER _37716_/SN up
+NETTIER _37313_/CI up
+NETTIER _37313_/CON up
+NETTIER _37313_/SN up
+NETTIER _37717_/A up
+NETTIER _37717_/SN up
+NETTIER place2089/A up
+NETTIER place2089/Y up
+NETTIER _37314_/CI up
+NETTIER _37314_/SN up
+NETTIER _37718_/B up
+NETTIER _37718_/CON up
+NETTIER _37718_/SN up
+NETTIER _25313_/A up
+NETTIER _25313_/Y up
+NETTIER _25447_/A2 up
+NETTIER _25447_/Y up
+NETTIER _25449_/A2 up
+NETTIER _25449_/Y up
+NETTIER _25572_/A1 up
+NETTIER _25572_/Y up
+NETTIER _25574_/A2 up
+NETTIER _25574_/Y up
+NETTIER _25643_/A2 up
+NETTIER _25643_/Y up
+NETTIER _25644_/A2 up
+NETTIER _25644_/Y up
+NETTIER _25754_/A1 up
+NETTIER _25754_/Y up
+NETTIER _25756_/A1 up
+NETTIER _25756_/Y up
+NETTIER _25820_/A2 up
+NETTIER _25820_/Y up
+NETTIER _25821_/A2 up
+NETTIER _25821_/Y up
+NETTIER _25935_/A2 up
+NETTIER _25935_/Y up
+NETTIER _25984_/A1 up
+NETTIER _25984_/Y up
+NETTIER _26041_/A1 up
+NETTIER _26041_/Y up
+NETTIER rebuffer187/A up
+NETTIER rebuffer187/Y up
+NETTIER rebuffer52/A up
+NETTIER rebuffer52/Y up
+NETTIER place2020/A up
+NETTIER place2020/Y up
+NETTIER _26042_/A up
+NETTIER _26042_/Y up
+NETTIER _26045_/A1 up
+NETTIER _26045_/Y hb
+NETTIER _26047_/A1 hb
+NETTIER _26047_/Y bot
+NETTIER _26048_/B bot
+NETTIER _26048_/Y bot
+NETTIER _26049_/B bot
+NETTIER _26049_/Y bot
+NETTIER _26056_/A1 bot
+NETTIER _26056_/Y hb
+NETTIER _26057_/A hb
+NETTIER _26057_/Y up
+NETTIER place1657/A up
+NETTIER place1657/Y up
+NETTIER _28547_/B up
+NETTIER _28547_/Y up
+NETTIER _28548_/B up
+NETTIER _28548_/Y up
+NETTIER gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_/D up
+== PATH base
+Startpoint: if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clock (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk_i (in)
+   2.3231    2.3231 ^ clkbuf_0_clk_i/A (BUFx16f_ASAP7_75t_R_bottom)
+  17.0245   19.3476 ^ clkbuf_0_clk_i/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.3081   19.6557 ^ clkbuf_1_0__f_clk_i/A (BUFx16f_ASAP7_75t_R_bottom)
+  16.4131   36.0688 ^ clkbuf_1_0__f_clk_i/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.1400   36.2088 ^ _31997_/A (AND2x2_ASAP7_75t_R_upper)
+  23.9256   60.1344 ^ _31997_/Y (AND2x2_ASAP7_75t_R_upper)
+   1.5476   61.6821 ^ clkbuf_0_clk/A (BUFx16f_ASAP7_75t_R_bottom)
+  24.3519   86.0339 ^ clkbuf_0_clk/Y (BUFx16f_ASAP7_75t_R_bottom)
+   5.8468   91.8808 ^ clkbuf_2_1__f_clk/A (BUFx16f_ASAP7_75t_R_bottom)
+  33.5419  125.4226 ^ clkbuf_2_1__f_clk/Y (BUFx16f_ASAP7_75t_R_bottom)
+   3.9225  129.3452 ^ clkbuf_leaf_7_clk/A (BUFx24_ASAP7_75t_R_bottom)
+  34.5343  163.8794 ^ clkbuf_leaf_7_clk/Y (BUFx24_ASAP7_75t_R_bottom)
+   2.1606  166.0400 ^ if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_/CLK (DFFHQNx3_ASAP7_75t_R_upper)
+  85.5664  251.6064 v if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_/QN (DFFHQNx3_ASAP7_75t_R_upper)
+   1.1023  252.7086 v _32497_/A (INVx6_ASAP7_75t_R_upper)
+  18.4804  271.1890 ^ _32497_/Y (INVx6_ASAP7_75t_R_upper)
+   1.3986  272.5876 ^ place2347/A (BUFx3_ASAP7_75t_R_upper)
+  30.0277  302.6153 ^ place2347/Y (BUFx3_ASAP7_75t_R_upper)
+   1.6661  304.2814 ^ _15287__source_cone_d2_net2346__PIN3D_LTREE_upper_L1_B1/A (BUFx12f_ASAP7_75t_R_upper)
+  21.4845  325.7659 ^ _15287__source_cone_d2_net2346__PIN3D_LTREE_upper_L1_B1/Y (BUFx12f_ASAP7_75t_R_upper)
+   2.7095  328.4754 ^ place2345/A (BUFx3_ASAP7_75t_R_upper)
+  35.9013  364.3767 ^ place2345/Y (BUFx3_ASAP7_75t_R_upper)
+  29.7707  394.1474 ^ _35218_/B (OA21x2_ASAP7_75t_R_upper)
+  37.6795  431.8269 ^ _35218_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.0268  431.8538 ^ _35219_/B (OA21x2_ASAP7_75t_R_upper)
+  21.1060  452.9597 ^ _35219_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.0527  453.0124 ^ _35220_/B (AO21x1_ASAP7_75t_R_upper)
+  15.5180  468.5303 ^ _35220_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0523  468.5827 ^ _35221_/A (AND2x2_ASAP7_75t_R_upper)
+  18.7428  487.3255 ^ _35221_/Y (AND2x2_ASAP7_75t_R_upper)
+   0.0350  487.3605 ^ _35222_/B (AO21x1_ASAP7_75t_R_upper)
+  19.3770  506.7375 ^ _35222_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3084  507.0460 ^ _35227_/B2 (AOI221x1_ASAP7_75t_R_upper)
+  25.8656  532.9116 v _35227_/Y (AOI221x1_ASAP7_75t_R_upper)
+   1.0608  533.9724 v _35260_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  44.9135  578.8859 ^ _35260_/Y (AOI21x1_ASAP7_75t_R_upper)
+   5.9931  584.8790 ^ _35266_/A (INVx1_ASAP7_75t_R_upper)
+  28.3288  613.2079 v _35266_/Y (INVx1_ASAP7_75t_R_upper)
+   0.4483  613.6561 v _20986_/A1 (AO21x1_ASAP7_75t_R_upper)
+  31.6913  645.3475 v _20986_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1537  645.5012 v place2202/A (BUFx3_ASAP7_75t_R_upper)
+  26.3840  671.8851 v place2202/Y (BUFx3_ASAP7_75t_R_upper)
+   0.4984  672.3835 v _21009_/B (AND2x2_ASAP7_75t_R_upper)
+  25.2078  697.5914 v _21009_/Y (AND2x2_ASAP7_75t_R_upper)
+   0.2442  697.8356 v _37304_/B (FAx1_ASAP7_75t_R_upper)
+  33.2641  731.0997 ^ _37304_/CON (FAx1_ASAP7_75t_R_upper)
+   0.1943  731.2939 ^ _37312_/A (FAx1_ASAP7_75t_R_upper)
+  57.1433  788.4373 v _37312_/SN (FAx1_ASAP7_75t_R_upper)
+   0.1676  788.6050 v _37716_/B (HAxp5_ASAP7_75t_R_upper)
+  32.9637  821.5687 ^ _37716_/CON (HAxp5_ASAP7_75t_R_upper)
+  22.9062  844.4749 v _37716_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.1031  844.5780 v _37313_/CI (FAx1_ASAP7_75t_R_upper)
+  41.2324  885.8104 ^ _37313_/CON (FAx1_ASAP7_75t_R_upper)
+  23.1139  908.9243 v _37313_/SN (FAx1_ASAP7_75t_R_upper)
+   0.0835  909.0079 v _37717_/A (HAxp5_ASAP7_75t_R_upper)
+  56.7610  965.7689 v _37717_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.3179  966.0868 v place2089/A (BUFx3_ASAP7_75t_R_upper)
+  31.3840  997.4708 v place2089/Y (BUFx3_ASAP7_75t_R_upper)
+   0.2839  997.7546 v _37314_/CI (FAx1_ASAP7_75t_R_upper)
+  38.7160 1036.4707 ^ _37314_/SN (FAx1_ASAP7_75t_R_upper)
+   0.0671 1036.5377 ^ _37718_/B (HAxp5_ASAP7_75t_R_upper)
+  20.8852 1057.4230 v _37718_/CON (HAxp5_ASAP7_75t_R_upper)
+  14.1015 1071.5244 ^ _37718_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.0587 1071.5831 ^ _25313_/A (INVx1_ASAP7_75t_R_upper)
+  16.3645 1087.9476 v _25313_/Y (INVx1_ASAP7_75t_R_upper)
+   0.1950 1088.1426 v _25447_/A2 (AO21x1_ASAP7_75t_R_upper)
+  22.9017 1111.0443 v _25447_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0595 1111.1038 v _25449_/A2 (AO21x2_ASAP7_75t_R_upper)
+  28.6255 1139.7294 v _25449_/Y (AO21x2_ASAP7_75t_R_upper)
+   1.0488 1140.7782 v _25572_/A1 (AO21x1_ASAP7_75t_R_upper)
+  23.6934 1164.4716 v _25572_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0656 1164.5371 v _25574_/A2 (AO21x1_ASAP7_75t_R_upper)
+  24.9137 1189.4509 v _25574_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3523 1189.8031 v _25643_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  16.9265 1206.7296 ^ _25643_/Y (AOI21x1_ASAP7_75t_R_upper)
+   0.4395 1207.1692 ^ _25644_/A2 (OAI21x1_ASAP7_75t_R_upper)
+  13.6025 1220.7716 v _25644_/Y (OAI21x1_ASAP7_75t_R_upper)
+   0.1228 1220.8944 v _25754_/A1 (AO21x1_ASAP7_75t_R_upper)
+  25.0154 1245.9098 v _25754_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1343 1246.0442 v _25756_/A1 (AO21x1_ASAP7_75t_R_upper)
+  25.8230 1271.8672 v _25756_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3091 1272.1763 v _25820_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  17.2522 1289.4285 ^ _25820_/Y (AOI21x1_ASAP7_75t_R_upper)
+   0.3013 1289.7297 ^ _25821_/A2 (OAI21x1_ASAP7_75t_R_upper)
+  14.0241 1303.7539 v _25821_/Y (OAI21x1_ASAP7_75t_R_upper)
+   0.1953 1303.9492 v _25935_/A2 (AO21x1_ASAP7_75t_R_upper)
+  26.5702 1330.5194 v _25935_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1437 1330.6631 v _25984_/A1 (AO21x1_ASAP7_75t_R_upper)
+  25.0846 1355.7477 v _25984_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0977 1355.8453 v _26041_/A1 (AO21x1_ASAP7_75t_R_upper)
+  24.7453 1380.5907 v _26041_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0855 1380.6761 v rebuffer187/A (BUFx3_ASAP7_75t_R_upper)
+  18.4741 1399.1503 v rebuffer187/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0391 1399.1893 v rebuffer52/A (BUFx3_ASAP7_75t_R_upper)
+  15.9667 1415.1560 v rebuffer52/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0424 1415.1984 v place2020/A (BUFx3_ASAP7_75t_R_upper)
+  16.4402 1431.6385 v place2020/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0928 1431.7314 v _26042_/A (XOR2x2_ASAP7_75t_R_upper)
+  26.2991 1458.0305 v _26042_/Y (XOR2x2_ASAP7_75t_R_upper)
+   0.3970 1458.4275 v _26045_/A1 (OA21x2_ASAP7_75t_R_upper)
+  26.9206 1485.3480 v _26045_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.6425 1485.9906 v _26047_/A1 (AO21x2_ASAP7_75t_R_bottom)
+  28.6857 1514.6763 v _26047_/Y (AO21x2_ASAP7_75t_R_bottom)
+   0.2837 1514.9600 v _26048_/B (AO21x2_ASAP7_75t_R_bottom)
+  33.6051 1548.5651 v _26048_/Y (AO21x2_ASAP7_75t_R_bottom)
+   2.0354 1550.6005 v _26049_/B (NAND3x1_ASAP7_75t_R_bottom)
+  25.8784 1576.4789 ^ _26049_/Y (NAND3x1_ASAP7_75t_R_bottom)
+   0.5915 1577.0703 ^ _26056_/A1 (AO21x2_ASAP7_75t_R_bottom)
+  30.7531 1607.8235 ^ _26056_/Y (AO21x2_ASAP7_75t_R_bottom)
+   1.3799 1609.2034 ^ _26057_/A (INVx2_ASAP7_75t_R_upper)
+  17.2646 1626.4680 v _26057_/Y (INVx2_ASAP7_75t_R_upper)
+   2.2029 1628.6709 v place1657/A (BUFx6f_ASAP7_75t_R_upper)
+  25.8452 1654.5161 v place1657/Y (BUFx6f_ASAP7_75t_R_upper)
+   5.4502 1659.9663 v _28547_/B (NOR2x1_ASAP7_75t_R_upper)
+  12.5866 1672.5529 ^ _28547_/Y (NOR2x1_ASAP7_75t_R_upper)
+   0.0440 1672.5968 ^ _28548_/B (AO21x1_ASAP7_75t_R_upper)
+  16.5707 1689.1676 ^ _28548_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0564 1689.2240 ^ gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_/D (DFFASRHQNx1_ASAP7_75t_R_upper)
+          1689.2240   data arrival time
+
+1200.0000 1200.0000   clock core_clock (rise edge)
+   0.0000 1200.0000   clock source latency
+   0.0000 1200.0000 ^ clk_i (in)
+   1.1205 1201.1205 ^ delaybuf_0_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  15.6707 1216.7913 ^ delaybuf_0_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   1.6509 1218.4421 ^ delaybuf_1_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  17.5051 1235.9473 ^ delaybuf_1_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   1.4735 1237.4208 ^ clkbuf_regs_0_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  17.1751 1254.5958 ^ clkbuf_regs_0_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.1789 1254.7748 ^ clkbuf_0_clk_i_regs/A (BUFx16f_ASAP7_75t_R_bottom)
+  19.0976 1273.8723 ^ clkbuf_0_clk_i_regs/Y (BUFx16f_ASAP7_75t_R_bottom)
+   4.8863 1278.7587 ^ clkbuf_2_3__f_clk_i_regs/A (BUFx16f_ASAP7_75t_R_bottom)
+  30.4564 1309.2151 ^ clkbuf_2_3__f_clk_i_regs/Y (BUFx16f_ASAP7_75t_R_bottom)
+   6.4007 1315.6157 ^ clkbuf_leaf_24_clk_i_regs/A (BUFx24_ASAP7_75t_R_bottom)
+  32.6431 1348.2588 ^ clkbuf_leaf_24_clk_i_regs/Y (BUFx24_ASAP7_75t_R_bottom)
+   1.8087 1350.0675 ^ gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_/CLK (DFFASRHQNx1_ASAP7_75t_R_upper)
+   0.0000 1350.0675   clock reconvergence pessimism
+ -15.1777 1334.8898   library setup time
+          1334.8898   data required time
+-------------------------------------------------------------
+          1334.8898   data required time
+          -1689.2240   data arrival time
+-------------------------------------------------------------
+          -354.3342   slack (VIOLATED)
+
+
+== PATH bot110
+Startpoint: if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clock (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk_i (in)
+   2.3231    2.3231 ^ clkbuf_0_clk_i/A (BUFx16f_ASAP7_75t_R_bottom)
+  18.7269   21.0501 ^ clkbuf_0_clk_i/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.3081   21.3581 ^ clkbuf_1_0__f_clk_i/A (BUFx16f_ASAP7_75t_R_bottom)
+  18.0544   39.4125 ^ clkbuf_1_0__f_clk_i/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.1400   39.5526 ^ _31997_/A (AND2x2_ASAP7_75t_R_upper)
+  23.9256   63.4782 ^ _31997_/Y (AND2x2_ASAP7_75t_R_upper)
+   1.5476   65.0258 ^ clkbuf_0_clk/A (BUFx16f_ASAP7_75t_R_bottom)
+  26.7871   91.8129 ^ clkbuf_0_clk/Y (BUFx16f_ASAP7_75t_R_bottom)
+   5.8468   97.6597 ^ clkbuf_2_1__f_clk/A (BUFx16f_ASAP7_75t_R_bottom)
+  36.8960  134.5558 ^ clkbuf_2_1__f_clk/Y (BUFx16f_ASAP7_75t_R_bottom)
+   3.9225  138.4783 ^ clkbuf_leaf_7_clk/A (BUFx24_ASAP7_75t_R_bottom)
+  37.9877  176.4660 ^ clkbuf_leaf_7_clk/Y (BUFx24_ASAP7_75t_R_bottom)
+   2.1606  178.6266 ^ if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_/CLK (DFFHQNx3_ASAP7_75t_R_upper)
+  85.5664  264.1929 v if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_/QN (DFFHQNx3_ASAP7_75t_R_upper)
+   1.1023  265.2952 v _32497_/A (INVx6_ASAP7_75t_R_upper)
+  18.4804  283.7756 ^ _32497_/Y (INVx6_ASAP7_75t_R_upper)
+   1.3986  285.1742 ^ place2347/A (BUFx3_ASAP7_75t_R_upper)
+  30.0277  315.2019 ^ place2347/Y (BUFx3_ASAP7_75t_R_upper)
+   1.6661  316.8680 ^ _15287__source_cone_d2_net2346__PIN3D_LTREE_upper_L1_B1/A (BUFx12f_ASAP7_75t_R_upper)
+  21.4845  338.3525 ^ _15287__source_cone_d2_net2346__PIN3D_LTREE_upper_L1_B1/Y (BUFx12f_ASAP7_75t_R_upper)
+   2.7095  341.0620 ^ place2345/A (BUFx3_ASAP7_75t_R_upper)
+  35.9013  376.9633 ^ place2345/Y (BUFx3_ASAP7_75t_R_upper)
+  29.7707  406.7340 ^ _35218_/B (OA21x2_ASAP7_75t_R_upper)
+  37.6795  444.4135 ^ _35218_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.0268  444.4403 ^ _35219_/B (OA21x2_ASAP7_75t_R_upper)
+  21.1060  465.5463 ^ _35219_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.0527  465.5989 ^ _35220_/B (AO21x1_ASAP7_75t_R_upper)
+  15.5180  481.1169 ^ _35220_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0523  481.1693 ^ _35221_/A (AND2x2_ASAP7_75t_R_upper)
+  18.7428  499.9121 ^ _35221_/Y (AND2x2_ASAP7_75t_R_upper)
+   0.0350  499.9471 ^ _35222_/B (AO21x1_ASAP7_75t_R_upper)
+  19.3770  519.3242 ^ _35222_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3084  519.6326 ^ _35227_/B2 (AOI221x1_ASAP7_75t_R_upper)
+  25.8656  545.4982 v _35227_/Y (AOI221x1_ASAP7_75t_R_upper)
+   1.0608  546.5590 v _35260_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  44.9135  591.4725 ^ _35260_/Y (AOI21x1_ASAP7_75t_R_upper)
+   5.9931  597.4656 ^ _35266_/A (INVx1_ASAP7_75t_R_upper)
+  28.3288  625.7945 v _35266_/Y (INVx1_ASAP7_75t_R_upper)
+   0.4483  626.2427 v _20986_/A1 (AO21x1_ASAP7_75t_R_upper)
+  31.6913  657.9340 v _20986_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1537  658.0878 v place2202/A (BUFx3_ASAP7_75t_R_upper)
+  26.3840  684.4717 v place2202/Y (BUFx3_ASAP7_75t_R_upper)
+   0.4984  684.9702 v _21009_/B (AND2x2_ASAP7_75t_R_upper)
+  25.2078  710.1780 v _21009_/Y (AND2x2_ASAP7_75t_R_upper)
+   0.2442  710.4222 v _37304_/B (FAx1_ASAP7_75t_R_upper)
+  33.2641  743.6863 ^ _37304_/CON (FAx1_ASAP7_75t_R_upper)
+   0.1943  743.8806 ^ _37312_/A (FAx1_ASAP7_75t_R_upper)
+  57.1433  801.0239 v _37312_/SN (FAx1_ASAP7_75t_R_upper)
+   0.1676  801.1916 v _37716_/B (HAxp5_ASAP7_75t_R_upper)
+  32.9637  834.1553 ^ _37716_/CON (HAxp5_ASAP7_75t_R_upper)
+  22.9062  857.0615 v _37716_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.1031  857.1646 v _37313_/CI (FAx1_ASAP7_75t_R_upper)
+  41.2324  898.3970 ^ _37313_/CON (FAx1_ASAP7_75t_R_upper)
+  23.1139  921.5109 v _37313_/SN (FAx1_ASAP7_75t_R_upper)
+   0.0835  921.5945 v _37717_/A (HAxp5_ASAP7_75t_R_upper)
+  56.7610  978.3555 v _37717_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.3179  978.6733 v place2089/A (BUFx3_ASAP7_75t_R_upper)
+  31.3840 1010.0574 v place2089/Y (BUFx3_ASAP7_75t_R_upper)
+   0.2839 1010.3412 v _37314_/CI (FAx1_ASAP7_75t_R_upper)
+  38.7160 1049.0573 ^ _37314_/SN (FAx1_ASAP7_75t_R_upper)
+   0.0671 1049.1244 ^ _37718_/B (HAxp5_ASAP7_75t_R_upper)
+  20.8852 1070.0095 v _37718_/CON (HAxp5_ASAP7_75t_R_upper)
+  14.1015 1084.1111 ^ _37718_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.0587 1084.1698 ^ _25313_/A (INVx1_ASAP7_75t_R_upper)
+  16.3645 1100.5342 v _25313_/Y (INVx1_ASAP7_75t_R_upper)
+   0.1950 1100.7291 v _25447_/A2 (AO21x1_ASAP7_75t_R_upper)
+  22.9017 1123.6309 v _25447_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0595 1123.6903 v _25449_/A2 (AO21x2_ASAP7_75t_R_upper)
+  28.6255 1152.3159 v _25449_/Y (AO21x2_ASAP7_75t_R_upper)
+   1.0488 1153.3647 v _25572_/A1 (AO21x1_ASAP7_75t_R_upper)
+  23.6934 1177.0581 v _25572_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0656 1177.1238 v _25574_/A2 (AO21x1_ASAP7_75t_R_upper)
+  24.9137 1202.0375 v _25574_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3523 1202.3898 v _25643_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  16.9265 1219.3162 ^ _25643_/Y (AOI21x1_ASAP7_75t_R_upper)
+   0.4395 1219.7557 ^ _25644_/A2 (OAI21x1_ASAP7_75t_R_upper)
+  13.6025 1233.3582 v _25644_/Y (OAI21x1_ASAP7_75t_R_upper)
+   0.1228 1233.4810 v _25754_/A1 (AO21x1_ASAP7_75t_R_upper)
+  25.0154 1258.4965 v _25754_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1343 1258.6307 v _25756_/A1 (AO21x1_ASAP7_75t_R_upper)
+  25.8230 1284.4537 v _25756_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3091 1284.7628 v _25820_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  17.2522 1302.0150 ^ _25820_/Y (AOI21x1_ASAP7_75t_R_upper)
+   0.3013 1302.3164 ^ _25821_/A2 (OAI21x1_ASAP7_75t_R_upper)
+  14.0241 1316.3405 v _25821_/Y (OAI21x1_ASAP7_75t_R_upper)
+   0.1953 1316.5358 v _25935_/A2 (AO21x1_ASAP7_75t_R_upper)
+  26.5702 1343.1060 v _25935_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1437 1343.2496 v _25984_/A1 (AO21x1_ASAP7_75t_R_upper)
+  25.0846 1368.3342 v _25984_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0977 1368.4319 v _26041_/A1 (AO21x1_ASAP7_75t_R_upper)
+  24.7453 1393.1772 v _26041_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0855 1393.2627 v rebuffer187/A (BUFx3_ASAP7_75t_R_upper)
+  18.4741 1411.7368 v rebuffer187/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0391 1411.7759 v rebuffer52/A (BUFx3_ASAP7_75t_R_upper)
+  15.9667 1427.7426 v rebuffer52/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0424 1427.7850 v place2020/A (BUFx3_ASAP7_75t_R_upper)
+  16.4402 1444.2252 v place2020/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0928 1444.3180 v _26042_/A (XOR2x2_ASAP7_75t_R_upper)
+  26.2991 1470.6171 v _26042_/Y (XOR2x2_ASAP7_75t_R_upper)
+   0.3970 1471.0140 v _26045_/A1 (OA21x2_ASAP7_75t_R_upper)
+  26.9206 1497.9347 v _26045_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.6425 1498.5771 v _26047_/A1 (AO21x2_ASAP7_75t_R_bottom)
+  31.5543 1530.1315 v _26047_/Y (AO21x2_ASAP7_75t_R_bottom)
+   0.2837 1530.4152 v _26048_/B (AO21x2_ASAP7_75t_R_bottom)
+  36.9657 1567.3807 v _26048_/Y (AO21x2_ASAP7_75t_R_bottom)
+   2.0354 1569.4161 v _26049_/B (NAND3x1_ASAP7_75t_R_bottom)
+  28.4662 1597.8824 ^ _26049_/Y (NAND3x1_ASAP7_75t_R_bottom)
+   0.5915 1598.4739 ^ _26056_/A1 (AO21x2_ASAP7_75t_R_bottom)
+  33.8284 1632.3022 ^ _26056_/Y (AO21x2_ASAP7_75t_R_bottom)
+   1.3799 1633.6823 ^ _26057_/A (INVx2_ASAP7_75t_R_upper)
+  17.2646 1650.9468 v _26057_/Y (INVx2_ASAP7_75t_R_upper)
+   2.2029 1653.1498 v place1657/A (BUFx6f_ASAP7_75t_R_upper)
+  25.8452 1678.9950 v place1657/Y (BUFx6f_ASAP7_75t_R_upper)
+   5.4502 1684.4452 v _28547_/B (NOR2x1_ASAP7_75t_R_upper)
+  12.5866 1697.0317 ^ _28547_/Y (NOR2x1_ASAP7_75t_R_upper)
+   0.0440 1697.0757 ^ _28548_/B (AO21x1_ASAP7_75t_R_upper)
+  16.5707 1713.6465 ^ _28548_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0564 1713.7029 ^ gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_/D (DFFASRHQNx1_ASAP7_75t_R_upper)
+          1713.7029   data arrival time
+
+1200.0000 1200.0000   clock core_clock (rise edge)
+   0.0000 1200.0000   clock source latency
+   0.0000 1200.0000 ^ clk_i (in)
+   1.1205 1201.1205 ^ delaybuf_0_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  17.2378 1218.3583 ^ delaybuf_0_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   1.6509 1220.0092 ^ delaybuf_1_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  19.2556 1239.2648 ^ delaybuf_1_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   1.4735 1240.7383 ^ clkbuf_regs_0_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  18.8927 1259.6310 ^ clkbuf_regs_0_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.1789 1259.8098 ^ clkbuf_0_clk_i_regs/A (BUFx16f_ASAP7_75t_R_bottom)
+  21.0074 1280.8173 ^ clkbuf_0_clk_i_regs/Y (BUFx16f_ASAP7_75t_R_bottom)
+   4.8863 1285.7035 ^ clkbuf_2_3__f_clk_i_regs/A (BUFx16f_ASAP7_75t_R_bottom)
+  33.5020 1319.2056 ^ clkbuf_2_3__f_clk_i_regs/Y (BUFx16f_ASAP7_75t_R_bottom)
+   6.4008 1325.6063 ^ clkbuf_leaf_24_clk_i_regs/A (BUFx24_ASAP7_75t_R_bottom)
+  35.9073 1361.5135 ^ clkbuf_leaf_24_clk_i_regs/Y (BUFx24_ASAP7_75t_R_bottom)
+   1.8088 1363.3224 ^ gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_/CLK (DFFASRHQNx1_ASAP7_75t_R_upper)
+   0.0000 1363.3224   clock reconvergence pessimism
+ -15.1777 1348.1447   library setup time
+          1348.1447   data required time
+-------------------------------------------------------------
+          1348.1447   data required time
+          -1713.7029   data arrival time
+-------------------------------------------------------------
+          -365.5583   slack (VIOLATED)
+
+
+== PATH up110
+Startpoint: if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clock (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk_i (in)
+   2.3231    2.3231 ^ clkbuf_0_clk_i/A (BUFx16f_ASAP7_75t_R_bottom)
+  17.0245   19.3476 ^ clkbuf_0_clk_i/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.3081   19.6557 ^ clkbuf_1_0__f_clk_i/A (BUFx16f_ASAP7_75t_R_bottom)
+  16.4131   36.0688 ^ clkbuf_1_0__f_clk_i/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.1400   36.2088 ^ _31997_/A (AND2x2_ASAP7_75t_R_upper)
+  26.3182   62.5270 ^ _31997_/Y (AND2x2_ASAP7_75t_R_upper)
+   1.5476   64.0746 ^ clkbuf_0_clk/A (BUFx16f_ASAP7_75t_R_bottom)
+  24.3519   88.4265 ^ clkbuf_0_clk/Y (BUFx16f_ASAP7_75t_R_bottom)
+   5.8468   94.2733 ^ clkbuf_2_1__f_clk/A (BUFx16f_ASAP7_75t_R_bottom)
+  33.5419  127.8152 ^ clkbuf_2_1__f_clk/Y (BUFx16f_ASAP7_75t_R_bottom)
+   3.9225  131.7377 ^ clkbuf_leaf_7_clk/A (BUFx24_ASAP7_75t_R_bottom)
+  34.5343  166.2720 ^ clkbuf_leaf_7_clk/Y (BUFx24_ASAP7_75t_R_bottom)
+   2.1606  168.4325 ^ if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_/CLK (DFFHQNx3_ASAP7_75t_R_upper)
+  94.1230  262.5556 v if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_/QN (DFFHQNx3_ASAP7_75t_R_upper)
+   1.1023  263.6578 v _32497_/A (INVx6_ASAP7_75t_R_upper)
+  20.3284  283.9862 ^ _32497_/Y (INVx6_ASAP7_75t_R_upper)
+   1.3986  285.3849 ^ place2347/A (BUFx3_ASAP7_75t_R_upper)
+  33.0304  318.4153 ^ place2347/Y (BUFx3_ASAP7_75t_R_upper)
+   1.6661  320.0814 ^ _15287__source_cone_d2_net2346__PIN3D_LTREE_upper_L1_B1/A (BUFx12f_ASAP7_75t_R_upper)
+  23.6330  343.7144 ^ _15287__source_cone_d2_net2346__PIN3D_LTREE_upper_L1_B1/Y (BUFx12f_ASAP7_75t_R_upper)
+   2.7095  346.4239 ^ place2345/A (BUFx3_ASAP7_75t_R_upper)
+  39.4914  385.9153 ^ place2345/Y (BUFx3_ASAP7_75t_R_upper)
+  29.7707  415.6860 ^ _35218_/B (OA21x2_ASAP7_75t_R_upper)
+  41.4475  457.1335 ^ _35218_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.0268  457.1603 ^ _35219_/B (OA21x2_ASAP7_75t_R_upper)
+  23.2166  480.3769 ^ _35219_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.0527  480.4295 ^ _35220_/B (AO21x1_ASAP7_75t_R_upper)
+  17.0698  497.4993 ^ _35220_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0523  497.5517 ^ _35221_/A (AND2x2_ASAP7_75t_R_upper)
+  20.6172  518.1688 ^ _35221_/Y (AND2x2_ASAP7_75t_R_upper)
+   0.0350  518.2039 ^ _35222_/B (AO21x1_ASAP7_75t_R_upper)
+  21.3147  539.5186 ^ _35222_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3084  539.8270 ^ _35227_/B2 (AOI221x1_ASAP7_75t_R_upper)
+  28.4522  568.2792 v _35227_/Y (AOI221x1_ASAP7_75t_R_upper)
+   1.0608  569.3400 v _35260_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  49.4049  618.7449 ^ _35260_/Y (AOI21x1_ASAP7_75t_R_upper)
+   5.9930  624.7379 ^ _35266_/A (INVx1_ASAP7_75t_R_upper)
+  31.1617  655.8997 v _35266_/Y (INVx1_ASAP7_75t_R_upper)
+   0.4483  656.3479 v _20986_/A1 (AO21x1_ASAP7_75t_R_upper)
+  34.8604  691.2084 v _20986_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1537  691.3621 v place2202/A (BUFx3_ASAP7_75t_R_upper)
+  29.0225  720.3845 v place2202/Y (BUFx3_ASAP7_75t_R_upper)
+   0.4984  720.8829 v _21009_/B (AND2x2_ASAP7_75t_R_upper)
+  27.7287  748.6116 v _21009_/Y (AND2x2_ASAP7_75t_R_upper)
+   0.2442  748.8558 v _37304_/B (FAx1_ASAP7_75t_R_upper)
+  36.5905  785.4463 ^ _37304_/CON (FAx1_ASAP7_75t_R_upper)
+   0.1943  785.6406 ^ _37312_/A (FAx1_ASAP7_75t_R_upper)
+  62.8577  848.4982 v _37312_/SN (FAx1_ASAP7_75t_R_upper)
+   0.1676  848.6659 v _37716_/B (HAxp5_ASAP7_75t_R_upper)
+  36.2601  884.9260 ^ _37716_/CON (HAxp5_ASAP7_75t_R_upper)
+  25.1968  910.1228 v _37716_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.1031  910.2259 v _37313_/CI (FAx1_ASAP7_75t_R_upper)
+  45.3557  955.5816 ^ _37313_/CON (FAx1_ASAP7_75t_R_upper)
+  25.4252  981.0068 v _37313_/SN (FAx1_ASAP7_75t_R_upper)
+   0.0835  981.0903 v _37717_/A (HAxp5_ASAP7_75t_R_upper)
+  62.4371 1043.5273 v _37717_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.3179 1043.8452 v place2089/A (BUFx3_ASAP7_75t_R_upper)
+  34.5224 1078.3677 v place2089/Y (BUFx3_ASAP7_75t_R_upper)
+   0.2839 1078.6515 v _37314_/CI (FAx1_ASAP7_75t_R_upper)
+  42.5876 1121.2391 ^ _37314_/SN (FAx1_ASAP7_75t_R_upper)
+   0.0671 1121.3062 ^ _37718_/B (HAxp5_ASAP7_75t_R_upper)
+  22.9736 1144.2798 v _37718_/CON (HAxp5_ASAP7_75t_R_upper)
+  15.5116 1159.7914 ^ _37718_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.0587 1159.8501 ^ _25313_/A (INVx1_ASAP7_75t_R_upper)
+  18.0009 1177.8511 v _25313_/Y (INVx1_ASAP7_75t_R_upper)
+   0.1950 1178.0460 v _25447_/A2 (AO21x1_ASAP7_75t_R_upper)
+  25.1918 1203.2378 v _25447_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0595 1203.2974 v _25449_/A2 (AO21x2_ASAP7_75t_R_upper)
+  31.4880 1234.7854 v _25449_/Y (AO21x2_ASAP7_75t_R_upper)
+   1.0488 1235.8342 v _25572_/A1 (AO21x1_ASAP7_75t_R_upper)
+  26.0627 1261.8970 v _25572_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0656 1261.9625 v _25574_/A2 (AO21x1_ASAP7_75t_R_upper)
+  27.4051 1289.3677 v _25574_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3523 1289.7198 v _25643_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  18.6191 1308.3390 ^ _25643_/Y (AOI21x1_ASAP7_75t_R_upper)
+   0.4395 1308.7786 ^ _25644_/A2 (OAI21x1_ASAP7_75t_R_upper)
+  14.9627 1323.7412 v _25644_/Y (OAI21x1_ASAP7_75t_R_upper)
+   0.1228 1323.8640 v _25754_/A1 (AO21x1_ASAP7_75t_R_upper)
+  27.5170 1351.3810 v _25754_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1343 1351.5154 v _25756_/A1 (AO21x1_ASAP7_75t_R_upper)
+  28.4053 1379.9207 v _25756_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3091 1380.2297 v _25820_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  18.9774 1399.2070 ^ _25820_/Y (AOI21x1_ASAP7_75t_R_upper)
+   0.3013 1399.5084 ^ _25821_/A2 (OAI21x1_ASAP7_75t_R_upper)
+  15.4264 1414.9348 v _25821_/Y (OAI21x1_ASAP7_75t_R_upper)
+   0.1953 1415.1301 v _25935_/A2 (AO21x1_ASAP7_75t_R_upper)
+  29.2272 1444.3573 v _25935_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1437 1444.5010 v _25984_/A1 (AO21x1_ASAP7_75t_R_upper)
+  27.5930 1472.0940 v _25984_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0977 1472.1917 v _26041_/A1 (AO21x1_ASAP7_75t_R_upper)
+  27.2199 1499.4116 v _26041_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0855 1499.4971 v rebuffer187/A (BUFx3_ASAP7_75t_R_upper)
+  20.3215 1519.8186 v rebuffer187/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0391 1519.8577 v rebuffer52/A (BUFx3_ASAP7_75t_R_upper)
+  17.5633 1537.4210 v rebuffer52/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0424 1537.4634 v place2020/A (BUFx3_ASAP7_75t_R_upper)
+  18.0842 1555.5476 v place2020/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0928 1555.6404 v _26042_/A (XOR2x2_ASAP7_75t_R_upper)
+  28.9290 1584.5693 v _26042_/Y (XOR2x2_ASAP7_75t_R_upper)
+   0.3970 1584.9664 v _26045_/A1 (OA21x2_ASAP7_75t_R_upper)
+  29.6126 1614.5790 v _26045_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.6425 1615.2216 v _26047_/A1 (AO21x2_ASAP7_75t_R_bottom)
+  28.6857 1643.9072 v _26047_/Y (AO21x2_ASAP7_75t_R_bottom)
+   0.2837 1644.1909 v _26048_/B (AO21x2_ASAP7_75t_R_bottom)
+  33.6051 1677.7960 v _26048_/Y (AO21x2_ASAP7_75t_R_bottom)
+   2.0354 1679.8314 v _26049_/B (NAND3x1_ASAP7_75t_R_bottom)
+  25.8784 1705.7098 ^ _26049_/Y (NAND3x1_ASAP7_75t_R_bottom)
+   0.5915 1706.3013 ^ _26056_/A1 (AO21x2_ASAP7_75t_R_bottom)
+  30.7531 1737.0544 ^ _26056_/Y (AO21x2_ASAP7_75t_R_bottom)
+   1.3799 1738.4343 ^ _26057_/A (INVx2_ASAP7_75t_R_upper)
+  18.9910 1757.4253 v _26057_/Y (INVx2_ASAP7_75t_R_upper)
+   2.2029 1759.6282 v place1657/A (BUFx6f_ASAP7_75t_R_upper)
+  28.4298 1788.0580 v place1657/Y (BUFx6f_ASAP7_75t_R_upper)
+   5.4502 1793.5082 v _28547_/B (NOR2x1_ASAP7_75t_R_upper)
+  13.8453 1807.3535 ^ _28547_/Y (NOR2x1_ASAP7_75t_R_upper)
+   0.0440 1807.3975 ^ _28548_/B (AO21x1_ASAP7_75t_R_upper)
+  18.2279 1825.6254 ^ _28548_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0564 1825.6818 ^ gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_/D (DFFASRHQNx1_ASAP7_75t_R_upper)
+          1825.6818   data arrival time
+
+1200.0000 1200.0000   clock core_clock (rise edge)
+   0.0000 1200.0000   clock source latency
+   0.0000 1200.0000 ^ clk_i (in)
+   1.1205 1201.1205 ^ delaybuf_0_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  15.6707 1216.7913 ^ delaybuf_0_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   1.6509 1218.4421 ^ delaybuf_1_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  17.5051 1235.9473 ^ delaybuf_1_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   1.4735 1237.4208 ^ clkbuf_regs_0_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  17.1751 1254.5958 ^ clkbuf_regs_0_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.1789 1254.7748 ^ clkbuf_0_clk_i_regs/A (BUFx16f_ASAP7_75t_R_bottom)
+  19.0976 1273.8723 ^ clkbuf_0_clk_i_regs/Y (BUFx16f_ASAP7_75t_R_bottom)
+   4.8863 1278.7587 ^ clkbuf_2_3__f_clk_i_regs/A (BUFx16f_ASAP7_75t_R_bottom)
+  30.4564 1309.2151 ^ clkbuf_2_3__f_clk_i_regs/Y (BUFx16f_ASAP7_75t_R_bottom)
+   6.4007 1315.6157 ^ clkbuf_leaf_24_clk_i_regs/A (BUFx24_ASAP7_75t_R_bottom)
+  32.6431 1348.2588 ^ clkbuf_leaf_24_clk_i_regs/Y (BUFx24_ASAP7_75t_R_bottom)
+   1.8087 1350.0675 ^ gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_/CLK (DFFASRHQNx1_ASAP7_75t_R_upper)
+   0.0000 1350.0675   clock reconvergence pessimism
+ -15.1777 1334.8898   library setup time
+          1334.8898   data required time
+-------------------------------------------------------------
+          1334.8898   data required time
+          -1825.6818   data arrival time
+-------------------------------------------------------------
+          -490.7920   slack (VIOLATED)
+
+
+== PATH botnet110
+Startpoint: if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clock (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk_i (in)
+   2.3231    2.3231 ^ clkbuf_0_clk_i/A (BUFx16f_ASAP7_75t_R_bottom)
+  17.0245   19.3476 ^ clkbuf_0_clk_i/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.3389   19.6865 ^ clkbuf_1_0__f_clk_i/A (BUFx16f_ASAP7_75t_R_bottom)
+  16.4131   36.0996 ^ clkbuf_1_0__f_clk_i/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.1400   36.2396 ^ _31997_/A (AND2x2_ASAP7_75t_R_upper)
+  23.9256   60.1652 ^ _31997_/Y (AND2x2_ASAP7_75t_R_upper)
+   1.5476   61.7129 ^ clkbuf_0_clk/A (BUFx16f_ASAP7_75t_R_bottom)
+  24.3519   86.0647 ^ clkbuf_0_clk/Y (BUFx16f_ASAP7_75t_R_bottom)
+   6.4315   92.4963 ^ clkbuf_2_1__f_clk/A (BUFx16f_ASAP7_75t_R_bottom)
+  33.5419  126.0381 ^ clkbuf_2_1__f_clk/Y (BUFx16f_ASAP7_75t_R_bottom)
+   4.3148  130.3529 ^ clkbuf_leaf_7_clk/A (BUFx24_ASAP7_75t_R_bottom)
+  34.5343  164.8872 ^ clkbuf_leaf_7_clk/Y (BUFx24_ASAP7_75t_R_bottom)
+   2.1606  167.0477 ^ if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_/CLK (DFFHQNx3_ASAP7_75t_R_upper)
+  85.5664  252.6141 v if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_/QN (DFFHQNx3_ASAP7_75t_R_upper)
+   1.1023  253.7164 v _32497_/A (INVx6_ASAP7_75t_R_upper)
+  18.4804  272.1967 ^ _32497_/Y (INVx6_ASAP7_75t_R_upper)
+   1.3986  273.5954 ^ place2347/A (BUFx3_ASAP7_75t_R_upper)
+  30.0277  303.6230 ^ place2347/Y (BUFx3_ASAP7_75t_R_upper)
+   1.6661  305.2892 ^ _15287__source_cone_d2_net2346__PIN3D_LTREE_upper_L1_B1/A (BUFx12f_ASAP7_75t_R_upper)
+  21.4845  326.7737 ^ _15287__source_cone_d2_net2346__PIN3D_LTREE_upper_L1_B1/Y (BUFx12f_ASAP7_75t_R_upper)
+   2.7095  329.4832 ^ place2345/A (BUFx3_ASAP7_75t_R_upper)
+  35.9013  365.3845 ^ place2345/Y (BUFx3_ASAP7_75t_R_upper)
+  29.7707  395.1552 ^ _35218_/B (OA21x2_ASAP7_75t_R_upper)
+  37.6795  432.8347 ^ _35218_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.0268  432.8615 ^ _35219_/B (OA21x2_ASAP7_75t_R_upper)
+  21.1060  453.9674 ^ _35219_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.0527  454.0201 ^ _35220_/B (AO21x1_ASAP7_75t_R_upper)
+  15.5180  469.5381 ^ _35220_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0523  469.5904 ^ _35221_/A (AND2x2_ASAP7_75t_R_upper)
+  18.7428  488.3333 ^ _35221_/Y (AND2x2_ASAP7_75t_R_upper)
+   0.0350  488.3683 ^ _35222_/B (AO21x1_ASAP7_75t_R_upper)
+  19.3770  507.7453 ^ _35222_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3084  508.0537 ^ _35227_/B2 (AOI221x1_ASAP7_75t_R_upper)
+  25.8656  533.9194 v _35227_/Y (AOI221x1_ASAP7_75t_R_upper)
+   1.0608  534.9802 v _35260_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  44.9135  579.8937 ^ _35260_/Y (AOI21x1_ASAP7_75t_R_upper)
+   5.9931  585.8868 ^ _35266_/A (INVx1_ASAP7_75t_R_upper)
+  28.3288  614.2156 v _35266_/Y (INVx1_ASAP7_75t_R_upper)
+   0.4483  614.6639 v _20986_/A1 (AO21x1_ASAP7_75t_R_upper)
+  31.6913  646.3552 v _20986_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1537  646.5089 v place2202/A (BUFx3_ASAP7_75t_R_upper)
+  26.3840  672.8929 v place2202/Y (BUFx3_ASAP7_75t_R_upper)
+   0.4984  673.3913 v _21009_/B (AND2x2_ASAP7_75t_R_upper)
+  25.2078  698.5991 v _21009_/Y (AND2x2_ASAP7_75t_R_upper)
+   0.2442  698.8433 v _37304_/B (FAx1_ASAP7_75t_R_upper)
+  33.2641  732.1074 ^ _37304_/CON (FAx1_ASAP7_75t_R_upper)
+   0.1943  732.3017 ^ _37312_/A (FAx1_ASAP7_75t_R_upper)
+  57.1433  789.4451 v _37312_/SN (FAx1_ASAP7_75t_R_upper)
+   0.1676  789.6127 v _37716_/B (HAxp5_ASAP7_75t_R_upper)
+  32.9637  822.5765 ^ _37716_/CON (HAxp5_ASAP7_75t_R_upper)
+  22.9062  845.4827 v _37716_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.1031  845.5858 v _37313_/CI (FAx1_ASAP7_75t_R_upper)
+  41.2324  886.8182 ^ _37313_/CON (FAx1_ASAP7_75t_R_upper)
+  23.1139  909.9321 v _37313_/SN (FAx1_ASAP7_75t_R_upper)
+   0.0835  910.0156 v _37717_/A (HAxp5_ASAP7_75t_R_upper)
+  56.7610  966.7767 v _37717_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.3179  967.0945 v place2089/A (BUFx3_ASAP7_75t_R_upper)
+  31.3840  998.4785 v place2089/Y (BUFx3_ASAP7_75t_R_upper)
+   0.2839  998.7624 v _37314_/CI (FAx1_ASAP7_75t_R_upper)
+  38.7160 1037.4784 ^ _37314_/SN (FAx1_ASAP7_75t_R_upper)
+   0.0671 1037.5455 ^ _37718_/B (HAxp5_ASAP7_75t_R_upper)
+  20.8852 1058.4307 v _37718_/CON (HAxp5_ASAP7_75t_R_upper)
+  14.1015 1072.5322 ^ _37718_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.0587 1072.5909 ^ _25313_/A (INVx1_ASAP7_75t_R_upper)
+  16.3645 1088.9553 v _25313_/Y (INVx1_ASAP7_75t_R_upper)
+   0.1950 1089.1504 v _25447_/A2 (AO21x1_ASAP7_75t_R_upper)
+  22.9017 1112.0520 v _25447_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0595 1112.1116 v _25449_/A2 (AO21x2_ASAP7_75t_R_upper)
+  28.6255 1140.7371 v _25449_/Y (AO21x2_ASAP7_75t_R_upper)
+   1.0488 1141.7859 v _25572_/A1 (AO21x1_ASAP7_75t_R_upper)
+  23.6934 1165.4792 v _25572_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0656 1165.5449 v _25574_/A2 (AO21x1_ASAP7_75t_R_upper)
+  24.9137 1190.4586 v _25574_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3523 1190.8109 v _25643_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  16.9265 1207.7373 ^ _25643_/Y (AOI21x1_ASAP7_75t_R_upper)
+   0.4395 1208.1769 ^ _25644_/A2 (OAI21x1_ASAP7_75t_R_upper)
+  13.6025 1221.7793 v _25644_/Y (OAI21x1_ASAP7_75t_R_upper)
+   0.1228 1221.9021 v _25754_/A1 (AO21x1_ASAP7_75t_R_upper)
+  25.0154 1246.9176 v _25754_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1343 1247.0519 v _25756_/A1 (AO21x1_ASAP7_75t_R_upper)
+  25.8230 1272.8749 v _25756_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3091 1273.1840 v _25820_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  17.2522 1290.4362 ^ _25820_/Y (AOI21x1_ASAP7_75t_R_upper)
+   0.3013 1290.7375 ^ _25821_/A2 (OAI21x1_ASAP7_75t_R_upper)
+  14.0241 1304.7616 v _25821_/Y (OAI21x1_ASAP7_75t_R_upper)
+   0.1953 1304.9569 v _25935_/A2 (AO21x1_ASAP7_75t_R_upper)
+  26.5702 1331.5271 v _25935_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1437 1331.6708 v _25984_/A1 (AO21x1_ASAP7_75t_R_upper)
+  25.0846 1356.7554 v _25984_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0977 1356.8530 v _26041_/A1 (AO21x1_ASAP7_75t_R_upper)
+  24.7453 1381.5984 v _26041_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0855 1381.6838 v rebuffer187/A (BUFx3_ASAP7_75t_R_upper)
+  18.4741 1400.1580 v rebuffer187/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0391 1400.1970 v rebuffer52/A (BUFx3_ASAP7_75t_R_upper)
+  15.9667 1416.1637 v rebuffer52/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0424 1416.2062 v place2020/A (BUFx3_ASAP7_75t_R_upper)
+  16.4402 1432.6464 v place2020/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0928 1432.7391 v _26042_/A (XOR2x2_ASAP7_75t_R_upper)
+  26.2991 1459.0382 v _26042_/Y (XOR2x2_ASAP7_75t_R_upper)
+   0.3970 1459.4353 v _26045_/A1 (OA21x2_ASAP7_75t_R_upper)
+  26.9206 1486.3558 v _26045_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.6425 1486.9983 v _26047_/A1 (AO21x2_ASAP7_75t_R_bottom)
+  28.6857 1515.6841 v _26047_/Y (AO21x2_ASAP7_75t_R_bottom)
+   0.3120 1515.9960 v _26048_/B (AO21x2_ASAP7_75t_R_bottom)
+  33.6051 1549.6011 v _26048_/Y (AO21x2_ASAP7_75t_R_bottom)
+   2.2390 1551.8401 v _26049_/B (NAND3x1_ASAP7_75t_R_bottom)
+  25.8784 1577.7185 ^ _26049_/Y (NAND3x1_ASAP7_75t_R_bottom)
+   0.6507 1578.3693 ^ _26056_/A1 (AO21x2_ASAP7_75t_R_bottom)
+  30.7531 1609.1223 ^ _26056_/Y (AO21x2_ASAP7_75t_R_bottom)
+   1.3799 1610.5022 ^ _26057_/A (INVx2_ASAP7_75t_R_upper)
+  17.2646 1627.7668 v _26057_/Y (INVx2_ASAP7_75t_R_upper)
+   2.2029 1629.9697 v place1657/A (BUFx6f_ASAP7_75t_R_upper)
+  25.8452 1655.8149 v place1657/Y (BUFx6f_ASAP7_75t_R_upper)
+   5.4502 1661.2651 v _28547_/B (NOR2x1_ASAP7_75t_R_upper)
+  12.5866 1673.8517 ^ _28547_/Y (NOR2x1_ASAP7_75t_R_upper)
+   0.0440 1673.8958 ^ _28548_/B (AO21x1_ASAP7_75t_R_upper)
+  16.5707 1690.4664 ^ _28548_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0564 1690.5228 ^ gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_/D (DFFASRHQNx1_ASAP7_75t_R_upper)
+          1690.5228   data arrival time
+
+1200.0000 1200.0000   clock core_clock (rise edge)
+   0.0000 1200.0000   clock source latency
+   0.0000 1200.0000 ^ clk_i (in)
+   1.1205 1201.1205 ^ delaybuf_0_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  15.6707 1216.7913 ^ delaybuf_0_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   1.8160 1218.6072 ^ delaybuf_1_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  17.5051 1236.1123 ^ delaybuf_1_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   1.6208 1237.7332 ^ clkbuf_regs_0_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  17.1751 1254.9083 ^ clkbuf_regs_0_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.1967 1255.1050 ^ clkbuf_0_clk_i_regs/A (BUFx16f_ASAP7_75t_R_bottom)
+  19.0977 1274.2028 ^ clkbuf_0_clk_i_regs/Y (BUFx16f_ASAP7_75t_R_bottom)
+   5.3749 1279.5776 ^ clkbuf_2_3__f_clk_i_regs/A (BUFx16f_ASAP7_75t_R_bottom)
+  30.4563 1310.0339 ^ clkbuf_2_3__f_clk_i_regs/Y (BUFx16f_ASAP7_75t_R_bottom)
+   7.0408 1317.0748 ^ clkbuf_leaf_24_clk_i_regs/A (BUFx24_ASAP7_75t_R_bottom)
+  32.6430 1349.7178 ^ clkbuf_leaf_24_clk_i_regs/Y (BUFx24_ASAP7_75t_R_bottom)
+   1.8088 1351.5266 ^ gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_/CLK (DFFASRHQNx1_ASAP7_75t_R_upper)
+   0.0000 1351.5266   clock reconvergence pessimism
+ -15.1777 1336.3488   library setup time
+          1336.3488   data required time
+-------------------------------------------------------------
+          1336.3488   data required time
+          -1690.5228   data arrival time
+-------------------------------------------------------------
+          -354.1740   slack (VIOLATED)
+
+
+== PATH upnet110
+Startpoint: if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core_clock (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk_i (in)
+   2.3231    2.3231 ^ clkbuf_0_clk_i/A (BUFx16f_ASAP7_75t_R_bottom)
+  17.0245   19.3476 ^ clkbuf_0_clk_i/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.3081   19.6557 ^ clkbuf_1_0__f_clk_i/A (BUFx16f_ASAP7_75t_R_bottom)
+  16.4131   36.0688 ^ clkbuf_1_0__f_clk_i/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.1400   36.2088 ^ _31997_/A (AND2x2_ASAP7_75t_R_upper)
+  23.9256   60.1344 ^ _31997_/Y (AND2x2_ASAP7_75t_R_upper)
+   1.5476   61.6821 ^ clkbuf_0_clk/A (BUFx16f_ASAP7_75t_R_bottom)
+  24.3519   86.0339 ^ clkbuf_0_clk/Y (BUFx16f_ASAP7_75t_R_bottom)
+   5.8468   91.8808 ^ clkbuf_2_1__f_clk/A (BUFx16f_ASAP7_75t_R_bottom)
+  33.5419  125.4226 ^ clkbuf_2_1__f_clk/Y (BUFx16f_ASAP7_75t_R_bottom)
+   3.9225  129.3452 ^ clkbuf_leaf_7_clk/A (BUFx24_ASAP7_75t_R_bottom)
+  34.5343  163.8794 ^ clkbuf_leaf_7_clk/Y (BUFx24_ASAP7_75t_R_bottom)
+   2.1606  166.0400 ^ if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_/CLK (DFFHQNx3_ASAP7_75t_R_upper)
+  85.5664  251.6064 v if_stage_i.instr_rdata_id_o[16]$_DFFE_PP_/QN (DFFHQNx3_ASAP7_75t_R_upper)
+   1.2125  252.8188 v _32497_/A (INVx6_ASAP7_75t_R_upper)
+  18.4804  271.2992 ^ _32497_/Y (INVx6_ASAP7_75t_R_upper)
+   1.5385  272.8377 ^ place2347/A (BUFx3_ASAP7_75t_R_upper)
+  30.0277  302.8654 ^ place2347/Y (BUFx3_ASAP7_75t_R_upper)
+   1.8327  304.6981 ^ _15287__source_cone_d2_net2346__PIN3D_LTREE_upper_L1_B1/A (BUFx12f_ASAP7_75t_R_upper)
+  21.4845  326.1826 ^ _15287__source_cone_d2_net2346__PIN3D_LTREE_upper_L1_B1/Y (BUFx12f_ASAP7_75t_R_upper)
+   2.9804  329.1631 ^ place2345/A (BUFx3_ASAP7_75t_R_upper)
+  35.9013  365.0644 ^ place2345/Y (BUFx3_ASAP7_75t_R_upper)
+  32.7478  397.8121 ^ _35218_/B (OA21x2_ASAP7_75t_R_upper)
+  37.6795  435.4917 ^ _35218_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.0295  435.5212 ^ _35219_/B (OA21x2_ASAP7_75t_R_upper)
+  21.1060  456.6271 ^ _35219_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.0579  456.6851 ^ _35220_/B (AO21x1_ASAP7_75t_R_upper)
+  15.5180  472.2031 ^ _35220_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0576  472.2606 ^ _35221_/A (AND2x2_ASAP7_75t_R_upper)
+  18.7428  491.0034 ^ _35221_/Y (AND2x2_ASAP7_75t_R_upper)
+   0.0385  491.0420 ^ _35222_/B (AO21x1_ASAP7_75t_R_upper)
+  19.3770  510.4190 ^ _35222_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3393  510.7583 ^ _35227_/B2 (AOI221x1_ASAP7_75t_R_upper)
+  25.8656  536.6239 v _35227_/Y (AOI221x1_ASAP7_75t_R_upper)
+   1.1668  537.7908 v _35260_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  44.9135  582.7043 ^ _35260_/Y (AOI21x1_ASAP7_75t_R_upper)
+   6.5924  589.2967 ^ _35266_/A (INVx1_ASAP7_75t_R_upper)
+  28.3288  617.6255 v _35266_/Y (INVx1_ASAP7_75t_R_upper)
+   0.4931  618.1186 v _20986_/A1 (AO21x1_ASAP7_75t_R_upper)
+  31.6913  649.8099 v _20986_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1691  649.9790 v place2202/A (BUFx3_ASAP7_75t_R_upper)
+  26.3840  676.3630 v place2202/Y (BUFx3_ASAP7_75t_R_upper)
+   0.5482  676.9113 v _21009_/B (AND2x2_ASAP7_75t_R_upper)
+  25.2078  702.1191 v _21009_/Y (AND2x2_ASAP7_75t_R_upper)
+   0.2686  702.3877 v _37304_/B (FAx1_ASAP7_75t_R_upper)
+  33.2641  735.6518 ^ _37304_/CON (FAx1_ASAP7_75t_R_upper)
+   0.2137  735.8655 ^ _37312_/A (FAx1_ASAP7_75t_R_upper)
+  57.1433  793.0089 v _37312_/SN (FAx1_ASAP7_75t_R_upper)
+   0.1844  793.1933 v _37716_/B (HAxp5_ASAP7_75t_R_upper)
+  32.9637  826.1570 ^ _37716_/CON (HAxp5_ASAP7_75t_R_upper)
+  22.9062  849.0633 v _37716_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.1134  849.1767 v _37313_/CI (FAx1_ASAP7_75t_R_upper)
+  41.2324  890.4091 ^ _37313_/CON (FAx1_ASAP7_75t_R_upper)
+  23.1139  913.5230 v _37313_/SN (FAx1_ASAP7_75t_R_upper)
+   0.0919  913.6149 v _37717_/A (HAxp5_ASAP7_75t_R_upper)
+  56.7610  970.3759 v _37717_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.3496  970.7255 v place2089/A (BUFx3_ASAP7_75t_R_upper)
+  31.3840 1002.1095 v place2089/Y (BUFx3_ASAP7_75t_R_upper)
+   0.3123 1002.4218 v _37314_/CI (FAx1_ASAP7_75t_R_upper)
+  38.7160 1041.1378 ^ _37314_/SN (FAx1_ASAP7_75t_R_upper)
+   0.0737 1041.2115 ^ _37718_/B (HAxp5_ASAP7_75t_R_upper)
+  20.8852 1062.0968 v _37718_/CON (HAxp5_ASAP7_75t_R_upper)
+  14.1015 1076.1982 ^ _37718_/SN (HAxp5_ASAP7_75t_R_upper)
+   0.0646 1076.2628 ^ _25313_/A (INVx1_ASAP7_75t_R_upper)
+  16.3645 1092.6273 v _25313_/Y (INVx1_ASAP7_75t_R_upper)
+   0.2145 1092.8418 v _25447_/A2 (AO21x1_ASAP7_75t_R_upper)
+  22.9017 1115.7435 v _25447_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0654 1115.8088 v _25449_/A2 (AO21x2_ASAP7_75t_R_upper)
+  28.6255 1144.4344 v _25449_/Y (AO21x2_ASAP7_75t_R_upper)
+   1.1537 1145.5881 v _25572_/A1 (AO21x1_ASAP7_75t_R_upper)
+  23.6934 1169.2816 v _25572_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0723 1169.3539 v _25574_/A2 (AO21x1_ASAP7_75t_R_upper)
+  24.9137 1194.2676 v _25574_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3875 1194.6550 v _25643_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  16.9265 1211.5815 ^ _25643_/Y (AOI21x1_ASAP7_75t_R_upper)
+   0.4835 1212.0651 ^ _25644_/A2 (OAI21x1_ASAP7_75t_R_upper)
+  13.6025 1225.6675 v _25644_/Y (OAI21x1_ASAP7_75t_R_upper)
+   0.1350 1225.8025 v _25754_/A1 (AO21x1_ASAP7_75t_R_upper)
+  25.0154 1250.8179 v _25754_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1478 1250.9657 v _25756_/A1 (AO21x1_ASAP7_75t_R_upper)
+  25.8230 1276.7887 v _25756_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.3400 1277.1287 v _25820_/A2 (AOI21x1_ASAP7_75t_R_upper)
+  17.2522 1294.3809 ^ _25820_/Y (AOI21x1_ASAP7_75t_R_upper)
+   0.3315 1294.7124 ^ _25821_/A2 (OAI21x1_ASAP7_75t_R_upper)
+  14.0241 1308.7365 v _25821_/Y (OAI21x1_ASAP7_75t_R_upper)
+   0.2148 1308.9513 v _25935_/A2 (AO21x1_ASAP7_75t_R_upper)
+  26.5702 1335.5215 v _25935_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1580 1335.6794 v _25984_/A1 (AO21x1_ASAP7_75t_R_upper)
+  25.0846 1360.7640 v _25984_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.1074 1360.8715 v _26041_/A1 (AO21x1_ASAP7_75t_R_upper)
+  24.7453 1385.6167 v _26041_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0940 1385.7108 v rebuffer187/A (BUFx3_ASAP7_75t_R_upper)
+  18.4741 1404.1849 v rebuffer187/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0430 1404.2279 v rebuffer52/A (BUFx3_ASAP7_75t_R_upper)
+  15.9667 1420.1946 v rebuffer52/Y (BUFx3_ASAP7_75t_R_upper)
+   0.0466 1420.2412 v place2020/A (BUFx3_ASAP7_75t_R_upper)
+  16.4402 1436.6813 v place2020/Y (BUFx3_ASAP7_75t_R_upper)
+   0.1021 1436.7834 v _26042_/A (XOR2x2_ASAP7_75t_R_upper)
+  26.2991 1463.0825 v _26042_/Y (XOR2x2_ASAP7_75t_R_upper)
+   0.4367 1463.5192 v _26045_/A1 (OA21x2_ASAP7_75t_R_upper)
+  26.9206 1490.4398 v _26045_/Y (OA21x2_ASAP7_75t_R_upper)
+   0.6425 1491.0823 v _26047_/A1 (AO21x2_ASAP7_75t_R_bottom)
+  28.6857 1519.7679 v _26047_/Y (AO21x2_ASAP7_75t_R_bottom)
+   0.2837 1520.0516 v _26048_/B (AO21x2_ASAP7_75t_R_bottom)
+  33.6051 1553.6567 v _26048_/Y (AO21x2_ASAP7_75t_R_bottom)
+   2.0354 1555.6921 v _26049_/B (NAND3x1_ASAP7_75t_R_bottom)
+  25.8784 1581.5706 ^ _26049_/Y (NAND3x1_ASAP7_75t_R_bottom)
+   0.5915 1582.1621 ^ _26056_/A1 (AO21x2_ASAP7_75t_R_bottom)
+  30.7531 1612.9152 ^ _26056_/Y (AO21x2_ASAP7_75t_R_bottom)
+   1.3799 1614.2950 ^ _26057_/A (INVx2_ASAP7_75t_R_upper)
+  17.2646 1631.5597 v _26057_/Y (INVx2_ASAP7_75t_R_upper)
+   2.4233 1633.9829 v place1657/A (BUFx6f_ASAP7_75t_R_upper)
+  25.8452 1659.8281 v place1657/Y (BUFx6f_ASAP7_75t_R_upper)
+   5.9952 1665.8234 v _28547_/B (NOR2x1_ASAP7_75t_R_upper)
+  12.5866 1678.4100 ^ _28547_/Y (NOR2x1_ASAP7_75t_R_upper)
+   0.0483 1678.4583 ^ _28548_/B (AO21x1_ASAP7_75t_R_upper)
+  16.5707 1695.0291 ^ _28548_/Y (AO21x1_ASAP7_75t_R_upper)
+   0.0621 1695.0911 ^ gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_/D (DFFASRHQNx1_ASAP7_75t_R_upper)
+          1695.0911   data arrival time
+
+1200.0000 1200.0000   clock core_clock (rise edge)
+   0.0000 1200.0000   clock source latency
+   0.0000 1200.0000 ^ clk_i (in)
+   1.1205 1201.1205 ^ delaybuf_0_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  15.6707 1216.7913 ^ delaybuf_0_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   1.6509 1218.4421 ^ delaybuf_1_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  17.5051 1235.9473 ^ delaybuf_1_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   1.4735 1237.4208 ^ clkbuf_regs_0_core_clock/A (BUFx16f_ASAP7_75t_R_bottom)
+  17.1751 1254.5958 ^ clkbuf_regs_0_core_clock/Y (BUFx16f_ASAP7_75t_R_bottom)
+   0.1789 1254.7748 ^ clkbuf_0_clk_i_regs/A (BUFx16f_ASAP7_75t_R_bottom)
+  19.0976 1273.8723 ^ clkbuf_0_clk_i_regs/Y (BUFx16f_ASAP7_75t_R_bottom)
+   4.8863 1278.7587 ^ clkbuf_2_3__f_clk_i_regs/A (BUFx16f_ASAP7_75t_R_bottom)
+  30.4564 1309.2151 ^ clkbuf_2_3__f_clk_i_regs/Y (BUFx16f_ASAP7_75t_R_bottom)
+   6.4007 1315.6157 ^ clkbuf_leaf_24_clk_i_regs/A (BUFx24_ASAP7_75t_R_bottom)
+  32.6431 1348.2588 ^ clkbuf_leaf_24_clk_i_regs/Y (BUFx24_ASAP7_75t_R_bottom)
+   1.8087 1350.0675 ^ gen_regfile_ff.register_file_i.rf_reg[855]$_DFFE_PN0P_/CLK (DFFASRHQNx1_ASAP7_75t_R_upper)
+   0.0000 1350.0675   clock reconvergence pessimism
+ -15.1777 1334.8898   library setup time
+          1334.8898   data required time
+-------------------------------------------------------------
+          1334.8898   data required time
+          -1695.0911   data arrival time
+-------------------------------------------------------------
+          -360.2013   slack (VIOLATED)
+
+
+G4C_STATE_DONE
+RC=0
+PEAK_BYTES=544391168
