@@ -1,0 +1,52 @@
+== lin1
+CLOCK_STRETCH 1 period=1200.000000
+ACTIVITY vectorless 0.2 0.5
+Group                      Internal      Switching        Leakage          Total
+Sequential           1.52647879e-03 1.58294933e-04 3.68342114e-07 1.68514205e-03  10.0%
+Combinational        7.17349909e-03 6.56789821e-03 1.56510566e-06 1.37429629e-02  81.6%
+Clock                8.40608962e-04 5.72646444e-04 1.07370695e-07 1.41336280e-03   8.4%
+Total                9.54051968e-03 7.29883462e-03 2.04076468e-06 1.68413967e-02 100.0%
+Total power      : 5.20e-03 W
+Total power      : 5.20e-03 W
+Total power      : 1.16e-02 W
+Total power      : 1.16e-02 W
+== lin2
+CLOCK_STRETCH 2 period=2400.000000
+ACTIVITY vectorless 0.2 0.5
+Group                      Internal      Switching        Leakage          Total
+Sequential           7.63239397e-04 7.91474667e-05 3.68342114e-07 8.42755195e-04   9.7%
+Combinational        3.73950624e-03 3.38048674e-03 1.56510566e-06 7.12155784e-03  82.1%
+Clock                4.20304481e-04 2.86323222e-04 1.07370695e-07 7.06735125e-04   8.2%
+Total                4.92301630e-03 3.74595542e-03 2.04076468e-06 8.67101271e-03 100.0%
+Total power      : 2.62e-03 W
+Total power      : 2.62e-03 W
+Total power      : 6.05e-03 W
+Total power      : 6.05e-03 W
+== glin1
+CLOCK_STRETCH 1 period=1200.000000
+Group                      Internal      Switching        Leakage          Total
+Sequential           1.83544948e-03 1.58294933e-04 3.63160922e-07 1.99410762e-03  28.9%
+Combinational        1.26695738e-03 1.83354947e-03 1.20814502e-06 3.10171512e-03  44.9%
+Clock                1.07376184e-03 7.38679199e-04 9.67117018e-08 1.81253778e-03  26.2%
+Total                4.17617522e-03 2.73051765e-03 1.66805546e-06 6.90836087e-03 100.0%
+Total power      : 4.35e-03 W
+Total power      : 4.35e-03 W
+Total power      : 2.56e-03 W
+Total power      : 2.56e-03 W
+== glin2
+CLOCK_STRETCH 2 period=2400.000000
+Group                      Internal      Switching        Leakage          Total
+Sequential           9.17724741e-04 7.91474667e-05 3.63160922e-07 9.97235416e-04  28.9%
+Combinational        6.33478689e-04 9.16774734e-04 1.20814502e-06 1.55146164e-03  44.9%
+Clock                5.36880922e-04 3.69339599e-04 9.67117018e-08 9.06317204e-04  26.2%
+Total                2.08808761e-03 1.36525882e-03 1.66805546e-06 3.45501443e-03 100.0%
+Total power      : 2.18e-03 W
+Total power      : 2.18e-03 W
+Total power      : 1.28e-03 W
+Total power      : 1.28e-03 W
+== lin_ratio.py lin1 lin2
+bot P ratio 0.504245 IR ratio 0.503559 rel dev -1.36e-03
+up P ratio 0.519611 IR ratio 0.520404 rel dev +1.53e-03
+== lin_ratio.py glin1 glin2
+bot P ratio 0.500096 IR ratio 0.500094 rel dev -4.34e-06
+up P ratio 0.500163 IR ratio 0.500179 rel dev +3.27e-05
