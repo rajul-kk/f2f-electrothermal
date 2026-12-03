@@ -134,12 +134,12 @@ PDNSim runs before the derate so the current it reads cannot depend on the derat
 - `k = 0` is the single pass, recorded separately (A1).
 - The worst-node `IR_max` is reported.
 - Leakage in `V` is first order (`V/V_nom`), stated as a model choice.
-- `df` uses bilinear interpolation in `(T, V)` on the 0.70 V-normalised mean of the INVx1 and NAND2x1 ratios (`derate_tv.json`, sha `7b54fba0…`). Outside the grid it extrapolates linearly from the edge segment and flags `out_of_grid`.
+- `df` uses bilinear interpolation in `(T, V)` on the 0.70 V-normalised mean of the INVx1 and NAND2x1 ratios (`derate_tv.json`, sha `7b54fba0…`). Outside the grid it extrapolates linearly from the edge segment and flags `out_of_grid`. *Amended 25 Nov (owner, after dry v1): the table now runs 0–150 °C (`record/2026-11-25_derate_tv150/derate_tv150.json`, sha `3d3ac25a…`); see "Owner decisions (25 Nov 2026, after dry v1)".*
 - The 10× arm scales PDN current only; thermal power is unchanged. Whether thermal power should also scale is an owner question.
 
 **Per unit:**
 - One 25 °C state (C1 timing baseline; B2's first point).
-- Per ambient: the coupled 1× loop and the coupled 10× loop.
+- Per ambient: the coupled 1× loop and the coupled 10× loop. *Amended 25 Nov: the 10× loop runs only on units with a VCD (`default` runs 1× alone at both ambients); see "Owner decisions (25 Nov 2026, after dry v1)".*
 - Two uniform-T bound states at the single-pass `T*` (`T̄_up` on both tiers, `T̄_bot` on both tiers; B3).
 
 **One-off controls on `crc32/w000`:**
@@ -186,6 +186,7 @@ PDNSim runs before the derate so the current it reads cannot depend on the derat
 ### 1. Temperature and Voltage Delay/Resistance Models
 
 - **Cell delay factor `df(T, V)`:** Re-use `stretch_tir/derate_probe.py` (`INVx1` and `NAND2x1` FO4 chains in `ngspice` with ASAP7 TT BSIM-CMG models) extended from 1D `(T at 0.70 V)` to a small 2D grid: `T in {0, 25, 50, 75, 100, 125} °C` × `V in {0.63, 0.665, 0.70} V` (0%, 5%, 10% IR drop), normalised so `df(25 °C, 0.70 V) = 1.0000`. Interpolate smoothly (monotone/bilinear or quadratic in `(T, V)`) per tier using tier mean `T_tier` (and report peak-`T_tier` sensitivity as a bound).
+  *Amended 25 Nov: the T axis is `{0, 25, 50, 75, 100, 125, 150} °C` (see "Owner decisions (25 Nov 2026, after dry v1)").*
 - **Interconnect resistance factor `wf(T)`:** Bulk-Cu linear TCR from `stretch_tir/README.md`: `wf(T) = 1 + 0.0039 * (T - 25 °C)`, applied independently to bottom metal/via layers (`wf(T_bot)`) and upper metal/via layers (`wf(T_up)`), with `hb_layer` at `wf(0.5 * (T_bot + T_up))`. Thin-film size-effect TCR reduction (which would make metal `wf(T)` smaller) is noted as a caveat, matching goal 14.
 - **Per-tier activity input to OpenSTA/PDNSim:** Load the exact G3 `v3-tt` VCD / toggle activity (or `default` vectorless `0.2 / 0.5` activity) with the pinned TT `tierlib_v1` Liberties so OpenSTA's per-instance power matches G3 `v3-tt`.
 
@@ -302,4 +303,37 @@ Base (no derate) period_min is 1574.83 ps for every unit (C1). Controls on crc32
 
 Out of grid: only `default` at 358.15 K. Its bottom-tier mean is 129.59 C at k = 0 and settles at 129.17 C (x1) and 125.78 C (x10); its upper-tier mean is 126.08 C at k = 0 and settles at 125.69 C (x1), and 122.44 C (x10, inside). Both are above the 125 C edge of `derate_tv.json` in places, so `df` there is a linear extrapolation over at most 4.6 K (`results/default/hot.json`, `out_of_grid` per iteration). Every VCD unit stays inside the grid.
 
-Worst-node drop: the loop uses the mean drop and guards only the mean (`V_FLOOR`). The worst-node sums are recorded as a bound and are not physical everywhere. For `default` at 358.15 K the final upper-tier worst node is 104.7 mV at x1 (15% of the 0.7 V supply) and 986.5 mV at x10, which exceeds the supply. A linear IR model cannot hold there. For comparison, `crc32/w000` at 358.15 K has 8.1 / 1.8 mV (bottom / upper) at x1 and 79.7 / 17.3 mV at x10 (`results/*/hot.json`, `final.ir.*.max_V`). This bears on the 10x arm scope (owner question).
+Worst-node drop: the loop uses the mean drop and guards only the mean (`V_FLOOR`). The worst-node sums are recorded as a bound and are not physical everywhere. For `default` at 358.15 K the final upper-tier worst-node sum (worst VDD drop + worst VSS bounce, possibly on different nodes) is 104.7 mV at x1 (15% of the 0.7 V supply) and 986.5 mV at x10 (455 + 532 mV), which exceeds the supply. A linear IR model cannot hold there. For comparison, `crc32/w000` at 358.15 K has 8.1 / 1.8 mV (bottom / upper) at x1 and 79.7 / 17.3 mV at x10 (`results/*/hot.json`, `final.ir.*.max_V`). This bears on the 10x arm scope (owner question).
+
+## Owner decisions (25 Nov 2026, after dry v1)
+
+The owner wrote "real activity and extend the table and do your recommendations" in chat on 25 Nov, answering the questions raised by dry v1.
+
+1. **10x arm scope: real activity only.** The 10x arm runs only on units with a VCD. `default` (vectorless 0.2/0.5) runs the 1x arm alone, because at 10x its upper-tier worst VDD drop (455 mV) plus worst VSS bounce (532 mV) is 986.5 mV, more than the 0.7 V supply (`record/2026-11-25_dry_v1/evidence/default_hot_x10_k5.log`, raw TOP worst drops 47.9 / 56.0 mV × current scale 0.950 × 10). The two worst values may sit on different nodes, so no single node is shown past the supply, but a 532 mV ground bounce alone is outside any linear grid model. At 300 K the same sum is 829.5 mV (dry v1 `results/default/nominal.json`, x10 `final.ir.up.max_V`), so `default` drops 10x at both ambients. In code: `dry_probe.arms_for`; `summarize` counts a case with a missing 10x arm, or a 10x arm on `default`, as missing. Each arm records the worst VDD drop and worst VSS bounce per tier separately (`ir_max_V`), so the 10x scope on the VCD units rests on their own numbers (dry v2).
+2. **Derate table extended to 150 °C.** `derate_probe.py --temps` (grid mode only; without `--vdd` the output is still goal 14's). Run: `record/2026-11-25_derate_tv150` (`run.sh`, `log.txt`), 65 s, 58 MiB peak, in `opentsense:g94b`. The same run reproduced the goal 14 table (`b988d898…`) and the 0–125 °C table (`7b54fba0…`) byte for byte, and the new table equals the old one at every shared (T, V) node, so values below 125 °C cannot move. The 150 °C points continue the trend (0.7 V: INVx1 1.0832 → 1.0993, NAND2x1 1.0905 → 1.1052). The model card's validity above 125 °C is not checked here: `derate_probe.py` discards ngspice output whenever both delays are measured, so a model-range warning would not show; stated as a limit. The hottest tier mean any `df` call sees in dry v1 is 129.59 °C (`default` at 358.15 K, bounds and k = 0), inside the new edge. This does not bring `default` at 358.15 K inside the G92e leakage table, which still ends at 125 °C (note under the inputs table): `default` stays reported only.
+3. **Linearity bars confirmed:** IR ratio equals tier power ratio within `LIN_TOL = 1e-3`, and tier power must drop by at least `LIN_MIN_DROP = 0.25`, with the global-activity perturbation (pre-flight row "Linearity perturbation").
+4. **C4 amended: the ±5% current-closure clause is dropped.** PDNSim takes each instance's current from OpenSTA's power on the same activity, so total grid current equals `P_tier / V_nom` by construction and the clause cannot fail. C4 is the pinned node rows per net and their sum against the receipt instance count (as built, above). This changes a tolerance fixed "as drafted" on 24 Nov (decision 5); recommended, applied under "do your recommendations".
+5. **IR is a lower bound (limit, not a bar).** Supply enters each tier at ideal top-strap terminals (pre-flight row [UNVERIFIED-4]), with no package, bump or TSV resistance, so every IR number is a lower bound on the real drop. The README states it next to every IR result.
+6. **Commit of `derate_probe.py`.** The earlier (T, V) change was queued without loop receipts; the `--temps` change goes through the full loop, and its commit carries both.
+
+### Dry run v2 (25 Nov 2026)
+
+Run: `record/2026-11-25_dry_v2` (`run.sh`, `log.txt`, `summary.json`, `controls.json`, `manifest.json`, cited `results/`). This run uses the 0–150 °C table (`3d3ac25a…`), with 10x on the eight VCD units only. All 9 v3-tt units, both ambients. It took 59 min (10:45–11:44) in one 2 GB slot, and the container peak was 0.64 GB (641843200 bytes, the maximum over 178 calls). `summary.json`: complete, no failures, with `controls_ok`, `c0_all_ok` and `c1_all_ok` all true. An earlier start (10:41) was stopped after one unit, before the `vdd_max_V`/`vss_max_V` split was added, and is not used.
+
+**Free control against dry v1** (`compare_v1_v2.py`, output `compare_v1_v2.txt`). Below 125 °C the new table equals the old one, so a number can change only where a `df` call reaches above 125 °C.
+- Every number in every result file equals dry v1, except `default/hot.json`. The worst-node split fields are new, and the 10x arms of `default` are no longer run.
+- In `default/hot.json` only the derate state and the timing move (all 48 differing values are `.state.df_*` or `.timing.*` fields; `compare_v1_v2.txt` prints the first four, and the rest were checked against the file). The x1 final `period_min` goes from 1746.73 to 1746.66 ps. The bounds move from 1734.55 to 1734.44 ps (uniform `T_up`) and from 1739.13 to 1738.65 ps (uniform `T_bot`). T, V and IR are unchanged, because PDNSim runs before the derate.
+- `out_of_grid` is false on every iteration and every bound.
+
+**Worst nodes on the VCD units at 10x** (`compare_v1_v2.txt` to 0.1 mV; `summary.json` `ir_max_V` breaks the ties, 44.69 / 35.03 mV). The largest worst VDD drop is 44.7 mV (bottom tier, `crc32/w002` at 358.15 K) and the largest worst VSS bounce is 35.0 mV (bottom tier, `idle/w002` at 358.15 K). These are 6.4% and 5.0% of the 0.7 V supply. So the 10x arm stays in a range where a linear grid is a fair model on every real-activity unit.
+
+**Proposed bars on dry v2.** This is not a verdict, because the bars are not registered. Source: `bars_on_dry.py`, output `bars_on_dry_v2.txt`.
+
+| Bar | Result on dry v2 | Notes |
+|---|---|---|
+| B1 convergence | holds: all 34 loops (17 unit-arms × 2 ambients) converge in 3–5 iterations (`summary.json`) | |
+| B2 monotone (`period_min`, worst-node IR on both tiers: 25 °C < 300 K < 358.15 K) | holds on every unit and arm, on the coupled final state and on the single pass (`bars_on_dry_v2.txt`) | the script hard-codes slowdown, which is the sign `derate_probe.py` measured at every V (`derate_tv150` log); registration must pin whether B2 reads the single pass, the final state or both, and take the sign from the pinned table |
+| B3 bracket, timing | **fails on all 18 unit-ambients by 0.01–0.04 ps**: the single pass is faster than the uniform-`T_up` bound (for example `crc32/w000` at 358.15 K: 1700.27 against 1700.29 ps; WNS −500.2657 against −500.2929 ps) | the clock tree is mostly on the bottom tier (pre-flight "Derate edges" row). Heating only the bottom tier past `T_up` delays the capture clock more than the launch path, so the bracket's monotonicity premise does not hold for timing. The size is 0.01–0.13% of the single pass's shift from 25 °C. Cause inferred from the pre-flight clock-tree finding; no path was traced on dry v2. Pre-flight support: a both-edge 1.10 bottom-cell derate on the all-upper worst path moves the capture clock 147.5168 → 160.6375 ps and improves slack −374.8321 → −374.2979 ps (`record/2026-11-25_preflight/p10.log` lines 5, 127, 260, 269). Per-case margins: `bars_on_dry_v2.txt` (B3 lines) |
+| B3 bracket, IR | the weak bracket (≤) holds and the strict one fails on all 18: each tier's raw IR depends only on that tier's `wf`, so the single pass equals one bound exactly on each tier (`bars_on_dry_v2.txt`, `ir_strict_ok=False`) | B3 as drafted asks for a non-zero difference from both bounds, so per-tier IR fails it by construction; the weak form cannot fail. Either way it tests nothing |
+
+B3 needs an owner decision before registration (see the report of 25 Nov).
