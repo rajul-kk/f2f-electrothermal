@@ -1,10 +1,12 @@
-"""G4c dry probe: per-tier timing and static IR at G4's T*, single pass and coupled (P, T, V), on dry v3-tt units.
+"""G4c probe: per-tier timing and static IR at G4's T*, single pass and coupled (P, T, V), on one power source.
 
-    python gates/g4c/dry_probe.py OUT_DIR [unit ...]
+    python gates/g4c/dry_probe.py OUT_DIR [--check-inputs] [unit ...]     (dry: v3-tt units only)
+    python gates/g4c/run_gated.py OUT_DIR [--check-inputs] [unit ...]     (gated: v4-tt-test, after registration)
 
 Runs on the host (numpy + OpenTSense on PYTHONPATH); each OpenROAD state is one container of the pinned ORFS image
-(sta_ir.py). Only v3-tt units are accepted (sealed v4 windows are never read), and only the unit's own VCD is
-mounted. Outputs: results/<unit>/base.json, results/<unit>/<ambient>.json, controls.json, summary.json (written
+(sta_ir.py). A run reads only its own source's units (the dry entry refuses the sealed v4 windows), and only the
+unit's own VCD is mounted. The design-level controls (C2, C3, linearity) always run on the dry control unit with
+v3-tt inputs, the path dry v2 exercised. Outputs: results/<unit>/base.json, results/<unit>/<ambient>.json, controls.json, summary.json (written
 after every case; `complete` means every expected case and the controls are present under these settings, while
 validity is read separately from controls_ok, c0_all_ok, c1_all_ok and each arm's status). Resume skips a case
 only if its file carries the same settings hash (A17). Design and lints: gates/g4c/draft.md, "Dry script design".
@@ -17,6 +19,7 @@ import os
 import shutil
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -43,15 +46,42 @@ g4 = load_unique_module("g4c_g4_dry_loop", ROOT / "gates/g4/dry_loop.py")
 from opentsense.thermal import electrothermal as et
 from opentsense.thermal import runaway
 
-SOURCE = "v3-tt"
 MESH = "n16"
-G3_DIR = ROOT / "gates/g3/record/2026-11-23_power_v3"
+
+
+@dataclass(frozen=True)
+class Source:
+    """One G3 power source and the records that go with it (A9: units and manifest pin from G4's G3_POWER_SOURCES)."""
+    name: str        # key of g4.G3_POWER_SOURCES
+    stage: str       # "dry" or "gated"
+    g3_dir: Path     # G3 power record: power_manifest.json, results/<unit>/receipt.json and maps
+    vcd_dir: Path    # G3 VCDs, <program>/w<NNN>.vcd
+    c0_dir: Path     # G4 n16 margins at the same power, <unit>/margin_n16.json (C0 reference)
+    end_marker: str
+
+    @property
+    def manifest_sha(self):
+        return g4.G3_POWER_SOURCES[self.name][0]
+
+    @property
+    def units(self):
+        return g4.G3_POWER_SOURCES[self.name][3]
+
+
+DRY = Source("v3-tt", "dry", ROOT / "gates/g3/record/2026-11-23_power_v3",
+             ROOT / "gates/g3/record/2026-11-22_dry_v1/results", ROOT / "gates/g4/record/2026-11-23_dry_v3/results",
+             "G4C_DRY_COMPLETE")
+GATED = Source("v4-tt-test", "gated", ROOT / "gates/g3/record/2026-11-23_power_v4",
+               ROOT / "gates/g3/record/2026-11-23_dry_v2/results", ROOT / "gates/g4/record/2026-11-23_dry_v4/results",
+               "G4C_GATED_COMPLETE")
+# The design files (DB, SDC, SPEF, libs) come from the v3 stage for every source; build_context checks that the
+# source's manifest names the same archive, Liberties, image and corner.
+G3_DIR = DRY.g3_dir
 STAGE_DIR = G3_DIR / "stage"
 STAGE_LIST_SHA = "2293648fc2b821060f0a55070604251846a63cc284a4fd9722f5c5edf0ad78a6"
-VCD_DIR = ROOT / "gates/g3/record/2026-11-22_dry_v1/results"
+DESIGN_KEYS = ("archive_sha256", "liberty_sha256", "orfs_image", "corner")
 OPS_DIR = ROOT / "gates/g4/record/2026-11-22_dry_v1/operators"
 G92E = Path("D:/Work/FYP-search/fyp/opentsense/gates/g92e/record/asap7/result.json")
-G4_DRY_V3 = ROOT / "gates/g4/record/2026-11-23_dry_v3/results"
 # Owner, 25 Nov ("extend the table"): 0-150 C; equal to the 0-125 C table (7b54fba0) at every shared node.
 DERATE_TV = HERE / "record/2026-11-25_derate_tv150/derate_tv150.json"
 DERATE_TV_SHA = "3d3ac25a4528d2c72b43fb977e95f04ce6b2ba80aba303f3a63d0ce728f9b4e0"
@@ -74,7 +104,6 @@ LIN_STRETCH = 2.0
 LIN_MIN_DROP = 0.25
 # L102/N2: PDNSim voltage CSV rows per net (one per instance on that tier's grid), pinned from the pre-flight.
 REF_NODE_COUNTS = {"BOT_VDD": 11316, "BOT_VSS": 11316, "TOP_VDD": 10910, "TOP_VSS": 10910}
-END_MARKER = "G4C_DRY_COMPLETE"
 
 
 class GuardError(RuntimeError):
@@ -120,12 +149,12 @@ def verify_stage(stage_dir=STAGE_DIR, list_path=G3_DIR / "stage.sha256", expecte
     return {n: listed[n] for n in needed}
 
 
-def unit_activity(unit, manifest):
-    """(Tcl activity block, VCD host path or None) for a v3-tt unit; the VCD is checked against the manifest."""
+def unit_activity(unit, manifest, vcd_dir):
+    """(Tcl activity block, VCD host path or None) for a unit; the VCD is checked against its source's manifest."""
     if unit in VECTORLESS_UNITS:
         return si.vectorless_activity(), None
     entry = manifest["vcd_units"][unit]
-    vcd = VCD_DIR / entry["program"] / f"w{entry['window_index']:03d}.vcd"
+    vcd = Path(vcd_dir) / entry["program"] / f"w{entry['window_index']:03d}.vcd"
     if sha256(vcd) != entry["vcd_sha256"]:
         raise ValueError(f"{unit}: VCD does not match the power manifest")
     return si.vcd_activity(), vcd
@@ -136,9 +165,9 @@ def arms_for(unit):
     return ARMS_VECTORLESS if unit in VECTORLESS_UNITS else ARMS_VCD
 
 
-def load_receipt(unit):
-    """G3 v3 receipt; its instance count must equal the pinned node rows of the two VDD grids (N2)."""
-    rec = json.loads((G3_DIR / "results" / unit / "receipt.json").read_bytes())
+def load_receipt(unit, g3_dir):
+    """G3 receipt; its instance count must equal the pinned node rows of the two VDD grids (N2)."""
+    rec = json.loads((Path(g3_dir) / "results" / unit / "receipt.json").read_bytes())
     n_nodes = REF_NODE_COUNTS["BOT_VDD"] + REF_NODE_COUNTS["TOP_VDD"]
     if rec["meta"]["instance_count"] != n_nodes:
         raise ValueError(f"{unit}: receipt instance_count {rec['meta']['instance_count']} != pinned nodes {n_nodes}")
@@ -172,9 +201,17 @@ def make_evaluator(unit, activity, vcd, ref_power, ref_vcd_pins, calls_dir, runn
     return evaluate
 
 
-def c0_check(case, unit, amb_name):
-    """Host fixed point at V_nom vs G4 dry v3 margin_n16.json nominal tier peaks and means."""
-    ref = json.loads((G4_DRY_V3 / unit / "margin_n16.json").read_bytes())["ambients"][amb_name]["nominal"]
+def c0_reference(source, unit, maps_sha):
+    """G4's margin_n16.json for this unit, checked to be on the same power manifest and maps (A2)."""
+    doc = json.loads((source.c0_dir / unit / "margin_n16.json").read_bytes())
+    if doc["power_manifest_sha256"] != source.manifest_sha or doc["maps_sha256"] != maps_sha:
+        raise ValueError(f"{unit}: C0 reference in {source.c0_dir.parent.name} is on other power inputs")
+    return doc
+
+
+def c0_check(case, ref_doc, amb_name):
+    """Host fixed point at V_nom vs G4's nominal tier peaks and means."""
+    ref = ref_doc["ambients"][amb_name]["nominal"]
     t, status = case.solve({tier: cp.V_NOM for tier in cp.TIERS})
     if status != "converged" or not np.all(np.isfinite(t)):
         return {"ok": False, "max_abs_K": None, "status": status}
@@ -198,14 +235,16 @@ def bounds(evaluate, single_pass, grid):
 
 
 def run_unit(unit, ambients, ctx, out_dir, runner, settings_hash):
-    """Base state plus, per ambient, C0, coupled 1x and 10x, and the B3 bounds. One file per case (A16/A17)."""
-    activity, vcd = unit_activity(unit, ctx["manifest"])
-    rec = load_receipt(unit)
+    """Base state plus, per ambient, C0, the coupled arms (arms_for) and the B3 bounds. One file per case (A16/A17)."""
+    src = ctx["source"]
+    activity, vcd = unit_activity(unit, ctx["manifest"], src.vcd_dir)
+    rec = load_receipt(unit, src.g3_dir)
     ref_power = float(rec["meta"]["design_total_W"]["total"])
     ref_vcd_pins = rec["meta"].get("annotation", {}).get("vcd_pins")
     if vcd is not None and ref_vcd_pins is None:
         raise ValueError(f"{unit}: G3 receipt has no VCD pin count")
-    dyn, leak_anchor, meta = g4.load_g3_unit_power(G3_DIR, unit, expected_manifest_sha=g4.G3_POWER_V3_MANIFEST_SHA)
+    dyn, leak_anchor, meta = g4.load_g3_unit_power(src.g3_dir, unit, expected_manifest_sha=src.manifest_sha)
+    c0_ref = c0_reference(src, unit, meta["maps_sha256"])
     calls = out_dir / "calls" / unit.replace("/", "_")
     evaluate = make_evaluator(unit, activity, vcd, ref_power, ref_vcd_pins, calls, runner)
 
@@ -224,7 +263,7 @@ def run_unit(unit, ambients, ctx, out_dir, runner, settings_hash):
         case = cp.ThermalCase(ctx["r_op"], dyn, leak_anchor, ctx["curve"], g4.TEMPS_C, g4.AMBIENTS_K[amb_name],
                               runaway.classify, et.LeakModel)
         t0 = time.monotonic()
-        c0 = c0_check(case, unit, amb_name)
+        c0 = c0_check(case, c0_ref, amb_name)
         arms = {}
         for arm in arms_for(unit):
             tagged = _tagged(evaluate, f"{amb_name}_x{arm:g}")
@@ -264,8 +303,8 @@ def run_controls(ctx, out_dir, runner, settings_hash):
     path = out_dir / "controls.json"
     if _done(path, settings_hash):
         return json.loads(path.read_bytes())
-    activity, vcd = unit_activity(CONTROL_UNIT, ctx["manifest"])
-    rec = load_receipt(CONTROL_UNIT)
+    activity, vcd = unit_activity(CONTROL_UNIT, ctx["control_manifest"], DRY.vcd_dir)
+    rec = load_receipt(CONTROL_UNIT, DRY.g3_dir)
     ev = make_evaluator(CONTROL_UNIT, activity, vcd, float(rec["meta"]["design_total_W"]["total"]),
                         rec["meta"]["annotation"]["vcd_pins"], out_dir / "calls" / "controls", runner)
     one = {"df_bot": 1.0, "df_up": 1.0, "wf_hb": 1.0}
@@ -330,14 +369,21 @@ def _linearity(lo, hi):
     return {"power_ratio": ratio_p, "ir_ratio": ratio_ir, "ok": ok}
 
 
-def build_context(ops_dir=OPS_DIR, g92e=G92E, derate_path=DERATE_TV):
+def _load_manifest(source):
+    path = source.g3_dir / "power_manifest.json"
+    if sha256(path) != source.manifest_sha:
+        raise ValueError(f"G3 {source.name} power manifest does not match its pin")
+    return json.loads(path.read_bytes())
+
+
+def build_context(source=DRY, ops_dir=OPS_DIR, g92e=G92E, derate_path=DERATE_TV):
     """Authenticate every shared input before any compute (A2, L83, L85) and return what the cases need."""
-    manifest_sha = sha256(G3_DIR / "power_manifest.json")
-    if manifest_sha != g4.G3_POWER_V3_MANIFEST_SHA:
-        raise ValueError("G3 v3 power manifest does not match its pin")
-    manifest = json.loads((G3_DIR / "power_manifest.json").read_bytes())
-    if manifest["orfs_image"] != si.ORFS_IMAGE:
+    control_manifest = _load_manifest(DRY)
+    manifest = _load_manifest(source)
+    if control_manifest["orfs_image"] != si.ORFS_IMAGE:
         raise ValueError("G3 v3 power ran on another ORFS image")
+    if any(manifest[k] != control_manifest[k] for k in DESIGN_KEYS):
+        raise ValueError(f"G3 {source.name} names another design, Liberty set, image or corner than the v3 stage")
     stage = verify_stage()
     pins = g4.G4_DRY_V1_OPERATOR_PINS[MESH]
     r_mat, _, op_rec = g4.load_verified_operator(ops_dir, MESH, expected_stack_sha=pins["stack_sha256"],
@@ -346,8 +392,10 @@ def build_context(ops_dir=OPS_DIR, g92e=G92E, derate_path=DERATE_TV):
     if sha256(derate_path) != DERATE_TV_SHA:
         raise ValueError(f"{Path(derate_path).name} does not match its pin")
     grid = cp.derate_grid_from_json(json.loads(Path(derate_path).read_bytes()))
-    return {"manifest": manifest, "r_op": runaway.operator(r_mat), "curve": curve, "grid": grid,
-            "pins": {"power_manifest_sha256": manifest_sha, "stage": stage, "R_sha256": op_rec["R_sha256"],
+    return {"source": source, "manifest": manifest, "control_manifest": control_manifest,
+            "r_op": runaway.operator(r_mat), "curve": curve, "grid": grid,
+            "pins": {"power_manifest_sha256": source.manifest_sha, "control_power_manifest_sha256": DRY.manifest_sha,
+                     "stage": stage, "R_sha256": op_rec["R_sha256"],
                      "stack_sha256": op_rec["stack_sha256"], "g92e_sha256": g92e_sha,
                      "derate_tv_sha256": DERATE_TV_SHA, "orfs_image": si.ORFS_IMAGE}}
 
@@ -355,8 +403,10 @@ def build_context(ops_dir=OPS_DIR, g92e=G92E, derate_path=DERATE_TV):
 def build_settings(ctx):
     """Everything that makes the scores (A17: code, image, models; not the registration or an evaluator)."""
     code = {p.name: sha256(p) for p in (HERE / "coupled.py", HERE / "sta_ir.py", HERE / "dry_probe.py",
-                                         ROOT / "gates/g4/dry_loop.py", Path(runaway.__file__), Path(et.__file__))}
-    return {"source": SOURCE, "mesh": MESH, "arms": {"vcd": list(ARMS_VCD), "vectorless": list(ARMS_VECTORLESS),
+                                         HERE / "run_gated.py", ROOT / "gates/g4/dry_loop.py", Path(runaway.__file__), Path(et.__file__))}
+    src = ctx["source"]
+    return {"source": src.name, "stage": src.stage, "c0_dir": src.c0_dir.relative_to(ROOT).as_posix(),
+            "control_unit": CONTROL_UNIT, "mesh": MESH, "arms": {"vcd": list(ARMS_VCD), "vectorless": list(ARMS_VECTORLESS),
                                                     "vectorless_units": list(VECTORLESS_UNITS)}, "tol_T_K": cp.TOL_T_K, "tol_V": cp.TOL_V,
             "k_max": cp.K_MAX, "tcr_per_K": cp.TCR_PER_K, "v_nom": cp.V_NOM, "timing_ref": TIMING_REF,
             "pins": ctx["pins"], "code_sha256": code,
@@ -379,7 +429,7 @@ def _all_true(flags):
     return bool(flags) and all(flags)
 
 
-def summarize(out_dir, units, ambients, settings_hash, controls):
+def summarize(out_dir, units, ambients, settings_hash, controls, source=DRY):
     """Inventory every expected case (L29/L34): complete only when all exist under these settings and controls ran."""
     cases, missing = {}, []
     for unit in units:
@@ -399,35 +449,60 @@ def summarize(out_dir, units, ambients, settings_hash, controls):
     complete = not missing and controls is not None
     c0 = [c["c0_ok"] for k, c in cases.items() if not k.endswith("|base")]
     c1 = [c["c1_ok"] for k, c in cases.items() if k.endswith("|base")]
-    return {"gate": "G4c", "stage": "dry", "settings_hash": settings_hash,
+    return {"gate": "G4c", "stage": source.stage, "source": source.name, "settings_hash": settings_hash,
             "expected_cases": len(units) * (1 + len(ambients)), "missing": missing, "cases": cases,
             "controls_ok": bool(controls_ok),
             # A flag holds only over every expected case (N7): a missing case is not a pass.
             "c0_all_ok": len(c0) == len(units) * len(ambients) and _all_true(c0),
             "c1_all_ok": len(c1) == len(units) and _all_true(c1),
-            "complete": complete, "end_marker": END_MARKER if complete else None}
+            "complete": complete, "end_marker": source.end_marker if complete else None}
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(description="G4c dry probe (v3-tt units only)")
+def check_inputs(ctx, units):
+    """Every per-unit input a run reads (VCD, receipt, maps, C0 reference), hashed with no OpenROAD call, so a path
+    or pin error shows before a long run starts rather than in its middle."""
+    src, out = ctx["source"], {}
+    for unit in units:
+        _, vcd = unit_activity(unit, ctx["manifest"], src.vcd_dir)
+        rec = load_receipt(unit, src.g3_dir)
+        if vcd is not None and rec["meta"].get("annotation", {}).get("vcd_pins") is None:
+            raise ValueError(f"{unit}: G3 receipt has no VCD pin count")
+        _, _, meta = g4.load_g3_unit_power(src.g3_dir, unit, expected_manifest_sha=src.manifest_sha)
+        ref = c0_reference(src, unit, meta["maps_sha256"])
+        if sorted(ref["ambients"]) != sorted(g4.AMBIENTS_K):
+            raise ValueError(f"{unit}: C0 reference ambients {sorted(ref['ambients'])}")
+        out[unit] = {"vcd": None if vcd is None else vcd.relative_to(ROOT).as_posix(), "maps_sha256": meta["maps_sha256"]}
+    return out
+
+
+def main(argv=None, source=DRY, run_meta=None):
+    """run_meta: extra provenance for manifest.json (not in the settings hash), e.g. the registration's sha256."""
+    ap = argparse.ArgumentParser(description=f"G4c {source.stage} run ({source.name} units only)")
     ap.add_argument("out_dir", type=Path)
-    ap.add_argument("units", nargs="*", help="subset of the v3-tt units (default: all)")
+    ap.add_argument("--check-inputs", action="store_true", help="hash every per-unit input and stop (no OpenROAD)")
+    ap.add_argument("units", nargs="*", help=f"subset of the {source.name} units (default: all)")
     args = ap.parse_args(argv)
-    all_units = g4.G3_POWER_SOURCES[SOURCE][3]
-    units = tuple(args.units) or all_units
-    bad = [u for u in units if u not in all_units]
+    units = tuple(args.units) or source.units
+    bad = [u for u in units if u not in source.units]
     if bad:
-        raise SystemExit(f"not v3-tt units (sealed windows are refused): {bad}")
+        raise SystemExit(f"not {source.name} units (other sources are refused): {bad}")
     ambients = tuple(g4.AMBIENTS_K)
-    ctx = build_context()
+    ctx = build_context(source)
+    if args.check_inputs:
+        checked = check_inputs(ctx, units)
+        print(json.dumps({"source": source.name, "units": len(checked), "inputs": checked}, indent=1))
+        print("G4C_INPUTS_OK", flush=True)
+        return 0
     settings = build_settings(ctx)
     settings_hash = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
     out = args.out_dir
     out.mkdir(parents=True, exist_ok=True)
     manifest_path = out / "manifest.json"
-    if manifest_path.is_file() and json.loads(manifest_path.read_bytes())["settings_hash"] != settings_hash:
-        raise SystemExit(f"{out} was written under other settings; use a new run directory (A14)")
-    write_json_atomic(manifest_path, {"settings_hash": settings_hash, "settings": settings})
+    manifest = {"settings_hash": settings_hash, "settings": settings, **(run_meta or {})}
+    # A resume must match the whole manifest, provenance included (a gated run keeps the registration it began under).
+    if manifest_path.is_file() and json.loads(manifest_path.read_bytes()) != json.loads(json.dumps(manifest)):
+        raise SystemExit(f"{out} was written under other settings or another registration; use a new run directory (A14)")
+    write_json_atomic(manifest_path, manifest)
     controls, failures = None, {}
     for unit in units:
         print(f"[{time.strftime('%H:%M:%S')}] {unit}", flush=True)
@@ -437,8 +512,9 @@ def main(argv=None):
             failures[unit] = f"{type(exc).__name__}: {exc}"
             print(f"  FAILED {unit}: {exc}", flush=True)
         write_json_atomic(out / "summary.json",
-                          {**summarize(out, units, ambients, settings_hash, controls), "failures": failures})
-    if CONTROL_UNIT in units:
+                          {**summarize(out, units, ambients, settings_hash, controls, source), "failures": failures})
+    # The controls run once per directory: in a dry run with their unit, in a gated run always (their unit is a dry one).
+    if CONTROL_UNIT in units or source.stage == "gated":
         print(f"[{time.strftime('%H:%M:%S')}] controls", flush=True)
         try:
             controls = run_controls(ctx, out, si.docker_runner, settings_hash)
@@ -446,10 +522,10 @@ def main(argv=None):
             failures["controls"] = f"{type(exc).__name__}: {exc}"
     elif _done(out / "controls.json", settings_hash):  # a subset run reuses controls from this directory
         controls = json.loads((out / "controls.json").read_bytes())
-    summary = {**summarize(out, units, ambients, settings_hash, controls), "failures": failures}
+    summary = {**summarize(out, units, ambients, settings_hash, controls, source), "failures": failures}
     write_json_atomic(out / "summary.json", summary)
     print(json.dumps({k: summary[k] for k in ("complete", "controls_ok", "c0_all_ok", "c1_all_ok", "missing")}))
-    print(END_MARKER if summary["complete"] else "G4C_DRY_INCOMPLETE", flush=True)
+    print(source.end_marker if summary["complete"] else f"G4C_{source.stage.upper()}_INCOMPLETE", flush=True)
     return 0 if summary["complete"] else 1
 
 
