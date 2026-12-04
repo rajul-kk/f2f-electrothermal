@@ -1,0 +1,63 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system/slab";
+    object      blockMeshDict;
+}
+
+scale   1;
+
+// 1 mm x 1 mm x 1 mm silicon slab; thickness L = 1e-3 m along z (hot at z=0, cold at z=L).
+vertices
+(
+    (0     0     0)
+    (0.001 0     0)
+    (0.001 0.001 0)
+    (0     0.001 0)
+    (0     0     0.001)
+    (0.001 0     0.001)
+    (0.001 0.001 0.001)
+    (0     0.001 0.001)
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (1 1 50) simpleGrading (1 1 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    hot
+    {
+        type wall;
+        faces
+        (
+            (0 3 2 1)
+        );
+    }
+    cold
+    {
+        type wall;
+        faces
+        (
+            (4 5 6 7)
+        );
+    }
+    sides
+    {
+        type wall;
+        faces
+        (
+            (0 1 5 4)
+            (1 2 6 5)
+            (2 3 7 6)
+            (3 0 4 7)
+        );
+    }
+);
