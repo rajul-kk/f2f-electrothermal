@@ -1,0 +1,30 @@
+EXPECTED_COST build: G81b prior=1129s (r1 22,226-inst flat netlist expected slower; timeout=2400s)
+build rc=0
+EXPECTED_COST aha-mont64: G81b prior=675s (980011 cycles; r1 22,226-inst flat netlist expected slower; timeout=2400s)
+aha-mont64 rc=0
+EXPECTED_COST edn: G81b prior=727s (1040803 cycles; r1 22,226-inst flat netlist expected slower; timeout=2400s)
+edn rc=0
+EXPECTED_COST huffbench: G81b prior=660s (828849 cycles; r1 22,226-inst flat netlist expected slower; timeout=2400s)
+huffbench rc=0
+EXPECTED_COST nettle-aes: G81b prior=969s (969935 cycles; r1 22,226-inst flat netlist expected slower; timeout=2400s)
+nettle-aes rc=0
+EXPECTED_COST nettle-sha256: G81b prior=1096s (986218 cycles; r1 22,226-inst flat netlist expected slower; timeout=2400s)
+nettle-sha256 rc=0
+EXPECTED_COST picojpeg: G81b prior=815s (986201 cycles; r1 22,226-inst flat netlist expected slower; timeout=2400s)
+picojpeg rc=0
+EXPECTED_COST sglib-combined: G81b prior=826s (1100143 cycles; r1 22,226-inst flat netlist expected slower; timeout=2400s)
+sglib-combined rc=0
+EXPECTED_COST statemate: G81b prior=731s (1016307 cycles; r1 22,226-inst flat netlist expected slower; timeout=2400s)
+statemate rc=0
+EXPECTED_COST tarfind: G81b prior=734s (1022921 cycles; r1 22,226-inst flat netlist expected slower; timeout=2400s)
+tarfind rc=0
+EXPECTED_COST ud: G81b prior=705s (984906 cycles; r1 22,226-inst flat netlist expected slower; timeout=2400s)
+ud rc=0
+EXPECTED_COST depthconv: G81b prior=701s (991307 cycles; r1 22,226-inst flat netlist expected slower; timeout=2199s)
+depthconv rc=0
+EXPECTED_COST slre: G81b prior=752s (1008864 cycles; r1 22,226-inst flat netlist expected slower; timeout=2003s)
+slre rc=0
+EXPECTED_COST wikisort: G81b prior=1005s (1501084 cycles; r1 22,226-inst flat netlist expected slower; timeout=1810s)
+wikisort rc=0
+EXPECTED_COST xgboost: G81b prior=3646s (4980669 cycles; r1 22,226-inst flat netlist expected slower; timeout=1507s)
+xgboost rc=0
