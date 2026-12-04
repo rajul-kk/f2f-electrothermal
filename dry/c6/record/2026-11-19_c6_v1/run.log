@@ -1,0 +1,18 @@
+fs_kbeol0.6 uniform svt converged 223.5647772866683
+fs_kbeol0.6 uniform lvt converged 20.90653127342421
+fs_kbeol0.6 uniform ulvt converged 4.773037657911142
+fs_kbeol0.6 hotspot svt converged 223.49409461020127
+fs_kbeol0.6 hotspot lvt converged 20.902124474697075
+fs_kbeol0.6 hotspot ulvt converged 4.7722830718112546
+bs_kbeol0.6_tc50_kbs71 uniform svt converged 134.6681306163332
+bs_kbeol0.6_tc50_kbs71 uniform lvt converged 13.01033053119393
+bs_kbeol0.6_tc50_kbs71 uniform ulvt converged 3.038867692475423
+bs_kbeol0.6_tc50_kbs71 hotspot svt converged 130.48326329546327
+bs_kbeol0.6_tc50_kbs71 hotspot lvt converged 12.710766858100696
+bs_kbeol0.6_tc50_kbs71 hotspot ulvt converged 2.988677995044834
+bs_kbeol0.6_tc50_kbs10 uniform svt converged 134.6681306163332
+bs_kbeol0.6_tc50_kbs10 uniform lvt converged 13.01033053119393
+bs_kbeol0.6_tc50_kbs10 uniform ulvt converged 3.038867692475423
+bs_kbeol0.6_tc50_kbs10 hotspot svt converged 113.75666926925574
+bs_kbeol0.6_tc50_kbs10 hotspot lvt converged 11.566498458392443
+rc=137 after 480 s
