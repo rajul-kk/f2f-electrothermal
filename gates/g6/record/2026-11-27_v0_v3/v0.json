@@ -1,0 +1,39 @@
+{
+  "exact": {
+    "L_m": 0.001,
+    "k_W_mK": 150.0,
+    "q_W_m2": 100000.0,
+    "h_W_m2K": 1000.0,
+    "T_amb_K": 300.0,
+    "delta_T_slab_K": 0.6666666666666666,
+    "delta_T_conv_K": 100.0,
+    "T_cold_exact_K": 400.0,
+    "T_hot_exact_K": 400.6666666666667
+  },
+  "tol_K": 0.001,
+  "coarse": {
+    "hot_dat": "gates\\g6\\runs\\v0_v3\\coarse\\postProcessing\\slab\\hotFaceMean\\0\\surfaceFieldValue.dat",
+    "time": 50.0,
+    "T_hot_num_K": 400.66666667,
+    "abs_err_K": 3.333298081997782e-09,
+    "rel_err_rise": 3.311223260262697e-11,
+    "pass": true,
+    "cold_dat": "gates\\g6\\runs\\v0_v3\\coarse\\postProcessing\\slab\\coldFaceMean\\0\\surfaceFieldValue.dat",
+    "T_cold_num_K": 400.0,
+    "cold_abs_err_K": 0.0
+  },
+  "pass": true,
+  "fine": {
+    "hot_dat": "gates\\g6\\runs\\v0_v3\\fine\\postProcessing\\slab\\hotFaceMean\\0\\surfaceFieldValue.dat",
+    "time": 50.0,
+    "T_hot_num_K": 400.66666666,
+    "abs_err_K": 6.666709850833286e-09,
+    "rel_err_rise": 6.62255945447015e-11,
+    "pass": true,
+    "cold_dat": "gates\\g6\\runs\\v0_v3\\fine\\postProcessing\\slab\\coldFaceMean\\0\\surfaceFieldValue.dat",
+    "T_cold_num_K": 399.99999999,
+    "cold_abs_err_K": 1.0000007932831068e-08
+  },
+  "coarse_minus_fine_K": 1.0000007932831068e-08,
+  "refinement_ok": true
+}
