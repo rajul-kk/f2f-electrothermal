@@ -3,8 +3,8 @@
 Work in progress toward an open electrothermal evaluation for face-to-face 3D ICs. The aim: given a two-tier design
 placed and routed by an open 3D flow and a set of real programs, report per-tier power from simulated activity,
 temperature from three cross-checked thermal solver paths, the leakage-temperature feedback loop with a certified runaway
-margin, and timing slack and IR drop at each tier's own temperature, all on open tools in pinned containers. Most of
-this is not built here yet: the Status section says what exists.
+margin, and timing slack and IR drop at each tier's own temperature, all on open tools in pinned containers. Each
+part is gated on one design (Ibex, ASAP7 face to face) so far; the Status section lists what passed and its limits.
 
 Separate from the FYP (OpenTSense), started 13 Nov 2026; it reuses OpenTSense as an installed package.
 
@@ -49,13 +49,27 @@ version it used (a commit, or for c6 v3 an archive of the working tree with its 
 into OpenTSense through its own review and commit process, not into a fork here. Gated results are registered with
 their bars fixed before the run; dry runs (`dry/`) set no bars and claim no verdict.
 
-## Status (20 Nov 2026)
+## Status (27 Nov 2026)
 
-- Gate C2 (CFET leakage, SPICE against Liberty) passed on its fifth run (14 libraries EXACT, svt SSG -40 C untested);
-  see `gates/c2/`.
-- Dry study c6 (backside vs frontside heat path and runaway margin with the CFET library's leakage; PACT only, no
-  bars) is recorded in `dry/c6/record/2026-11-20_c6_v3/`.
-- TaiWei-Pin-3D's `ord` flow runs every stage for Ibex on ASAP7 3D on a Kaggle CPU session (dry run S8,
-  `dry/rs/record/2026-11-20_s8_v1/`), but the result does not close: 99 hb_layer cut-spacing DRC markers remain and
-  setup WNS is -10.93 ps. Gate G1 (repeatability of that flow) is drafted in `gates/g1/`; gates G2 to G5 (solvers,
-  workload power, the loop with timing and IR, sensors) and G6 (package cooling) have not started.
+Every gate below was registered before its run; the verdict and numbers come from the gate's `README.md` and record.
+
+| Gate | Question | Verdict | Key numbers |
+|---|---|---|---|
+| C2 (`gates/c2/`) | CFET (MATRIX-A5) cell leakage, SPICE against the kit's Liberty | PASS (run 5) | 14 libraries EXACT; svt SSG -40 C listed only |
+| G1 (`gates/g1/`) | Repeatability of the open flow (Ibex, ASAP7 3D) across fresh Kaggle CPU sessions | INCONCLUSIVE | the CPU model differed between sessions (registered as a validity failure); metrics identical |
+| G1b (`gates/g1b/`) | Same, CPU model reported instead of matched | PASS | every Ibex metric identical in three sessions: WNS -10.93 ps, TNS -162.89 ps, 99 DRC markers, 399 bond vias, 638 cross-tier nets |
+| G2 (`gates/g2/`) | 3D-ICE, PACT and HotSpot agree on the folded stack under workload maps | PASS | 16 unseen windows: worst peak gap 0.049 K (0.35%), worst field RMS 0.29%; a 1.10x power control fails as required |
+| G3 (`gates/g3/`) | Per-tier power from simulated programs (Verilator, VCD into OpenSTA) | PASS | 16 test windows, 73,145 of 73,145 pins annotated; workload puts 0.14-0.20x the vectorless default's power on the upper tier |
+| G4 (`gates/g4/`) | Electrothermal fixed point and certified runaway margin | PASS | leakage-scale margin s* 557.5-598.7 at 300 K and 64.5-67.8 at 358.15 K; mesh change 0.21% |
+| G4b (`gates/g4b/`) | Does the left-Perron ranking beat the leakage ranking on two tiers | PASS | 16/16 windows; the z set lowers s* more than the leakage set by 9.9-27.6 ties, most likely a tier effect |
+| G4c (`gates/g4c/`) | Timing and static IR at each tier's temperature, coupled to the loop | PASS | 64/64 loops converge in 3-5 iterations; per-tier vs uniform-temperature timing gap 3.40-4.67 ps |
+| G5 (`gates/g5/`) | Sensors on the folded stack; the right-Perron peak as a runaway early warning; off-manifold shifts | PASS (a, b1, c, d); FAIL (b2, predicted) | 8 calibrated ring-oscillator sensors recover each tier to 0.054 / 0.058 K on 16 unseen windows (train mean 0.69 / 0.67 K); the Perron peak alarms first, but only 0.14-0.25% earlier, below one sensor's gain error; every regime shift is flagged (OOD 0.31-4.20 vs 0.025-0.029 nominal) with error <= 0.55 K |
+
+Dry studies (no bars): S8 (`dry/rs/record/2026-11-20_s8_v1/`) runs every stage of TaiWei-Pin-3D's `ord` flow on
+Ibex but does not close (99 hb_layer cut-spacing DRC markers, setup WNS -10.93 ps), so every gate above inherits
+that layout. c6 (`dry/c6/`, record v3) compares backside and frontside heat paths with the CFET library's leakage:
+backside stacks run hotter (peak rise per W 1.085-1.366x uniform, 1.504-2.895x hotspot) and lose runaway margin
+(0.497-0.881x), PACT only. c3-c5 (`dry/c3`-`dry/c5`) cover CFET leakage tables and backside IR.
+
+Drafted, not run: G6 (`gates/g6/`, OpenFOAM package and forced-air cooling) and M2 (`gates/m2/`, a monolithic-3D
+variant with a slower top tier and inter-tier vias).
