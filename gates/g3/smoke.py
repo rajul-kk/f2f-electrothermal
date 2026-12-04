@@ -24,7 +24,11 @@ ARCHIVE_SHA = "afa5157fb45e0c8038d9dcb4d0e5771ffc2264617829fea1f338df92bb0aee08"
 IMAGE = "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98"
 PROGRAMS = ("crc32", "idle")
 TEST_PROGRAMS = ("matmult-int", "md5sum", "nsichneu", "qrduino")
-ALL_PROGRAMS = PROGRAMS + TEST_PROGRAMS
+# G5 estimator population (G84 programs_by_split): the other train programs and the cal programs.
+TRAIN_PROGRAMS = ("aha-mont64", "edn", "huffbench", "nettle-aes", "nettle-sha256", "picojpeg",
+                  "sglib-combined", "statemate", "tarfind", "ud")
+CAL_PROGRAMS = ("depthconv", "slre", "wikisort", "xgboost")
+ALL_PROGRAMS = PROGRAMS + TEST_PROGRAMS + TRAIN_PROGRAMS + CAL_PROGRAMS
 MAX_CYCLES = 6_000_000  # FYP gates/g81b/run.sh:13
 
 # Pinned G81b harness, functional models, and software images from FYP gates/g81b/.
@@ -40,6 +44,21 @@ G81B_HEX_PINS = {
     "md5sum": "7588031b2305b8e0de7a113507cda25c11c0fd9ae5ecf22eced1c5b51eee49dd",
     "nsichneu": "3c580a14b7215b20ddffb85362f90858255ea327742ef04d951d96225eb241b4",
     "qrduino": "dcc0a09931e88cbbbc298f9a1eb481c15d14b3b5a41daf350e94761567d008e0",
+    # G5: sha256 of FYP gates/g81b/runs/main/sw/<program>.hex (26 Nov 2026).
+    "aha-mont64": "7a85c67f73a8acf7adcea0b7db26ab234e651fbc535d1c18443b7ec0866d95be",
+    "edn": "485c56f523b3b91bef1a1ff45662cb9b16ddd57c257ddf7fc7787b9d9c6f5c2b",
+    "huffbench": "0bae0460b7adfce986736e66274e105a30f7ba1a4ecffeabf2ff2aa3300c552e",
+    "nettle-aes": "5c905ac56372f4875642d2b9fa693c20a7a608cde1606d6cc5022a6c5562a859",
+    "nettle-sha256": "605c1acfd58f3aad59122be4a8bbb3f66ce449d1bc50929f79bb10703b0951d6",
+    "picojpeg": "237471cf4c578e1e8c04e4b5d88d3408ad7294e75e1d2d5b8ea8b1e7c8018813",
+    "sglib-combined": "d4da67e12f7b88f95f0f538aa201347e4279f11d48240ee1b8f788bac281c2bc",
+    "statemate": "30de76fd0a25964fdc6f4ba8ef191c60f78a8ad8887350ed9971a1eedd24f0ab",
+    "tarfind": "625dbf3a3ce9d0e5b87815275123fbc70d5af03ba604925c70f810c689048ec7",
+    "ud": "8ffcc06dd76134ea93aec3c39f007cc793caab032e9ec3faa7c4ad93c5287608",
+    "depthconv": "97b14678ff38a3930566ce96a2aadd238b5e808c7d3270fc8e0b7d63bcfb118b",
+    "slre": "f83a9168895ade2ae5d99c23f5e5239feacd80954c053c298fc82cdadfd47fb3",
+    "wikisort": "6a2b87b51963753fbb7067fa13a7d4f2b363d3d27a1e087576c37c683c2ebc85",
+    "xgboost": "a736b06f75cac67043af841ee062a77eb623b66d7cc343b83fb6a9ba071f8b0c",
 }
 G81B_INPUT_PINS = {**G81B_COMMON_PINS, "crc32.hex": G81B_HEX_PINS["crc32"], "idle.hex": G81B_HEX_PINS["idle"]}
 
@@ -62,6 +81,34 @@ G81B_COST_PRIOR = {
     "nsichneu_main_cycles": 1001164,
     "qrduino_main_s": 668,
     "qrduino_main_cycles": 836956,
+    "aha-mont64_main_s": 675,
+    "aha-mont64_main_cycles": 980011,
+    "edn_main_s": 727,
+    "edn_main_cycles": 1040803,
+    "huffbench_main_s": 660,
+    "huffbench_main_cycles": 828849,
+    "nettle-aes_main_s": 969,
+    "nettle-aes_main_cycles": 969935,
+    "nettle-sha256_main_s": 1096,
+    "nettle-sha256_main_cycles": 986218,
+    "picojpeg_main_s": 815,
+    "picojpeg_main_cycles": 986201,
+    "sglib-combined_main_s": 826,
+    "sglib-combined_main_cycles": 1100143,
+    "statemate_main_s": 731,
+    "statemate_main_cycles": 1016307,
+    "tarfind_main_s": 734,
+    "tarfind_main_cycles": 1022921,
+    "ud_main_s": 705,
+    "ud_main_cycles": 984906,
+    "depthconv_main_s": 701,
+    "depthconv_main_cycles": 991307,
+    "slre_main_s": 752,
+    "slre_main_cycles": 1008864,
+    "wikisort_main_s": 1005,
+    "wikisort_main_cycles": 1501084,
+    "xgboost_main_s": 3646,
+    "xgboost_main_cycles": 4980669,
     "note": "G3 r1 netlist is 22,226 flat routed instances; expect slower build and simulation than G81b.",
 }
 
@@ -78,6 +125,21 @@ DEFAULT_PROGRAM_MARKERS = {
     "md5sum": (4728, 1029239),
     "nsichneu": (138, 1000994),
     "qrduino": (12412, 836576),
+    # G5: MARK start/stop from FYP gates/g81b/runs/main/sims.log.
+    "aha-mont64": (202, 979980),
+    "edn": (2466, 1029231),
+    "huffbench": (13133, 822301),
+    "nettle-aes": (1556, 964010),
+    "nettle-sha256": (104, 986074),
+    "picojpeg": (3670, 983617),
+    "sglib-combined": (13093, 1087064),
+    "statemate": (396, 1015447),
+    "tarfind": (13588, 1022890),
+    "ud": (2704, 983708),
+    "depthconv": (283, 990917),
+    "slre": (55, 1008832),
+    "wikisort": (4936, 1455024),
+    "xgboost": (78, 4980638),
 }
 
 
