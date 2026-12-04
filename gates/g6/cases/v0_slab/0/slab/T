@@ -1,0 +1,39 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0/slab";
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 300;
+
+boundaryField
+{
+    hot
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            flux;
+        q               uniform 1e5;
+        kappaMethod     solidThermo;
+        value           $internalField;
+    }
+
+    cold
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        h               uniform 1e3;
+        Ta              constant 300;
+        kappaMethod     solidThermo;
+        value           $internalField;
+    }
+
+    sides
+    {
+        type            zeroGradient;
+    }
+}
