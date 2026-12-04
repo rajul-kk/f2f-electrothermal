@@ -1,0 +1,171 @@
+EXPECTED_COST power/default: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/default: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/default rc=0
+EXPECTED_COST power/aha-mont64/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/aha-mont64/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/aha-mont64/w000 rc=0
+EXPECTED_COST power/aha-mont64/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/aha-mont64/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/aha-mont64/w001 rc=0
+EXPECTED_COST power/aha-mont64/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/aha-mont64/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/aha-mont64/w002 rc=0
+EXPECTED_COST power/aha-mont64/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/aha-mont64/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/aha-mont64/w003 rc=0
+EXPECTED_COST power/edn/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/edn/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/edn/w000 rc=0
+EXPECTED_COST power/edn/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/edn/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/edn/w001 rc=0
+EXPECTED_COST power/edn/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/edn/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/edn/w002 rc=0
+EXPECTED_COST power/edn/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/edn/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/edn/w003 rc=0
+EXPECTED_COST power/huffbench/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/huffbench/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/huffbench/w000 rc=0
+EXPECTED_COST power/huffbench/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/huffbench/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/huffbench/w001 rc=0
+EXPECTED_COST power/huffbench/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/huffbench/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/huffbench/w002 rc=0
+EXPECTED_COST power/huffbench/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/huffbench/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/huffbench/w003 rc=0
+EXPECTED_COST power/nettle-aes/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/nettle-aes/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/nettle-aes/w000 rc=0
+EXPECTED_COST power/nettle-aes/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/nettle-aes/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/nettle-aes/w001 rc=0
+EXPECTED_COST power/nettle-aes/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/nettle-aes/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/nettle-aes/w002 rc=0
+EXPECTED_COST power/nettle-aes/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/nettle-aes/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/nettle-aes/w003 rc=0
+EXPECTED_COST power/nettle-sha256/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/nettle-sha256/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/nettle-sha256/w000 rc=0
+EXPECTED_COST power/nettle-sha256/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/nettle-sha256/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/nettle-sha256/w001 rc=0
+EXPECTED_COST power/nettle-sha256/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/nettle-sha256/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/nettle-sha256/w002 rc=0
+EXPECTED_COST power/nettle-sha256/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/nettle-sha256/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/nettle-sha256/w003 rc=0
+EXPECTED_COST power/picojpeg/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/picojpeg/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/picojpeg/w000 rc=0
+EXPECTED_COST power/picojpeg/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/picojpeg/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/picojpeg/w001 rc=0
+EXPECTED_COST power/picojpeg/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/picojpeg/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/picojpeg/w002 rc=0
+EXPECTED_COST power/picojpeg/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/picojpeg/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/picojpeg/w003 rc=0
+EXPECTED_COST power/sglib-combined/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/sglib-combined/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/sglib-combined/w000 rc=0
+EXPECTED_COST power/sglib-combined/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/sglib-combined/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/sglib-combined/w001 rc=0
+EXPECTED_COST power/sglib-combined/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/sglib-combined/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/sglib-combined/w002 rc=0
+EXPECTED_COST power/sglib-combined/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/sglib-combined/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/sglib-combined/w003 rc=0
+EXPECTED_COST power/statemate/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/statemate/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/statemate/w000 rc=0
+EXPECTED_COST power/statemate/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/statemate/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/statemate/w001 rc=0
+EXPECTED_COST power/statemate/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/statemate/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/statemate/w002 rc=0
+EXPECTED_COST power/statemate/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/statemate/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/statemate/w003 rc=0
+EXPECTED_COST power/tarfind/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/tarfind/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/tarfind/w000 rc=0
+EXPECTED_COST power/tarfind/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/tarfind/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/tarfind/w001 rc=0
+EXPECTED_COST power/tarfind/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/tarfind/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/tarfind/w002 rc=0
+EXPECTED_COST power/tarfind/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/tarfind/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/tarfind/w003 rc=0
+EXPECTED_COST power/ud/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/ud/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/ud/w000 rc=0
+EXPECTED_COST power/ud/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/ud/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/ud/w001 rc=0
+EXPECTED_COST power/ud/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/ud/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/ud/w002 rc=0
+EXPECTED_COST power/ud/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/ud/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/ud/w003 rc=0
+EXPECTED_COST power/depthconv/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/depthconv/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/depthconv/w000 rc=0
+EXPECTED_COST power/depthconv/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/depthconv/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/depthconv/w001 rc=0
+EXPECTED_COST power/depthconv/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/depthconv/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/depthconv/w002 rc=0
+EXPECTED_COST power/depthconv/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/depthconv/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/depthconv/w003 rc=0
+EXPECTED_COST power/slre/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/slre/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/slre/w000 rc=0
+EXPECTED_COST power/slre/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/slre/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/slre/w001 rc=0
+EXPECTED_COST power/slre/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/slre/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/slre/w002 rc=0
+EXPECTED_COST power/slre/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/slre/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/slre/w003 rc=0
+EXPECTED_COST power/wikisort/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/wikisort/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/wikisort/w000 rc=0
+EXPECTED_COST power/wikisort/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/wikisort/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/wikisort/w001 rc=0
+EXPECTED_COST power/wikisort/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/wikisort/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/wikisort/w002 rc=0
+EXPECTED_COST power/wikisort/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/wikisort/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/wikisort/w003 rc=0
+EXPECTED_COST power/xgboost/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/xgboost/w000: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/xgboost/w000 rc=0
+EXPECTED_COST power/xgboost/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/xgboost/w001: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/xgboost/w001 rc=0
+EXPECTED_COST power/xgboost/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/xgboost/w002: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/xgboost/w002 rc=0
+EXPECTED_COST power/xgboost/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+EXPECTED_COST power/xgboost/w003: projected_wall_s=32.2 projected_peak_GiB=1.50 (1.5x margin) cap_GiB=6.00
+power/xgboost/w003 rc=0
