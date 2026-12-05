@@ -1,0 +1,35 @@
+{
+  "unit": "crc32/w000",
+  "rows": {
+    "f2f": {
+      "peak_rise_ice_K": 17.458000000000027,
+      "peak_rise_pact_K": 17.375086131017856,
+      "max_abs_diff_K": 0.12787820172560416,
+      "rel_peak_diff": 0.004771997580728765
+    },
+    "f2f_flip": {
+      "peak_rise_ice_K": 17.25,
+      "peak_rise_pact_K": 17.158288291663116,
+      "max_abs_diff_K": 0.13269466225556137,
+      "rel_peak_diff": 0.005345038314890963
+    },
+    "m3d": {
+      "peak_rise_ice_K": 16.713000000000022,
+      "peak_rise_pact_K": 16.5440005583567,
+      "max_abs_diff_K": 0.16899944164332226,
+      "rel_peak_diff": 0.010215149657859345
+    },
+    "m3d_t500": {
+      "peak_rise_ice_K": 16.36700000000002,
+      "peak_rise_pact_K": 16.231915740358122,
+      "max_abs_diff_K": 0.1403752672796461,
+      "rel_peak_diff": 0.008322139037848163
+    },
+    "m3d_faceup": {
+      "peak_rise_ice_K": 15.338000000000022,
+      "peak_rise_pact_K": 15.258855940151207,
+      "max_abs_diff_K": 0.19488761275935929,
+      "rel_peak_diff": 0.005186762373223562
+    }
+  }
+}

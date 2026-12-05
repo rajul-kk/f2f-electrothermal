@@ -1,0 +1,3047 @@
+{
+  "T_amb_K": 300.0,
+  "g92e_result_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+  "units": [
+    "crc32/w000",
+    "crc32/w001",
+    "crc32/w002",
+    "crc32/w003",
+    "idle/w000",
+    "idle/w001",
+    "idle/w002",
+    "idle/w003",
+    "aha-mont64/w000",
+    "aha-mont64/w001",
+    "aha-mont64/w002",
+    "aha-mont64/w003",
+    "edn/w000",
+    "edn/w001",
+    "edn/w002",
+    "edn/w003",
+    "huffbench/w000",
+    "huffbench/w001",
+    "huffbench/w002",
+    "huffbench/w003",
+    "nettle-aes/w000",
+    "nettle-aes/w001",
+    "nettle-aes/w002",
+    "nettle-aes/w003",
+    "nettle-sha256/w000",
+    "nettle-sha256/w001",
+    "nettle-sha256/w002",
+    "nettle-sha256/w003",
+    "picojpeg/w000",
+    "picojpeg/w001",
+    "picojpeg/w002",
+    "picojpeg/w003",
+    "sglib-combined/w000",
+    "sglib-combined/w001",
+    "sglib-combined/w002",
+    "sglib-combined/w003",
+    "statemate/w000",
+    "statemate/w001",
+    "statemate/w002",
+    "statemate/w003",
+    "tarfind/w000",
+    "tarfind/w001",
+    "tarfind/w002",
+    "tarfind/w003",
+    "ud/w000",
+    "ud/w001",
+    "ud/w002",
+    "ud/w003",
+    "depthconv/w000",
+    "depthconv/w001",
+    "depthconv/w002",
+    "depthconv/w003",
+    "slre/w000",
+    "slre/w001",
+    "slre/w002",
+    "slre/w003",
+    "wikisort/w000",
+    "wikisort/w001",
+    "wikisort/w002",
+    "wikisort/w003",
+    "xgboost/w000",
+    "xgboost/w001",
+    "xgboost/w002",
+    "xgboost/w003"
+  ],
+  "variants": {
+    "f2f": {
+      "R_sha256": "5acbc2cebdce22f97daaf581a3b49ddd9d08f1f26c09604ef646a2e496ef8781",
+      "per_W_uniform": {
+        "bottom": {
+          "bottom_peak": 3091.934851499681,
+          "bottom_mean": 3091.780606990225,
+          "upper_peak": 2419.1112015417584,
+          "upper_mean": 2419.0784579706587
+        },
+        "upper": {
+          "bottom_peak": 2419.1182624568814,
+          "bottom_mean": 2419.0784579706587,
+          "upper_peak": 2422.488520733783,
+          "upper_mean": 2422.434044649056
+        }
+      },
+      "units": [
+        {
+          "split": "train",
+          "unit": "crc32/w000",
+          "s_star": 557.9795353225705,
+          "bottom_peak": 17.39115664708885,
+          "bottom_mean": 17.281849962245474,
+          "upper_peak": 14.76439360178449,
+          "upper_mean": 14.723240754455023
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w001",
+          "s_star": 558.5925099396688,
+          "bottom_peak": 17.349189704030664,
+          "bottom_mean": 17.23964415648239,
+          "upper_peak": 14.724533061984687,
+          "upper_mean": 14.683572363686629
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w002",
+          "s_star": 557.812922620985,
+          "bottom_peak": 17.386060744462952,
+          "bottom_mean": 17.27667921707257,
+          "upper_peak": 14.759491222412692,
+          "upper_mean": 14.718430835328386
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w003",
+          "s_star": 558.4159042411497,
+          "bottom_peak": 17.355353693761288,
+          "bottom_mean": 17.245829079100133,
+          "upper_peak": 14.730138863424429,
+          "upper_mean": 14.68914053087478
+        },
+        {
+          "split": "train",
+          "unit": "idle/w000",
+          "s_star": 536.6893492589975,
+          "bottom_peak": 17.888726909106538,
+          "bottom_mean": 17.786776106684528,
+          "upper_peak": 15.170637784691792,
+          "upper_mean": 15.12734321578182
+        },
+        {
+          "split": "train",
+          "unit": "idle/w001",
+          "s_star": 738.0501302341337,
+          "bottom_peak": 5.447763274195495,
+          "bottom_mean": 5.396529464655518,
+          "upper_peak": 4.792276615638684,
+          "upper_mean": 4.7760859813663625
+        },
+        {
+          "split": "train",
+          "unit": "idle/w002",
+          "s_star": 535.6014962926971,
+          "bottom_peak": 17.98412654490801,
+          "bottom_mean": 17.882494253376407,
+          "upper_peak": 15.259797597022612,
+          "upper_mean": 15.216188483762906
+        },
+        {
+          "split": "train",
+          "unit": "idle/w003",
+          "s_star": 738.0501302341337,
+          "bottom_peak": 5.447590553116811,
+          "bottom_mean": 5.3963570316295275,
+          "upper_peak": 4.792105137230919,
+          "upper_mean": 4.775913242558591
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w000",
+          "s_star": 538.2567145341096,
+          "bottom_peak": 18.501863513344006,
+          "bottom_mean": 18.4093324610569,
+          "upper_peak": 15.842569028471814,
+          "upper_mean": 15.78842109528995
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w001",
+          "s_star": 537.8219264972555,
+          "bottom_peak": 18.514062887427542,
+          "bottom_mean": 18.421627745404958,
+          "upper_peak": 15.854666057536463,
+          "upper_mean": 15.8003848367799
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w002",
+          "s_star": 538.0061959162575,
+          "bottom_peak": 18.507828953397564,
+          "bottom_mean": 18.415333364579013,
+          "upper_peak": 15.848956660748172,
+          "upper_mean": 15.794717845898976
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w003",
+          "s_star": 538.0723593114114,
+          "bottom_peak": 18.50532681815713,
+          "bottom_mean": 18.412788509212945,
+          "upper_peak": 15.847055631687624,
+          "upper_mean": 15.792779819080359
+        },
+        {
+          "split": "train",
+          "unit": "edn/w000",
+          "s_star": 585.9523764209229,
+          "bottom_peak": 16.421202060929318,
+          "bottom_mean": 16.32117513713488,
+          "upper_peak": 13.945479501088357,
+          "upper_mean": 13.908720378175332
+        },
+        {
+          "split": "train",
+          "unit": "edn/w001",
+          "s_star": 577.5213838501435,
+          "bottom_peak": 16.287164615508004,
+          "bottom_mean": 16.181663750709188,
+          "upper_peak": 13.793057307892298,
+          "upper_mean": 13.760800020923913
+        },
+        {
+          "split": "train",
+          "unit": "edn/w002",
+          "s_star": 585.2631096762657,
+          "bottom_peak": 16.435309083698144,
+          "bottom_mean": 16.335277880696268,
+          "upper_peak": 13.958514980043844,
+          "upper_mean": 13.921730302034039
+        },
+        {
+          "split": "train",
+          "unit": "edn/w003",
+          "s_star": 577.4655862473818,
+          "bottom_peak": 16.28118501797678,
+          "bottom_mean": 16.175648573258947,
+          "upper_peak": 13.787929259991529,
+          "upper_mean": 13.755611774410497
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w000",
+          "s_star": 556.7067019039293,
+          "bottom_peak": 16.760174470269362,
+          "bottom_mean": 16.649866652008093,
+          "upper_peak": 14.207139504312806,
+          "upper_mean": 14.162724673140339
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w001",
+          "s_star": 559.6926455162019,
+          "bottom_peak": 16.683244104009248,
+          "bottom_mean": 16.570640099427074,
+          "upper_peak": 14.091127334655596,
+          "upper_mean": 14.05271326503976
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w002",
+          "s_star": 556.1544144886742,
+          "bottom_peak": 16.768970208463713,
+          "bottom_mean": 16.658607446749418,
+          "upper_peak": 14.21419971238987,
+          "upper_mean": 14.169792620427973
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w003",
+          "s_star": 559.8155628298568,
+          "bottom_peak": 16.69093053291016,
+          "bottom_mean": 16.57819500042836,
+          "upper_peak": 14.098029899572794,
+          "upper_mean": 14.059544360687102
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w000",
+          "s_star": 582.8672941752159,
+          "bottom_peak": 16.652687303230323,
+          "bottom_mean": 16.559156925234745,
+          "upper_peak": 14.185349733064356,
+          "upper_mean": 14.142841124159384
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w001",
+          "s_star": 576.3659532095957,
+          "bottom_peak": 16.948651630679706,
+          "bottom_mean": 16.85600148234417,
+          "upper_peak": 14.464564730163943,
+          "upper_mean": 14.419466272153514
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w002",
+          "s_star": 573.3011292785619,
+          "bottom_peak": 17.01555120058549,
+          "bottom_mean": 16.91995572761768,
+          "upper_peak": 14.528062113303804,
+          "upper_mean": 14.481955605962323
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w003",
+          "s_star": 579.1876464270198,
+          "bottom_peak": 16.754277453671364,
+          "bottom_mean": 16.65820745740846,
+          "upper_peak": 14.281019461678568,
+          "upper_mean": 14.237570579661508
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w000",
+          "s_star": 562.1067517807722,
+          "bottom_peak": 18.16087731301667,
+          "bottom_mean": 18.075664215992838,
+          "upper_peak": 15.564522443992587,
+          "upper_mean": 15.511021187567382
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w001",
+          "s_star": 560.7998736420079,
+          "bottom_peak": 18.415884313943195,
+          "bottom_mean": 18.332325892544723,
+          "upper_peak": 15.793785549938434,
+          "upper_mean": 15.738599571134998
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w002",
+          "s_star": 561.6822993762381,
+          "bottom_peak": 18.211409369780426,
+          "bottom_mean": 18.126777277772884,
+          "upper_peak": 15.609573214707495,
+          "upper_mean": 15.555906471400899
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w003",
+          "s_star": 560.9525966597116,
+          "bottom_peak": 18.406937219436543,
+          "bottom_mean": 18.32327698213645,
+          "upper_peak": 15.78346559724315,
+          "upper_mean": 15.728488398469903
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w000",
+          "s_star": 572.0435892359496,
+          "bottom_peak": 16.474123594582124,
+          "bottom_mean": 16.366467475330065,
+          "upper_peak": 13.941254023879367,
+          "upper_mean": 13.902240377235623
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w001",
+          "s_star": 573.0041008299384,
+          "bottom_peak": 16.374760224973556,
+          "bottom_mean": 16.266436117945325,
+          "upper_peak": 13.849334892825993,
+          "upper_mean": 13.810773981993044
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w002",
+          "s_star": 588.0457114168486,
+          "bottom_peak": 15.638523030447857,
+          "bottom_mean": 15.5204072381995,
+          "upper_peak": 13.12833931587204,
+          "upper_mean": 13.095683468944912
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w003",
+          "s_star": 592.2756526977752,
+          "bottom_peak": 15.19661364036375,
+          "bottom_mean": 15.077720015330055,
+          "upper_peak": 12.720027489719769,
+          "upper_mean": 12.6905694679206
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w000",
+          "s_star": 587.7100694644605,
+          "bottom_peak": 15.465680930090002,
+          "bottom_mean": 15.353358509591754,
+          "upper_peak": 12.996178473531984,
+          "upper_mean": 12.965998273854673
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w001",
+          "s_star": 585.3093783012145,
+          "bottom_peak": 15.386056434798263,
+          "bottom_mean": 15.2694204060623,
+          "upper_peak": 12.899031894366317,
+          "upper_mean": 12.871341436455904
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w002",
+          "s_star": 624.9359304735129,
+          "bottom_peak": 13.052246932523758,
+          "bottom_mean": 12.96026422560637,
+          "upper_peak": 10.876997092303498,
+          "upper_mean": 10.856624206641069
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w003",
+          "s_star": 573.1198732742359,
+          "bottom_peak": 15.768618516308095,
+          "bottom_mean": 15.642321198216358,
+          "upper_peak": 13.26185109413592,
+          "upper_mean": 13.22750695977225
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w000",
+          "s_star": 588.0250509935274,
+          "bottom_peak": 14.950536840923633,
+          "bottom_mean": 14.828921454687771,
+          "upper_peak": 12.554855875583769,
+          "upper_mean": 12.523329067300654
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w001",
+          "s_star": 580.6648702516474,
+          "bottom_peak": 15.509522970665046,
+          "bottom_mean": 15.394232357733589,
+          "upper_peak": 13.047082387539945,
+          "upper_mean": 13.015577338196621
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w002",
+          "s_star": 588.2420216467508,
+          "bottom_peak": 14.970310422432817,
+          "bottom_mean": 14.848970566873017,
+          "upper_peak": 12.571818842333983,
+          "upper_mean": 12.54036766801711
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w003",
+          "s_star": 580.6750710727104,
+          "bottom_peak": 15.498888684151837,
+          "bottom_mean": 15.383659275712919,
+          "upper_peak": 13.038401829390466,
+          "upper_mean": 13.006933953159663
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w000",
+          "s_star": 569.5717977874609,
+          "bottom_peak": 16.0981119869989,
+          "bottom_mean": 15.983956157194044,
+          "upper_peak": 13.586592258493624,
+          "upper_mean": 13.550109265821622
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w001",
+          "s_star": 569.7469271823867,
+          "bottom_peak": 16.087960830136183,
+          "bottom_mean": 15.97376763167476,
+          "upper_peak": 13.57722994829254,
+          "upper_mean": 13.540822331230773
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w002",
+          "s_star": 570.1374092935596,
+          "bottom_peak": 16.065907812842738,
+          "bottom_mean": 15.95183361640354,
+          "upper_peak": 13.557246821578417,
+          "upper_mean": 13.521030712451392
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w003",
+          "s_star": 569.8470252979376,
+          "bottom_peak": 16.065431037191388,
+          "bottom_mean": 15.95138865529475,
+          "upper_peak": 13.557168842388535,
+          "upper_mean": 13.52091753606029
+        },
+        {
+          "split": "train",
+          "unit": "ud/w000",
+          "s_star": 613.0294068216098,
+          "bottom_peak": 14.741093886116062,
+          "bottom_mean": 14.643075816800728,
+          "upper_peak": 12.388731754549042,
+          "upper_mean": 12.362089274622633
+        },
+        {
+          "split": "train",
+          "unit": "ud/w001",
+          "s_star": 612.3298024810512,
+          "bottom_peak": 14.831104111035643,
+          "bottom_mean": 14.737146830404884,
+          "upper_peak": 12.475973856997541,
+          "upper_mean": 12.448404306112074
+        },
+        {
+          "split": "train",
+          "unit": "ud/w002",
+          "s_star": 616.0630588300047,
+          "bottom_peak": 14.62999577591711,
+          "bottom_mean": 14.533985749593407,
+          "upper_peak": 12.290852455551544,
+          "upper_mean": 12.264554483249825
+        },
+        {
+          "split": "train",
+          "unit": "ud/w003",
+          "s_star": 612.9970998030575,
+          "bottom_peak": 14.783645859014598,
+          "bottom_mean": 14.689721642015929,
+          "upper_peak": 12.434730136632652,
+          "upper_mean": 12.407406067814879
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w000",
+          "s_star": 584.3641686059319,
+          "bottom_peak": 16.181623708341476,
+          "bottom_mean": 16.08011523454228,
+          "upper_peak": 13.699224756403567,
+          "upper_mean": 13.664396246308806
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w001",
+          "s_star": 584.1640213833685,
+          "bottom_peak": 16.19843903084353,
+          "bottom_mean": 16.09718862972922,
+          "upper_peak": 13.713881879608834,
+          "upper_mean": 13.679049444270582
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w002",
+          "s_star": 583.9690720782894,
+          "bottom_peak": 16.22914237659461,
+          "bottom_mean": 16.12823208364481,
+          "upper_peak": 13.742355707561899,
+          "upper_mean": 13.70734012046969
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w003",
+          "s_star": 583.9382965568615,
+          "bottom_peak": 16.228525994154552,
+          "bottom_mean": 16.12749367334579,
+          "upper_peak": 13.741621841013796,
+          "upper_mean": 13.706586202906347
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w000",
+          "s_star": 581.9362511512384,
+          "bottom_peak": 15.985766837038852,
+          "bottom_mean": 15.876746686592487,
+          "upper_peak": 13.488839793240857,
+          "upper_mean": 13.453508607897358
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w001",
+          "s_star": 581.7624849737765,
+          "bottom_peak": 15.989282353615124,
+          "bottom_mean": 15.880241272654612,
+          "upper_peak": 13.48913576757883,
+          "upper_mean": 13.454035252866131
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w002",
+          "s_star": 582.7034864428787,
+          "bottom_peak": 15.705198390451699,
+          "bottom_mean": 15.597579290131257,
+          "upper_peak": 13.23230338936196,
+          "upper_mean": 13.199177691722774
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w003",
+          "s_star": 584.6927639422182,
+          "bottom_peak": 15.779784075454074,
+          "bottom_mean": 15.670732152574786,
+          "upper_peak": 13.300104887658904,
+          "upper_mean": 13.266364663012327
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w000",
+          "s_star": 586.7970614120949,
+          "bottom_peak": 15.564007764988673,
+          "bottom_mean": 15.451201889076504,
+          "upper_peak": 13.083252137500722,
+          "upper_mean": 13.053931934210496
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w001",
+          "s_star": 578.7299622310845,
+          "bottom_peak": 16.362005341152724,
+          "bottom_mean": 16.254688658322635,
+          "upper_peak": 13.807086337288581,
+          "upper_mean": 13.774272279247942
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w002",
+          "s_star": 579.6915171128288,
+          "bottom_peak": 15.923205388371628,
+          "bottom_mean": 15.814788672458915,
+          "upper_peak": 13.384891373570099,
+          "upper_mean": 13.354542430967886
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w003",
+          "s_star": 577.5873334225803,
+          "bottom_peak": 16.01841564158684,
+          "bottom_mean": 15.910172883896312,
+          "upper_peak": 13.47469118554892,
+          "upper_mean": 13.44332655801233
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w000",
+          "s_star": 565.7772658115538,
+          "bottom_peak": 16.311013215838045,
+          "bottom_mean": 16.203152671137914,
+          "upper_peak": 13.820095127163938,
+          "upper_mean": 13.778344832686045
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w001",
+          "s_star": 567.075818811044,
+          "bottom_peak": 16.372402837691254,
+          "bottom_mean": 16.265087671941586,
+          "upper_peak": 13.878479372104891,
+          "upper_mean": 13.83669141117312
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w002",
+          "s_star": 565.6480710165547,
+          "bottom_peak": 16.399318567242915,
+          "bottom_mean": 16.291657727911744,
+          "upper_peak": 13.907873412407866,
+          "upper_mean": 13.865489035213836
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w003",
+          "s_star": 567.9731086884628,
+          "bottom_peak": 16.31065463427052,
+          "bottom_mean": 16.203032694931437,
+          "upper_peak": 13.81595210807967,
+          "upper_mean": 13.774419394585347
+        }
+      ]
+    },
+    "f2f_flip": {
+      "R_sha256": "3225d1372a6a80e1b814752119935720c823ccb1aab1b6a44e531e4757fe5390",
+      "per_W_uniform": {
+        "bottom": {
+          "bottom_peak": 2562.550157082799,
+          "bottom_mean": 2562.527804257322,
+          "upper_peak": 2561.2233146644135,
+          "upper_mean": 2561.2044861148825
+        },
+        "upper": {
+          "bottom_peak": 2561.2936930931664,
+          "bottom_mean": 2561.2044861148825,
+          "upper_peak": 3236.1721433884695,
+          "upper_mean": 3236.0436337160663
+        }
+      },
+      "units": [
+        {
+          "split": "train",
+          "unit": "crc32/w000",
+          "s_star": 518.7341493883308,
+          "bottom_peak": 15.643980689874866,
+          "bottom_mean": 15.585447283258054,
+          "upper_peak": 17.17557363155578,
+          "upper_mean": 17.111489383475522
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w001",
+          "s_star": 519.4636838307393,
+          "bottom_peak": 15.602151129086906,
+          "bottom_mean": 15.543483776232524,
+          "upper_peak": 17.124893312996733,
+          "upper_mean": 17.061062730050306
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w002",
+          "s_star": 518.6703638919902,
+          "bottom_peak": 15.63893051609864,
+          "bottom_mean": 15.580358302517737,
+          "upper_peak": 17.169373462673946,
+          "upper_mean": 17.105427311283968
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w003",
+          "s_star": 519.2766429169544,
+          "bottom_peak": 15.608029894336312,
+          "bottom_mean": 15.549375914948726,
+          "upper_peak": 17.131769973213864,
+          "upper_mean": 17.06788256581663
+        },
+        {
+          "split": "train",
+          "unit": "idle/w000",
+          "s_star": 498.3063416149032,
+          "bottom_peak": 16.06768113422072,
+          "bottom_mean": 16.013431592720618,
+          "upper_peak": 17.617922501373073,
+          "upper_mean": 17.550805515000476
+        },
+        {
+          "split": "train",
+          "unit": "idle/w001",
+          "s_star": 684.7727877301219,
+          "bottom_peak": 5.083053302401083,
+          "bottom_mean": 5.054353163887279,
+          "upper_peak": 5.78201589903955,
+          "upper_mean": 5.758675559980931
+        },
+        {
+          "split": "train",
+          "unit": "idle/w002",
+          "s_star": 497.13469698641575,
+          "bottom_peak": 16.16150186518172,
+          "bottom_mean": 16.1074241683335,
+          "upper_peak": 17.730047033275753,
+          "upper_mean": 17.66256429751059
+        },
+        {
+          "split": "train",
+          "unit": "idle/w003",
+          "s_star": 684.7848174654033,
+          "bottom_peak": 5.0828704161463065,
+          "bottom_mean": 5.054170498037552,
+          "upper_peak": 5.781787304643899,
+          "upper_mean": 5.75844469583674
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w000",
+          "s_star": 501.1727063772052,
+          "bottom_peak": 16.76171248332554,
+          "bottom_mean": 16.712180587709092,
+          "upper_peak": 18.555100601104186,
+          "upper_mean": 18.471298739836566
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w001",
+          "s_star": 500.8206594270643,
+          "bottom_peak": 16.774315724199596,
+          "bottom_mean": 16.72483300564833,
+          "upper_peak": 18.570943344497607,
+          "upper_mean": 18.486936795494394
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w002",
+          "s_star": 501.01865539661435,
+          "bottom_peak": 16.76835250931947,
+          "bottom_mean": 16.71883624342105,
+          "upper_peak": 18.563924456765278,
+          "upper_mean": 18.479995511526482
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w003",
+          "s_star": 501.11548191297277,
+          "bottom_peak": 16.766322078051076,
+          "bottom_mean": 16.71678261843624,
+          "upper_peak": 18.561997250475258,
+          "upper_mean": 18.478010673013287
+        },
+        {
+          "split": "train",
+          "unit": "edn/w000",
+          "s_star": 547.5698912392972,
+          "bottom_peak": 14.778320661681278,
+          "bottom_mean": 14.723172690775252,
+          "upper_peak": 16.22564933550774,
+          "upper_mean": 16.16937685872725
+        },
+        {
+          "split": "train",
+          "unit": "edn/w001",
+          "s_star": 539.0941977918253,
+          "bottom_peak": 14.62518768872809,
+          "bottom_mean": 14.566826752948197,
+          "upper_peak": 16.013230295686128,
+          "upper_mean": 15.96362841464546
+        },
+        {
+          "split": "train",
+          "unit": "edn/w002",
+          "s_star": 547.0747192048584,
+          "bottom_peak": 14.79208318468045,
+          "bottom_mean": 14.73693585043268,
+          "upper_peak": 16.241963327698443,
+          "upper_mean": 16.18565522753461
+        },
+        {
+          "split": "train",
+          "unit": "edn/w003",
+          "s_star": 539.1131390160429,
+          "bottom_peak": 14.619721919945562,
+          "bottom_mean": 14.561334703595506,
+          "upper_peak": 16.007250027449402,
+          "upper_mean": 15.95752399112111
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w000",
+          "s_star": 517.4099338640184,
+          "bottom_peak": 15.051390979790199,
+          "bottom_mean": 14.99228298573447,
+          "upper_peak": 16.50344349188981,
+          "upper_mean": 16.434319708137465
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w001",
+          "s_star": 521.6951067959172,
+          "bottom_peak": 14.938413083457647,
+          "bottom_mean": 14.876152751775347,
+          "upper_peak": 16.31668133495782,
+          "upper_mean": 16.256938882993342
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w002",
+          "s_star": 516.9919852470874,
+          "bottom_peak": 15.058904628218386,
+          "bottom_mean": 14.999767341730843,
+          "upper_peak": 16.511199488853265,
+          "upper_mean": 16.442092688883697
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w003",
+          "s_star": 521.6813597918,
+          "bottom_peak": 14.945709325733503,
+          "bottom_mean": 14.883381574976328,
+          "upper_peak": 16.325192928725073,
+          "upper_mean": 16.265338620468835
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w000",
+          "s_star": 548.9568298758295,
+          "bottom_peak": 15.021907012512827,
+          "bottom_mean": 14.970726168662146,
+          "upper_peak": 16.544156239775816,
+          "upper_mean": 16.47797628527477
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w001",
+          "s_star": 542.2428097358622,
+          "bottom_peak": 15.31343819882477,
+          "bottom_mean": 15.263367557295203,
+          "upper_peak": 16.89718916190003,
+          "upper_mean": 16.827112684811347
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w002",
+          "s_star": 539.0373781119702,
+          "bottom_peak": 15.381036255525771,
+          "bottom_mean": 15.329456269560877,
+          "upper_peak": 16.980911037533474,
+          "upper_mean": 16.909063223927028
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w003",
+          "s_star": 545.0362649402939,
+          "bottom_peak": 15.123200135947627,
+          "bottom_mean": 15.070925006480422,
+          "upper_peak": 16.66797814305903,
+          "upper_mean": 16.60012226524422
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w000",
+          "s_star": 529.655274364346,
+          "bottom_peak": 16.464730205685953,
+          "bottom_mean": 16.41842290059195,
+          "upper_peak": 18.23807362722772,
+          "upper_mean": 18.156821583306538
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w001",
+          "s_star": 528.9393022786126,
+          "bottom_peak": 16.70633405591957,
+          "bottom_mean": 16.659253345025956,
+          "upper_peak": 18.515151908329813,
+          "upper_mean": 18.431693008971365
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w002",
+          "s_star": 529.2274343193787,
+          "bottom_peak": 16.512370449914556,
+          "bottom_mean": 16.465926251232922,
+          "upper_peak": 18.29197297694924,
+          "upper_mean": 18.210548005992614
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w003",
+          "s_star": 529.1437669163038,
+          "bottom_peak": 16.695700905697436,
+          "bottom_mean": 16.648568534260427,
+          "upper_peak": 18.500281421076807,
+          "upper_mean": 18.417143943484263
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w000",
+          "s_star": 533.3246456045482,
+          "bottom_peak": 14.77657176141048,
+          "bottom_mean": 14.716680966170308,
+          "upper_peak": 16.16937907730005,
+          "upper_mean": 16.10938308807701
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w001",
+          "s_star": 534.4313449044105,
+          "bottom_peak": 14.68019603634923,
+          "bottom_mean": 14.619905817194288,
+          "upper_peak": 16.055212968621447,
+          "upper_mean": 15.995805547587914
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w002",
+          "s_star": 551.1648453336774,
+          "bottom_peak": 13.92917590933763,
+          "bottom_mean": 13.86354807556382,
+          "upper_peak": 15.122383162354822,
+          "upper_mean": 15.072101002383508
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w003",
+          "s_star": 556.1934964545694,
+          "bottom_peak": 13.501163223539095,
+          "bottom_mean": 13.434926167808134,
+          "upper_peak": 14.614191169681533,
+          "upper_mean": 14.568697664339519
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w000",
+          "s_star": 550.3521155737609,
+          "bottom_peak": 13.788408645339132,
+          "bottom_mean": 13.726171593241876,
+          "upper_peak": 14.983528420976143,
+          "upper_mean": 14.936093023578454
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w001",
+          "s_star": 548.1810602193091,
+          "bottom_peak": 13.690697286100658,
+          "bottom_mean": 13.6261544322929,
+          "upper_peak": 14.842568476430756,
+          "upper_mean": 14.79912879188764
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w002",
+          "s_star": 585.5304900012428,
+          "bottom_peak": 11.544650159127173,
+          "bottom_mean": 11.493831480115606,
+          "upper_peak": 12.43218142093491,
+          "upper_mean": 12.40235921765704
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w003",
+          "s_star": 536.4207128429632,
+          "bottom_peak": 14.073026217745905,
+          "bottom_mean": 14.002876451350271,
+          "upper_peak": 15.310614860854002,
+          "upper_mean": 15.257878086799774
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w000",
+          "s_star": 551.5425920175858,
+          "bottom_peak": 13.325355707940048,
+          "bottom_mean": 13.257542954304782,
+          "upper_peak": 14.474742446857192,
+          "upper_mean": 14.426416203634318
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w001",
+          "s_star": 542.705005891475,
+          "bottom_peak": 13.842985121485185,
+          "bottom_mean": 13.778544721312134,
+          "upper_peak": 15.060631784423947,
+          "upper_mean": 15.010909151009955
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w002",
+          "s_star": 551.6976398993778,
+          "bottom_peak": 13.343247085293399,
+          "bottom_mean": 13.275579830745375,
+          "upper_peak": 14.49447064595654,
+          "upper_mean": 14.44616961150866
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w003",
+          "s_star": 542.7431427433618,
+          "bottom_peak": 13.833801303043288,
+          "bottom_mean": 13.769392169433457,
+          "upper_peak": 15.05090870369412,
+          "upper_mean": 15.001287842585066
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w000",
+          "s_star": 531.4727883168182,
+          "bottom_peak": 14.407936468583898,
+          "bottom_mean": 14.344132966432669,
+          "upper_peak": 15.726917510084775,
+          "upper_mean": 15.669561193851916
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w001",
+          "s_star": 531.6548823838198,
+          "bottom_peak": 14.398132536557796,
+          "bottom_mean": 14.33430681688674,
+          "upper_peak": 15.715314597169595,
+          "upper_mean": 15.658060898227252
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w002",
+          "s_star": 532.0005657198042,
+          "bottom_peak": 14.377150230823304,
+          "bottom_mean": 14.31336494185921,
+          "upper_peak": 15.690764695214853,
+          "upper_mean": 15.633772014338334
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w003",
+          "s_star": 531.7529588756685,
+          "bottom_peak": 14.377016958420768,
+          "bottom_mean": 14.313242978697062,
+          "upper_peak": 15.690999421392917,
+          "upper_mean": 15.633950136408368
+        },
+        {
+          "split": "train",
+          "unit": "ud/w000",
+          "s_star": 574.1326197155395,
+          "bottom_peak": 13.14156489179203,
+          "bottom_mean": 13.086885866292015,
+          "upper_peak": 14.276647293310873,
+          "upper_mean": 14.2356302765984
+        },
+        {
+          "split": "train",
+          "unit": "ud/w001",
+          "s_star": 573.5227422447018,
+          "bottom_peak": 13.22938894511941,
+          "bottom_mean": 13.17820597688721,
+          "upper_peak": 14.38650475581602,
+          "upper_mean": 14.343132530675918
+        },
+        {
+          "split": "train",
+          "unit": "ud/w002",
+          "s_star": 577.0751539446899,
+          "bottom_peak": 13.037253885308019,
+          "bottom_mean": 12.98367514711933,
+          "upper_peak": 14.156883942605816,
+          "upper_mean": 14.116921374450898
+        },
+        {
+          "split": "train",
+          "unit": "ud/w003",
+          "s_star": 574.2082695285075,
+          "bottom_peak": 13.185934716532643,
+          "bottom_mean": 13.134811329889182,
+          "upper_peak": 14.337786441128742,
+          "upper_mean": 14.29479135387421
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w000",
+          "s_star": 546.6328082416459,
+          "bottom_peak": 14.521345149147805,
+          "bottom_mean": 14.464845277885084,
+          "upper_peak": 15.893703570867842,
+          "upper_mean": 15.840056648199683
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w001",
+          "s_star": 546.4359846654444,
+          "bottom_peak": 14.536706819360518,
+          "bottom_mean": 14.480355773372937,
+          "upper_peak": 15.910842042954584,
+          "upper_mean": 15.857212089756313
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w002",
+          "s_star": 546.1336865427553,
+          "bottom_peak": 14.56644348512873,
+          "bottom_mean": 14.510289276025,
+          "upper_peak": 15.946134438283991,
+          "upper_mean": 15.89223916256113
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w003",
+          "s_star": 546.2200403659347,
+          "bottom_peak": 14.56571807427872,
+          "bottom_mean": 14.509491465601215,
+          "upper_peak": 15.945146262717401,
+          "upper_mean": 15.891216764101012
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w000",
+          "s_star": 544.8160882885176,
+          "bottom_peak": 14.30180807503308,
+          "bottom_mean": 14.241902305858272,
+          "upper_peak": 15.606379874755532,
+          "upper_mean": 15.55114086929517
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w001",
+          "s_star": 544.7730206525124,
+          "bottom_peak": 14.30253614105925,
+          "bottom_mean": 14.242478436878354,
+          "upper_peak": 15.603674940104213,
+          "upper_mean": 15.548898403409726
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w002",
+          "s_star": 544.7299564209977,
+          "bottom_peak": 14.032028869745659,
+          "bottom_mean": 13.972813574963954,
+          "upper_peak": 15.28825263976347,
+          "upper_mean": 15.236352687339256
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w003",
+          "s_star": 547.4448540840049,
+          "bottom_peak": 14.104382747594514,
+          "bottom_mean": 14.043890726918896,
+          "upper_peak": 15.372945287988387,
+          "upper_mean": 15.32009567226801
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w000",
+          "s_star": 549.4971431319697,
+          "bottom_peak": 13.88184940134272,
+          "bottom_mean": 13.819219042996245,
+          "upper_peak": 15.089673999820434,
+          "upper_mean": 15.043619793979115
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w001",
+          "s_star": 540.5593691078419,
+          "bottom_peak": 14.638992466923924,
+          "bottom_mean": 14.581468047609686,
+          "upper_peak": 15.973418839759859,
+          "upper_mean": 15.922521395147982
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w002",
+          "s_star": 542.3476032035736,
+          "bottom_peak": 14.196447701349939,
+          "bottom_mean": 14.137509076331797,
+          "upper_peak": 15.42950137741758,
+          "upper_mean": 15.38234700699676
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w003",
+          "s_star": 540.2745586182963,
+          "bottom_peak": 14.289934025783964,
+          "bottom_mean": 14.231434095394587,
+          "upper_peak": 15.542897847615052,
+          "upper_mean": 15.494293741810878
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w000",
+          "s_star": 527.6863616661436,
+          "bottom_peak": 14.645517140662605,
+          "bottom_mean": 14.585409425052177,
+          "upper_peak": 16.047913235257,
+          "upper_mean": 15.983141243395039
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w001",
+          "s_star": 529.2739219262329,
+          "bottom_peak": 14.706613287774019,
+          "bottom_mean": 14.647125781886809,
+          "upper_peak": 16.122126075239066,
+          "upper_mean": 16.05744777295469
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w002",
+          "s_star": 527.6956317880821,
+          "bottom_peak": 14.737347998723237,
+          "bottom_mean": 14.677563308633065,
+          "upper_peak": 16.163748987251438,
+          "upper_mean": 16.098094559984304
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w003",
+          "s_star": 530.3675569982486,
+          "bottom_peak": 14.640775514948245,
+          "bottom_mean": 14.581279270880994,
+          "upper_peak": 16.03843424148232,
+          "upper_mean": 15.974120405126296
+        }
+      ]
+    },
+    "m3d": {
+      "R_sha256": "78ce0ad3208f11500529a339e36c7a6b77001a134acd90d372686c0aaa593682",
+      "per_W_uniform": {
+        "bottom": {
+          "bottom_peak": 2563.279865551368,
+          "bottom_mean": 2563.244844937084,
+          "upper_peak": 2563.2790875218184,
+          "upper_mean": 2563.2243002637942
+        },
+        "upper": {
+          "bottom_peak": 2563.2614858114825,
+          "bottom_mean": 2563.2243002637947,
+          "upper_peak": 2717.4875666779703,
+          "upper_mean": 2717.3655990913394
+        }
+      },
+      "units": [
+        {
+          "split": "train",
+          "unit": "crc32/w000",
+          "s_star": 562.0277596126755,
+          "bottom_peak": 15.668910673776224,
+          "bottom_mean": 15.592453780591045,
+          "upper_peak": 16.559612855120633,
+          "upper_mean": 15.942181881522679
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w001",
+          "s_star": 562.7193176376442,
+          "bottom_peak": 15.627173978250255,
+          "bottom_mean": 15.550464528246028,
+          "upper_peak": 16.516535980590163,
+          "upper_mean": 15.898258045836435
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w002",
+          "s_star": 561.9191635065399,
+          "bottom_peak": 15.66384938260137,
+          "bottom_mean": 15.58736176595849,
+          "upper_peak": 16.553434109957266,
+          "upper_mean": 15.93686738844075
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w003",
+          "s_star": 562.5315249357445,
+          "bottom_peak": 15.63307709207669,
+          "bottom_mean": 15.556359741788278,
+          "upper_peak": 16.52385130949017,
+          "upper_mean": 15.904365439829043
+        },
+        {
+          "split": "train",
+          "unit": "idle/w000",
+          "s_star": 540.3932114144578,
+          "bottom_peak": 16.10016670224138,
+          "bottom_mean": 16.020561657149713,
+          "upper_peak": 17.011025348807266,
+          "upper_mean": 16.372920646413235
+        },
+        {
+          "split": "train",
+          "unit": "idle/w001",
+          "s_star": 730.7543993240613,
+          "bottom_peak": 5.098271720914624,
+          "bottom_mean": 5.057023665605877,
+          "upper_peak": 5.384156709148385,
+          "upper_mean": 5.218196379510836
+        },
+        {
+          "split": "train",
+          "unit": "idle/w002",
+          "s_star": 539.2694295111751,
+          "bottom_peak": 16.19454182707136,
+          "bottom_mean": 16.11461008642985,
+          "upper_peak": 17.110516295937543,
+          "upper_mean": 16.471030797794985
+        },
+        {
+          "split": "train",
+          "unit": "idle/w003",
+          "s_star": 730.7608180541346,
+          "bottom_peak": 5.098082237353253,
+          "bottom_mean": 5.056840866691824,
+          "upper_peak": 5.384013462731502,
+          "upper_mean": 5.218002566607138
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w000",
+          "s_star": 543.654456305776,
+          "bottom_peak": 16.799953709127067,
+          "bottom_mean": 16.719899227578203,
+          "upper_peak": 17.917133850470975,
+          "upper_mean": 17.12290418836981
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w001",
+          "s_star": 543.2677963011366,
+          "bottom_peak": 16.812707734805144,
+          "bottom_mean": 16.732560192704938,
+          "upper_peak": 17.93192644627129,
+          "upper_mean": 17.136247400089047
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w002",
+          "s_star": 543.4634787113433,
+          "bottom_peak": 16.806631794589748,
+          "bottom_mean": 16.726560312319755,
+          "upper_peak": 17.924679261191898,
+          "upper_mean": 17.130031470142697
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w003",
+          "s_star": 543.5541847022757,
+          "bottom_peak": 16.80462709492241,
+          "bottom_mean": 16.724506387042904,
+          "upper_peak": 17.923497620740022,
+          "upper_mean": 17.12799301282107
+        },
+        {
+          "split": "train",
+          "unit": "edn/w000",
+          "s_star": 591.4282762470806,
+          "bottom_peak": 14.79701138278881,
+          "bottom_mean": 14.729820152705777,
+          "upper_peak": 15.60831254312734,
+          "upper_mean": 15.061245877818898
+        },
+        {
+          "split": "train",
+          "unit": "edn/w001",
+          "s_star": 582.309512724935,
+          "bottom_peak": 14.643979687901549,
+          "bottom_mean": 14.573337110208925,
+          "upper_peak": 15.404927218768819,
+          "upper_mean": 14.893479248193515
+        },
+        {
+          "split": "train",
+          "unit": "edn/w002",
+          "s_star": 590.8571123544028,
+          "bottom_peak": 14.810875916969223,
+          "bottom_mean": 14.743591513977801,
+          "upper_peak": 15.622986651378596,
+          "upper_mean": 15.075592358896422
+        },
+        {
+          "split": "train",
+          "unit": "edn/w003",
+          "s_star": 582.2992831913482,
+          "bottom_peak": 14.638555931562962,
+          "bottom_mean": 14.567842601770458,
+          "upper_peak": 15.400985042695424,
+          "upper_mean": 14.887844506179636
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w000",
+          "s_star": 560.0614784468253,
+          "bottom_peak": 15.077219145375011,
+          "bottom_mean": 14.998976736075925,
+          "upper_peak": 16.00701545086639,
+          "upper_mean": 15.329481678566243
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w001",
+          "s_star": 564.0058980764184,
+          "bottom_peak": 14.959944966385933,
+          "bottom_mean": 14.882711304174315,
+          "upper_peak": 15.807229793526176,
+          "upper_mean": 15.19923588331323
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w002",
+          "s_star": 559.579585424154,
+          "bottom_peak": 15.084746005417571,
+          "bottom_mean": 15.006463527868636,
+          "upper_peak": 16.014300203459072,
+          "upper_mean": 15.337035113933451
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w003",
+          "s_star": 564.0455317801147,
+          "bottom_peak": 14.967202540768085,
+          "bottom_mean": 14.889944017791304,
+          "upper_peak": 15.815485312959822,
+          "upper_mean": 15.206736415088827
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w000",
+          "s_star": 591.495813905488,
+          "bottom_peak": 15.046776951589663,
+          "bottom_mean": 14.977559911379869,
+          "upper_peak": 15.957031233100167,
+          "upper_mean": 15.32293607209552
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w001",
+          "s_star": 584.7389874778518,
+          "bottom_peak": 15.339693338412872,
+          "bottom_mean": 15.270378164523784,
+          "upper_peak": 16.295890141448467,
+          "upper_mean": 15.628670099279573
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w002",
+          "s_star": 581.4763949598354,
+          "bottom_peak": 15.408307564262202,
+          "bottom_mean": 15.33651053494024,
+          "upper_peak": 16.392456527486218,
+          "upper_mean": 15.698426798009482
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w003",
+          "s_star": 587.5397399543416,
+          "bottom_peak": 15.148892948270259,
+          "bottom_mean": 15.077822365094793,
+          "upper_peak": 16.0880618702177,
+          "upper_mean": 15.42821437514884
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w000",
+          "s_star": 572.0184665911934,
+          "bottom_peak": 16.502478592008345,
+          "bottom_mean": 16.42605719841974,
+          "upper_peak": 17.56511674978333,
+          "upper_mean": 16.824306439413228
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w001",
+          "s_star": 571.2653000746895,
+          "bottom_peak": 16.744758948286574,
+          "bottom_mean": 16.667015348109473,
+          "upper_peak": 17.810484784049038,
+          "upper_mean": 17.073054279047668
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w002",
+          "s_star": 571.6066126034425,
+          "bottom_peak": 16.550143821620566,
+          "bottom_mean": 16.473584365602292,
+          "upper_peak": 17.61015924081414,
+          "upper_mean": 16.873258021745666
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w003",
+          "s_star": 571.4509889601329,
+          "bottom_peak": 16.73385537183782,
+          "bottom_mean": 16.656320965397924,
+          "upper_peak": 17.796649237639542,
+          "upper_mean": 17.061477510536278
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w000",
+          "s_star": 576.421644560333,
+          "bottom_peak": 14.795807118298342,
+          "bottom_mean": 14.723222015408126,
+          "upper_peak": 15.62085964077437,
+          "upper_mean": 15.042445210530435
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w001",
+          "s_star": 577.4503696549924,
+          "bottom_peak": 14.699159772496671,
+          "bottom_mean": 14.626391507331904,
+          "upper_peak": 15.513828487651608,
+          "upper_mean": 14.941772423480883
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w002",
+          "s_star": 593.7549647189211,
+          "bottom_peak": 13.944784465197813,
+          "bottom_mean": 13.869542224997993,
+          "upper_peak": 14.652879577713406,
+          "upper_mean": 14.146678717364736
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w003",
+          "s_star": 598.3622514478067,
+          "bottom_peak": 13.513620696990643,
+          "bottom_mean": 13.440672072055625,
+          "upper_peak": 14.157260456285542,
+          "upper_mean": 13.700707465669025
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w000",
+          "s_star": 592.9783866435304,
+          "bottom_peak": 13.804968174168664,
+          "bottom_mean": 13.732128616580876,
+          "upper_peak": 14.505114655707303,
+          "upper_mean": 14.009561878683904
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w001",
+          "s_star": 590.4576258595669,
+          "bottom_peak": 13.706627387300614,
+          "bottom_mean": 13.632017803397453,
+          "upper_peak": 14.35646552073473,
+          "upper_mean": 13.901014261293152
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w002",
+          "s_star": 628.4202893776089,
+          "bottom_peak": 11.558584031969644,
+          "bottom_mean": 11.498647450303269,
+          "upper_peak": 11.957897117821062,
+          "upper_mean": 11.707101169085398
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w003",
+          "s_star": 578.3234354678227,
+          "bottom_peak": 14.090941189678517,
+          "bottom_mean": 14.008982016317436,
+          "upper_peak": 14.824082723663935,
+          "upper_mean": 14.296725739607039
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w000",
+          "s_star": 593.5359606392923,
+          "bottom_peak": 13.340657018919728,
+          "bottom_mean": 13.263296544408178,
+          "upper_peak": 14.048126773341949,
+          "upper_mean": 13.531316395527755
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w001",
+          "s_star": 585.1757233636444,
+          "bottom_peak": 13.858694928334899,
+          "bottom_mean": 13.784549554159012,
+          "upper_peak": 14.610491200774845,
+          "upper_mean": 14.067105996333373
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w002",
+          "s_star": 593.7341037064489,
+          "bottom_peak": 13.358489354407425,
+          "bottom_mean": 13.281341536815571,
+          "upper_peak": 14.06762683839196,
+          "upper_mean": 13.549754848400404
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w003",
+          "s_star": 585.2014238657725,
+          "bottom_peak": 13.849513346913795,
+          "bottom_mean": 13.775393669793308,
+          "upper_peak": 14.597611930367407,
+          "upper_mean": 14.057842178900962
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w000",
+          "s_star": 573.9107710887268,
+          "bottom_peak": 14.427960712998868,
+          "bottom_mean": 14.35045211419415,
+          "upper_peak": 15.261193247495328,
+          "upper_mean": 14.654293663820226
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w001",
+          "s_star": 574.0922772239317,
+          "bottom_peak": 14.417951196989918,
+          "bottom_mean": 14.34062040940816,
+          "upper_peak": 15.25106343485163,
+          "upper_mean": 14.64407908176663
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w002",
+          "s_star": 574.4554617229445,
+          "bottom_peak": 14.396766855455837,
+          "bottom_mean": 14.319666926773227,
+          "upper_peak": 15.231986373333655,
+          "upper_mean": 14.622359996743665
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w003",
+          "s_star": 574.1780084072464,
+          "bottom_peak": 14.396656499619041,
+          "bottom_mean": 14.31954534240413,
+          "upper_peak": 15.233621202755671,
+          "upper_mean": 14.622306829127156
+        },
+        {
+          "split": "train",
+          "unit": "ud/w000",
+          "s_star": 617.9707811362928,
+          "bottom_peak": 13.15885906092359,
+          "bottom_mean": 13.092566570511355,
+          "upper_peak": 13.777041541383312,
+          "upper_mean": 13.355977359153897
+        },
+        {
+          "split": "train",
+          "unit": "ud/w001",
+          "s_star": 617.3631386596602,
+          "bottom_peak": 13.249701178432076,
+          "bottom_mean": 13.183940591613935,
+          "upper_peak": 13.90367522810061,
+          "upper_mean": 13.451051700890325
+        },
+        {
+          "split": "train",
+          "unit": "ud/w002",
+          "s_star": 620.9961575520722,
+          "bottom_peak": 13.054543735428695,
+          "bottom_mean": 12.98930095885363,
+          "upper_peak": 13.657952268176928,
+          "upper_mean": 13.24916606571244
+        },
+        {
+          "split": "train",
+          "unit": "ud/w003",
+          "s_star": 618.041349793894,
+          "bottom_peak": 13.206168499141143,
+          "bottom_mean": 13.140525440359403,
+          "upper_peak": 13.853782995661163,
+          "upper_mean": 13.406503726158451
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w000",
+          "s_star": 589.9443972196777,
+          "bottom_peak": 14.540886704273532,
+          "bottom_mean": 14.471296144666454,
+          "upper_peak": 15.303037105459055,
+          "upper_mean": 14.786503760552055
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w001",
+          "s_star": 589.7526990343399,
+          "bottom_peak": 14.556358424887833,
+          "bottom_mean": 14.486813767006025,
+          "upper_peak": 15.318284944600464,
+          "upper_mean": 14.802398219827737
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w002",
+          "s_star": 589.4989243319246,
+          "bottom_peak": 14.586249535859736,
+          "bottom_mean": 14.516764297350718,
+          "upper_peak": 15.352265255623934,
+          "upper_mean": 14.83351363114544
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w003",
+          "s_star": 589.5507062170996,
+          "bottom_peak": 14.58550247302287,
+          "bottom_mean": 14.515966088567609,
+          "upper_peak": 15.35295727263076,
+          "upper_mean": 14.832664147388439
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w000",
+          "s_star": 587.5758663309458,
+          "bottom_peak": 14.323163410022403,
+          "bottom_mean": 14.248174901275021,
+          "upper_peak": 15.124333807673679,
+          "upper_mean": 14.548313656242671
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w001",
+          "s_star": 587.4881346979503,
+          "bottom_peak": 14.32363560674429,
+          "bottom_mean": 14.248746373191489,
+          "upper_peak": 15.119496132859922,
+          "upper_mean": 14.548242450275822
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w002",
+          "s_star": 587.4726540049146,
+          "bottom_peak": 14.052327416455967,
+          "bottom_mean": 13.978930200809133,
+          "upper_peak": 14.804536553443484,
+          "upper_mean": 14.268617533204322
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w003",
+          "s_star": 590.1828115853806,
+          "bottom_peak": 14.124041570663735,
+          "bottom_mean": 14.050051615150874,
+          "upper_peak": 14.901098434878065,
+          "upper_mean": 14.342635391846482
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w000",
+          "s_star": 592.1300047822739,
+          "bottom_peak": 13.896384014034595,
+          "bottom_mean": 13.825227150723268,
+          "upper_peak": 14.576609908937144,
+          "upper_mean": 14.105972228265669
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w001",
+          "s_star": 583.7280405640333,
+          "bottom_peak": 14.660111428476284,
+          "bottom_mean": 14.58788777482041,
+          "upper_peak": 15.393058115307326,
+          "upper_mean": 14.895319571674984
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w002",
+          "s_star": 584.857130893856,
+          "bottom_peak": 14.214251602944387,
+          "bottom_mean": 14.143637683662892,
+          "upper_peak": 14.894610293525602,
+          "upper_mean": 14.429079050971852
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w003",
+          "s_star": 582.7546714133351,
+          "bottom_peak": 14.308298101395735,
+          "bottom_mean": 14.237619242188737,
+          "upper_peak": 15.006430760178887,
+          "upper_mean": 14.52718060707441
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w000",
+          "s_star": 570.1374092935596,
+          "bottom_peak": 14.667610699784461,
+          "bottom_mean": 14.591921145967085,
+          "upper_peak": 15.558204660261651,
+          "upper_mean": 14.91227769914559
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w001",
+          "s_star": 571.777345331402,
+          "bottom_peak": 14.728848403298684,
+          "bottom_mean": 14.653678464967381,
+          "upper_peak": 15.620586544115213,
+          "upper_mean": 14.976913140300372
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w002",
+          "s_star": 570.197507213268,
+          "bottom_peak": 14.759728537054343,
+          "bottom_mean": 14.684141085594941,
+          "upper_peak": 15.663703623850665,
+          "upper_mean": 15.009707174836807
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w003",
+          "s_star": 572.7977818629772,
+          "bottom_peak": 14.66323705882462,
+          "bottom_mean": 14.587783821703672,
+          "upper_peak": 15.541667473086818,
+          "upper_mean": 14.907024867236991
+        }
+      ]
+    },
+    "m3d_t500": {
+      "R_sha256": "0a161a65d384a3d62ae34fe9eee17533ffb2a195da1e4a118ee1a2bdb73332ee",
+      "per_W_uniform": {
+        "bottom": {
+          "bottom_peak": 2563.263053020009,
+          "bottom_mean": 2563.2288604427895,
+          "upper_peak": 2563.2533619872424,
+          "upper_mean": 2563.201181263496
+        },
+        "upper": {
+          "bottom_peak": 2563.2361424924898,
+          "bottom_mean": 2563.2011812634964,
+          "upper_peak": 2718.7653401576626,
+          "upper_mean": 2718.6367807680226
+        }
+      },
+      "units": [
+        {
+          "split": "train",
+          "unit": "crc32/w000",
+          "s_star": 563.7136855054595,
+          "bottom_peak": 15.662382759220463,
+          "bottom_mean": 15.592308949434202,
+          "upper_peak": 16.247330884944915,
+          "upper_mean": 15.944910574953694
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w001",
+          "s_star": 564.4073180108442,
+          "bottom_peak": 15.620626444661184,
+          "bottom_mean": 15.550320226817966,
+          "upper_peak": 16.20273701433399,
+          "upper_mean": 15.900971253526983
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w002",
+          "s_star": 563.6047636414157,
+          "bottom_peak": 15.65731271185831,
+          "bottom_mean": 15.587217005171844,
+          "upper_peak": 16.241692477161166,
+          "upper_mean": 15.939594322089455
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w003",
+          "s_star": 564.218961983427,
+          "bottom_peak": 15.626510485895949,
+          "bottom_mean": 15.55621536960432,
+          "upper_peak": 16.209014183291345,
+          "upper_mean": 15.9070803288361
+        },
+        {
+          "split": "train",
+          "unit": "idle/w000",
+          "s_star": 542.0570892585398,
+          "bottom_peak": 16.088097365740282,
+          "bottom_mean": 16.020412926446475,
+          "upper_peak": 16.699635901388376,
+          "upper_mean": 16.37566664425448
+        },
+        {
+          "split": "train",
+          "unit": "idle/w001",
+          "s_star": 732.5860209943634,
+          "bottom_peak": 5.095153968664647,
+          "bottom_mean": 5.056973595855712,
+          "upper_peak": 5.327713334912914,
+          "upper_mean": 5.219478089414739
+        },
+        {
+          "split": "train",
+          "unit": "idle/w002",
+          "s_star": 540.9393499925807,
+          "bottom_peak": 16.182446563464964,
+          "bottom_mean": 16.114460123120207,
+          "upper_peak": 16.7988796263611,
+          "upper_mean": 16.47380906223043
+        },
+        {
+          "split": "train",
+          "unit": "idle/w003",
+          "s_star": 732.5924558128587,
+          "bottom_peak": 5.094966839211281,
+          "bottom_mean": 5.056790799858895,
+          "upper_peak": 5.327528164000171,
+          "upper_mean": 5.219284187396829
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w000",
+          "s_star": 545.3810679113135,
+          "bottom_peak": 16.785796506832924,
+          "bottom_mean": 16.719739243173386,
+          "upper_peak": 17.511541082520182,
+          "upper_mean": 17.12605964900176
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w001",
+          "s_star": 544.993179899355,
+          "bottom_peak": 16.798522186131834,
+          "bottom_mean": 16.732400029322775,
+          "upper_peak": 17.525767524585433,
+          "upper_mean": 17.13940833727424
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w002",
+          "s_star": 545.1942725671678,
+          "bottom_peak": 16.792475378344307,
+          "bottom_mean": 16.726400228214537,
+          "upper_peak": 17.519160928140252,
+          "upper_mean": 17.133190693301064
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w003",
+          "s_star": 545.2852674337615,
+          "bottom_peak": 16.79045818112428,
+          "bottom_mean": 16.724346321863806,
+          "upper_peak": 17.517388135642477,
+          "upper_mean": 17.131152400844226
+        },
+        {
+          "split": "train",
+          "unit": "edn/w000",
+          "s_star": 593.1659231398668,
+          "bottom_peak": 14.79129755910617,
+          "bottom_mean": 14.72968389734865,
+          "upper_peak": 15.322346526994579,
+          "upper_mean": 15.06383218765226
+        },
+        {
+          "split": "train",
+          "unit": "edn/w001",
+          "s_star": 584.0306279871525,
+          "bottom_peak": 14.637597558705465,
+          "bottom_mean": 14.573203166539265,
+          "upper_peak": 15.132208407054634,
+          "upper_mean": 14.89597392276172
+        },
+        {
+          "split": "train",
+          "unit": "edn/w002",
+          "s_star": 592.5930811381044,
+          "bottom_peak": 14.805132729789023,
+          "bottom_mean": 14.7434550912557,
+          "upper_peak": 15.337284539168309,
+          "upper_mean": 15.078183267607994
+        },
+        {
+          "split": "train",
+          "unit": "edn/w003",
+          "s_star": 584.0203682184313,
+          "bottom_peak": 14.632200151273935,
+          "bottom_mean": 14.567708730572637,
+          "upper_peak": 15.126884124033552,
+          "upper_mean": 14.890338164697189
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w000",
+          "s_star": 561.7365719191658,
+          "bottom_peak": 15.071157239565139,
+          "bottom_mean": 14.9988385283138,
+          "upper_peak": 15.664609024063054,
+          "upper_mean": 15.332059966331826
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w001",
+          "s_star": 565.6679452184757,
+          "bottom_peak": 14.954157209189589,
+          "bottom_mean": 14.882575847801892,
+          "upper_peak": 15.49191122753092,
+          "upper_mean": 15.201700040768666
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w002",
+          "s_star": 561.2532375978376,
+          "bottom_peak": 15.078662586327482,
+          "bottom_mean": 15.006325258518402,
+          "upper_peak": 15.672112492027793,
+          "upper_mean": 15.339613861257781
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w003",
+          "s_star": 565.7076957171989,
+          "bottom_peak": 14.961409296660804,
+          "bottom_mean": 14.889808466482169,
+          "upper_peak": 15.499880786433664,
+          "upper_mean": 15.209202687433093
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w000",
+          "s_star": 593.233659227411,
+          "bottom_peak": 15.040741800112698,
+          "bottom_mean": 14.977420632632459,
+          "upper_peak": 15.630016180539087,
+          "upper_mean": 15.32563652921012
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w001",
+          "s_star": 586.4827376679904,
+          "bottom_peak": 15.33355819974878,
+          "bottom_mean": 15.270235063354555,
+          "upper_peak": 15.953120338918154,
+          "upper_mean": 15.631473689759208
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w002",
+          "s_star": 583.2206613124101,
+          "bottom_peak": 15.401759834628876,
+          "bottom_mean": 15.336366413282185,
+          "upper_peak": 16.031733885532503,
+          "upper_mean": 15.701259390430163
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w003",
+          "s_star": 589.2763140468076,
+          "bottom_peak": 15.1426405537689,
+          "bottom_mean": 15.077681646213518,
+          "upper_peak": 15.743913536041589,
+          "upper_mean": 15.43095502300294
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w000",
+          "s_star": 573.7343618071899,
+          "bottom_peak": 16.488581176735295,
+          "bottom_mean": 16.42590114047182,
+          "upper_peak": 17.19469592182776,
+          "upper_mean": 16.827426529461192
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w001",
+          "s_star": 572.9890018005806,
+          "bottom_peak": 16.73092464511228,
+          "bottom_mean": 16.66685669176134,
+          "upper_peak": 17.452103472608883,
+          "upper_mean": 17.076235799571748
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w002",
+          "s_star": 573.3263082569522,
+          "bottom_peak": 16.53630220757708,
+          "bottom_mean": 16.4734278149926,
+          "upper_peak": 17.244231471169712,
+          "upper_mean": 16.876389292667888
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w003",
+          "s_star": 573.175250972553,
+          "bottom_peak": 16.720093173915473,
+          "bottom_mean": 16.656162506256635,
+          "upper_peak": 17.439089835368293,
+          "upper_mean": 17.064651889229417
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w000",
+          "s_star": 578.1202791849514,
+          "bottom_peak": 14.79032166953499,
+          "bottom_mean": 14.72308732658895,
+          "upper_peak": 15.331725183597314,
+          "upper_mean": 15.044932091465041
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w001",
+          "s_star": 579.1469487346,
+          "bottom_peak": 14.693690405690916,
+          "bottom_mean": 14.626258056190936,
+          "upper_peak": 15.228974941464742,
+          "upper_mean": 14.944229016999657
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w002",
+          "s_star": 595.431452745079,
+          "bottom_peak": 13.94000605412856,
+          "bottom_mean": 13.869418910735654,
+          "upper_peak": 14.394122730582751,
+          "upper_mean": 14.148828503073691
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w003",
+          "s_star": 600.0306660661511,
+          "bottom_peak": 13.509047148105253,
+          "bottom_mean": 13.440553988093328,
+          "upper_peak": 13.926041328867711,
+          "upper_mean": 13.702721087373696
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w000",
+          "s_star": 594.6422356059682,
+          "bottom_peak": 13.799845723013505,
+          "bottom_mean": 13.73200639282481,
+          "upper_peak": 14.246013665844316,
+          "upper_mean": 14.011716292467852
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w001",
+          "s_star": 592.1248037334832,
+          "bottom_peak": 13.70163162101602,
+          "bottom_mean": 13.631897182145579,
+          "upper_peak": 14.120058105599583,
+          "upper_mean": 13.903100281868149
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w002",
+          "s_star": 630.1116303551079,
+          "bottom_peak": 11.554793356467655,
+          "bottom_mean": 11.49854900443516,
+          "upper_peak": 11.856648662989983,
+          "upper_mean": 11.708709678272767
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w003",
+          "s_star": 579.9563520283899,
+          "bottom_peak": 14.085267595752441,
+          "bottom_mean": 14.008856881740769,
+          "upper_peak": 14.560839248524815,
+          "upper_mean": 14.298963511182244
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w000",
+          "s_star": 595.1595511822139,
+          "bottom_peak": 13.336114177332718,
+          "bottom_mean": 13.263179774968538,
+          "upper_peak": 13.775108125597683,
+          "upper_mean": 13.533400410337311
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w001",
+          "s_star": 586.8279876000908,
+          "bottom_peak": 13.85362095694461,
+          "bottom_mean": 13.784426642545526,
+          "upper_peak": 14.316371674216384,
+          "upper_mean": 14.069302851729482
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w002",
+          "s_star": 595.3634657109949,
+          "bottom_peak": 13.35398717664782,
+          "bottom_mean": 13.281224569017514,
+          "upper_peak": 13.793337610637138,
+          "upper_mean": 13.551841851704811
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w003",
+          "s_star": 586.8537606684906,
+          "bottom_peak": 13.844445163999694,
+          "bottom_mean": 13.775270833759102,
+          "upper_peak": 14.306603782308969,
+          "upper_mean": 14.060038239139947
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w000",
+          "s_star": 575.5716719454966,
+          "bottom_peak": 14.421709730509917,
+          "bottom_mean": 14.350322046212444,
+          "upper_peak": 14.937378122303983,
+          "upper_mean": 14.656658779916084
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w001",
+          "s_star": 575.7537033604326,
+          "bottom_peak": 14.411759740880598,
+          "bottom_mean": 14.340490469598535,
+          "upper_peak": 14.926753000054362,
+          "upper_mean": 14.646441171241683
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w002",
+          "s_star": 576.1128785125532,
+          "bottom_peak": 14.390508804954663,
+          "bottom_mean": 14.319537257827648,
+          "upper_peak": 14.90391170567915,
+          "upper_mean": 14.62471605878073
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w003",
+          "s_star": 575.8396826502526,
+          "bottom_peak": 14.390383611747893,
+          "bottom_mean": 14.319415659673746,
+          "upper_peak": 14.904134894869856,
+          "upper_mean": 14.624663443933276
+        },
+        {
+          "split": "train",
+          "unit": "ud/w000",
+          "s_star": 619.6720979046446,
+          "bottom_peak": 13.153877883892449,
+          "bottom_mean": 13.092450766630904,
+          "upper_peak": 13.560664171976725,
+          "upper_mean": 13.358022645294191
+        },
+        {
+          "split": "train",
+          "unit": "ud/w001",
+          "s_star": 619.0682202098013,
+          "bottom_peak": 13.244606188196997,
+          "bottom_mean": 13.183823840533952,
+          "upper_peak": 13.666080849041691,
+          "upper_mean": 13.453126810557535
+        },
+        {
+          "split": "train",
+          "unit": "ud/w002",
+          "s_star": 622.7003337780429,
+          "bottom_peak": 13.049654119058857,
+          "bottom_mean": 12.989186332259834,
+          "upper_peak": 13.448795824181502,
+          "upper_mean": 13.251183209345045
+        },
+        {
+          "split": "train",
+          "unit": "ud/w003",
+          "s_star": 619.7428608426945,
+          "bottom_peak": 13.201107850405094,
+          "bottom_mean": 13.140409127306093,
+          "upper_peak": 13.6198413166411,
+          "upper_mean": 13.408569953739349
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w000",
+          "s_star": 591.6516994766645,
+          "bottom_peak": 14.534810108480656,
+          "bottom_mean": 14.471163893493621,
+          "upper_peak": 15.04427805156456,
+          "upper_mean": 14.788960427521829
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w001",
+          "s_star": 591.4594465157476,
+          "bottom_peak": 14.550287792475388,
+          "bottom_mean": 14.486681344071721,
+          "upper_peak": 15.059979325007305,
+          "upper_mean": 14.804857787864972
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w002",
+          "s_star": 591.2049373879793,
+          "bottom_peak": 14.580168453889883,
+          "bottom_mean": 14.516631514618338,
+          "upper_peak": 15.092169317621256,
+          "upper_mean": 14.835982476955774
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w003",
+          "s_star": 591.2568691302082,
+          "bottom_peak": 14.579429739005207,
+          "bottom_mean": 14.51583332583601,
+          "upper_peak": 15.091624099606634,
+          "upper_mean": 14.835132596292816
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w000",
+          "s_star": 589.245258830535,
+          "bottom_peak": 14.317767342932996,
+          "bottom_mean": 14.248046411022516,
+          "upper_peak": 14.819564809735027,
+          "upper_mean": 14.550649927504368
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w001",
+          "s_star": 589.1521030011438,
+          "bottom_peak": 14.318243325696926,
+          "bottom_mean": 14.248617951108034,
+          "upper_peak": 14.817784442244488,
+          "upper_mean": 14.550573402173072
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w002",
+          "s_star": 589.1521030011438,
+          "bottom_peak": 14.04714865048328,
+          "bottom_mean": 13.978804565976581,
+          "upper_peak": 14.52517162121029,
+          "upper_mean": 14.270870314542192
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w003",
+          "s_star": 591.8544121396161,
+          "bottom_peak": 14.118850226438553,
+          "bottom_mean": 14.049925371439295,
+          "upper_peak": 14.602848759184099,
+          "upper_mean": 14.344911466864751
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w000",
+          "s_star": 593.807120456847,
+          "bottom_peak": 13.891734687222026,
+          "bottom_mean": 13.82510366359366,
+          "upper_peak": 14.329389457873276,
+          "upper_mean": 14.10815232636521
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w001",
+          "s_star": 585.4224947839689,
+          "bottom_peak": 14.654702114882696,
+          "bottom_mean": 14.587755397872694,
+          "upper_peak": 15.143555006478664,
+          "upper_mean": 14.89771061690243
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w002",
+          "s_star": 586.5445585411766,
+          "bottom_peak": 14.209719342927713,
+          "bottom_mean": 14.143511179342601,
+          "upper_peak": 14.653904305684478,
+          "upper_mean": 14.431293504601733
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w003",
+          "s_star": 584.4360330522799,
+          "bottom_peak": 14.303684465944684,
+          "bottom_mean": 14.237491565383339,
+          "upper_peak": 14.757822183936469,
+          "upper_mean": 14.529428004313225
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w000",
+          "s_star": 571.8074799296069,
+          "bottom_peak": 14.662150437951027,
+          "bottom_mean": 14.59178722688239,
+          "upper_peak": 15.225188830987861,
+          "upper_mean": 14.914776622945132
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w001",
+          "s_star": 573.4572567718648,
+          "bottom_peak": 14.723454012127661,
+          "bottom_mean": 14.653543705149449,
+          "upper_peak": 15.288904023049213,
+          "upper_mean": 14.979434812063886
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w002",
+          "s_star": 571.8727770075543,
+          "bottom_peak": 14.754280687630342,
+          "bottom_mean": 14.684005776068375,
+          "upper_peak": 15.326446125452037,
+          "upper_mean": 15.012247767169999
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w003",
+          "s_star": 574.4705993954898,
+          "bottom_peak": 14.657800754133177,
+          "bottom_mean": 14.587650118529577,
+          "upper_peak": 15.217508720486023,
+          "upper_mean": 14.909514525281088
+        }
+      ]
+    },
+    "m3d_faceup": {
+      "R_sha256": "4a0ef949a53fd21160fc4ef15b39ebb2c22cb7d453b1b6359832a1c6ab976062",
+      "per_W_uniform": {
+        "bottom": {
+          "bottom_peak": 2546.7511742876836,
+          "bottom_mean": 2546.4079341762304,
+          "upper_peak": 2390.432074494064,
+          "upper_mean": 2389.3864812454703
+        },
+        "upper": {
+          "bottom_peak": 2389.7226591682775,
+          "bottom_mean": 2389.386481245471,
+          "upper_peak": 2393.010068489764,
+          "upper_mean": 2391.8662963030642
+        }
+      },
+      "units": [
+        {
+          "split": "train",
+          "unit": "crc32/w000",
+          "s_star": 627.9457629606263,
+          "bottom_peak": 15.272524858529493,
+          "bottom_mean": 15.134617759785499,
+          "upper_peak": 15.030610720736206,
+          "upper_mean": 14.541395923635424
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w001",
+          "s_star": 628.6190347989448,
+          "bottom_peak": 15.233034601678128,
+          "bottom_mean": 15.094870720608595,
+          "upper_peak": 14.991532179554895,
+          "upper_mean": 14.502219174506902
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w002",
+          "s_star": 627.7968576565117,
+          "bottom_peak": 15.267702276973296,
+          "bottom_mean": 15.129785231960351,
+          "upper_peak": 15.02515705882712,
+          "upper_mean": 14.536645119142506
+        },
+        {
+          "split": "train",
+          "unit": "crc32/w003",
+          "s_star": 628.4202893776089,
+          "bottom_peak": 15.238680380446283,
+          "bottom_mean": 15.100511059202063,
+          "upper_peak": 14.997831758191637,
+          "upper_mean": 14.507717948113177
+        },
+        {
+          "split": "train",
+          "unit": "idle/w000",
+          "s_star": 604.6016737075325,
+          "bottom_peak": 15.697602102847213,
+          "bottom_mean": 15.557233499047125,
+          "upper_peak": 15.454331969573502,
+          "upper_mean": 14.940512099491745
+        },
+        {
+          "split": "train",
+          "unit": "idle/w001",
+          "s_star": 796.2275789712318,
+          "bottom_peak": 4.930574993678249,
+          "bottom_mean": 4.860030719201287,
+          "upper_peak": 4.871678858851681,
+          "upper_mean": 4.717034172074535
+        },
+        {
+          "split": "train",
+          "unit": "idle/w002",
+          "s_star": 603.5245786934839,
+          "bottom_peak": 15.787281309451487,
+          "bottom_mean": 15.646531432037545,
+          "upper_peak": 15.54402254723999,
+          "upper_mean": 15.028251661538736
+        },
+        {
+          "split": "train",
+          "unit": "idle/w003",
+          "s_star": 796.2345727983111,
+          "bottom_peak": 4.930393866702559,
+          "bottom_mean": 4.859860246391582,
+          "upper_peak": 4.87153076314172,
+          "upper_mean": 4.716863498332941
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w000",
+          "s_star": 608.8063046521511,
+          "bottom_peak": 16.34201883315069,
+          "bottom_mean": 16.200549439448817,
+          "upper_peak": 16.214758964790462,
+          "upper_mean": 15.593394431377263
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w001",
+          "s_star": 608.3733071003958,
+          "bottom_peak": 16.354032724378612,
+          "bottom_mean": 16.212433720361737,
+          "upper_peak": 16.227716638462084,
+          "upper_mean": 15.605209110618844
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w002",
+          "s_star": 608.5817489476179,
+          "bottom_peak": 16.34816410673926,
+          "bottom_mean": 16.20669268821286,
+          "upper_peak": 16.22143287684014,
+          "upper_mean": 15.599612029213642
+        },
+        {
+          "split": "train",
+          "unit": "aha-mont64/w003",
+          "s_star": 608.6726305629103,
+          "bottom_peak": 16.34618886377558,
+          "bottom_mean": 16.20463693476262,
+          "upper_peak": 16.220123464404708,
+          "upper_mean": 15.597698099681104
+        },
+        {
+          "split": "train",
+          "unit": "edn/w000",
+          "s_star": 658.6562674838701,
+          "bottom_peak": 14.416781315022149,
+          "bottom_mean": 14.296227714270138,
+          "upper_peak": 14.170408916179326,
+          "upper_mean": 13.73690589206067
+        },
+        {
+          "split": "train",
+          "unit": "edn/w001",
+          "s_star": 648.4497049728262,
+          "bottom_peak": 14.278690199990649,
+          "bottom_mean": 14.152224233617549,
+          "upper_peak": 14.00076930917561,
+          "upper_mean": 13.590812080246621
+        },
+        {
+          "split": "train",
+          "unit": "edn/w002",
+          "s_star": 657.9970601547765,
+          "bottom_peak": 14.430041270188667,
+          "bottom_mean": 14.309324609245529,
+          "upper_peak": 14.183557753180935,
+          "upper_mean": 13.749754350520753
+        },
+        {
+          "split": "train",
+          "unit": "edn/w003",
+          "s_star": 648.40983584342,
+          "bottom_peak": 14.273521318701114,
+          "bottom_mean": 14.146910109806154,
+          "upper_peak": 13.994823509056744,
+          "upper_mean": 13.58568951592493
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w000",
+          "s_star": 624.9194630067927,
+          "bottom_peak": 14.70620758865914,
+          "bottom_mean": 14.56459815605983,
+          "upper_peak": 14.513959094573863,
+          "upper_mean": 13.987840948487865
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w001",
+          "s_star": 628.7515666650603,
+          "bottom_peak": 14.602641342575396,
+          "bottom_mean": 14.46329181219882,
+          "upper_peak": 14.35306930573779,
+          "upper_mean": 13.879190254807199
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w002",
+          "s_star": 624.3653114425788,
+          "bottom_peak": 14.71363871279533,
+          "bottom_mean": 14.5719674637185,
+          "upper_peak": 14.520833037805119,
+          "upper_mean": 13.99482061132839
+        },
+        {
+          "split": "train",
+          "unit": "huffbench/w003",
+          "s_star": 628.8399367652834,
+          "bottom_peak": 14.609600858396561,
+          "bottom_mean": 14.470204896648664,
+          "upper_peak": 14.360370447821367,
+          "upper_mean": 13.88593741386722
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w000",
+          "s_star": 657.9045926399881,
+          "bottom_peak": 14.65173225731428,
+          "bottom_mean": 14.52823069054115,
+          "upper_peak": 14.463498820729399,
+          "upper_mean": 13.968170827703801
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w001",
+          "s_star": 651.0007166740294,
+          "bottom_peak": 14.929590541100993,
+          "bottom_mean": 14.806003285402324,
+          "upper_peak": 14.762507942329819,
+          "upper_mean": 14.241371299204188
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w002",
+          "s_star": 647.5560861729956,
+          "bottom_peak": 14.995976002416057,
+          "bottom_mean": 14.868014944937332,
+          "upper_peak": 14.842132267771547,
+          "upper_mean": 14.3030821984372
+        },
+        {
+          "split": "train",
+          "unit": "nettle-aes/w003",
+          "s_star": 653.7856884863179,
+          "bottom_peak": 14.749663372035116,
+          "bottom_mean": 14.62273692597142,
+          "upper_peak": 14.574342528602529,
+          "upper_mean": 14.061725664385994
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w000",
+          "s_star": 638.3228035232913,
+          "bottom_peak": 16.047905830782838,
+          "bottom_mean": 15.913490782577515,
+          "upper_peak": 15.916183144528475,
+          "upper_mean": 15.319412724787632
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w001",
+          "s_star": 637.7063518724525,
+          "bottom_peak": 16.28127204997014,
+          "bottom_mean": 16.144947565599264,
+          "upper_peak": 16.14382186285036,
+          "upper_mean": 15.544169647032
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w002",
+          "s_star": 637.947257521343,
+          "bottom_peak": 16.093868056303563,
+          "bottom_mean": 15.959257004478143,
+          "upper_peak": 15.958836278225192,
+          "upper_mean": 15.3637414817652
+        },
+        {
+          "split": "train",
+          "unit": "nettle-sha256/w003",
+          "s_star": 637.8856218336379,
+          "bottom_peak": 16.271215997708907,
+          "bottom_mean": 16.135220043503537,
+          "upper_peak": 16.131978733705353,
+          "upper_mean": 15.534184195061918
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w000",
+          "s_star": 642.2991547061067,
+          "bottom_peak": 14.432160925813662,
+          "bottom_mean": 14.302066821165786,
+          "upper_peak": 14.187314071677974,
+          "upper_mean": 13.730524491350533
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w001",
+          "s_star": 643.2420167532634,
+          "bottom_peak": 14.340253163131479,
+          "bottom_mean": 14.209783944051637,
+          "upper_peak": 14.092259753573956,
+          "upper_mean": 13.640197627886701
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w002",
+          "s_star": 659.5130658488341,
+          "bottom_peak": 13.63304569373588,
+          "bottom_mean": 13.49679302796385,
+          "upper_peak": 13.332506445466095,
+          "upper_mean": 12.93399553278434
+        },
+        {
+          "split": "train",
+          "unit": "picojpeg/w003",
+          "s_star": 663.6797119338983,
+          "bottom_peak": 13.219996735781706,
+          "bottom_mean": 13.088112796728065,
+          "upper_peak": 12.893688300329814,
+          "upper_mean": 12.533890726352837
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w000",
+          "s_star": 658.5521382270596,
+          "bottom_peak": 13.492216983547905,
+          "bottom_mean": 13.359997732055513,
+          "upper_peak": 13.190846968430435,
+          "upper_mean": 12.80592534375976
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w001",
+          "s_star": 655.5971231886705,
+          "bottom_peak": 13.404745757381193,
+          "bottom_mean": 13.269113710037534,
+          "upper_peak": 13.068082370664001,
+          "upper_mean": 12.71244416532761
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w002",
+          "s_star": 694.1351156353643,
+          "bottom_peak": 11.31766627972604,
+          "bottom_mean": 11.211239984483008,
+          "upper_peak": 10.953649528960682,
+          "upper_mean": 10.722600970182302
+        },
+        {
+          "split": "train",
+          "unit": "sglib-combined/w003",
+          "s_star": 642.7675899136341,
+          "bottom_peak": 13.772623663279262,
+          "bottom_mean": 13.624570964058524,
+          "upper_peak": 13.47303145626438,
+          "upper_mean": 13.064210247385347
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w000",
+          "s_star": 658.1646906515999,
+          "bottom_peak": 13.043514293808812,
+          "bottom_mean": 12.903829320777639,
+          "upper_peak": 12.761267235100888,
+          "upper_mean": 12.368736235681801
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w001",
+          "s_star": 650.2463553416005,
+          "bottom_peak": 13.540199651822093,
+          "bottom_mean": 13.406872887624559,
+          "upper_peak": 13.270053820422163,
+          "upper_mean": 12.85489111244208
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w002",
+          "s_star": 658.430674900267,
+          "bottom_peak": 13.060630131438415,
+          "bottom_mean": 12.921355415911579,
+          "upper_peak": 12.778980316937577,
+          "upper_mean": 12.385564059675014
+        },
+        {
+          "split": "train",
+          "unit": "statemate/w003",
+          "s_star": 650.2520669128753,
+          "bottom_peak": 13.53114039568527,
+          "bottom_mean": 13.397886547000148,
+          "upper_peak": 13.259106594259435,
+          "upper_mean": 12.846353911599955
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w000",
+          "s_star": 638.8163938681847,
+          "bottom_peak": 14.086250187332666,
+          "bottom_mean": 13.947414558833989,
+          "upper_peak": 13.849637218122098,
+          "upper_mean": 13.382792110878201
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w001",
+          "s_star": 639.001588632086,
+          "bottom_peak": 14.076601195349667,
+          "bottom_mean": 13.938036566493018,
+          "upper_peak": 13.84038188805124,
+          "upper_mean": 13.373620197022843
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w002",
+          "s_star": 639.3777552963676,
+          "bottom_peak": 14.056020853432585,
+          "bottom_mean": 13.917999269230112,
+          "upper_peak": 13.82214452362814,
+          "upper_mean": 13.354074244617138
+        },
+        {
+          "split": "train",
+          "unit": "tarfind/w003",
+          "s_star": 639.0633321500648,
+          "bottom_peak": 14.05582627088944,
+          "bottom_mean": 13.917808799187142,
+          "upper_peak": 13.82312880942294,
+          "upper_mean": 13.353962013774236
+        },
+        {
+          "split": "train",
+          "unit": "ud/w000",
+          "s_star": 685.2180287116257,
+          "bottom_peak": 12.857530365725097,
+          "bottom_mean": 12.738870544812677,
+          "upper_peak": 12.537437287077012,
+          "upper_mean": 12.209463042698971
+        },
+        {
+          "split": "train",
+          "unit": "ud/w001",
+          "s_star": 684.676557455383,
+          "bottom_peak": 12.943295427614885,
+          "bottom_mean": 12.825887624518137,
+          "upper_peak": 12.647219876159284,
+          "upper_mean": 12.294711957441244
+        },
+        {
+          "split": "train",
+          "unit": "ud/w002",
+          "s_star": 688.3791100353692,
+          "bottom_peak": 12.75663751460496,
+          "bottom_mean": 12.639885744776166,
+          "upper_peak": 12.431805787138785,
+          "upper_mean": 12.113134811141475
+        },
+        {
+          "split": "train",
+          "unit": "ud/w003",
+          "s_star": 685.3323940420182,
+          "bottom_peak": 12.90112935528282,
+          "bottom_mean": 12.78390904572306,
+          "upper_peak": 12.602697421904338,
+          "upper_mean": 12.254220580315986
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w000",
+          "s_star": 656.4614743079094,
+          "bottom_peak": 14.179777908659446,
+          "bottom_mean": 14.05589987469294,
+          "upper_peak": 13.90450278210011,
+          "upper_mean": 13.495634088657077
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w001",
+          "s_star": 656.2769838303209,
+          "bottom_peak": 14.194744820174833,
+          "bottom_mean": 14.070931993693344,
+          "upper_peak": 13.918742564935087,
+          "upper_mean": 13.510105574423438
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w002",
+          "s_star": 656.0694940178208,
+          "bottom_peak": 14.223205554426386,
+          "bottom_mean": 14.099502568330127,
+          "upper_peak": 13.948899709860768,
+          "upper_mean": 13.538046878518568
+        },
+        {
+          "split": "cal",
+          "unit": "depthconv/w003",
+          "s_star": 656.0983081240013,
+          "bottom_peak": 14.222561803532415,
+          "bottom_mean": 14.098762411995509,
+          "upper_peak": 13.949267307424293,
+          "upper_mean": 13.537302581021422
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w000",
+          "s_star": 653.3608716113414,
+          "bottom_peak": 13.985065854358425,
+          "bottom_mean": 13.849583701502386,
+          "upper_peak": 13.735020189257455,
+          "upper_mean": 13.2873948455871
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w001",
+          "s_star": 653.2288901731777,
+          "bottom_peak": 13.986153540948465,
+          "bottom_mean": 13.850804037154411,
+          "upper_peak": 13.73197445675595,
+          "upper_mean": 13.28791520316592
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w002",
+          "s_star": 653.0625167943645,
+          "bottom_peak": 13.72556612262946,
+          "bottom_mean": 13.592725842048639,
+          "upper_peak": 13.451813542437435,
+          "upper_mean": 13.036215342993756
+        },
+        {
+          "split": "cal",
+          "unit": "slre/w003",
+          "s_star": 655.9427269832996,
+          "bottom_peak": 13.794277366340452,
+          "bottom_mean": 13.660439371838976,
+          "upper_peak": 13.535377416201811,
+          "upper_mean": 13.102569207780846
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w000",
+          "s_star": 657.760138161517,
+          "bottom_peak": 13.578388480928254,
+          "bottom_mean": 13.449101559011597,
+          "upper_peak": 13.261665701188804,
+          "upper_mean": 12.892752482793911
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w001",
+          "s_star": 649.9665497966769,
+          "bottom_peak": 14.310404511305421,
+          "bottom_mean": 14.179629799064365,
+          "upper_peak": 14.00071926547048,
+          "upper_mean": 13.604176874997487
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w002",
+          "s_star": 650.3320341786417,
+          "bottom_peak": 13.888938872864628,
+          "bottom_mean": 13.760635498693194,
+          "upper_peak": 13.560632684448251,
+          "upper_mean": 13.189640895947662
+        },
+        {
+          "split": "cal",
+          "unit": "wikisort/w003",
+          "s_star": 648.1592860109354,
+          "bottom_peak": 13.978256478507433,
+          "bottom_mean": 13.849809654212198,
+          "upper_peak": 13.6585376138205,
+          "upper_mean": 13.277321242488748
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w000",
+          "s_star": 635.023340328691,
+          "bottom_peak": 14.3069469097627,
+          "bottom_mean": 14.170525357640162,
+          "upper_peak": 14.108080517443682,
+          "upper_mean": 13.608200749888201
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w001",
+          "s_star": 636.8387257840424,
+          "bottom_peak": 14.364559861021519,
+          "bottom_mean": 14.22895102154048,
+          "upper_peak": 14.165568536849435,
+          "upper_mean": 13.665821162962954
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w002",
+          "s_star": 635.1906973476085,
+          "bottom_peak": 14.393164962719311,
+          "bottom_mean": 14.256844968117253,
+          "upper_peak": 14.201262589475334,
+          "upper_mean": 13.694261609479682
+        },
+        {
+          "split": "cal",
+          "unit": "xgboost/w003",
+          "s_star": 637.8071850254092,
+          "bottom_peak": 14.303640546507495,
+          "bottom_mean": 14.167548712854348,
+          "upper_peak": 14.096986761059554,
+          "upper_mean": 13.604323040631598
+        }
+      ]
+    }
+  }
+}
