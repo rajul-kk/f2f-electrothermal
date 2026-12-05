@@ -41,9 +41,24 @@ mesh, 20,000 cells and 2500 steady steps, ran in 84 s wall on one core. V2 not s
 - Output: the conjugate tier temperatures, and the effective coefficient h_eff(x, y) = q''(x, y) / (T_s(x, y) - T_amb)
   at the package top.
 - Feedback: the three solvers with h_eff instead of the uniform coefficient. A19: which of 3D-ICE, PACT and HotSpot
-  accept a non-uniform top coefficient, and how, is read from their sources before any converter change (3D-ICE's
-  heat sink takes one coefficient per sink; PACT's network can take per-node conductances; HotSpot's package model
-  is its own; **unverified**).
+  accept a non-uniform top coefficient, and how, is read from their sources before any converter change.
+
+### A19 read (27 Nov; sources from G2's pinned solver image `sha256:76e26852…`)
+
+None of the three takes a per-cell top coefficient as built, and OpenTSense's converters pass one number
+(`opentsense/stack/model.py` `htc`), so every route below is an adapter or a patched solver copy in this repository,
+not an OpenTSense change.
+
+| Solver (commit in image) | What the sink is | Per-cell route |
+|---|---|---|
+| 3D-ICE (`4953952a`) | `top heat sink: heat transfer coefficient h` is one value (`stack_description_parser.y:364`). A `top pluggable heat sink` loads a plugin that returns per-cell heat flow from per-cell spreader temperatures (`heatsink_simulate_step`), but the steady solver refuses it (`thermal_data.c:1527`, "TODO: support steady state pluggable sink") | candidates, neither tried: (a) patch the conventional top sink to read a per-cell conductance, which means a rebuilt image, not the one G2 cross-checked; (b) the plugin with a transient run to steady state (slow; adds a spreader block) |
+| HotSpot (`f18831e4`) | one `r_convec`, added to the sink layer's uniform `rz` by cell area (`temperature_grid.c:1054-1057`); a layer with a per-cell material map returns each cell's own `rz` instead (`temperature_grid.c:164-169`), so `r_convec` cannot ride on such a layer | candidate, not tried: a thin film layer above the package layers whose per-cell resistivity carries 1/h(x, y), with `r_convec` near zero; **unverified** that the film reaches ambient as assumed. OpenTSense writes `r_convec` with a 2/3 factor (`stack/to_hotspot.py:105`) whose reason is not documented there; it must be understood before any map is converted |
+| PACT (`bb7f05a0`) | `r_amb = 1/(htc * cell area)` (+ the film's own `Rz` when it conducts vertically) filled into a (rows, cols) array (`GridManager.py:313-320`); the same `r_amb` sets the ambient source term `I` | candidate, not tried: a patch reading per-cell `r_amb` and recomputing `I` from it; `opentsense.thermal.run` takes `PACT_SRC` from the environment, so a patched copy runs without touching OpenTSense |
+
+So the decided bar ("each solver within 5%") assumes routes that do not exist yet: two need patched solvers and one
+an untested input trick, and each converter applies the coefficient with its own correction. Before registration,
+for each solver: the route works, and a uniform map reproduces that solver's unpatched result exactly. The owner
+decides what a solver without a working route does to the verdict (dropped from the gate, or the gate VOID).
 
 ## Feasibility probe (A10)
 
