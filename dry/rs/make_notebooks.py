@@ -61,8 +61,11 @@ def notebook(script_name, text, sha, libs=(), env=None, notes="record"):
 
 
 G1_SCRIPT = HERE.parent.parent / "gates" / "g1" / "run_g1.sh"
-G1_LIBS = ("rs_lib.sh", "add_layers.py")   # run_g1.sh reads them as "$bundle/<name>" and checks S8's hashes itself
+G1_LIBS = (HERE / "rs_lib.sh", HERE / "add_layers.py")   # read as "$bundle/<name>"; the runner checks their hashes
 G1_RUN_ID = re.compile(r"g1-[A-Za-z0-9][A-Za-z0-9_.-]*")   # run_g1.sh's own rule, used with fullmatch
+M2B_SCRIPT = HERE.parent.parent / "gates" / "m2" / "m2b" / "run_m2b.sh"   # run_g1.sh plus the upper-lib scaling
+M2B_LIBS = G1_LIBS + (M2B_SCRIPT.parent / "scale_lib.py",)
+M2B_RUN_ID = re.compile(r"m2b-[a-z0-9][a-z0-9-]*")   # slug == id, so the evaluator can match it verbatim
 PINNED = re.compile(r"'([0-9a-f]{64})  ([\w.]+)'")           # the sidecar hashes run_g1.sh checks on Kaggle
 
 
@@ -89,26 +92,28 @@ def write_kernel(parent, owner, kernel_slug, script_name, text, sha, libs, attac
     return k
 
 
-def g1_kernels(parent, owner, run_ids):
-    """One kernel per G1 replicate (a fresh session each), the runner and S8's two sidecars byte-exact."""
-    text, sha = script_text(G1_SCRIPT)
-    libs = [(n, *script_text(HERE / n)) for n in G1_LIBS]
-    for n in G1_LIBS:
+def g1_kernels(parent, owner, run_ids, script=G1_SCRIPT, lib_paths=G1_LIBS, id_re=G1_RUN_ID):
+    """One kernel per replicate (a fresh session each), the runner and its sidecars byte-exact. G1 by default;
+    M2b passes its runner, sidecars and run-id rule."""
+    text, sha = script_text(script)
+    libs = [(p.name, *script_text(p)) for p in lib_paths]
+    names = [p.name for p in lib_paths]
+    for n in names:
         if f'"$bundle/{n}"' not in text:
-            raise SystemExit(f"run_g1.sh no longer reads {n} from its bundle; update G1_LIBS")
-    pinned = {n: h for h, n in PINNED.findall(text) if n in G1_LIBS}
+            raise SystemExit(f"{script.name} no longer reads {n} from its bundle; update its sidecar list")
+    pinned = {n: h for h, n in PINNED.findall(text) if n in names}
     shipped = {n: h for n, _, h in libs}
-    if pinned != shipped:      # run_g1.sh would stop on Kaggle with exit 2 and use up the run id
-        raise SystemExit(f"sidecars differ from the hashes run_g1.sh pins: pinned {pinned}, local {shipped}")
-    if not all(G1_RUN_ID.fullmatch(r) for r in run_ids):
-        raise SystemExit(f"run ids must match {G1_RUN_ID.pattern}: {run_ids}")
+    if pinned != shipped:      # the runner would stop on Kaggle with exit 2 and use up the run id
+        raise SystemExit(f"sidecars differ from the hashes {script.name} pins: pinned {pinned}, local {shipped}")
+    if not all(id_re.fullmatch(r) for r in run_ids):
+        raise SystemExit(f"run ids must match {id_re.pattern}: {run_ids}")
     if len({g1_slug(r) for r in run_ids}) != len(run_ids):   # distinct ids can share a slug ('.', '_', case)
         raise SystemExit(f"run ids must give distinct kernel names: {run_ids}")
     taken = [g1_slug(r) for r in run_ids if (Path(parent) / g1_slug(r)).exists()]
     if taken:     # a replicate's kernel is never rewritten, also not by a later call with a colliding id
         raise SystemExit(f"G1 kernel folders already exist, use new run ids: {taken}")
     for r in run_ids:
-        k = write_kernel(parent, owner, g1_slug(r), "run_g1.sh", text, sha, libs, ["s1_build"], {"G1_RUN_ID": r},
+        k = write_kernel(parent, owner, g1_slug(r), script.name, text, sha, libs, ["s1_build"], {"G1_RUN_ID": r},
                          notes="notebook")
         print(k, sha)
 
@@ -121,10 +126,12 @@ def main(argv=None):
                          "ran with, so it is not rebuilt")
     ap.add_argument("--g1", nargs="+", metavar="RUN_ID", default=[],
                     help="G1 replicate kernels, one per run id (e.g. g1-v1-r1 g1-v1-r2 g1-v1-r3)")
+    ap.add_argument("--m2b", nargs="+", metavar="RUN_ID", default=[],
+                    help="M2b kernels (gates/m2/m2b/run_m2b.sh), one per run id (e.g. m2b-v1-r1)")
     ap.add_argument("--owner", default="rajulkabir")
     a = ap.parse_args(argv)
-    if not a.sessions and not a.g1:
-        ap.error("name at least one session or --g1 run id")
+    if not a.sessions and not a.g1 and not a.m2b:
+        ap.error("name at least one session, --g1 or --m2b run id")
     unknown = sorted(set(a.sessions) - set(SESSIONS))    # checked here: argparse rejects an empty list with choices
     if unknown:
         ap.error(f"unknown session(s) {unknown}; choose from {sorted(SESSIONS)}")
@@ -134,7 +141,10 @@ def main(argv=None):
         if any(LIB.search(t) for _, t, _ in libs):     # libs are written flat beside the script, one level only
             raise SystemExit(f"{name}: a lib calls another file from its folder; ship it from the script instead")
         print(write_kernel(a.parent, a.owner, slug(name), f"{name}.sh", text, sha, libs, SESSIONS[name]), sha)
-    g1_kernels(a.parent, a.owner, a.g1)
+    if a.g1:
+        g1_kernels(a.parent, a.owner, a.g1)
+    if a.m2b:
+        g1_kernels(a.parent, a.owner, a.m2b, M2B_SCRIPT, M2B_LIBS, M2B_RUN_ID)
 
 
 if __name__ == "__main__":
