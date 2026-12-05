@@ -1,0 +1,8 @@
+# equiv_diag.py (v1: default delay calculator; v2: lumped_cap)
+## diag v1
+derate {'wns_ps': -525.609, 'tns_ps': -588843.6875, 'period_min_ps': 1725.61, 'fmax_MHz': 579.51}
+scaled {'wns_ps': -536.7286, 'tns_ps': -596123.3125, 'period_min_ps': 1736.73, 'fmax_MHz': 575.8}
+## diag v2 (lumped)
+derate {'wns_ps': -478.1554, 'tns_ps': -521310.1875, 'period_min_ps': 1678.16, 'fmax_MHz': 595.89}
+scaled {'wns_ps': -478.1553, 'tns_ps': -521310.0938, 'period_min_ps': 1678.16, 'fmax_MHz': 595.89}
+d_period_ps 0.0000 -> AGREE (rule 0.05 ps)
