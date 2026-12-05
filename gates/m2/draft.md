@@ -55,6 +55,15 @@ either).
   sensitivity; the result is predictable enough that M2a is a short dry study, not a gate.
 - M2a done (27 Nov, `record/2026-11-27_derate_v1/`): +4.79 / +9.57 / +14.36% `period_min` at 1.05 / 1.10 / 1.15
   (cell delay and checks); hb-net factor 0.5 / 2 / 10 moves it -0.03 / +0.14 / +5.26%.
+- M2d done (27 Nov, `record/2026-11-27_m2d_v1/`, stack only, F2F power maps): with the sink on the bottom bulk,
+  the M3D stack lowers the upper tier's per-watt rise 16% against the flipped F2F stack and raises median s* 7.9%;
+  against G2's F2F as built, the hottest-tier peak drops 3.1% and s* rises 0.9%; face-up M3D has median s* +12.3%.
+  3D-ICE agrees with the PACT operator within 1.1% on every variant.
+- M2b A19 read (27 Nov, G1b r1 logs): synthesis and TritonPart read only the 2D `platforms/asap7` libs
+  (`1_1_yosys.log`, `2_tritonpart.log`), so a slower upper Liberty cannot move the partition; it reaches every 3D
+  stage from `2_3_floorplan_3d` on (`lib_upper/NLDM/*.upper.lib`), whose `repair_timing` resizes and buffers per
+  tier (e.g. `3_5_lg_upper.log`: 403 resized, 117 inserted). M2b therefore measures the post-partition
+  optimisation response, not Samal's timing-aware partitioning. Code: `gates/m2/m2b/`.
 - What it answers: how much of Samal's 7-18% violation appears on this design without re-partitioning, and whether
   the inter-tier via's RC matters for timing at all (if 10x on hb nets moves WNS by less than 1 ps, MIV RC is a
   routing-pitch question, not a timing one, and M2c's priority drops).
