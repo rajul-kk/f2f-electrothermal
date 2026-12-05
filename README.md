@@ -71,5 +71,8 @@ that layout. c6 (`dry/c6/`, record v3) compares backside and frontside heat path
 backside stacks run hotter (peak rise per W 1.085-1.366x uniform, 1.504-2.895x hotspot) and lose runaway margin
 (0.497-0.881x), PACT only. c3-c5 (`dry/c3`-`dry/c5`) cover CFET leakage tables and backside IR.
 
-Drafted, not run: G6 (`gates/g6/`, OpenFOAM package and forced-air cooling) and M2 (`gates/m2/`, a monolithic-3D
-variant with a slower top tier and inter-tier vias).
+Drafted, dry work only: G6 (`gates/g6/`, OpenFOAM package and forced-air cooling; V0, solid conduction against an
+exact slab solution, agrees to 1e-8 K, `record/2026-11-27_v0_v3`; V1, laminar air over a heated flat plate,
+gives a mean Nusselt number 0.94% / 1.09% above the textbook correlation on two meshes, `record/2026-11-27_v1_v3`) and M2 (`gates/m2/`, a monolithic-3D variant; M2a,
+`record/2026-11-27_derate_v1`: a 5 / 10 / 15% slower upper tier lengthens the minimum period by 4.8 / 9.6 / 14.4%,
+while halving or doubling the inter-tier nets' delay moves it by at most 0.14%).
