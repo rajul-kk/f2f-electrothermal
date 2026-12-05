@@ -29,6 +29,10 @@ recover the conjugate result?
 - **V2, conjugate (optional).** A heated block on a plate in channel flow, published conjugate benchmark **to be
   sourced** (a case with tabulated wall temperatures, so the coupled interface is checked, not only each side).
 
+Dry status (27 Nov): V0 agrees with the exact slab to 1e-8 K (`record/2026-11-27_v0_v3`); V1's mean Nu is
++0.94% / +1.09% against the correlation on 5k / 20k cells, 0.15% apart (`record/2026-11-27_v1_v3`). Cost: V1's fine
+mesh, 20,000 cells and 2500 steady steps, ran in 84 s wall on one core. V2 not started (no source yet).
+
 ## Chip case (after V0/V1 hold)
 
 - Geometry: G2's n16 stack footprint and layers (die stack, BEOL, bond, package from `gates/g2/dry_stack.py`)
