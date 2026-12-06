@@ -29,8 +29,8 @@ machine memory was 22,871 MiB (`steps.log`).
 - The flag is more than an error-to-warning switch. In the pinned OpenROAD source (`OpenROAD-Research` 305d3ba2,
   `src/grt/src/GlobalRouter.cpp`), `-allow_congestion` also skips the incremental route's overflow-recovery loop
   (line 5953: it reroutes the nets crossing the congested area up to 30 times, then legalises placement). It also
-  changes how congested guides are saved (line 2773). So phase B's layout differs from v1's by more than the check.
-  Whether the flag would also change G1b's unscaled flow is **not measured**.
+  changes how congested guides are saved (line 2773). So the flag can change routing decisions beyond bypassing the
+  check; its actual contribution here, and whether it would change G1b's unscaled flow, are **not measured**.
 - A congested starting route is ruled out: both runs' first global routes show 0 overflow at about 16.5% use.
   M2b did fewer repair operations at this step than G1b (222 resized, 114 inserted, 37 cloned;
   `gates/g1/runs/g1-v1-r1` `5_1_grt.log` lines 953-956). The aggregate counts don't control for which cells and
