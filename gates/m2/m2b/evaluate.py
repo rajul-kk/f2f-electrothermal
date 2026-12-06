@@ -1,20 +1,23 @@
 """M2b evaluator: does the flow, re-run with a 1.10-slower upper-tier Liberty, recover period lost to the slow tier?
 
-    python -B gates/m2/m2b/evaluate.py RUN_DIR OUT      -> OUT/result.json (+ OUT/stage, OUT/sta/)
+    python -B gates/m2/m2b/evaluate.py RUN_DIR CONTROL_DIR OUT     -> OUT/result.json (+ OUT/<stage>, OUT/sta/)
 
-RUN_DIR is the downloaded Kaggle output of run_m2b.sh (record/, flow_results.tgz, flow_logs.tgz) plus launch.json.
-Registration: `gates/m2/m2b/registration.md`. Every period is G4c's state runner at TT 25 C, vectorless, with M2a's
-upper-cell derate (`gates/g4c/sta_ir.py`), so P_base, P_m2a and P_new are measured the same way:
+RUN_DIR and CONTROL_DIR are downloaded Kaggle outputs of run_m2b.sh (record/, flow_results.tgz, flow_logs.tgz) plus
+launch.json: the run (m2b-v2-r..., upper libs 1.10) and its control (m2b-v2-ctl-r..., libs unscaled), both with the
+incremental routes allowed to finish with congestion. Registration: `gates/m2/m2b/registration_v2.md` (v1,
+`registration.md`, stopped at global routing: INVALID). Every period is G4c's state runner at TT 25 C, vectorless,
+with M2a's upper-cell derate (`gates/g4c/sta_ir.py`), so P_base, P_m2a and P_new are measured the same way:
 
     recovery = (P_m2a - P_new) / (P_m2a - P_base)       PASS if recovery >= 0.50, else FAIL
 
-P_base and P_m2a are M2a's df_up 1.00 and 1.10 rows on G1b's layout; P_new is df_up 1.10 on the M2b layout.
-Reported, not barred: the same recovery with the 1.10-scaled upper libs, underated, on both layouts (reference
-1736.73 ps, `gates/m2/record/2026-11-27_equiv_v2/`): the flow optimised against those libs, which time about 7%
-harsher than the derate on G1b's layout.
+P_base and P_m2a are df_up 1.00 and 1.10 on the control's layout (M2a's rows, on G1b's, are reported beside them:
+equal if the route flag leaves G1b's flow unchanged); P_new is df_up 1.10 on the run's layout.
+Reported, not barred: the same recovery with the 1.10-scaled upper libs, underated, on both layouts: the flow
+optimised against those libs, which time about 7% harsher than the derate (`gates/m2/record/2026-11-27_equiv_v2/`).
 INVALID (no verdict) when a control fails: the run did not complete and seal, the runner or sidecars differ from
 the registration, the upper libs before scaling differ from the pinned clone or after scaling from scale_lib.py's
-output, the stage logs do not read lib_upper, or the partition or pre-partition netlist differs from G1b's.
+output, the stage logs do not read lib_upper, the incremental-route patch is not the one registered line, or the
+partition or pre-partition netlist differs from G1b's.
 """
 import functools
 import hashlib
@@ -51,18 +54,24 @@ G1B_PARTITION = {"results/asap7_3D/ibex/openroad/partition.txt":
                  "ae0505e40f68d49811122f037f0c4034b07a8b4ac1d813b9bd6825fd5b91cf2d",
                  "results/asap7_3D/ibex/openroad/2_2_floorplan_io.v":
                  "248919607394a0557f215446bb5865b04260ab17afdb1a2a9799fce712afa561"}
-SCRIPT_SHA256 = {"run_m2b.sh": "ef292815d138a2f46c0b85b83933aee74c4c8e2c065e23ffacb59ec26b76e446", "rs_lib.sh": g1.SCRIPT_SHA256["rs_lib.sh"],
+SCRIPT_SHA256 = {"run_m2b.sh": "26c7d521a90f3f8c1209a0c8e3a8c63343887c8725c320fe4e14f5f42a644b8c", "rs_lib.sh": g1.SCRIPT_SHA256["rs_lib.sh"],
                  "add_layers.py": g1.SCRIPT_SHA256["add_layers.py"], "scale_lib.py": "796e31a15abf3707cca682102a45752b293eb2240f2d8fcc45333fe4e9b37564"}
 FINAL = ("6_final.odb", "6_final.sdc", "6_final.spef")
 RESULTS = "results/asap7_3D/ibex/openroad/"
 IBEX_LOGS = "flow_logs/asap7_3D/ibex/openroad/"
 SUMMARY, REPORT, LG_UPPER = (IBEX_LOGS + n for n in ("final_summary.txt", "6_report.log", "3_5_lg_upper.log"))
 READ = ("exit_status.txt", "script.sha256", "upper_libs_before.sha256", "upper_libs_after.sha256",
-        "commits.txt", "build_identity.txt", "asap7_3D_config.mk", SUMMARY, REPORT, LG_UPPER)
+        "global_route_patch.txt", "commits.txt", "build_identity.txt", "asap7_3D_config.mk", SUMMARY, REPORT, LG_UPPER)
 S8_CONFIG_SHA256 = "e331a03addecde361252cb46d6a0bc4333559a1416270062762eba79bb5f40c5"   # run_g1.sh's own pin
 M2A_SHA256 = "f7d05536e9630a09e201165bdebef7e102b44610cc6823c2824a19cac66d8c6f"
 EQUIV = ROOT / "gates" / "m2" / "record" / "2026-11-27_equiv_v2" / "equiv.json"
 EQUIV_SHA256 = "0c76359f0f0d18c35b6703c9bdd5778c3b6279f04db9a80426f60123f0090e43"
+RUN_ID = {"run": r"m2b-v2-r\d+(-a2)?", "control": r"m2b-v2-ctl-r\d+(-a2)?"}
+G1B_FINAL_ODB = "f9eca7d7ccd6dfe33bd2a03591c5cda56172344454bf0982a5b331dd192eef0f"   # G1b r1-r3 final_outputs.sha256
+GRT_PATCH = ("177:  log_cmd global_route -end_incremental -allow_congestion -congestion_report_file"
+             " [file join $::env(REPORTS_DIR) $report_name]\n")
+# The replay's phase B (gates/m2/record/2026-11-27_m2b_grt_replay) ran the same flow from M2b v1's saved stage.
+REPLAY_B_FINAL_ODB = "6ead70cde8bc4fb5afea9e1d95704657bb32a66447aafd577a13cf316abfc99e"
 
 
 def sha256(data):
@@ -89,21 +98,22 @@ def expected_libs():
     return before, after
 
 
-def controls(run):
-    """Problems that make the run INVALID (empty list: valid). A missing or unreadable file is a problem too."""
+def controls(run, kind):
+    """Problems that make a download (`kind` "run" or "control") INVALID; empty list: valid. A missing or unreadable
+    file is a problem too."""
     try:
-        return _controls(run)
+        return _controls(run, kind)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, tarfile.TarError,
             subprocess.CalledProcessError) as e:
         return [f"evidence missing or unreadable: {type(e).__name__}: {e}"]
 
 
-def _controls(run):
+def _controls(run, kind):
     rec = run / "record"
     marker = (rec / "complete.txt").read_text(encoding="utf-8").splitlines()
     launch = json.loads((run / "launch.json").read_text(encoding="utf-8"))
     run_id = launch["env"]["G1_RUN_ID"]
-    if not marker or marker[0] != f"G1 artifacts complete: {run_id}" or not run_id.startswith("m2b-"):
+    if not marker or marker[0] != f"G1 artifacts complete: {run_id}" or not re.fullmatch(RUN_ID[kind], run_id):
         return ["record/complete.txt is not sealed for this run id"]
     sealed = hashes("\n".join(marker[1:]))
     needed = ["flow_results.tgz", "flow_logs.tgz"] + [f"record/{n}" for n in READ]
@@ -126,8 +136,10 @@ def _controls(run):
     before, after = expected_libs()
     if hashes((rec / "upper_libs_before.sha256").read_text(encoding="utf-8")) != before:
         bad.append("upper libs before scaling differ from the pinned clone")
-    if hashes((rec / "upper_libs_after.sha256").read_text(encoding="utf-8")) != after:
-        bad.append("upper libs after scaling differ from scale_lib.py's output")
+    if hashes((rec / "upper_libs_after.sha256").read_text(encoding="utf-8")) != (after if kind == "run" else before):
+        bad.append("upper libs after scaling differ from the expected (scale_lib.py's output, or unscaled)")
+    if (rec / "global_route_patch.txt").read_text(encoding="utf-8") != GRT_PATCH:
+        bad.append("global_route.tcl patch differs from the registered line")
     if sha256((rec / "asap7_3D_config.mk").read_bytes()) != S8_CONFIG_SHA256:
         bad.append("patched platform config differs from S8's")
     for log in (LG_UPPER, REPORT):   # an upper-tier optimisation stage and the final report
@@ -142,23 +154,23 @@ def _controls(run):
     return bad
 
 
-def build_stage(run, out, scaled=False):
-    """M2b's final ODB/SDC/SPEF with G4c's pinned TT libs (upper libs scaled by FACTOR if `scaled`), hashed into
-    out/<stage>.sha256."""
+def build_stage(run, out, name, scaled=False):
+    """A download's final ODB/SDC/SPEF with G4c's pinned TT libs (upper libs scaled by FACTOR if `scaled`) in
+    out/<name>, hashed into out/<name>.sha256."""
     pins = dp.verify_stage()
-    stage = out / ("stage_scaled" if scaled else "stage")
+    stage = out / name
     (stage / "libs").mkdir(parents=True)
-    for name in pins:
-        if name.startswith("libs/"):
-            shutil.copyfile(dp.STAGE_DIR / name, stage / name)
+    for pin in pins:
+        if pin.startswith("libs/"):
+            shutil.copyfile(dp.STAGE_DIR / pin, stage / pin)
     if scaled:
         upper = sorted((stage / "libs").glob("*.upper.lib"))
         if len(upper) != 5:
             raise ValueError(f"expected 5 upper libs, found {[p.name for p in upper]}")
         sl.main(FACTOR, upper)
     with tarfile.open(run / "flow_results.tgz", "r:gz") as tar:
-        for name in FINAL:
-            with tar.extractfile(RESULTS + name) as src, open(stage / name, "wb") as dst:
+        for final in FINAL:
+            with tar.extractfile(RESULTS + final) as src, open(stage / final, "wb") as dst:
                 shutil.copyfileobj(src, dst)
     listing = "".join(f"{sha256((stage / n).read_bytes())}  {n}\n" for n in sorted(pins))
     (out / f"{stage.name}.sha256").write_text(listing, encoding="utf-8", newline="\n")
@@ -195,8 +207,8 @@ def scaled_reference():
     return json.loads(EQUIV.read_text(encoding="utf-8"))["scaled"]["period_min_ps"]
 
 
-def main(run, out):
-    run, out = Path(run), Path(out)
+def main(run, control, out):
+    run, control, out = Path(run), Path(control), Path(out)
     if out.exists():
         raise SystemExit(f"{out} exists: use a new directory")
     out.mkdir(parents=True)
@@ -206,35 +218,39 @@ def main(run, out):
     if not (m2a["complete"] and m2a["control_matches_g4c_ref"]):
         raise SystemExit("M2a probe.json is incomplete or its G4c control failed")
     rows = {r["state"]: r for r in m2a["rows"]}
-    p_base, p_m2a = rows["df_up_1"]["period_min_ps"], rows["df_up_1.1"]["period_min_ps"]
-    if not (math.isfinite(p_base) and math.isfinite(p_m2a) and p_m2a > p_base):
-        raise SystemExit("M2a's periods are not finite or its loss is not positive")
     p_ref = scaled_reference()
-    doc = {"bar": BAR, "factor": FACTOR, "p_base_ps": p_base, "p_m2a_ps": p_m2a, "problems": controls(run)}
-    if doc["problems"]:
-        doc["verdict"] = "INVALID"
-    else:
-        stage = build_stage(run, out)
+    problems = controls(run, "run") + [f"control: {p}" for p in controls(control, "control")]
+    doc = {"bar": BAR, "factor": FACTOR, "problems": problems, "verdict": "INVALID"}
+    if not problems:
+        base = build_stage(control, out, "control")
+        stage = build_stage(run, out, "run")
+        ctl = {f: period(base, out, f) for f in (1.0, FACTOR)}
         new = {f: period(stage, out, f) for f in (FACTOR, 1.0)}
+        p_base, p_m2a = ctl[1.0]["period_min_ps"], ctl[FACTOR]["period_min_ps"]
         p_new = new[FACTOR]["period_min_ps"]
-        doc.update({"p_new_ps": p_new, "recovery": (p_m2a - p_new) / (p_m2a - p_base),
-                    "reported": {"df_up_1.0_on_m2b_layout": new[1.0], "df_up_1.1_on_m2b_layout": new[FACTOR]}})
-        scores, _ = g1.final_summary((run / "record" / SUMMARY).read_text(encoding="utf-8"), "ibex")
-        doc["reported"]["flow_final_metrics_ff"] = {k: str(v) for k, v in scores.items()}
+        doc.update({"p_base_ps": p_base, "p_m2a_ps": p_m2a, "p_new_ps": p_new, "reported": {
+            "df_up_1.0_on_m2b_layout": new[1.0], "df_up_1.1_on_m2b_layout": new[FACTOR],
+            "m2a_on_g1b_layout_ps": {"p_base": rows["df_up_1"]["period_min_ps"],
+                                     "p_m2a": rows["df_up_1.1"]["period_min_ps"]},
+            "control_final_odb_equals_g1b": sha256((base / "6_final.odb").read_bytes()) == G1B_FINAL_ODB,
+            "final_odb_equals_replay_b": sha256((stage / "6_final.odb").read_bytes()) == REPLAY_B_FINAL_ODB}})
+        for name, d in (("run", run), ("control", control)):
+            scores, _ = g1.final_summary((d / "record" / SUMMARY).read_text(encoding="utf-8"), "ibex")
+            doc["reported"][f"flow_final_metrics_ff_{name}"] = {k: str(v) for k, v in scores.items()}
         # the flow optimised against the scaled libs, which time slower than the derate (equiv record): reported
-        p_scaled = period(build_stage(run, out, scaled=True), out, 1.0)["period_min_ps"]
-        doc["reported"]["scaled_libs"] = {"p_ref_ps": p_ref, "p_new_ps": p_scaled,
-                                          "recovery": (p_ref - p_scaled) / (p_ref - p_base)
-                                          if math.isfinite(p_scaled) else None}
-        if not math.isfinite(p_new):
-            doc["problems"].append("P_new is not finite")
-            doc["p_new_ps"] = doc["recovery"] = None
-            doc["verdict"] = "INVALID"
+        p_base_s = period(build_stage(control, out, "control_scaled", scaled=True), out, 1.0)["period_min_ps"]
+        p_new_s = period(build_stage(run, out, "run_scaled", scaled=True), out, 1.0)["period_min_ps"]
+        doc["reported"]["scaled_libs"] = {"p_ref_on_g1b_ps": p_ref, "p_control_ps": p_base_s, "p_new_ps": p_new_s,
+                                          "recovery": (p_base_s - p_new_s) / (p_base_s - p_base)
+                                          if p_base_s != p_base else None}
+        if not all(map(math.isfinite, (p_base, p_m2a, p_new))) or p_m2a <= p_base:
+            doc["problems"].append("a period is not finite or the control shows no loss")
         else:
+            doc["recovery"] = (p_m2a - p_new) / (p_m2a - p_base)
             doc["verdict"] = "PASS" if doc["recovery"] >= BAR else "FAIL"
     (out / "result.json").write_text(json.dumps(_finite(doc), indent=1, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps({k: doc[k] for k in ("verdict", "problems")} | {"recovery": doc.get("recovery")}))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])

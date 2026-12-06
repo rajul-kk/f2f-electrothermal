@@ -34,8 +34,9 @@ def tgz(members):
     return buf.getvalue()
 
 
-def make_run(tmp_path, break_=None):
+def make_run(tmp_path, break_=None, run_id="m2b-v2-r1", scaled=True):
     before, after = ev.expected_libs()
+    after = after if scaled else before
     run, rec = tmp_path / "run", tmp_path / "run" / "record"
     (rec / ev.IBEX_LOGS).mkdir(parents=True)
     with tarfile.open(G1B / "flow_results.tgz", "r:gz") as tar:
@@ -51,6 +52,7 @@ def make_run(tmp_path, break_=None):
         "exit_status.txt": "0\n",
         "upper_libs_before.sha256": "".join(f"{d}  {n}\n" for n, d in before.items()),
         "upper_libs_after.sha256": "".join(f"{d}  {n}\n" for n, d in after.items()),
+        "global_route_patch.txt": ev.GRT_PATCH.replace(" -allow_congestion", "") if break_ == "grt" else ev.GRT_PATCH,
         "script.sha256": "".join(f"{d}  /kaggle/src/{n}\n" for n, d in ev.SCRIPT_SHA256.items()),
         "commits.txt": (G1B / "record" / "commits.txt").read_text(encoding="utf-8"),
         "build_identity.txt": (G1B / "record" / "build_identity.txt").read_text(encoding="utf-8"),
@@ -63,26 +65,41 @@ def make_run(tmp_path, break_=None):
     for name, text in files.items():
         if not (break_ == "missing" and name == "exit_status.txt"):
             (rec / name).write_bytes(text.encode("utf-8"))
-    seal = ["G1 artifacts complete: m2b-v1-r1"]
+    seal = [f"G1 artifacts complete: {run_id}"]
     seal += [f"{sha((run / n).read_bytes())}  {n}" for n in ("flow_results.tgz", "flow_logs.tgz")]
     seal += [f"{sha(t.encode('utf-8'))}  record/{n}" for n, t in files.items()]
     if break_ == "seal":
         seal[-1] = "2" * 64 + "  record/" + ev.IBEX_LOGS + "6_report.log"
     (rec / "complete.txt").write_text("\n".join(seal) + "\n", encoding="utf-8", newline="\n")
-    kernel = "owner/open3d-m2b-v1-r1"
+    kernel = f"owner/open3d-{run_id}"
     (run / "launch.json").write_text(json.dumps({
-        "kernel": "owner/open3d-g1-b-v1-r1" if break_ == "kernel" else kernel, "env": {"G1_RUN_ID": "m2b-v1-r1"},
+        "kernel": "owner/open3d-g1-b-v1-r1" if break_ == "kernel" else kernel, "env": {"G1_RUN_ID": run_id},
         "sha256": ev.SCRIPT_SHA256, "attached": ["owner/open3d-rs-s1-build"]}))
     return run
 
 
 def test_sealed_run_is_valid(tmp_path):
-    assert ev.controls(make_run(tmp_path)) == []
+    assert ev.controls(make_run(tmp_path), "run") == []
+
+
+def test_unscaled_control_is_valid(tmp_path):
+    assert ev.controls(make_run(tmp_path, run_id="m2b-v2-ctl-r1", scaled=False), "control") == []
+
+
+@pytest.mark.parametrize("run_id, scaled, kind, problem", [
+    ("m2b-v2-ctl-r1", True, "control", "after scaling differ"),     # a control must keep the libs unscaled
+    ("m2b-v2-r1", False, "run", "after scaling differ"),            # a run must scale them
+    ("m2b-v2-ctl-r1", False, "run", "not sealed for this run id"),  # the control cannot stand in for the run
+    ("m2b-v1-r1", True, "run", "not sealed for this run id"),       # nor a v1 download
+])
+def test_wrong_kind_is_invalid(tmp_path, run_id, scaled, kind, problem):
+    assert any(problem in p for p in ev.controls(make_run(tmp_path, run_id=run_id, scaled=scaled), kind))
 
 
 @pytest.mark.parametrize("break_, problem", [
     ("partition", "partition or pre-partition netlist differs"),
     ("after", "after scaling differ"),
+    ("grt", "global_route.tcl patch differs"),
     ("report", "does not show lib_upper"),
     ("seal", "6_report.log missing or differs from its seal"),
     ("missing", "record/exit_status.txt missing or differs"),
@@ -91,7 +108,22 @@ def test_sealed_run_is_valid(tmp_path):
     ("summary", "evidence missing or unreadable"),
 ])
 def test_broken_control_is_invalid(tmp_path, break_, problem):
-    assert any(problem in p for p in ev.controls(make_run(tmp_path, break_)))
+    assert any(problem in p for p in ev.controls(make_run(tmp_path, break_), "run"))
+
+
+def test_registered_patch_line_is_the_one_the_replay_wrote():
+    replay = Path(__file__).with_name("runs") / "m2b-grt-replay-r1" / "record" / "phase_b_patch.txt"
+    if not replay.is_file():
+        pytest.skip("replay download absent")
+    assert replay.read_text(encoding="utf-8").splitlines(keepends=True)[0] == ev.GRT_PATCH
+
+
+def test_main_without_evidence_writes_invalid(tmp_path):
+    (tmp_path / "run").mkdir()
+    (tmp_path / "ctl").mkdir()
+    ev.main(tmp_path / "run", tmp_path / "ctl", tmp_path / "out")
+    doc = json.loads((tmp_path / "out" / "result.json").read_text(encoding="utf-8"))
+    assert doc["verdict"] == "INVALID" and any(p.startswith("control: ") for p in doc["problems"])
 
 
 def test_scaled_reference_is_the_pinned_equiv_run():
