@@ -1,0 +1,66 @@
+{
+ "bar": 0.5,
+ "factor": 1.1,
+ "problems": [],
+ "verdict": "FAIL",
+ "p_base_ps": 1574.83,
+ "p_m2a_ps": 1725.61,
+ "p_new_ps": 1719.89,
+ "reported": {
+  "df_up_1.0_on_m2b_layout": {
+   "wns_ps": -404.0691,
+   "tns_ps": -553857.9375,
+   "period_min_ps": 1604.07,
+   "fmax_MHz": 623.41,
+   "power_total_W": 0.0171280336,
+   "wall_s": 16.31300000000192,
+   "peak_bytes": 618405888
+  },
+  "df_up_1.1_on_m2b_layout": {
+   "wns_ps": -519.8923,
+   "tns_ps": -687406.3125,
+   "period_min_ps": 1719.89,
+   "fmax_MHz": 581.43,
+   "power_total_W": 0.0171280336,
+   "wall_s": 15.967999999997119,
+   "peak_bytes": 617422848
+  },
+  "m2a_on_g1b_layout_ps": {
+   "p_base": 1574.83,
+   "p_m2a": 1725.61
+  },
+  "control_final_odb_equals_g1b": true,
+  "final_odb_equals_replay_b": true,
+  "flow_final_metrics_ff_run": {
+   "core_area_um2": "2317.54932",
+   "stdcell_area_um2": "2543.75802",
+   "total_power_W": "0.0216",
+   "routed_wirelength_um": "92522.42",
+   "setup_wns_ps": "-140.99",
+   "setup_tns_ps": "-61184.36",
+   "drc_markers": "52",
+   "failing_endpoints": "1152",
+   "bond_vias": "414",
+   "cross_tier_all": "639"
+  },
+  "flow_final_metrics_ff_control": {
+   "core_area_um2": "2317.54932",
+   "stdcell_area_um2": "2521.87344",
+   "total_power_W": "0.0213",
+   "routed_wirelength_um": "92933.19",
+   "setup_wns_ps": "-10.93",
+   "setup_tns_ps": "-162.89",
+   "drc_markers": "99",
+   "failing_endpoints": "44",
+   "bond_vias": "399",
+   "cross_tier_all": "638"
+  },
+  "scaled_libs": {
+   "p_ref_on_g1b_ps": 1736.73,
+   "p_control_ps": 1736.73,
+   "p_new_ps": 1730.19,
+   "recovery": 0.04039530574428635
+  }
+ },
+ "recovery": 0.03793606579121767
+}
