@@ -1,0 +1,10 @@
+{
+ "bar": 0.5,
+ "factor": 1.1,
+ "p_base_ps": 1574.83,
+ "p_m2a_ps": 1725.61,
+ "problems": [
+  "evidence missing or unreadable: FileNotFoundError: [Errno 2] No such file or directory: 'gates\\\\m2\\\\m2b\\\\runs\\\\m2b-v1-r1\\\\record\\\\complete.txt'"
+ ],
+ "verdict": "INVALID"
+}
