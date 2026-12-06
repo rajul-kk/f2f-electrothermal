@@ -1,0 +1,4 @@
+8dbbe119d8c6e97ae3f5487dc7c0cf7ce87b6ee3feb493c844ee189b33b2bccd *Dockerfile
+e472016723d9818e75a725c79bfc26ce2c5b14cc53f0de860b4ee1de24270815 *3d-ice-top-htc.patch
+df3d0705126086f05a489cdcf90196f08ec127035d778d488c387b03c655cf00 *hotspot-sink-htc.patch
+c01eb5b20bedfdb469bd62dc273cf55d10ca3fb1f6c870b9f617221576729d0c *pact-top-htc.patch
