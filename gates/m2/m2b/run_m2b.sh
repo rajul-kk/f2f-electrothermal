@@ -2,7 +2,9 @@
 # M2b: G1b's Ibex run (gates/g1/run_g1.sh, sha 52d72ebb...) in a fresh Kaggle CPU session, with one change: the five
 # FF upper-tier Liberty files the 3D stages read are scaled by 1.10 (scale_lib.py: cell delay and setup/hold/
 # recovery/removal tables, as M2a's set_timing_derate) after the S8 platform patch and before the flow. gcd is not
-# run. Set G1_RUN_ID (m2b-...) in the notebook. Do not reuse a session's /tmp/rs or /kaggle/working/record.
+# run. v2 also lets the incremental global routes finish with congestion (below); a control run id (m2b-v2-ctl-...)
+# keeps the libs unscaled. Set G1_RUN_ID (m2b-...) in the notebook. Do not reuse a session's /tmp/rs or
+# /kaggle/working/record.
 set -uo pipefail
 
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd) || exit 2
@@ -165,10 +167,22 @@ b1cb285a3af59b7af4e8d49338f1149d1f8e2e035f38afdfa6c114b7aeed71c4  asap7sc7p5t_OA
 bca50b8aae29c5accf9dfbed19aa841aa691e90b45def41f35577c9700b36d9b  asap7sc7p5t_SEQ_RVT_FF_nldm_220123.upper.lib'
 (cd -- "$LIBDIR" && sha256sum -- "${UPPER_LIBS[@]}") > "$R/upper_libs_before.sha256" || exit 1
 [[ $(< "$R/upper_libs_before.sha256") == "$EXPECT_BEFORE" ]] || { log 'M2b: upper libs differ from the pin'; exit 2; }
-step scale_libs python3 "$bundle/scale_lib.py" "$FACTOR" "${UPPER_LIBS[@]/#/$LIBDIR/}" || exit 1
+if [[ $G1_RUN_ID == m2b-v2-ctl-* ]]; then   # v2's control: G1b's flow with only the route patch, libs unscaled
+    FACTOR=1.00
+    EXPECT_AFTER=$EXPECT_BEFORE
+else
+    step scale_libs python3 "$bundle/scale_lib.py" "$FACTOR" "${UPPER_LIBS[@]/#/$LIBDIR/}" || exit 1
+fi
 (cd -- "$LIBDIR" && sha256sum -- "${UPPER_LIBS[@]}") > "$R/upper_libs_after.sha256" || exit 1
 [[ $(< "$R/upper_libs_after.sha256") == "$EXPECT_AFTER" ]] || { log 'M2b: scaled libs differ from the pin'; exit 2; }
-log "M2b: S8 direct view patched and verified; upper libs scaled by $FACTOR; no flow overrides"
+# v2 (registration_v2.md): the incremental global routes warn on congestion instead of stopping, as the replay's
+# phase B (gates/m2/record/2026-11-27_m2b_grt_replay); one line of global_route.tcl serves all four.
+GRT=$B/pin3d/scripts_openroad/global_route.tcl
+OLD='log_cmd global_route -end_incremental -congestion_report_file'
+[[ $(grep -c -F -- "$OLD" "$GRT") == 1 ]] || { log 'M2b: incremental route line not found once'; exit 2; }
+sed -i "s|$OLD|log_cmd global_route -end_incremental -allow_congestion -congestion_report_file|" "$GRT" || exit 1
+grep -n -F -- '-allow_congestion' "$GRT" > "$R/global_route_patch.txt" || exit 1
+log "M2b: S8 direct view patched and verified; upper libs scaled by $FACTOR; incremental routes allow congestion"
 run_case ibex asap7_3D || exit 1
 collect_case ibex || { log 'M2b final evidence check failed for ibex'; exit 1; }
 # The partition and the pre-partition netlist read only the 2D libs, so they must equal G1b's; the evaluator
