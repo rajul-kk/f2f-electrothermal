@@ -1,0 +1,18 @@
+# from gates/m2/m2b/runs/m2b-v1-r1/record/flow_logs/asap7_3D/ibex/openroad/5_1_grt.log
+max displacement            0.9 u
+original HPWL           75357.7 u
+legalized HPWL          75393.2 u
+delta HPWL                    0 %
+
+INFO(OR): Released route COVER mask restored=426 failures=0
+global_route -end_incremental -congestion_report_file ./reports/asap7_3D/ibex/openroad/congestion_post_repair_timing_upper.rpt
+[ERROR GRT-0116] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+Error: global_route.tcl, 273 GRT-0116
+Command exited with non-zero status 1
+# gates/m2/m2b/runs/m2b-v1-r1/record/exit_status.txt
+1
+# gates/m2/m2b/runs/m2b-v1-r1/record/steps.log (tail)
+[2026-11-26T22:04:43Z] ibex failed in 1 of 1 techs
+[2026-11-26T22:04:43Z] exit status 1
+[2026-11-26T22:04:51Z] results tar rc=0
+peak machine memory in use MiB 22219
