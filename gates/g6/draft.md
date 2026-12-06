@@ -84,3 +84,16 @@ decides what a solver without a working route does to the verdict (dropped from 
 - V2's published conjugate case.
 - Inlet speeds and heat-sink geometry for a laptop-class or desktop-class cooler (owner context; the Ibex die is tiny,
   so the sink, not the die, sets the mesh size).
+
+## Solver patches: changes held for v6 (review, 28 Nov)
+
+The v5 patch check (`record/2026-11-27_patch_check`) pins the patch bytes, and the stop rule allows no further patch
+iteration before the owner's decision 11. These changes go into one v6 patch set, rebuilt and re-checked
+(rebuild, unit, double and tilt cases), only if decision 11 keeps the patches:
+
+| Change | Why |
+|---|---|
+| PACT: raise when `PACT_TOP_HTC_FACTOR` is set outside `NoPackage` or with a SPICE solver | only SuperLU indexes the per-cell `r_amb`; the SPICE netlists would format the array (`SPICESolver_steady.py:227`), and Package mode ignores the file silently |
+| 3D-ICE, HotSpot: require finite factors (`isfinite`), and treat an empty variable the same in the guard and the reader | `!(x > 0)` passes `inf` (3D-ICE gives `inf/inf` = NaN); the guards fire on `""` while the readers skip it |
+| HotSpot: scale the package-perimeter convection too, or restrict the patch to sinks without a perimeter and say so | native `r_convec` scales the perimeter (`temperature.c` f18831e4:494); a possible part of the 8-9 uK uniform-control gap |
+| Docker: name the base by digest in the Dockerfile, hash `build.sh` with the inputs | a direct `docker build` bypasses `build.sh`'s base-ID check |

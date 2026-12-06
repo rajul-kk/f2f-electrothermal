@@ -21,9 +21,12 @@ power x 20 (a linear solve; the scales lift the signal above the printed steps, 
 | Tilt map, upper die vs 3D-ICE: corr >= 0.9, slope in [0.8, 1.25], rel. L2 <= 0.25 | 1 / 1 / 0 | 0.9992 / 0.9969 / 0.069 | 1.0 / 0.984 / 0.033 |
 
 HotSpot's factor-2 map gives 396.796306 K peak, the same as the native doubling at its printed precision
-(`patched.log`), against a 26.25 K change from the unpatched peak; the 8-9 uK maximum is 3.4e-7 of that change.
+(`gates/g6/runs/patch_v5/patched.log`, not in this record; both `out.grid.steady` files beside it), against a 26.25 K change from the unpatched peak; the 8-9 uK maximum is 3.4e-7 of that change.
 The 1e-6 K bar assumed exact equality and set no float allowance; the gap is consistent with round-off between
-`rz + r_conv (1/f - 1)` and a native rz built with half the coefficient, but that cause is not verified.
+`rz + r_conv (1/f - 1)` and a native rz built with half the coefficient, but that cause is not verified. A second
+possible cause, from the second review (28 Nov): native `r_convec` also scales the package-perimeter convection
+(HotSpot `temperature.c`, commit f18831e4, line 494), which the patch leaves unchanged; its share of the gap is
+not measured either.
 Under decision 10, HotSpot is out of G6's chip case unless the owner amends that bar (owner item).
 
 Reported, not barred: the bottom die's tilt signal (3D-ICE quartile gap 16 mK) is near PACT's 10 mK print step, and
@@ -37,7 +40,7 @@ PACT's bottom-die map correlates 0.88 with 3D-ICE's; HotSpot's 0.998. Peak rise 
 | v2 | as v1 | HotSpot factor 2 vs native x 2: 5.07e-4 K; at G2's htc (8.1e7) the sink is so small a share that a 2x change moves the field ~1 mK, at 3D-ICE's print step |
 | v3 | htc x 1e-4, lid kept | HotSpot 4.5 K: its spreader-sink link (`find_res`: rz_spreader/2 + rz_sink/2) holds the sink's convective term, which the ambient-branch patch missed (2/3 of a native change); the 500 um copper lid spreads a tilt map flat (~0.1 mK) |
 | v4 | lid and TIM dropped, native htc | HotSpot still 2/3 (4.5 mK): the v4 hunk patched the other builder's `Rb`, which the steady SuperLU path (`direct_SLU`, via `find_res`) does not read; tilt signal ~1 mK |
-| amp_v1 | probe, no bars | upper-die quartile gap 10-14 mK at htc x 0.003-0.1 with unscaled power (6 mW on the die): too small at any htc, so power is scaled |
+| amp_v1 | probe, no bars | upper-die quartile gap 10-14 mK at htc x 0.003-0.03 and 6-7 mK at 0.1 (`amp_v1.json`), with G3's unscaled v3-tt unit power: too small at any htc, so power is scaled |
 | v5 | htc x 0.01, power x 20 | this record; the HotSpot patch now applies the factor in `find_res_3D` for the sink layer, read by both builders |
 
 ## What this means for G6
