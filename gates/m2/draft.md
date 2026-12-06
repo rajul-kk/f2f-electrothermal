@@ -25,8 +25,11 @@ project has gated on the F2F Ibex: per-tier timing, static IR, peak temperature 
 | Layer order | M1..M7, hb_layer, M6_m..M1_m: the upper tier is mirrored (face to face); its cells' pins sit on M1_m, the far end of the stack | LEF and `gates/g4c/sta_ir.py` `TOP_LAYERS` |
 
 The LEF resistance (3, in LEF ohms) and the setRC value (6.30E-02 in the flow's resistance unit) are two numbers for
-one cut; which one extraction uses for `hb_layer` is **unverified** (read `6_report.log`/OpenRCX before relying on
-either).
+one cut. **Extraction uses the setRC value (checked 27 Nov):** G1b's final SPEF (`*R_UNIT 1 OHM`) has 399 resistors
+of exactly 63 ohm (6.30E-02 kOhm), the number of `hb_layer_0` vias in `6_final.def` across the 386 cross-tier nets,
+and none of 3 ohm; the ordinary vias (17.2 / 11.8 / 8.2 ohm) have the same value in the LEF and the setRC file, so
+only `hb_layer` tells the two sources apart. An M2c via change must edit
+both the setRC file (estimates and extraction) and the LEF (which other readers, such as PDNSim, may use).
 
 ## Plan (stepwise; each step is its own gate or dry study)
 
