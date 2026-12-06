@@ -1,0 +1,27 @@
+=== OpenROAD Pin3DFlow – Final Metrics ===
+Out dir     : ./logs/asap7_3D/ibex/openroad
+
+Core Area                  2317.54932
+StdCell Area               2543.75802
+Macro Area                 0
+Total Power                2.16e-02
+Wire Length                92522.42
+WNS                        -140.99
+TNS                        -61184.36
+DRC Violations             52
+FEP Violations             1152
+HB VIA Count (Phys)        414
+Cross-Tier Nets (All)      639
+
+=== Cross-Tier Breakdown ===
+Upper_Bottom               375
+Upper_IO                   17
+Bottom_IO                  246
+Upper_Bottom_IO            1
+Unknown_Tier               0
+
+=== ERC (Electrical: report_check_types) ===
+Max Slew Violations        0
+Max Cap Violations         0
+Max Fanout Violations      0
+ERC Total (sum)            0

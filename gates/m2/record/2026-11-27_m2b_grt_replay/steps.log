@@ -1,0 +1,23 @@
+[2026-11-27T06:01:04Z] start clone (at most 37786s)
+[2026-11-27T06:02:22Z] end clone rc=0 after 78s
+[2026-11-27T06:02:22Z] start checkout (at most 37708s)
+[2026-11-27T06:06:23Z] end checkout rc=0 after 241s
+[2026-11-27T06:06:38Z] start setup (at most 37452s)
+[2026-11-27T06:14:48Z] end setup rc=0 after 490s
+[2026-11-27T06:15:02Z] start versions (at most 36948s)
+[2026-11-27T06:15:02Z] end versions rc=0 after 0s
+[2026-11-27T06:15:02Z] start clone_pin3d (at most 36948s)
+[2026-11-27T06:15:16Z] end clone_pin3d rc=0 after 14s
+[2026-11-27T06:15:16Z] start add_layers (at most 36934s)
+[2026-11-27T06:15:16Z] end add_layers rc=0 after 0s
+[2026-11-27T06:15:16Z] start scale_libs (at most 36934s)
+[2026-11-27T06:15:19Z] end scale_libs rc=0 after 3s
+[2026-11-27T06:15:20Z] start phase_a (at most 36930s)
+[2026-11-27T06:32:30Z] end phase_a rc=2 after 1030s
+[2026-11-27T06:32:30Z] replay A: parity (GRT-0116 after 67 resized / 42 inserted / 10 cloned)
+[2026-11-27T06:32:32Z] start phase_b (at most 35898s)
+[2026-11-27T08:34:18Z] end phase_b rc=0 after 7306s
+[2026-11-27T08:34:18Z] replay B: launcher rc=0
+[2026-11-27T08:34:18Z] exit status 0
+[2026-11-27T08:34:36Z] results tar rc=0
+peak machine memory in use MiB 22871
