@@ -1,0 +1,105 @@
+{
+ "complete": true,
+ "factor": 1.1,
+ "window_ps": 160.0,
+ "s0": {
+  "wns_ps": -525.609,
+  "tns_ps": -588843.6875,
+  "period_min_ps": 1725.61,
+  "fmax_MHz": 579.51,
+  "wall_s": 24.906000000002678,
+  "peak_bytes": 586969088
+ },
+ "paths": 747,
+ "scored_cells": 1561,
+ "rows": [
+  {
+   "state": "k0",
+   "moved": 0,
+   "wns_ps": -525.609,
+   "tns_ps": -588843.6875,
+   "period_min_ps": 1725.61,
+   "fmax_MHz": 579.51,
+   "wall_s": 21.75,
+   "peak_bytes": 525553664,
+   "recovery": 0.0,
+   "area_moved_um2": 0.0,
+   "area_upper_um2": 1293.9458399999148,
+   "cut_nets": 374
+  },
+  {
+   "state": "k50",
+   "moved": 50,
+   "wns_ps": -496.9526,
+   "tns_ps": -552082.4375,
+   "period_min_ps": 1696.95,
+   "fmax_MHz": 589.29,
+   "wall_s": 20.953000000008615,
+   "peak_bytes": 526221312,
+   "recovery": 0.19007825971614178,
+   "area_moved_um2": 5.438340000000001,
+   "area_upper_um2": 1293.9458399999148,
+   "cut_nets": 480
+  },
+  {
+   "state": "k100",
+   "moved": 100,
+   "wns_ps": -475.6874,
+   "tns_ps": -537147.9375,
+   "period_min_ps": 1675.69,
+   "fmax_MHz": 596.77,
+   "wall_s": 20.468999999997322,
+   "peak_bytes": 528547840,
+   "recovery": 0.33107839235972847,
+   "area_moved_um2": 10.78919999999999,
+   "area_upper_um2": 1293.9458399999148,
+   "cut_nets": 553
+  },
+  {
+   "state": "k200",
+   "moved": 200,
+   "wns_ps": -462.1251,
+   "tns_ps": -530648.6875,
+   "period_min_ps": 1662.13,
+   "fmax_MHz": 601.64,
+   "wall_s": 23.171000000002095,
+   "peak_bytes": 528486400,
+   "recovery": 0.42101074413052,
+   "area_moved_um2": 21.592979999999972,
+   "area_upper_um2": 1293.9458399999148,
+   "cut_nets": 622
+  },
+  {
+   "state": "k400",
+   "moved": 400,
+   "wns_ps": -459.2252,
+   "tns_ps": -527066.875,
+   "period_min_ps": 1659.23,
+   "fmax_MHz": 602.69,
+   "wall_s": 18.781999999991967,
+   "peak_bytes": 528642048,
+   "recovery": 0.44024406419949524,
+   "area_moved_um2": 46.18944000000007,
+   "area_upper_um2": 1293.9458399999148,
+   "cut_nets": 778
+  },
+  {
+   "state": "kall",
+   "moved": 10910,
+   "wns_ps": -374.8321,
+   "tns_ps": -449279.9062,
+   "period_min_ps": 1574.83,
+   "fmax_MHz": 634.99,
+   "wall_s": 21.063000000009197,
+   "peak_bytes": 527839232,
+   "recovery": 1.0,
+   "area_moved_um2": 1293.9458399999148,
+   "area_upper_um2": 1293.9458399999148,
+   "cut_nets": 0
+  }
+ ],
+ "controls": {
+  "k0_is_m2a": true,
+  "kall_is_base": true
+ }
+}
