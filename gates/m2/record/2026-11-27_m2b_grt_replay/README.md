@@ -12,7 +12,7 @@ at `ord-route` twice. The M2b v1 verdict stays INVALID; nothing below is a verdi
 | A: parity with m2b-v1-r1 | Yes. Stopped at `5_1_grt` with GRT-0116 after 1217 violating endpoints and 67 resized / 42 inserted / 10 cloned; the bottom tier never started | [steps.log](steps.log) line "replay A: parity"; phase A `5_1_grt.log` lines 458, 1125-1128, 1191 |
 | B: `-allow_congestion` accepted on `-end_incremental` by the pinned build | Yes. The same call gives `[WARNING GRT-0115]` instead of the error; the build's `global_route` proc sets `allow_congestion` before the incremental branch | phase B `5_1_grt.log` line 1191; `phase_b_patch.txt` |
 | B: where the overflow is (gcells, layers) | **Not found.** No `congestion*.rpt` was written in either phase, and the incremental route prints no layer table | `find` over the download: no file; phase B `5_1_grt.log` 1190-1191 |
-| B: does detailed routing clear it | Yes. `5_2_route` ends with 52 violations (49 hb_layer cut spacing, 2 M3 metal spacing, 1 M2 short) and 0 antenna violations; G1b r1 ended with 99 (all hb_layer cut spacing) | phase B `5_2_route.log` lines 1667-1671, 1756-1757; `5_route_drc.rpt` of both runs |
+| B: does detailed routing clear it | It completes; whether the global overflow was cleared is not measured. `5_2_route` ends with 52 violations (49 hb_layer cut spacing, 2 M3 metal spacing, 1 M2 short) and 0 antenna violations; G1b r1 ended with 99 (all hb_layer cut spacing) | phase B `5_2_route.log` lines 1667-1671, 1756-1757; `5_route_drc.rpt` of both runs |
 | B: the flow's own final timing | WNS -140.99 ps, TNS -61,184.36 ps, `period_min` 1340.99 ps, 1152 failing endpoints. G1b r1: -10.93, -162.89, 1210.93 ps, 44 | [phase_b_final_summary.txt](phase_b_final_summary.txt); phase B `6_report.log` lines 81-83; G1b r1 (`gates/g1/runs/g1-v1-r1`) `6_report.log` and `final_summary.txt` |
 
 Phase B's `5_1_grt.log` equals phase A's up to line 1189, apart from run times, one detailed-router memory line
@@ -24,11 +24,17 @@ machine memory was 22,871 MiB (`steps.log`).
 ## What this establishes
 
 - GRT-0116 is the incremental global router's own congestion check after the upper tier's timing repair. It did not
-  mark a layout that cannot be routed: with the check relaxed, detailed routing finished with fewer violations than
-  G1b, and the only non-cut violations were 3 on M2/M3.
-- Two causes are ruled out. The amount of repair isn't one: G1b did more at the same step (222 resized, 114 inserted,
-  37 cloned; `gates/g1/runs/g1-v1-r1` `5_1_grt.log` lines 953-956) and passed. A congested starting route isn't either: both runs'
-  first global routes show 0 overflow at about 16.5% use.
+  mark a layout that cannot be routed: with the flag, detailed routing finished with fewer violations than G1b, and
+  the only non-cut violations were 3 on M2/M3.
+- The flag is more than an error-to-warning switch. In the pinned OpenROAD source (`OpenROAD-Research` 305d3ba2,
+  `src/grt/src/GlobalRouter.cpp`), `-allow_congestion` also skips the incremental route's overflow-recovery loop
+  (line 5953: it reroutes the nets crossing the congested area up to 30 times, then legalises placement). It also
+  changes how congested guides are saved (line 2773). So phase B's layout differs from v1's by more than the check.
+  Whether the flag would also change G1b's unscaled flow is **not measured**.
+- A congested starting route is ruled out: both runs' first global routes show 0 overflow at about 16.5% use.
+  M2b did fewer repair operations at this step than G1b (222 resized, 114 inserted, 37 cloned;
+  `gates/g1/runs/g1-v1-r1` `5_1_grt.log` lines 953-956). The aggregate counts don't control for which cells and
+  nets were touched, so the repairs' share in the congestion is unknown.
 - After the upper tier the bottom tier's incremental routes also warn (phase B lines 1346, 2715). That these are the
   upper tier's overflow carried forward rather than new overflow is **unverified**.
 - The flow's own timing with the 1.10 upper Liberty is 130.06 ps (10.7%) above G1b's `period_min` at the flow's
