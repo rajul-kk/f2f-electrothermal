@@ -84,5 +84,51 @@ both the setRC file (estimates and extraction) and the LEF (which other readers,
 
 ## Open
 
-- MIV dimensions, ILD and thin-silicon thicknesses need a cited M3D source before M2c/M2d.
+- MIV dimensions: sourced 28 Nov (below). ILD and thin-silicon thicknesses: M2d used Samal et al. (DAC 2014) Table 1.
 - Whether M2 is in scope at all after G5 is the owner's call (`goals.md` lists it as an agent task).
+
+## M2c sourcing (28 Nov): MIV values at 7 nm
+
+| Source | Node | MIV diameter | Resistance | Capacitance | Where |
+|---|---|---|---|---|---|
+| Chang, Acharya, Sinha, Cline, Yeric, Lim, "Power Benefit Study of Monolithic 3D IC at the 7nm Technology Node", ISLPED 2015 | 7 nm (scaled from 45 nm) | 0.025 um | 64 ohm | 0.1 fF | Table IV (45 nm column: 0.1 um, 16 ohm, 0.1 fF) |
+| Acharya, Chang, Ku, Panth, Sinha, Cline, Yeric, Lim, "Monolithic 3D IC Design: Power, Performance, and Area Impact at 7nm", ISQED 2016 | 7 nm | 25 nm | 16 ohm | 0.1 fF | PDF page 2 (printed p. 42), Section 3 text |
+| Chang, Ku, Sinha, Lim, "Full-chip Monolithic 3D IC Design and Power Performance Analysis with ASAP7 Library", invited paper, IEEE 2017 (ISBN 978-1-5386-3093-8; venue not printed on the page; gtcad.gatech.edu/www/papers/08203891.pdf) | ASAP7 | 50-100 nm (range, intro) | not stated | not stated | p. 1005; the flow duplicates the metal stack for the top tier (p. 1006), it does not mirror it |
+
+The two 7 nm papers from the same group disagree on resistance (64 vs 16 ohm). An M2c variant would cite ISLPED 2015
+Table IV (the only table) and report the 16 ohm case as a sensitivity.
+
+What this means for M2c: the kit's `hb_layer` already extracts at 63 ohm per via (SPEF, above), the ISLPED 7 nm MIV
+resistance; its capacitance is not set (`setRC_2A6M7M.tcl:20` gives only `-resistance`), against 0.1 fF in both
+papers, so equal RC is not shown. M2a found cross-tier net delay second order (2.2 ps at 2x the whole net delay,
+`record/2026-11-27_derate_v1`), so keeping the via's RC is a reasonable choice for a first variant, stated as a
+choice. What an MIV would change: (1) the cut pitch, 1.0 um for the hybrid bond against tens of nm for an MIV, and
+that pitch binds today: all 99 of G1b's ibex DRC markers are `hb_layer` cut spacing (`gates/g1b/record/v1/result.json`,
+`drc_by_layer_and_rule`), on 399 vias; (2) the layer order: the ASAP7 M3D flow stacks the top tier face to back
+(upper M1 just above the via), where Pin-3D mirrors it face to face. A pitch-only variant (spacing rules only, layer
+order kept) is the cheap first step and could clear those 99 markers; that it would is a prediction, not checked. No
+source found yet for an MIV pitch at ASAP7 dimensions; a patent range (30-76 nm, US 12388013) is not a design value.
+
+### A19 read (28 Nov): where Pin-3D depends on the cut pitch and the layer order
+
+Paths under `D:/Work/open3d-thermal-ext/pin3d/platforms/asap7_3D/` unless named. G1b runs S8's direct view: the
+flow reads the `*_add` copies that `dry/rs/add_layers.py --view direct --config` writes from the kit's `2A6M7M` files
+(`lef/asap7_tech_1x_2A6M7M.lef`, `openRoad/make_tracks.2A6M7M.tcl`, `setRC_2A6M7M.tcl`), adds `V1_add`..`M3_add`, and
+sets `MAX_ROUTING_LAYER` to `M3_add` (`add_layers.py:94-110`). A variant edits the kit files before that step, or
+adds its edits to `add_layers.py`.
+
+| Reader | What it assumes | Pitch-only variant | Face-to-back variant |
+|---|---|---|---|
+| `lef/asap7_tech_1x_2A6M7M.lef` | cut `hb_layer` `SPACING 0.968` (474-479); via rule `hb_layerArray-0` `SPACING 1.0 BY 1.0` (914-922); `SAMENET hb_layer hb_layer 0.968` (979) | all three spacings | layer order rewritten |
+| `scripts_openroad/tier_partition.tcl:59-67` | TritonPart's cut budget = floor(die area / pitch^2 x HB_VIA_DENSITY / CUTS_PER_NET), pitch = `HB_LAYER_WIDTH_UM` + `HB_LAYER_SPACING_UM` (`config.mk:130-132`) | the target grows by about (1.0 / new pitch)^2; on G1b it is not binding (target 2205, best cut 329, `partition.result.tcl`), so the pick is probably unchanged; check each sweep candidate's cut in `2_tritonpart.log` first | same |
+| `config.mk` routing range, edited by `add_layers.py` to `M2`..`M3_add` | a contiguous span of the LEF order covering both tiers because the upper stack is mirrored | unchanged | must follow the new order; the upper M1 then sits inside the range, just above the cut |
+| `scripts_openroad/detail_route.tcl:40-48` | upper-die pins on the mirrored M1, just outside the GRT range (guide-reload widening) | unchanged | upper pins sit mid-stack; the widening rule no longer fits |
+| `scripts_openroad/placement_tier_metrics_policy.tcl:134-145` | a layer is upper if its name ends in `_m`; `hb_layer` is neither | unchanged | new names must keep the `_m` suffix or this tags every upper layer bottom |
+| `scripts_openroad/final_util.tcl:170` | inter-tier vias are named `hb_layer_<n>` | unchanged if the via keeps the name | same |
+| `config.mk:125-126` (`IO_PLACER_*_UPPER` = `M4_m`/`M3_m`), `openRoad/pdn/*.upper.tcl`, `openRoad/make_tracks.2A6M7M.tcl`, `setRC_2A6M7M.tcl` | upper-tier layer names and order | unchanged (setRC: the cut's RC only if changed) | each rewritten |
+
+The cut has no tracks of its own (`make_tracks.2A6M7M.tcl` lists M7 at 0.064 um and M6_m at 0.048 / 0.064 um, no
+`hb_layer`): the router puts a cut where those tracks cross, and the three LEF spacing rules keep cuts apart. So a
+pitch-only variant edits those three rules and `HB_LAYER_SPACING_UM` (budget), and its first check is whether the
+99 cut-spacing markers go. A face-to-back variant rewrites the tech LEF order and at least seven readers, the kind
+of change that took S4-S7 to get right on the mirrored stack.
