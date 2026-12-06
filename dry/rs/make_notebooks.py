@@ -66,6 +66,9 @@ G1_RUN_ID = re.compile(r"g1-[A-Za-z0-9][A-Za-z0-9_.-]*")   # run_g1.sh's own rul
 M2B_SCRIPT = HERE.parent.parent / "gates" / "m2" / "m2b" / "run_m2b.sh"   # run_g1.sh plus the upper-lib scaling
 M2B_LIBS = G1_LIBS + (M2B_SCRIPT.parent / "scale_lib.py",)
 M2B_RUN_ID = re.compile(r"m2b-[a-z0-9][a-z0-9-]*")   # slug == id, so the evaluator can match it verbatim
+M2E_SCRIPT = HERE.parent.parent / "gates" / "m2" / "m2e" / "run_m2e.sh"   # run_m2b.sh plus a shipped partition
+M2E_LIBS = M2B_LIBS + (M2E_SCRIPT.parent / "runs" / "partition_m2e.txt",)   # make_partition.py's output, hash-pinned
+M2E_RUN_ID = re.compile(r"m2e-v1-r\d+(?:-a2)?")   # evaluate.py's RUN_ID
 PINNED = re.compile(r"'([0-9a-f]{64})  ([\w.]+)'")           # the sidecar hashes run_g1.sh checks on Kaggle
 
 
@@ -128,10 +131,12 @@ def main(argv=None):
                     help="G1 replicate kernels, one per run id (e.g. g1-v1-r1 g1-v1-r2 g1-v1-r3)")
     ap.add_argument("--m2b", nargs="+", metavar="RUN_ID", default=[],
                     help="M2b kernels (gates/m2/m2b/run_m2b.sh), one per run id (e.g. m2b-v1-r1)")
+    ap.add_argument("--m2e", nargs="+", metavar="RUN_ID", default=[],
+                    help="M2e kernels (gates/m2/m2e/run_m2e.sh), one per run id (e.g. m2e-v1-r1)")
     ap.add_argument("--owner", default="rajulkabir")
     a = ap.parse_args(argv)
-    if not a.sessions and not a.g1 and not a.m2b:
-        ap.error("name at least one session, --g1 or --m2b run id")
+    if not a.sessions and not a.g1 and not a.m2b and not a.m2e:
+        ap.error("name at least one session, --g1, --m2b or --m2e run id")
     unknown = sorted(set(a.sessions) - set(SESSIONS))    # checked here: argparse rejects an empty list with choices
     if unknown:
         ap.error(f"unknown session(s) {unknown}; choose from {sorted(SESSIONS)}")
@@ -145,6 +150,8 @@ def main(argv=None):
         g1_kernels(a.parent, a.owner, a.g1)
     if a.m2b:
         g1_kernels(a.parent, a.owner, a.m2b, M2B_SCRIPT, M2B_LIBS, M2B_RUN_ID)
+    if a.m2e:
+        g1_kernels(a.parent, a.owner, a.m2e, M2E_SCRIPT, M2E_LIBS, M2E_RUN_ID)
 
 
 if __name__ == "__main__":
