@@ -1,0 +1,251 @@
+diff -ru a/temperature_grid.c b/temperature_grid.c
+--- a/temperature_grid.c	2026-11-27 02:33:40.657856300 +0800
++++ b/temperature_grid.c	2026-11-27 04:37:46.405979300 +0800
+@@ -23,6 +23,48 @@
+ #include "slu_ddefs.h"
+ #endif
+ 
++/* Per-cell factor on the heat sink's convection to ambient: HOTSPOT_SINK_HTC_FACTOR names a text file of
++ * rows x cols positive factors, row 0 at the grid's bottom edge (HotSpot's row 0 is the top edge, so the file's
++ * rows are read in reverse). The convective part of a sink cell's resistance, r_convec * s_sink^2 / (cw * ch),
++ * is divided by the cell's factor, in the ambient branch and in the spreader-sink link (find_res_3D). Unset: the
++ * sink layer's rz is used exactly as before. Direct (SuperLU) solvers with -detailed_3D only; the iterative
++ * steady path refuses the variable.
++ */
++static double *sink_htc_factor = NULL;
++static int sink_htc_factor_read = 0;
++
++static double sink_rz(grid_model_t *model, int l, int i, int j)
++{
++  if (!sink_htc_factor_read) {
++    char *path = getenv("HOTSPOT_SINK_HTC_FACTOR");
++    sink_htc_factor_read = 1;
++    if (path && path[0]) {
++      int n = model->rows * model->cols, k;
++      double extra;
++      FILE *f = fopen(path, "r");
++      if (!model->config.detailed_3D_used)
++        fatal("HOTSPOT_SINK_HTC_FACTOR needs -detailed_3D on\n");
++      if (!f)
++        fatal("cannot open HOTSPOT_SINK_HTC_FACTOR file\n");
++      sink_htc_factor = (double *) malloc(n * sizeof(double));
++      for (k = 0; k < n; k++)
++        if (fscanf(f, "%lf", &sink_htc_factor[k]) != 1 || !(sink_htc_factor[k] > 0))
++          fatal("HOTSPOT_SINK_HTC_FACTOR needs rows x cols positive values\n");
++      if (fscanf(f, "%lf", &extra) == 1)
++        fatal("HOTSPOT_SINK_HTC_FACTOR has more than rows x cols values\n");
++      fclose(f);
++    }
++  }
++  if (!sink_htc_factor)
++    return model->layers[l].rz;
++  {
++    double cw = model->width / model->cols, ch = model->height / model->rows;
++    double r_conv = model->config.r_convec * (model->config.s_sink * model->config.s_sink) / (cw * ch);
++    double fac = sink_htc_factor[(model->rows - 1 - i) * model->cols + j];
++    return model->layers[l].rz + r_conv * (1.0 / fac - 1.0);
++  }
++}
++
+ double find_res(grid_model_t *model, int n1, int i1, int j1, int n2, int i2, int j2) {
+   double res;
+ 
+@@ -163,6 +205,9 @@
+ 
+   //Returns the rz of the grid cell
+   else if(choice==3){
++      /* the spreader-sink link (find_res: rz/2 + rz/2) reads the sink's rz, which holds the convective term */
++      if(n == model->n_layers - DEFAULT_PACK_LAYERS + LAYER_SINK)
++        return sink_rz(model, n, i, j);
+       if(!hasRes)
+         return model->layers[n].rz;
+       else
+@@ -2822,6 +2867,8 @@
+    */
+   direct_SLU(model, p, model->last_steady);
+ #else
++  if (getenv("HOTSPOT_SINK_HTC_FACTOR"))
++    fatal("HOTSPOT_SINK_HTC_FACTOR needs the SuperLU solver\n");
+   /* solve recursively. use grid model's internal
+    * state vector to store the grid temperatures
+    */
+@@ -3973,7 +4020,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -4052,7 +4099,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -4131,7 +4178,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -4210,7 +4257,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -4284,7 +4331,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -4346,7 +4393,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -4408,7 +4455,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -4470,7 +4517,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -4524,7 +4571,7 @@
+ 
+           if(l == hsidx){
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==pcbidx) && model_secondary) {
+@@ -5079,7 +5126,7 @@
+       for(j=0; j<nc; j++){
+           idx = l*nr*nc + i*nc + j;
+           if(l == hsidx){
+-              (*power_vector)[idx] = c->ambient/lyr[l].rz + power->cuboid[l][i][j];
++              (*power_vector)[idx] = c->ambient/sink_rz(model, l, i, j) + power->cuboid[l][i][j];
+           }
+           else if((l == pcbidx) && model_secondary){
+               (*power_vector)[idx] = power->cuboid[l][i][j] + c->ambient/(model->config.r_convec_sec *
+@@ -5437,7 +5484,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -5517,7 +5564,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -5596,7 +5643,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -5675,7 +5722,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -5754,7 +5801,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -5817,7 +5864,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -5879,7 +5926,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -5941,7 +5988,7 @@
+             cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
+ 
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==subidx) && model_secondary) {
+@@ -5995,7 +6042,7 @@
+ 
+           if(l == hsidx){
+             /* all nodes are connected to the ambient	*/
+-            R_temp = lyr[l].rz;
++            R_temp = sink_rz(model, l, i, j);
+             dia_val += 1.0/R_temp;
+           }
+           else if ((l==pcbidx) && model_secondary) {
+@@ -6552,7 +6599,7 @@
+         idx = l*nr*nc + i*nc + j;
+ 
+         if(l == hsidx){
+-            (power_vector)[idx] = c->ambient/lyr[l].rz + power->cuboid[l][i][j];
++            (power_vector)[idx] = c->ambient/sink_rz(model, l, i, j) + power->cuboid[l][i][j];
+         }
+         else if((l == pcbidx) && model_secondary){
+             (power_vector)[idx] = power->cuboid[l][i][j] + c->ambient/(model->config.r_convec_sec *

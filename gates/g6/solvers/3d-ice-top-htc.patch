@@ -1,0 +1,90 @@
+diff -ru a/sources/power_grid.c b/sources/power_grid.c
+--- a/sources/power_grid.c	2026-11-27 02:33:40.401026300 +0800
++++ b/sources/power_grid.c	2026-11-27 02:33:40.420816600 +0800
+@@ -395,6 +395,11 @@
+ 
+             //Add non-unifrom grid scenario for HeatSinkTopTcs
+             SolidTC_t *tmp = pgrid->HeatSinkTopTcs ;
++            if (dimensions->NonUniform == 1 && getenv ("TDICE_TOP_HTC_FACTOR") != NULL)
++            {
++                fprintf (stderr, "ERROR: TDICE_TOP_HTC_FACTOR applies to uniform grids only\n") ;
++                exit (EXIT_FAILURE) ;
++            }
+             if (dimensions->NonUniform == 1)
+             {
+                 // top heatsink grids are aligned with the top layer
+diff -ru a/sources/thermal_grid.c b/sources/thermal_grid.c
+--- a/sources/thermal_grid.c	2026-11-27 02:33:40.170432100 +0800
++++ b/sources/thermal_grid.c	2026-11-27 02:33:40.208250800 +0800
+@@ -960,6 +960,55 @@
+ }
+ /******************************************************************************/
+ 
++/* Per-cell factor on the top heat sink's coefficient: TDICE_TOP_HTC_FACTOR names a text file of rows x columns
++   positive factors, row 0 first (row 0 is the grid's first row, as in the Tmap output). Unset: factor 1, and the
++   coefficient is used exactly as before. Uniform grids only (the non-uniform path refuses the variable). */
++
++static double *top_htc_factor = NULL ;
++static int     top_htc_factor_read = 0 ;
++
++static AmbientHTC_t top_htc (ThermalGrid_t *tgrid, Dimensions_t *dimensions,
++                             CellIndex_t row_index, CellIndex_t column_index)
++{
++    if (top_htc_factor_read == 0)
++    {
++        top_htc_factor_read = 1 ;
++        char *path = getenv ("TDICE_TOP_HTC_FACTOR") ;
++        if (path != NULL && path [0] != '\0')
++        {
++            CellIndex_t n = get_number_of_rows (dimensions) * get_number_of_columns (dimensions) ;
++            FILE *f = fopen (path, "r") ;
++            if (f == NULL)
++            {
++                fprintf (stderr, "ERROR: cannot open TDICE_TOP_HTC_FACTOR file %s\n", path) ;
++                exit (EXIT_FAILURE) ;
++            }
++            top_htc_factor = (double *) malloc (n * sizeof (double)) ;
++            double extra ;
++            for (CellIndex_t i = 0 ; i < n ; i++)
++                if (fscanf (f, "%lf", top_htc_factor + i) != 1 || !(top_htc_factor [i] > 0.0))
++                {
++                    fprintf (stderr, "ERROR: TDICE_TOP_HTC_FACTOR needs %u positive values\n", n) ;
++                    exit (EXIT_FAILURE) ;
++                }
++            if (fscanf (f, "%lf", &extra) == 1)
++            {
++                fprintf (stderr, "ERROR: TDICE_TOP_HTC_FACTOR has more than %u values\n", n) ;
++                exit (EXIT_FAILURE) ;
++            }
++            fclose (f) ;
++        }
++    }
++    if (top_htc_factor == NULL)
++
++        return tgrid->TopHeatSink->AmbientHTC ;
++
++    return tgrid->TopHeatSink->AmbientHTC
++           * top_htc_factor [row_index * get_number_of_columns (dimensions) + column_index] ;
++}
++
++/******************************************************************************/
++
+ Conductance_t get_conductance_top
+ (
+     ThermalGrid_t *tgrid,
+@@ -1013,13 +1062,13 @@
+                     * get_thermal_conductivity (tgrid->LayersProfile + layer_index,
+                                                 row_index, column_index,
+                                                 dimensions, 2)
+-                    * tgrid->TopHeatSink->AmbientHTC
++                    * top_htc (tgrid, dimensions, row_index, column_index)
+                     * get_cell_length (dimensions, column_index)
+                     * get_cell_width  (dimensions, row_index)
+                    )
+                    /
+                    (  get_cell_height (dimensions, layer_index)
+-                    * tgrid->TopHeatSink->AmbientHTC
++                    * top_htc (tgrid, dimensions, row_index, column_index)
+                     + 2.0
+                     * get_thermal_conductivity (tgrid->LayersProfile + layer_index,
+                                                 row_index, column_index,
