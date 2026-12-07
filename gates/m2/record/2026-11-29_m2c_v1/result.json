@@ -1,0 +1,138 @@
+{
+ "bar": "ibex final DRC markers == 0",
+ "verdict": "PASS",
+ "problems": [],
+ "reported": {
+  "gcd": {
+   "m2c": {
+    "metrics": {
+     "core_area_um2": 35.92512,
+     "stdcell_area_um2": 55.75392,
+     "total_power_W": 0.000778,
+     "routed_wirelength_um": 1002.73,
+     "setup_wns_ps": -7.41,
+     "setup_tns_ps": -15.45,
+     "drc_markers": 0,
+     "failing_endpoints": 3,
+     "bond_vias": 42,
+     "cross_tier_all": 94
+    },
+    "reported": {
+     "drc_by_layer_and_rule": {},
+     "cross_tier_breakdown": {
+      "Upper_Bottom": 40,
+      "Upper_IO": 24,
+      "Bottom_IO": 28,
+      "Upper_Bottom_IO": 2,
+      "Unknown_Tier": 0
+     },
+     "last_logged_route_iteration": 3,
+     "unrouted_warning_lines": 0,
+     "setup_wns_negative": true
+    }
+   },
+   "g1b": {
+    "metrics": {
+     "core_area_um2": 35.92512,
+     "stdcell_area_um2": 55.75392,
+     "total_power_W": 0.000778,
+     "routed_wirelength_um": 1000.43,
+     "setup_wns_ps": -7.1,
+     "setup_tns_ps": -15.47,
+     "drc_markers": 72,
+     "failing_endpoints": 3,
+     "bond_vias": 42,
+     "cross_tier_all": 94
+    },
+    "reported": {
+     "drc_by_layer_and_rule": {
+      "hb_layer": {
+       "Cut Spacing": 72
+      }
+     },
+     "cross_tier_breakdown": {
+      "Upper_Bottom": 40,
+      "Upper_IO": 24,
+      "Bottom_IO": 28,
+      "Upper_Bottom_IO": 2,
+      "Unknown_Tier": 0
+     },
+     "last_logged_route_iteration": 5,
+     "unrouted_warning_lines": 0,
+     "setup_wns_negative": true
+    }
+   }
+  },
+  "ibex": {
+   "m2c": {
+    "metrics": {
+     "core_area_um2": 2317.54932,
+     "stdcell_area_um2": 2521.87344,
+     "total_power_W": 0.0213,
+     "routed_wirelength_um": 92981.69,
+     "setup_wns_ps": -16.22,
+     "setup_tns_ps": -558.46,
+     "drc_markers": 0,
+     "failing_endpoints": 86,
+     "bond_vias": 412,
+     "cross_tier_all": 638
+    },
+    "reported": {
+     "drc_by_layer_and_rule": {},
+     "cross_tier_breakdown": {
+      "Upper_Bottom": 374,
+      "Upper_IO": 17,
+      "Bottom_IO": 246,
+      "Upper_Bottom_IO": 1,
+      "Unknown_Tier": 0
+     },
+     "last_logged_route_iteration": 11,
+     "unrouted_warning_lines": 54,
+     "setup_wns_negative": true
+    }
+   },
+   "g1b": {
+    "metrics": {
+     "core_area_um2": 2317.54932,
+     "stdcell_area_um2": 2521.87344,
+     "total_power_W": 0.0213,
+     "routed_wirelength_um": 92933.19,
+     "setup_wns_ps": -10.93,
+     "setup_tns_ps": -162.89,
+     "drc_markers": 99,
+     "failing_endpoints": 44,
+     "bond_vias": 399,
+     "cross_tier_all": 638
+    },
+    "reported": {
+     "drc_by_layer_and_rule": {
+      "hb_layer": {
+       "Cut Spacing": 99
+      }
+     },
+     "cross_tier_breakdown": {
+      "Upper_Bottom": 374,
+      "Upper_IO": 17,
+      "Bottom_IO": 246,
+      "Upper_Bottom_IO": 1,
+      "Unknown_Tier": 0
+     },
+     "last_logged_route_iteration": 20,
+     "unrouted_warning_lines": 54,
+     "setup_wns_negative": true
+    }
+   }
+  },
+  "final_outputs_equal_g1b": {
+   "results/asap7_3D/gcd/openroad/6_final.odb": false,
+   "results/asap7_3D/gcd/openroad/6_final.def": false,
+   "results/asap7_3D/gcd/openroad/6_final.v": true,
+   "results/asap7_3D/gcd/openroad/6_final.sdc": false,
+   "results/asap7_3D/ibex/openroad/6_final.odb": false,
+   "results/asap7_3D/ibex/openroad/6_final.def": false,
+   "results/asap7_3D/ibex/openroad/6_final.v": true,
+   "results/asap7_3D/ibex/openroad/6_final.sdc": false
+  }
+ },
+ "ibex_drc_markers": 0
+}
