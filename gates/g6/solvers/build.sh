@@ -9,4 +9,4 @@ BASE=sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98
 TAG=open3d-thermal/g6-solvers:1
 docker build --network none -t "$TAG" . > build.out 2>&1 || { tail -40 build.out; exit 1; }
 docker image inspect "$TAG" --format '{{.Id}}' | tee image.id
-sha256sum Dockerfile *.patch > inputs.sha256
+sha256sum Dockerfile build.sh *.patch > inputs.sha256

@@ -87,6 +87,10 @@ decides what a solver without a working route does to the verdict (dropped from 
 
 ## Solver patches: changes held for v6 (review, 28 Nov)
 
+**Applied in v6 (decision 12, 28 Nov)**: all four below, plus the review's fixes (HotSpot's map loads at the top of
+`direct_SLU` and the perimeter scaling is re-applied after each `populate_package_R`; transient solves refuse the
+variable; trailing tokens refused). Result: `record/2026-11-28_patch_check_v6` (HotSpot kept under decision 11 (a)).
+
 The v5 patch check (`record/2026-11-27_patch_check`) pins the patch bytes, and the stop rule allows no further patch
 iteration before the owner's decision 11. These changes go into one v6 patch set, rebuilt and re-checked
 (rebuild, unit, double and tilt cases), only if decision 11 keeps the patches:
