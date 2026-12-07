@@ -1,7 +1,8 @@
 # M2f draft: M2e's partition without Pin-3D's split buffers
 
 Draft, 29 Nov 2026. Registered in [registration.md](registration.md) (bar 0.50, the owner's). Task `m2-miv`. Follows M2e's FAIL (`../record/2026-11-29_m2e_v1`) and its diagnosis
-(`../m2e/record/2026-11-29_diag`).
+(`../m2e/record/2026-11-29_diag`). **Result, 30 Nov: FAIL**, recovery 0.075 against 0.50
+([record](../record/2026-11-30_m2f_v1/README.md)).
 
 ## Question
 
