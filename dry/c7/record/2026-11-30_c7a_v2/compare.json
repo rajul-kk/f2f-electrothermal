@@ -1,0 +1,470 @@
+{
+ "ratios": [
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs71",
+   "workload": "uniform",
+   "solver": "pact",
+   "bs_over_fs": 1.3249641319942633
+  },
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs71",
+   "workload": "uniform",
+   "solver": "ice",
+   "bs_over_fs": 1.324867269335631
+  },
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs71",
+   "workload": "uniform",
+   "solver": "hotspot",
+   "bs_over_fs": 1.3251495303593077
+  },
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs71",
+   "workload": "hotspot",
+   "solver": "pact",
+   "bs_over_fs": 2.4646525679758304
+  },
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs71",
+   "workload": "hotspot",
+   "solver": "ice",
+   "bs_over_fs": 2.4587216643617396
+  },
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs71",
+   "workload": "hotspot",
+   "solver": "hotspot",
+   "bs_over_fs": 2.4598695445323697
+  },
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs10",
+   "workload": "uniform",
+   "solver": "pact",
+   "bs_over_fs": 1.3249641319942633
+  },
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs10",
+   "workload": "uniform",
+   "solver": "ice",
+   "bs_over_fs": 1.324867269335631
+  },
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs10",
+   "workload": "uniform",
+   "solver": "hotspot",
+   "bs_over_fs": 1.3251496021703602
+  },
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs10",
+   "workload": "hotspot",
+   "solver": "pact",
+   "bs_over_fs": 2.8942598187311144
+  },
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs10",
+   "workload": "hotspot",
+   "solver": "ice",
+   "bs_over_fs": 2.8913474836149415
+  },
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs10",
+   "workload": "hotspot",
+   "solver": "hotspot",
+   "bs_over_fs": 2.892854387632332
+  },
+  {
+   "stack": "bs_kbeol0.6_tc200_kbs71",
+   "workload": "uniform",
+   "solver": "pact",
+   "bs_over_fs": 1.365853658536587
+  },
+  {
+   "stack": "bs_kbeol0.6_tc200_kbs71",
+   "workload": "uniform",
+   "solver": "ice",
+   "bs_over_fs": 1.3662648873583028
+  },
+  {
+   "stack": "bs_kbeol0.6_tc200_kbs71",
+   "workload": "uniform",
+   "solver": "hotspot",
+   "bs_over_fs": 1.3665781882689034
+  },
+  {
+   "stack": "bs_kbeol0.6_tc200_kbs71",
+   "workload": "hotspot",
+   "solver": "pact",
+   "bs_over_fs": 2.466465256797581
+  },
+  {
+   "stack": "bs_kbeol0.6_tc200_kbs71",
+   "workload": "hotspot",
+   "solver": "ice",
+   "bs_over_fs": 2.4607660393241586
+  },
+  {
+   "stack": "bs_kbeol0.6_tc200_kbs71",
+   "workload": "hotspot",
+   "solver": "hotspot",
+   "bs_over_fs": 2.461925053999399
+  },
+  {
+   "stack": "bs_kbeol0.6_tc200_kbs10",
+   "workload": "uniform",
+   "solver": "pact",
+   "bs_over_fs": 1.365853658536587
+  },
+  {
+   "stack": "bs_kbeol0.6_tc200_kbs10",
+   "workload": "uniform",
+   "solver": "ice",
+   "bs_over_fs": 1.3662648873583028
+  },
+  {
+   "stack": "bs_kbeol0.6_tc200_kbs10",
+   "workload": "uniform",
+   "solver": "hotspot",
+   "bs_over_fs": 1.3665781882689034
+  },
+  {
+   "stack": "bs_kbeol0.6_tc200_kbs10",
+   "workload": "hotspot",
+   "solver": "pact",
+   "bs_over_fs": 2.888217522658609
+  },
+  {
+   "stack": "bs_kbeol0.6_tc200_kbs10",
+   "workload": "hotspot",
+   "solver": "ice",
+   "bs_over_fs": 2.885033972701586
+  },
+  {
+   "stack": "bs_kbeol0.6_tc200_kbs10",
+   "workload": "hotspot",
+   "solver": "hotspot",
+   "bs_over_fs": 2.8865434355904886
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs71",
+   "workload": "uniform",
+   "solver": "pact",
+   "bs_over_fs": 1.1750358680057387
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs71",
+   "workload": "uniform",
+   "solver": "ice",
+   "bs_over_fs": 1.1754197158846316
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs71",
+   "workload": "uniform",
+   "solver": "hotspot",
+   "bs_over_fs": 1.1755431231474114
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs71",
+   "workload": "hotspot",
+   "solver": "pact",
+   "bs_over_fs": 1.9287009063444105
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs71",
+   "workload": "hotspot",
+   "solver": "ice",
+   "bs_over_fs": 1.927360192423333
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs71",
+   "workload": "hotspot",
+   "solver": "hotspot",
+   "bs_over_fs": 1.9281587488664855
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs10",
+   "workload": "uniform",
+   "solver": "pact",
+   "bs_over_fs": 1.1750358680057387
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs10",
+   "workload": "uniform",
+   "solver": "ice",
+   "bs_over_fs": 1.1754197158846316
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs10",
+   "workload": "uniform",
+   "solver": "hotspot",
+   "bs_over_fs": 1.1755431231474114
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs10",
+   "workload": "hotspot",
+   "solver": "pact",
+   "bs_over_fs": 2.123867069486402
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs10",
+   "workload": "hotspot",
+   "solver": "ice",
+   "bs_over_fs": 2.125435959110043
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs10",
+   "workload": "hotspot",
+   "solver": "hotspot",
+   "bs_over_fs": 2.1264052611852153
+  },
+  {
+   "stack": "bs_kbeol1.2_tc200_kbs71",
+   "workload": "uniform",
+   "solver": "pact",
+   "bs_over_fs": 1.2166427546628396
+  },
+  {
+   "stack": "bs_kbeol1.2_tc200_kbs71",
+   "workload": "uniform",
+   "solver": "ice",
+   "bs_over_fs": 1.2168173339073034
+  },
+  {
+   "stack": "bs_kbeol1.2_tc200_kbs71",
+   "workload": "uniform",
+   "solver": "hotspot",
+   "bs_over_fs": 1.2169717810570069
+  },
+  {
+   "stack": "bs_kbeol1.2_tc200_kbs71",
+   "workload": "hotspot",
+   "solver": "pact",
+   "bs_over_fs": 1.925679758308156
+  },
+  {
+   "stack": "bs_kbeol1.2_tc200_kbs71",
+   "workload": "hotspot",
+   "solver": "ice",
+   "bs_over_fs": 1.9240529164161169
+  },
+  {
+   "stack": "bs_kbeol1.2_tc200_kbs71",
+   "workload": "hotspot",
+   "solver": "hotspot",
+   "bs_over_fs": 1.9248176690086765
+  },
+  {
+   "stack": "bs_kbeol1.2_tc200_kbs10",
+   "workload": "uniform",
+   "solver": "pact",
+   "bs_over_fs": 1.2166427546628396
+  },
+  {
+   "stack": "bs_kbeol1.2_tc200_kbs10",
+   "workload": "uniform",
+   "solver": "ice",
+   "bs_over_fs": 1.2168173339073034
+  },
+  {
+   "stack": "bs_kbeol1.2_tc200_kbs10",
+   "workload": "uniform",
+   "solver": "hotspot",
+   "bs_over_fs": 1.2169717810570069
+  },
+  {
+   "stack": "bs_kbeol1.2_tc200_kbs10",
+   "workload": "hotspot",
+   "solver": "pact",
+   "bs_over_fs": 2.1141993957703917
+  },
+  {
+   "stack": "bs_kbeol1.2_tc200_kbs10",
+   "workload": "hotspot",
+   "solver": "ice",
+   "bs_over_fs": 2.115514131088394
+  },
+  {
+   "stack": "bs_kbeol1.2_tc200_kbs10",
+   "workload": "hotspot",
+   "solver": "hotspot",
+   "bs_over_fs": 2.1164606182631642
+  },
+  {
+   "stack": "bs_kbeol3.0_tc50_kbs71",
+   "workload": "uniform",
+   "solver": "pact",
+   "bs_over_fs": 1.0853658536585364
+  },
+  {
+   "stack": "bs_kbeol3.0_tc50_kbs71",
+   "workload": "uniform",
+   "solver": "ice",
+   "bs_over_fs": 1.08573683455302
+  },
+  {
+   "stack": "bs_kbeol3.0_tc50_kbs71",
+   "workload": "uniform",
+   "solver": "hotspot",
+   "bs_over_fs": 1.0857793075446938
+  },
+  {
+   "stack": "bs_kbeol3.0_tc50_kbs71",
+   "workload": "hotspot",
+   "solver": "pact",
+   "bs_over_fs": 1.5114873035066487
+  },
+  {
+   "stack": "bs_kbeol3.0_tc50_kbs71",
+   "workload": "hotspot",
+   "solver": "ice",
+   "bs_over_fs": 1.513292433537836
+  },
+  {
+   "stack": "bs_kbeol3.0_tc50_kbs71",
+   "workload": "hotspot",
+   "solver": "hotspot",
+   "bs_over_fs": 1.5137086810912088
+  },
+  {
+   "stack": "bs_kbeol3.0_tc50_kbs10",
+   "workload": "uniform",
+   "solver": "pact",
+   "bs_over_fs": 1.0853658536585364
+  },
+  {
+   "stack": "bs_kbeol3.0_tc50_kbs10",
+   "workload": "uniform",
+   "solver": "ice",
+   "bs_over_fs": 1.08573683455302
+  },
+  {
+   "stack": "bs_kbeol3.0_tc50_kbs10",
+   "workload": "uniform",
+   "solver": "hotspot",
+   "bs_over_fs": 1.085779379355746
+  },
+  {
+   "stack": "bs_kbeol3.0_tc50_kbs10",
+   "workload": "hotspot",
+   "solver": "pact",
+   "bs_over_fs": 1.579806529625149
+  },
+  {
+   "stack": "bs_kbeol3.0_tc50_kbs10",
+   "workload": "hotspot",
+   "solver": "ice",
+   "bs_over_fs": 1.5831829664381114
+  },
+  {
+   "stack": "bs_kbeol3.0_tc50_kbs10",
+   "workload": "hotspot",
+   "solver": "hotspot",
+   "bs_over_fs": 1.583688705906091
+  },
+  {
+   "stack": "bs_kbeol3.0_tc200_kbs71",
+   "workload": "uniform",
+   "solver": "pact",
+   "bs_over_fs": 1.126972740315637
+  },
+  {
+   "stack": "bs_kbeol3.0_tc200_kbs71",
+   "workload": "uniform",
+   "solver": "ice",
+   "bs_over_fs": 1.127134452575692
+  },
+  {
+   "stack": "bs_kbeol3.0_tc200_kbs71",
+   "workload": "uniform",
+   "solver": "hotspot",
+   "bs_over_fs": 1.1272079654542893
+  },
+  {
+   "stack": "bs_kbeol3.0_tc200_kbs71",
+   "workload": "hotspot",
+   "solver": "pact",
+   "bs_over_fs": 1.5042321644498164
+  },
+  {
+   "stack": "bs_kbeol3.0_tc200_kbs71",
+   "workload": "hotspot",
+   "solver": "ice",
+   "bs_over_fs": 1.5054132082280784
+  },
+  {
+   "stack": "bs_kbeol3.0_tc200_kbs71",
+   "workload": "hotspot",
+   "solver": "hotspot",
+   "bs_over_fs": 1.5058663863334656
+  },
+  {
+   "stack": "bs_kbeol3.0_tc200_kbs10",
+   "workload": "uniform",
+   "solver": "pact",
+   "bs_over_fs": 1.126972740315637
+  },
+  {
+   "stack": "bs_kbeol3.0_tc200_kbs10",
+   "workload": "uniform",
+   "solver": "ice",
+   "bs_over_fs": 1.127134452575692
+  },
+  {
+   "stack": "bs_kbeol3.0_tc200_kbs10",
+   "workload": "uniform",
+   "solver": "hotspot",
+   "bs_over_fs": 1.1272079654542893
+  },
+  {
+   "stack": "bs_kbeol3.0_tc200_kbs10",
+   "workload": "hotspot",
+   "solver": "pact",
+   "bs_over_fs": 1.5671100362756942
+  },
+  {
+   "stack": "bs_kbeol3.0_tc200_kbs10",
+   "workload": "hotspot",
+   "solver": "ice",
+   "bs_over_fs": 1.570672440755444
+  },
+  {
+   "stack": "bs_kbeol3.0_tc200_kbs10",
+   "workload": "hotspot",
+   "solver": "hotspot",
+   "bs_over_fs": 1.571169602949853
+  }
+ ],
+ "pairwise_rel_gap": {
+  "uniform/pact-ice": 0.00021656740660633966,
+  "uniform/pact-hotspot": 0.0010449784791965247,
+  "uniform/ice-hotspot": 0.0009016358157547721,
+  "hotspot/pact-ice": 0.007428965305964623,
+  "hotspot/pact-hotspot": 0.006943388991881973,
+  "hotspot/ice-hotspot": 0.0008127480456994249
+ },
+ "pact_vs_c6_max_abs_k": 0.004310396904802616,
+ "errors": [],
+ "range/uniform/pact": [
+  1.0853658536585364,
+  1.365853658536587
+ ],
+ "range/uniform/ice": [
+  1.08573683455302,
+  1.3662648873583028
+ ],
+ "range/uniform/hotspot": [
+  1.0857793075446938,
+  1.3665781882689034
+ ],
+ "range/hotspot/pact": [
+  1.5042321644498164,
+  2.8942598187311144
+ ],
+ "range/hotspot/ice": [
+  1.5054132082280784,
+  2.8913474836149415
+ ],
+ "range/hotspot/hotspot": [
+  1.5058663863334656,
+  2.892854387632332
+ ]
+}
