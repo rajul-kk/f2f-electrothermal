@@ -1,0 +1,119 @@
+{
+  "rebuild_max_abs_K": {
+    "ice/bottom": 0.0,
+    "pact/bottom": 0.0,
+    "hotspot/bottom": 0.0,
+    "ice/upper": 0.0,
+    "pact/upper": 0.0,
+    "hotspot/upper": 0.0
+  },
+  "unit_max_abs_K": {
+    "ice/bottom": 0.0,
+    "pact/bottom": 0.0,
+    "hotspot/bottom": 0.0,
+    "ice/upper": 0.0,
+    "pact/upper": 0.0,
+    "hotspot/upper": 0.0
+  },
+  "double_vs_native2_max_abs_K": {
+    "ice/bottom": 0.0010000000000331966,
+    "pact/bottom": 0.0,
+    "hotspot/bottom": 9.999999974752427e-07,
+    "ice/upper": 0.0010000000000331966,
+    "pact/upper": 0.0,
+    "hotspot/upper": 1.0000000543186616e-06
+  },
+  "tilt": {
+    "ice/bottom": {
+      "mean_dT_high_factor_K": -0.8277301587301568,
+      "mean_dT_low_factor_K": -0.8113809523809482,
+      "mean_dT_right_K": -0.8239609375000012,
+      "mean_dT_left_K": -0.815054687499996,
+      "mean_dT_lower_K": -0.8229218749999978,
+      "mean_dT_upper_K": -0.8160937499999994,
+      "corr_with_ice": 0.9999999999999999,
+      "slope_on_ice": 0.9999999999999999,
+      "rel_l2_to_ice": 0.0,
+      "peak_rise_K": 123.04599999999999,
+      "pass": true
+    },
+    "pact/bottom": {
+      "mean_dT_high_factor_K": -0.7734920634920692,
+      "mean_dT_low_factor_K": -0.7531746031746048,
+      "mean_dT_right_K": -0.7688281250000011,
+      "mean_dT_left_K": -0.7577343750000014,
+      "mean_dT_lower_K": -0.7675000000000001,
+      "mean_dT_upper_K": -0.7590625000000024,
+      "corr_with_ice": 0.8807785559933491,
+      "slope_on_ice": 1.2173373556578655,
+      "rel_l2_to_ice": 0.0688109163041668,
+      "peak_rise_K": 123.36000000000001,
+      "pass": false
+    },
+    "hotspot/bottom": {
+      "mean_dT_high_factor_K": -0.8004326031746068,
+      "mean_dT_low_factor_K": -0.7843446190476169,
+      "mean_dT_right_K": -0.7967706640625023,
+      "mean_dT_left_K": -0.7879022578124966,
+      "mean_dT_lower_K": -0.7956661249999994,
+      "mean_dT_upper_K": -0.7890067968749994,
+      "corr_with_ice": 0.9978100470253405,
+      "slope_on_ice": 0.9784042451553494,
+      "rel_l2_to_ice": 0.033158853022852465,
+      "peak_rise_K": 122.26458100000002,
+      "pass": true
+    },
+    "ice/upper": {
+      "mean_dT_high_factor_K": -0.95069841269841,
+      "mean_dT_low_factor_K": -0.6949841269841323,
+      "mean_dT_right_K": -0.8921171875000016,
+      "mean_dT_left_K": -0.7511328125000007,
+      "mean_dT_lower_K": -0.8745546874999994,
+      "mean_dT_upper_K": -0.7686953125000029,
+      "corr_with_ice": 1.0,
+      "slope_on_ice": 0.9999999999999998,
+      "rel_l2_to_ice": 0.0,
+      "peak_rise_K": 71.05900000000003,
+      "pass": true
+    },
+    "pact/upper": {
+      "mean_dT_high_factor_K": -0.8931746031746028,
+      "mean_dT_low_factor_K": -0.6382539682539652,
+      "mean_dT_right_K": -0.8352343750000006,
+      "mean_dT_left_K": -0.6943750000000004,
+      "mean_dT_lower_K": -0.8173437500000023,
+      "mean_dT_upper_K": -0.7122656249999988,
+      "corr_with_ice": 0.9991998482787774,
+      "slope_on_ice": 0.996893687123838,
+      "rel_l2_to_ice": 0.06883422062759452,
+      "peak_rise_K": 70.69999999999999,
+      "pass": true
+    },
+    "hotspot/upper": {
+      "mean_dT_high_factor_K": -0.9213255555555551,
+      "mean_dT_low_factor_K": -0.6696717619047647,
+      "mean_dT_right_K": -0.863661835937501,
+      "mean_dT_left_K": -0.7249240078124997,
+      "mean_dT_lower_K": -0.8463814374999994,
+      "mean_dT_upper_K": -0.7422044062500013,
+      "corr_with_ice": 0.9999907903967391,
+      "slope_on_ice": 0.9841733276199313,
+      "rel_l2_to_ice": 0.033089503825007374,
+      "peak_rise_K": 70.27494100000001,
+      "pass": true
+    }
+  },
+  "pairwise_peak_rise_gap": {
+    "plain": {
+      "ice-pact": 0.0020223994843286855,
+      "ice-hotspot": 0.006530748673894975,
+      "pact-hotspot": 0.008539940375473294
+    },
+    "tilt": {
+      "ice-pact": 0.002545395590142845,
+      "ice-hotspot": 0.006350624969523359,
+      "pact-hotspot": 0.008879855706874128
+    }
+  },
+  "all_pass": false
+}
