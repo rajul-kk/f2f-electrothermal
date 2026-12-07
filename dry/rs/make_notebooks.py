@@ -69,6 +69,8 @@ M2B_RUN_ID = re.compile(r"m2b-[a-z0-9][a-z0-9-]*")   # slug == id, so the evalua
 M2E_SCRIPT = HERE.parent.parent / "gates" / "m2" / "m2e" / "run_m2e.sh"   # run_m2b.sh plus a shipped partition
 M2E_LIBS = M2B_LIBS + (M2E_SCRIPT.parent / "runs" / "partition_m2e.txt",)   # make_partition.py's output, hash-pinned
 M2E_RUN_ID = re.compile(r"m2e-v1-r\d+(?:-a2)?")   # evaluate.py's RUN_ID
+M2F_SCRIPT = HERE.parent.parent / "gates" / "m2" / "m2f" / "run_m2f.sh"   # run_m2e.sh with split_net passed through
+M2F_RUN_ID = re.compile(r"m2f-v1-(?:ctl-)?r\d+(?:-a2)?")   # evaluate.py's RUN_ID, run and control
 M2C_SCRIPT = HERE.parent.parent / "gates" / "m2" / "m2c" / "run_m2c.sh"   # run_g1.sh plus the cut-pitch LEF patch
 M2C_RUN_ID = re.compile(r"m2c-v1-r1(?:-a2)?")   # evaluate.py's RUN_ID
 PINNED = re.compile(r"'([0-9a-f]{64})  ([\w.]+)'")           # the sidecar hashes run_g1.sh checks on Kaggle
@@ -135,12 +137,14 @@ def main(argv=None):
                     help="M2b kernels (gates/m2/m2b/run_m2b.sh), one per run id (e.g. m2b-v1-r1)")
     ap.add_argument("--m2e", nargs="+", metavar="RUN_ID", default=[],
                     help="M2e kernels (gates/m2/m2e/run_m2e.sh), one per run id (e.g. m2e-v1-r1)")
+    ap.add_argument("--m2f", nargs="+", metavar="RUN_ID", default=[],
+                    help="M2f kernels (gates/m2/m2f/run_m2f.sh): m2f-v1-r1 m2f-v1-ctl-r1")
     ap.add_argument("--m2c", nargs="+", metavar="RUN_ID", default=[],
                     help="M2c pitch kernels (gates/m2/m2c/run_m2c.sh): m2c-v1-r1")
     ap.add_argument("--owner", default="rajulkabir")
     a = ap.parse_args(argv)
-    if not a.sessions and not a.g1 and not a.m2b and not a.m2e and not a.m2c:
-        ap.error("name at least one session, --g1, --m2b, --m2e or --m2c run id")
+    if not a.sessions and not a.g1 and not a.m2b and not a.m2e and not a.m2f and not a.m2c:
+        ap.error("name at least one session, --g1, --m2b, --m2e, --m2f or --m2c run id")
     unknown = sorted(set(a.sessions) - set(SESSIONS))    # checked here: argparse rejects an empty list with choices
     if unknown:
         ap.error(f"unknown session(s) {unknown}; choose from {sorted(SESSIONS)}")
@@ -156,6 +160,8 @@ def main(argv=None):
         g1_kernels(a.parent, a.owner, a.m2b, M2B_SCRIPT, M2B_LIBS, M2B_RUN_ID)
     if a.m2e:
         g1_kernels(a.parent, a.owner, a.m2e, M2E_SCRIPT, M2E_LIBS, M2E_RUN_ID)
+    if a.m2f:
+        g1_kernels(a.parent, a.owner, a.m2f, M2F_SCRIPT, M2E_LIBS, M2F_RUN_ID)
     if a.m2c:
         g1_kernels(a.parent, a.owner, a.m2c, M2C_SCRIPT, G1_LIBS, M2C_RUN_ID)
 
