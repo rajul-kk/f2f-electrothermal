@@ -68,6 +68,29 @@ decides what a solver without a working route does to the verdict (dropped from 
    size, to scale to the chip case's cell count.
 3. Build V0 (a few thousand cells) and check it against the exact value: that is the noise floor for the solid side.
 
+### Screen before the mesh probe (29 Nov): the cooler barely moves the Ibex stack
+
+Before sizing the chip-case mesh, the share of the peak rise that the cooler sets was read from G2's measured
+sensitivity cases (`gates/g2/record/2026-11-22_dry_v4/README.md`, rows "Cooler 0.25 K/W" and "Cooler 1 K/W"):
+
+| Case | Bottom-die peak rise, 3D-ICE / PACT / HotSpot (K) | Change from nominal (K) |
+|---|---|---|
+| Cooler 0.25 K/W | 59.184 / 58.850 / 59.184 | -0.005 |
+| Cooler 1 K/W | 59.200 / 58.870 / 59.200 | +0.011 |
+
+The rise is set by the TIM under the 52 um die (`record/2026-11-22_dry_v2/README.md`: 25 um at 4 W/(m K) gives
+2,280 K/W, about 49 K at 0.0213 W). A hand bound for what the stack model leaves out (mine, not solver output):
+spreading from the 157 um lid footprint into an aluminium sink base, as a disc of the same area on a half-space,
+R = 1/(4 k a) with a = 88 um and k = 200 W/(m K), is about 14 K/W, or 0.3 K at 0.0213 W. Even a 100 K/W cooler
+adds about 2 K.
+
+Decision 9's VOID control fires when the uniform-h baseline misses OpenFOAM by 5% or less, about 3 K of a 59 K rise.
+Every number above is well under that, so the registered chip case would be expected to end VOID: the bar would test
+OpenFOAM's conduction through um-scale films against the three solvers (G2's question again), not the cooling. At
+this power (21 mW) the boundary is not a lever; it becomes one when the cooler's share of the rise is a large
+fraction, for example at much higher power per area or with a weak cooler. The mesh probe is held until the owner
+decides how the chip case should change (decision 9 is the owner's).
+
 ## Lints checked
 
 | Lint | What this design does |
