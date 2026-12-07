@@ -86,10 +86,42 @@ adds about 2 K.
 
 Decision 9's VOID control fires when the uniform-h baseline misses OpenFOAM by 5% or less, about 3 K of a 59 K rise.
 Every number above is well under that, so the registered chip case would be expected to end VOID: the bar would test
-OpenFOAM's conduction through um-scale films against the three solvers (G2's question again), not the cooling. At
-this power (21 mW) the boundary is not a lever; it becomes one when the cooler's share of the rise is a large
-fraction, for example at much higher power per area or with a weak cooler. The mesh probe is held until the owner
-decides how the chip case should change (decision 9 is the owner's).
+OpenFOAM's conduction through um-scale films against the three solvers (G2's question again), not the cooling.
+Power does not change this: with fixed maps and forced air the problem is linear to first order, so the cooler's
+share of the rise, and every relative bar of decision 9, is the same at any total power. G2 v4's "it would be at
+higher power" holds for the rise in kelvin, not for these bars. The lever is the footprint: the TIM's resistance
+falls as 1/area while the cooler's stays fixed. The owner chose to re-scope (30 Nov); next section.
+
+### Re-scope screen (30 Nov): footprint, not power
+
+Hand screen, mine (1D resistances under the die, not solver output): the G2 layers (25 um TIM at 4 W/(m K),
+hybrid 1.2 mm2 K/W, 150 um silicon at 130 W/(m K), 500 um copper lid three die widths wide) and a cooler of
+R_c K/W spread over the lid top as G2 does (h = 1/(R_c (3L)^2)). The lid spreading length is sqrt(k t / h) for
+the copper lid (k t = 0.2 W/K).
+
+| Die side L | R_c (K/W) | Stack R under the die (K/W) | Cooler share of the rise | Lid spreading length (mm) | Lid half-width (mm) |
+|---|---|---|---|---|---|
+| 52 um (G2) | 0.5 / 3 | 3139 | 0.000 / 0.001 | 0.05 / 0.12 | 0.08 |
+| 1 mm | 0.5 / 3 | 8.6 | 0.06 / 0.26 | 0.9 / 2.3 | 1.5 |
+| 2 mm | 0.5 / 3 | 2.2 | 0.19 / 0.58 | 1.9 / 4.6 | 3.0 |
+| 5 mm | 0.5 / 3 | 0.34 | 0.59 / 0.90 | 4.7 / 11.6 | 7.5 |
+
+What it shows: the cooler carries a real share of the rise only at a millimetre-scale die. That is necessary, not
+sufficient, to escape VOID: the uniform-h baseline misses OpenFOAM only if the shape of h(x, y) still reaches the
+die through the lid, and at 5 mm the lid's spreading length is about its half-width, so the lid flattens part of
+any map (patch check v3 saw a 500 um lid flatten a map on the small stack). Which R_c a 30 x 30 mm plate-fin sink
+has at 1 / 2 / 4 m/s is OpenFOAM's output, not known here.
+
+Decisive check before any OpenFOAM mesh: the v6 patched solvers on the scaled stack, a uniform map against a
+centre-peaked map with the same total conductance; if the die peaks differ by 5% of the rise or less, the re-scoped
+case is still predicted VOID. Docker, so it waits behind M2f's evaluator for the heavy slot.
+
+Constraints: the solver grid stays n16 (HotSpot n32 was refused at the 6 GiB container cap, G2 dry v3); total power
+is set for realism only (it moves kelvin, not the bars; Ibex's own density, 7.8 W/mm2, on a 5 mm die would be about
+195 W).
+
+Owner decisions needed: die side; total power; framing, either one Ibex map stretched to the die (one core, coarse
+tiles) or an array of Ibex cores whose maps are averaged into the n16 tiles.
 
 ## Lints checked
 
