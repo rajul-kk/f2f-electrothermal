@@ -1,0 +1,51 @@
+{
+ "bar": 0.5,
+ "factor": 1.1,
+ "problems": [],
+ "verdict": "FAIL",
+ "moved": 400,
+ "moved_in_final_netlist": 400,
+ "p_base_ps": 1574.83,
+ "p_m2a_ps": 1725.61,
+ "p_new_ps": 1797.39,
+ "reported": {
+  "df_up_1.0_on_m2e_layout": {
+   "wns_ps": -525.8749,
+   "tns_ps": -537227.75,
+   "period_min_ps": 1725.87,
+   "fmax_MHz": 579.42,
+   "power_total_W": 0.0179718733,
+   "wall_s": 23.546000000002095,
+   "peak_bytes": 629547008
+  },
+  "df_up_1.1_on_m2e_layout": {
+   "wns_ps": -597.385,
+   "tns_ps": -632952.125,
+   "period_min_ps": 1797.39,
+   "fmax_MHz": 556.36,
+   "power_total_W": 0.0179718733,
+   "wall_s": 22.562999999994645,
+   "peak_bytes": 623955968
+  },
+  "m2b_v2_p_new_ps": 1719.89,
+  "gain_over_m2b_v2_ps": -77.5,
+  "flow_final_metrics_ff": {
+   "core_area_um2": "2401.4718",
+   "stdcell_area_um2": "2557.39032",
+   "total_power_W": "0.0228",
+   "routed_wirelength_um": "97233.25",
+   "setup_wns_ps": "-177.08",
+   "setup_tns_ps": "-57449.68",
+   "drc_markers": "2404",
+   "failing_endpoints": "705",
+   "bond_vias": "888",
+   "cross_tier_all": "1087"
+  },
+  "scaled_libs": {
+   "p_ref_on_g1b_ps": 1736.73,
+   "p_new_ps": 1800.92,
+   "recovery": -0.3964793082149476
+  }
+ },
+ "recovery": -0.47605783260379503
+}
