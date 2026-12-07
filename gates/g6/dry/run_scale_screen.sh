@@ -9,7 +9,7 @@ IMG=sha256:a3df16665555139fa329b17bb733f800cf809f55d2f22619e165c84b6f1c39c3   # 
 PKG=gates/g4/record/2026-11-22_dry_v1/stage/pkg
 OUT=gates/g6/runs/scale_$1
 [[ ! -e $OUT ]] || { echo "$OUT exists: use a new version"; exit 1; }
-grep -qx "$(sha256sum gates/g6/dry/patch_check.py)" gates/g6/record/2026-11-28_patch_check_v6/inputs_v6.sha256 \
+grep -qxF "$(sha256sum gates/g6/dry/patch_check.py)" gates/g6/record/2026-11-28_patch_check_v6/inputs_v6.sha256 \
     || { echo "patch_check.py differs from the v6 record"; exit 1; }
 mkdir -p "$OUT"
 sha256sum gates/g6/dry/scale_screen.py gates/g6/dry/patch_check.py gates/g6/dry/run_scale_screen.sh > "$OUT/inputs.sha256"
