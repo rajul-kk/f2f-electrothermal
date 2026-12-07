@@ -1,6 +1,6 @@
 diff -ru a/src/GridManager.py b/src/GridManager.py
---- a/src/GridManager.py	2026-11-27 04:01:02.976234400 +0800
-+++ b/src/GridManager.py	2026-11-27 04:01:03.016218800 +0800
+--- a/src/GridManager.py	2026-11-28 13:41:55.936754700 +0000
++++ b/src/GridManager.py	2026-11-28 13:41:56.134990900 +0000
 @@ -1,3 +1,4 @@
 +import os
  import sys
@@ -29,9 +29,25 @@ diff -ru a/src/GridManager.py b/src/GridManager.py
                             * grid_length*grid_width)
  
              layer_obj.Rz = np.full(
+diff -ru a/src/PACT.py b/src/PACT.py
+--- a/src/PACT.py	2026-11-28 13:41:56.008564700 +0000
++++ b/src/PACT.py	2026-11-28 13:41:56.422762000 +0000
+@@ -299,6 +299,12 @@
+ label_config_dict = dict.fromkeys(
+     [(x, y) for y in config_label_dict.keys() for x in config_label_dict[y]])
+ gridManager.add_label_config_mode_dict(label_config_dict, config, label_mode)
++# PACT_TOP_HTC_FACTOR (GridManager.py) reaches only the steady SuperLU solver's NoPackage boundary; refuse it
++# elsewhere, before the grids read it. PACT picks its solver from [Solver] whatever steady_state_solver names.
++if os.environ.get('PACT_TOP_HTC_FACTOR') and (
++        modelParams._sections['Solver'].get('name') != 'SuperLU' or 'NoPackage' not in config
++        or modelParams._sections['Simulation'].get('transient') != 'False'):
++    raise SystemExit('PACT_TOP_HTC_FACTOR needs the steady SuperLU solver and the NoPackage boundary')
+ ###Create Chip stack###
+ chipStack = gridManager.createGrids(chipStack, label_config_dict)
+ #######SOLVER#####
 diff -ru a/src/SuperLUSolver.py b/src/SuperLUSolver.py
---- a/src/SuperLUSolver.py	2026-11-27 04:01:03.053067800 +0800
-+++ b/src/SuperLUSolver.py	2026-11-27 04:01:07.059750500 +0800
+--- a/src/SuperLUSolver.py	2026-11-28 13:41:55.973386000 +0000
++++ b/src/SuperLUSolver.py	2026-11-28 13:41:56.157729000 +0000
 @@ -126,7 +126,9 @@
              self.cooX[curidx] = grididx
              self.cooY[curidx] = grididx

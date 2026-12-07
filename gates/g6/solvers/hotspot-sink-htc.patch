@@ -1,42 +1,65 @@
 diff -ru a/temperature_grid.c b/temperature_grid.c
---- a/temperature_grid.c	2026-11-27 02:33:40.657856300 +0800
-+++ b/temperature_grid.c	2026-11-27 04:37:46.405979300 +0800
-@@ -23,6 +23,48 @@
+--- a/temperature_grid.c	2026-11-28 13:45:55.782228000 +0000
++++ b/temperature_grid.c	2026-11-28 13:45:56.280358900 +0000
+@@ -23,6 +23,71 @@
  #include "slu_ddefs.h"
  #endif
  
 +/* Per-cell factor on the heat sink's convection to ambient: HOTSPOT_SINK_HTC_FACTOR names a text file of
-+ * rows x cols positive factors, row 0 at the grid's bottom edge (HotSpot's row 0 is the top edge, so the file's
-+ * rows are read in reverse). The convective part of a sink cell's resistance, r_convec * s_sink^2 / (cw * ch),
-+ * is divided by the cell's factor, in the ambient branch and in the spreader-sink link (find_res_3D). Unset: the
-+ * sink layer's rz is used exactly as before. Direct (SuperLU) solvers with -detailed_3D only; the iterative
-+ * steady path refuses the variable.
++ * rows x cols positive finite factors, row 0 at the grid's bottom edge (HotSpot's row 0 is the top edge, so the
++ * file's rows are read in reverse). The convective part of a sink cell's resistance, r_convec * s_sink^2 / (cw * ch),
++ * is divided by the cell's factor, in the ambient branch and in the spreader-sink link (find_res_3D). The sink's
++ * convection outside the grid (the package perimeter nodes' r_amb_c_per_x, r_amb_c_per_y, r_amb_per, which native
++ * HotSpot also builds from r_convec) is divided by the map's mean factor, so a uniform factor f gives native
++ * r_convec / f. Unset or empty: the sink layer's rz and the perimeter are used exactly as before. Direct (SuperLU)
++ * solvers with -detailed_3D, steady solves only; the iterative steady path and transient solves refuse the variable.
++ * sink_htc_load runs once, at the top of direct_SLU, before any matrix or power vector is built; the perimeter
++ * scaling is re-applied after every rebuild of the package resistances (natural-convection iterations).
 + */
 +static double *sink_htc_factor = NULL;
 +static int sink_htc_factor_read = 0;
++static double sink_htc_mean = 0.0;   /* 0 until a map is loaded */
++
++static void sink_htc_scale_pack(grid_model_t *model)
++{
++  if (sink_htc_mean > 0) {
++    model->pack.r_amb_c_per_x /= sink_htc_mean;
++    model->pack.r_amb_c_per_y /= sink_htc_mean;
++    model->pack.r_amb_per /= sink_htc_mean;
++  }
++}
++
++static void sink_htc_load(grid_model_t *model)
++{
++  char *path = getenv("HOTSPOT_SINK_HTC_FACTOR");
++  int n = model->rows * model->cols, k;
++  double extra, mean = 0.0;
++  char trail;
++  FILE *f;
++  if (sink_htc_factor_read)
++    return;
++  sink_htc_factor_read = 1;
++  if (!path || !path[0])
++    return;
++  if (!model->config.detailed_3D_used)
++    fatal("HOTSPOT_SINK_HTC_FACTOR needs -detailed_3D on\n");
++  if (!(f = fopen(path, "r")))
++    fatal("cannot open HOTSPOT_SINK_HTC_FACTOR file\n");
++  sink_htc_factor = (double *) malloc(n * sizeof(double));
++  for (k = 0; k < n; k++) {
++    if (fscanf(f, "%lf", &sink_htc_factor[k]) != 1 || !(sink_htc_factor[k] > 0) || !isfinite(sink_htc_factor[k]))
++      fatal("HOTSPOT_SINK_HTC_FACTOR needs rows x cols positive finite values\n");
++    mean += (sink_htc_factor[k] - mean) / (k + 1);   /* running mean: exact for a uniform map */
++  }
++  if (fscanf(f, "%lf", &extra) == 1 || fscanf(f, " %c", &trail) == 1)
++    fatal("HOTSPOT_SINK_HTC_FACTOR has more than rows x cols values\n");
++  fclose(f);
++  sink_htc_mean = mean;
++  sink_htc_scale_pack(model);
++}
 +
 +static double sink_rz(grid_model_t *model, int l, int i, int j)
 +{
-+  if (!sink_htc_factor_read) {
-+    char *path = getenv("HOTSPOT_SINK_HTC_FACTOR");
-+    sink_htc_factor_read = 1;
-+    if (path && path[0]) {
-+      int n = model->rows * model->cols, k;
-+      double extra;
-+      FILE *f = fopen(path, "r");
-+      if (!model->config.detailed_3D_used)
-+        fatal("HOTSPOT_SINK_HTC_FACTOR needs -detailed_3D on\n");
-+      if (!f)
-+        fatal("cannot open HOTSPOT_SINK_HTC_FACTOR file\n");
-+      sink_htc_factor = (double *) malloc(n * sizeof(double));
-+      for (k = 0; k < n; k++)
-+        if (fscanf(f, "%lf", &sink_htc_factor[k]) != 1 || !(sink_htc_factor[k] > 0))
-+          fatal("HOTSPOT_SINK_HTC_FACTOR needs rows x cols positive values\n");
-+      if (fscanf(f, "%lf", &extra) == 1)
-+        fatal("HOTSPOT_SINK_HTC_FACTOR has more than rows x cols values\n");
-+      fclose(f);
-+    }
-+  }
 +  if (!sink_htc_factor)
 +    return model->layers[l].rz;
 +  {
@@ -50,7 +73,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
  double find_res(grid_model_t *model, int n1, int i1, int j1, int n2, int i2, int j2) {
    double res;
  
-@@ -163,6 +205,9 @@
+@@ -163,6 +228,9 @@
  
    //Returns the rz of the grid cell
    else if(choice==3){
@@ -60,16 +83,34 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
        if(!hasRes)
          return model->layers[n].rz;
        else
-@@ -2822,6 +2867,8 @@
+@@ -1037,6 +1105,7 @@
+ 
+   /* package R's	*/
+   populate_package_R(&model->pack, &model->config, model->width, model->height);
++  sink_htc_scale_pack(model);   /* native values are rebuilt here: re-apply the map's mean factor */
+ 
+   hsidx = nl - DEFAULT_PACK_LAYERS + LAYER_SINK;
+   /* layer specific resistances	*/
+@@ -2822,6 +2891,8 @@
     */
    direct_SLU(model, p, model->last_steady);
  #else
-+  if (getenv("HOTSPOT_SINK_HTC_FACTOR"))
++  if (getenv("HOTSPOT_SINK_HTC_FACTOR") && getenv("HOTSPOT_SINK_HTC_FACTOR")[0])
 +    fatal("HOTSPOT_SINK_HTC_FACTOR needs the SuperLU solver\n");
    /* solve recursively. use grid model's internal
     * state vector to store the grid temperatures
     */
-@@ -3973,7 +4020,7 @@
+@@ -3606,6 +3677,9 @@
+   int extra_nodes;
+   grid_model_vector_t *p;
+ 
++  if (getenv("HOTSPOT_SINK_HTC_FACTOR") && getenv("HOTSPOT_SINK_HTC_FACTOR")[0])
++    fatal("HOTSPOT_SINK_HTC_FACTOR applies to steady solves only\n");
++
+   if (model->config.model_secondary)
+     extra_nodes = EXTRA + EXTRA_SEC;
+   else
+@@ -3973,7 +4047,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -78,7 +119,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -4052,7 +4099,7 @@
+@@ -4052,7 +4126,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -87,7 +128,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -4131,7 +4178,7 @@
+@@ -4131,7 +4205,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -96,7 +137,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -4210,7 +4257,7 @@
+@@ -4210,7 +4284,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -105,7 +146,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -4284,7 +4331,7 @@
+@@ -4284,7 +4358,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -114,7 +155,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -4346,7 +4393,7 @@
+@@ -4346,7 +4420,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -123,7 +164,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -4408,7 +4455,7 @@
+@@ -4408,7 +4482,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -132,7 +173,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -4470,7 +4517,7 @@
+@@ -4470,7 +4544,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -141,7 +182,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -4524,7 +4571,7 @@
+@@ -4524,7 +4598,7 @@
  
            if(l == hsidx){
              /* all nodes are connected to the ambient	*/
@@ -150,7 +191,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==pcbidx) && model_secondary) {
-@@ -5079,7 +5126,7 @@
+@@ -5079,7 +5153,7 @@
        for(j=0; j<nc; j++){
            idx = l*nr*nc + i*nc + j;
            if(l == hsidx){
@@ -159,7 +200,15 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
            }
            else if((l == pcbidx) && model_secondary){
                (*power_vector)[idx] = power->cuboid[l][i][j] + c->ambient/(model->config.r_convec_sec *
-@@ -5437,7 +5484,7 @@
+@@ -5151,6 +5225,7 @@
+   else
+     dim = nl*nr*nc + EXTRA;
+ 
++  sink_htc_load(model);
+   //A = build_steady_grid_matrix(model);
+   //B = build_steady_rhs_vector(model, power, &power_vector);
+   A = build_transient_grid_matrix(model);
+@@ -5437,7 +5512,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -168,7 +217,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -5517,7 +5564,7 @@
+@@ -5517,7 +5592,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -177,7 +226,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -5596,7 +5643,7 @@
+@@ -5596,7 +5671,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -186,7 +235,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -5675,7 +5722,7 @@
+@@ -5675,7 +5750,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -195,7 +244,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -5754,7 +5801,7 @@
+@@ -5754,7 +5829,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -204,7 +253,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -5817,7 +5864,7 @@
+@@ -5817,7 +5892,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -213,7 +262,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -5879,7 +5926,7 @@
+@@ -5879,7 +5954,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -222,7 +271,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -5941,7 +5988,7 @@
+@@ -5941,7 +6016,7 @@
              cooV[curidx] = -1.0/R_temp; curidx++; dia_val += 1.0/R_temp;
  
              /* all nodes are connected to the ambient	*/
@@ -231,7 +280,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==subidx) && model_secondary) {
-@@ -5995,7 +6042,7 @@
+@@ -5995,7 +6070,7 @@
  
            if(l == hsidx){
              /* all nodes are connected to the ambient	*/
@@ -240,7 +289,7 @@ diff -ru a/temperature_grid.c b/temperature_grid.c
              dia_val += 1.0/R_temp;
            }
            else if ((l==pcbidx) && model_secondary) {
-@@ -6552,7 +6599,7 @@
+@@ -6552,7 +6627,7 @@
          idx = l*nr*nc + i*nc + j;
  
          if(l == hsidx){

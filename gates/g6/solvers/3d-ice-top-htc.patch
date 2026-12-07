@@ -1,11 +1,12 @@
 diff -ru a/sources/power_grid.c b/sources/power_grid.c
---- a/sources/power_grid.c	2026-11-27 02:33:40.401026300 +0800
-+++ b/sources/power_grid.c	2026-11-27 02:33:40.420816600 +0800
-@@ -395,6 +395,11 @@
+--- a/sources/power_grid.c	2026-11-28 13:41:55.867104300 +0000
++++ b/sources/power_grid.c	2026-11-28 13:41:56.422762000 +0000
+@@ -395,6 +395,12 @@
  
              //Add non-unifrom grid scenario for HeatSinkTopTcs
              SolidTC_t *tmp = pgrid->HeatSinkTopTcs ;
-+            if (dimensions->NonUniform == 1 && getenv ("TDICE_TOP_HTC_FACTOR") != NULL)
++            if (dimensions->NonUniform == 1 && getenv ("TDICE_TOP_HTC_FACTOR") != NULL
++                && getenv ("TDICE_TOP_HTC_FACTOR") [0] != '\0')
 +            {
 +                fprintf (stderr, "ERROR: TDICE_TOP_HTC_FACTOR applies to uniform grids only\n") ;
 +                exit (EXIT_FAILURE) ;
@@ -14,14 +15,23 @@ diff -ru a/sources/power_grid.c b/sources/power_grid.c
              {
                  // top heatsink grids are aligned with the top layer
 diff -ru a/sources/thermal_grid.c b/sources/thermal_grid.c
---- a/sources/thermal_grid.c	2026-11-27 02:33:40.170432100 +0800
-+++ b/sources/thermal_grid.c	2026-11-27 02:33:40.208250800 +0800
-@@ -960,6 +960,55 @@
+--- a/sources/thermal_grid.c	2026-11-28 13:41:55.900189400 +0000
++++ b/sources/thermal_grid.c	2026-11-28 13:41:56.403496200 +0000
+@@ -37,6 +37,7 @@
+  ******************************************************************************/
+ 
+ #include <stdlib.h> // For the memory functions calloc/free
++#include <math.h>
+ #include <assert.h>
+ #include <time.h>
+ 
+@@ -960,6 +961,58 @@
  }
  /******************************************************************************/
  
 +/* Per-cell factor on the top heat sink's coefficient: TDICE_TOP_HTC_FACTOR names a text file of rows x columns
-+   positive factors, row 0 first (row 0 is the grid's first row, as in the Tmap output). Unset: factor 1, and the
++   positive finite factors, row 0 first (row 0 is the grid's first row, as in the Tmap output). Unset or empty:
++   factor 1, and the
 +   coefficient is used exactly as before. Uniform grids only (the non-uniform path refuses the variable). */
 +
 +static double *top_htc_factor = NULL ;
@@ -45,13 +55,15 @@ diff -ru a/sources/thermal_grid.c b/sources/thermal_grid.c
 +            }
 +            top_htc_factor = (double *) malloc (n * sizeof (double)) ;
 +            double extra ;
++            char   trail ;
 +            for (CellIndex_t i = 0 ; i < n ; i++)
-+                if (fscanf (f, "%lf", top_htc_factor + i) != 1 || !(top_htc_factor [i] > 0.0))
++                if (fscanf (f, "%lf", top_htc_factor + i) != 1 || !(top_htc_factor [i] > 0.0)
++                    || !isfinite (top_htc_factor [i]))
 +                {
-+                    fprintf (stderr, "ERROR: TDICE_TOP_HTC_FACTOR needs %u positive values\n", n) ;
++                    fprintf (stderr, "ERROR: TDICE_TOP_HTC_FACTOR needs %u positive finite values\n", n) ;
 +                    exit (EXIT_FAILURE) ;
 +                }
-+            if (fscanf (f, "%lf", &extra) == 1)
++            if (fscanf (f, "%lf", &extra) == 1 || fscanf (f, " %c", &trail) == 1)
 +            {
 +                fprintf (stderr, "ERROR: TDICE_TOP_HTC_FACTOR has more than %u values\n", n) ;
 +                exit (EXIT_FAILURE) ;
@@ -72,7 +84,7 @@ diff -ru a/sources/thermal_grid.c b/sources/thermal_grid.c
  Conductance_t get_conductance_top
  (
      ThermalGrid_t *tgrid,
-@@ -1013,13 +1062,13 @@
+@@ -1013,13 +1066,13 @@
                      * get_thermal_conductivity (tgrid->LayersProfile + layer_index,
                                                  row_index, column_index,
                                                  dimensions, 2)
