@@ -114,7 +114,9 @@ has at 1 / 2 / 4 m/s is OpenFOAM's output, not known here.
 
 Decisive check before any OpenFOAM mesh: the v6 patched solvers on the scaled stack, a uniform map against a
 centre-peaked map with the same total conductance; if the die peaks differ by 5% of the rise or less, the re-scoped
-case is still predicted VOID. Docker, so it waits behind M2f's evaluator for the heavy slot.
+case is still predicted VOID. **Result, 30 Nov** (`record/2026-11-30_scale_screen_v1`): the maps move the die peak
+by 6.0 to 13.3% (all three solvers within 0.03 K of each other), so not predicted VOID. The maps are made up
+(11:1, 16:1); a milder OpenFOAM map could still fall under 5%. Next: the A10 mesh probe for the 5 mm case.
 
 Constraints: the solver grid stays n16 (HotSpot n32 was refused at the 6 GiB container cap, G2 dry v3); total power
 is set for realism only (it moves kelvin, not the bars; Ibex's own density, 7.8 W/mm2, on a 5 mm die would be about
