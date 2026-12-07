@@ -1,0 +1,7 @@
+[01:10:26] control
+[01:11:08] df_bot_1.05
+[01:11:31] df_bot_1.1
+[01:11:55] df_bot_1.15
+[01:12:21] both_1.1
+[{"state": "control", "period_min_ps": 1574.83, "recovery_vs_m2a": 1.0}, {"state": "df_bot_1.05", "period_min_ps": 1574.93, "recovery_vs_m2a": 0.9993367820665862}, {"state": "df_bot_1.1", "period_min_ps": 1610.96, "recovery_vs_m2a": 0.7603793606579115}, {"state": "df_bot_1.15", "period_min_ps": 1668.1, "recovery_vs_m2a": 0.38141663350577}, {"state": "both_1.1", "period_min_ps": 1725.07, "recovery_vs_m2a": 0.0035813768404295244}]
+rc=0
