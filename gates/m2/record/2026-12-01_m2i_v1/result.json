@@ -1,0 +1,139 @@
+{
+ "gate": "M2i",
+ "kind": "measurement (no bar)",
+ "runs": {
+  "g1b": {
+   "tt": {
+    "anchor_ps": 1725.61,
+    "anchor_ok": true,
+    "controls_ok": true,
+    "all_converged": true,
+    "worst_unit": "md5sum/w000",
+    "worst_period_ps": 1760.73,
+    "final_T": {
+     "bot_mean_K": 317.5577283947557,
+     "up_mean_K": 314.99296014273233,
+     "bot_peak_K": 317.650612695942,
+     "up_peak_K": 315.03755386242227
+    },
+    "ir_max_V": {
+     "bot": 0.0066390129947331514,
+     "up": 0.0015126492142681107
+    },
+    "s_crit": {
+     "s_crit_stack": 557.5214700965494,
+     "s_crit_bottom": 902.3354960990076,
+     "s_crit_upper": 1265.0175702583833
+    },
+    "tier_power_W": {
+     "bottom": 0.0038329910103450287,
+     "upper": 0.0023727033161269574
+    },
+    "period_ps_by_unit": {
+     "matmult-int/w000": 1756.16,
+     "matmult-int/w001": 1756.09,
+     "matmult-int/w002": 1756.03,
+     "matmult-int/w003": 1755.98,
+     "md5sum/w000": 1760.73,
+     "md5sum/w001": 1760.49,
+     "md5sum/w002": 1757.99,
+     "md5sum/w003": 1755.45,
+     "nsichneu/w000": 1755.52,
+     "nsichneu/w001": 1755.46,
+     "nsichneu/w002": 1755.45,
+     "nsichneu/w003": 1755.85,
+     "qrduino/w000": 1758.06,
+     "qrduino/w001": 1756.96,
+     "qrduino/w002": 1757.35,
+     "qrduino/w003": 1756.91
+    },
+    "settings_hash": "34ff8a13df2e2abac41f9df878342e07e170625bf064252426257af0ae911c9d",
+    "summary_sha256": "df1e487641e6a59594588b30331a57d29ab6479546a3912985e9fab71891b190"
+   },
+   "ss": {
+    "anchor_ok": true,
+    "temp_mode": "rebased",
+    "native_100C_ps": 2605.09,
+    "at_25C_ps": 2474.0,
+    "worst_at_temps": {
+     "unit": "md5sum/w000",
+     "period_ps": 2511.92
+    },
+    "settings_hash": "c2274a3b8c0de1d29af83d61e9632e2bc98ed104b1c39f05e2ff1e09bb5e8db1",
+    "summary_sha256": "fb299fce19377e5d8ece65aa785ec23ba62759fdae6468229eb4b1bbf7c785d4"
+   }
+  },
+  "m2g": {
+   "tt": {
+    "anchor_ps": 1574.53,
+    "anchor_ok": true,
+    "controls_ok": true,
+    "all_converged": true,
+    "worst_unit": "md5sum/w000",
+    "worst_period_ps": 1608.08,
+    "final_T": {
+     "bot_mean_K": 317.57224636692035,
+     "up_mean_K": 314.88332361802776,
+     "bot_peak_K": 317.68963505473556,
+     "up_peak_K": 314.92531313981436
+    },
+    "ir_max_V": {
+     "bot": 0.005641141104487512,
+     "up": 0.0013929732853679281
+    },
+    "s_crit": {
+     "s_crit_stack": 582.5115828404403,
+     "s_crit_bottom": 1031.8726430921806,
+     "s_crit_upper": 1174.1333049319653
+    },
+    "tier_power_W": {
+     "bottom": 0.0040175348693087575,
+     "upper": 0.0021434523752306305
+    },
+    "period_ps_by_unit": {
+     "matmult-int/w000": 1604.06,
+     "matmult-int/w001": 1604.0,
+     "matmult-int/w002": 1603.94,
+     "matmult-int/w003": 1603.89,
+     "md5sum/w000": 1608.08,
+     "md5sum/w001": 1607.85,
+     "md5sum/w002": 1605.65,
+     "md5sum/w003": 1603.46,
+     "nsichneu/w000": 1603.81,
+     "nsichneu/w001": 1603.75,
+     "nsichneu/w002": 1603.73,
+     "nsichneu/w003": 1604.11,
+     "qrduino/w000": 1605.83,
+     "qrduino/w001": 1604.86,
+     "qrduino/w002": 1605.18,
+     "qrduino/w003": 1604.85
+    },
+    "settings_hash": "d97d65bf20916f5cce0724aa78601284ed035d6cf1a9933b49fa1574226862a0",
+    "summary_sha256": "85f094a5db6a0ad8ec41686553b982dc5c202613f18e296659996a8563576b4f"
+   },
+   "ss": {
+    "anchor_ok": true,
+    "temp_mode": "rebased",
+    "native_100C_ps": 2363.55,
+    "at_25C_ps": 2246.19,
+    "worst_at_temps": {
+     "unit": "md5sum/w000",
+     "period_ps": 2282.84
+    },
+    "settings_hash": "b48fef685e65b687cf7627d02522e1f538225343bceed4da9ed1cd7694d612d2",
+    "summary_sha256": "caf6d35aceabe4ab8b06a0a4ecf82a50cff69686a6b1f2cb39892ebfd53cd840"
+   }
+  }
+ },
+ "m2g_minus_g1b_ps": {
+  "tt_25C": -151.08,
+  "tt_worst_at_temp": -152.65,
+  "tt_per_unit_range": [
+   -152.65,
+   -151.71
+  ],
+  "ss_native_100C": -241.54,
+  "ss_25C": -227.81,
+  "ss_worst_at_temp": -229.08
+ }
+}
