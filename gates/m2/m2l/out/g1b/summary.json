@@ -1,0 +1,123 @@
+{
+  "source": "gates/g1b/runs/g1-b-v1-r1/flow_results.tgz",
+  "bond_layer": "hb_layer",
+  "port_policy": "top-level DEF PINS classified by port metal layer (M1-M7 bottom; M1_m-M6_m, M2_add, M3_add upper)",
+  "coverage": {
+    "vias_declared": 10,
+    "vias_parsed": 10,
+    "components_declared": 22226,
+    "components_parsed": 22226,
+    "verilog_instances": 22226,
+    "pins_declared": 264,
+    "pins_parsed": 264,
+    "nets_declared": 22856,
+    "nets_parsed": 22856
+  },
+  "cross_tier_nets": 375,
+  "cross_tier_with_bond_via": 375,
+  "cross_tier_without_bond_via": 0,
+  "bond_vias_total": 399,
+  "bond_vias_on_cross_tier_nets": 377,
+  "bond_vias_on_non_cross_tier_nets": 22,
+  "non_cross_tier_nets_with_bond_vias_count": 11,
+  "breakdown": {
+    "bottom_cell_upper_port": 1,
+    "floating_upper_port": 8,
+    "same_tier_bottom_io": 246,
+    "same_tier_bottom_only": 11029,
+    "same_tier_upper_io": 9,
+    "same_tier_upper_only": 11189,
+    "upper_bottom": 374
+  },
+  "cross_tier_nets_without_bond_via": [],
+  "non_cross_tier_nets_with_bond_vias": [
+    {
+      "net": "_07978_",
+      "bottom_inst_pins": 8,
+      "upper_inst_pins": 0,
+      "bottom_ports": 0,
+      "upper_ports": 0,
+      "bond_vias": 2
+    },
+    {
+      "net": "_13147_",
+      "bottom_inst_pins": 3,
+      "upper_inst_pins": 0,
+      "bottom_ports": 0,
+      "upper_ports": 0,
+      "bond_vias": 2
+    },
+    {
+      "net": "_13286_",
+      "bottom_inst_pins": 2,
+      "upper_inst_pins": 0,
+      "bottom_ports": 0,
+      "upper_ports": 0,
+      "bond_vias": 2
+    },
+    {
+      "net": "_13424_",
+      "bottom_inst_pins": 2,
+      "upper_inst_pins": 0,
+      "bottom_ports": 0,
+      "upper_ports": 0,
+      "bond_vias": 2
+    },
+    {
+      "net": "_14772_",
+      "bottom_inst_pins": 2,
+      "upper_inst_pins": 0,
+      "bottom_ports": 0,
+      "upper_ports": 0,
+      "bond_vias": 2
+    },
+    {
+      "net": "data_be_o[1]",
+      "bottom_inst_pins": 1,
+      "upper_inst_pins": 0,
+      "bottom_ports": 1,
+      "upper_ports": 0,
+      "bond_vias": 2
+    },
+    {
+      "net": "data_be_o[2]",
+      "bottom_inst_pins": 1,
+      "upper_inst_pins": 0,
+      "bottom_ports": 1,
+      "upper_ports": 0,
+      "bond_vias": 2
+    },
+    {
+      "net": "data_be_o[3]",
+      "bottom_inst_pins": 1,
+      "upper_inst_pins": 0,
+      "bottom_ports": 1,
+      "upper_ports": 0,
+      "bond_vias": 2
+    },
+    {
+      "net": "irq_fast_i[6]",
+      "bottom_inst_pins": 2,
+      "upper_inst_pins": 0,
+      "bottom_ports": 1,
+      "upper_ports": 0,
+      "bond_vias": 2
+    },
+    {
+      "net": "irq_fast_i[7]",
+      "bottom_inst_pins": 2,
+      "upper_inst_pins": 0,
+      "bottom_ports": 1,
+      "upper_ports": 0,
+      "bond_vias": 2
+    },
+    {
+      "net": "irq_fast_i[9]",
+      "bottom_inst_pins": 2,
+      "upper_inst_pins": 0,
+      "bottom_ports": 1,
+      "upper_ports": 0,
+      "bond_vias": 2
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "source": "gates/m2/m2g/runs/m2g-v1-r1/flow_results.tgz",
+  "bond_layer": "hb_layer",
+  "port_policy": "top-level DEF PINS classified by port metal layer (M1-M7 bottom; M1_m-M6_m, M2_add, M3_add upper)",
+  "coverage": {
+    "vias_declared": 10,
+    "vias_parsed": 10,
+    "components_declared": 21885,
+    "components_parsed": 21885,
+    "verilog_instances": 21885,
+    "pins_declared": 264,
+    "pins_parsed": 264,
+    "nets_declared": 22515,
+    "nets_parsed": 22515
+  },
+  "cross_tier_nets": 367,
+  "cross_tier_with_bond_via": 367,
+  "cross_tier_without_bond_via": 0,
+  "bond_vias_total": 410,
+  "bond_vias_on_cross_tier_nets": 410,
+  "bond_vias_on_non_cross_tier_nets": 0,
+  "non_cross_tier_nets_with_bond_vias_count": 0,
+  "breakdown": {
+    "floating_bottom_port": 8,
+    "same_tier_bottom_io": 10,
+    "same_tier_bottom_only": 9850,
+    "same_tier_upper_io": 245,
+    "same_tier_upper_only": 12035,
+    "upper_bottom": 366,
+    "upper_bottom_io": 1
+  },
+  "cross_tier_nets_without_bond_via": [],
+  "non_cross_tier_nets_with_bond_vias": []
+}
