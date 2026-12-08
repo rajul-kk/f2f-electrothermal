@@ -69,9 +69,11 @@ The flow's own FF final metrics (`reported.flow_final_metrics_ff_run`; G1b and t
 
 ## What it means
 
-- **The worst path moved entirely onto the fast tier.** At derate 1.00 the run's worst path has 1320.6 ps of
-  bottom-tier cell delay and none on the upper tier; the control's had 1388.1 ps on the upper tier and none on the
-  bottom. So the 1.10 derate now costs 30.31 ps instead of 149.25 ps.
+- **The nominal worst path moved onto the fast tier, and the derate costs less.** Two observations: at derate 1.00
+  the run's worst path has 1320.6 ps of bottom-tier cell delay and none on the upper tier (the control's had 1388.1
+  ps on the upper tier and none on the bottom); separately, the measured cost of the 1.10 derate falls to 30.31 ps
+  from 149.25 ps. The derated run's limiting path was not traced, so the first does not by itself establish the
+  second.
 - **The gain is the derate avoided, not a faster layout.** At derate 1.00 the run (1544.22 ps) is 7.72 ps slower
   than the control (1536.50 ps), both below G1b. Recovery near 1.0 comes from the smaller derate cost plus both
   re-runs starting about 30-40 ps under G1b's nominal period.
