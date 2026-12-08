@@ -66,6 +66,11 @@ def read_spice(path):
 
 def solve_spice(path):
     names, (i, j, g), sinks, sources = read_spice(path)
+    return solve_network(names, i, j, g, sinks, sources)
+
+
+def solve_network(names, i, j, g, sinks, sources):
+    """Node voltages of a read_spice network (sinks are current magnitudes; the source's sign sets their direction)."""
     if not sources:
         raise ValueError("no voltage source")
     vs = set(sources.values())
