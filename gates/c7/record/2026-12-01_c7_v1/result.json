@@ -1,0 +1,289 @@
+{
+ "gate": "C7",
+ "kind": "gate",
+ "verdict": "PASS",
+ "plan_mismatches": [],
+ "bar_max_bs_over_fs": 0.9,
+ "max_excluded_fraction": 0.05,
+ "repro_tol_rel": 1e-09,
+ "bracket_upper": 1000.0,
+ "bracket_rtol": 0.0001,
+ "bracket_ceiling": 999.9,
+ "total_cells": 1020,
+ "valid_cells": 1020,
+ "twin_substituted_cells": 6,
+ "excluded_cells": 0,
+ "excluded_fraction": 0.0,
+ "exclusions_by_reason": {
+  "nonconverged": 0,
+  "bracket_miss": 0,
+  "ceiling": 0
+ },
+ "twin_substitutions_by_reason": {
+  "nonconverged": 6,
+  "bracket_miss": 0,
+  "ceiling": 0
+ },
+ "overall_max_ratio": 0.8800273199486869,
+ "overall_min_ratio": 0.011924255537427575,
+ "per_stack": {
+  "bs_kbeol0.6_tc50_kbs71": {
+   "fs_stack": "fs_kbeol0.6",
+   "valid_cells": 204,
+   "twin_substituted_cells": 1,
+   "excluded_cells": 0,
+   "total_cells": 204,
+   "max": 0.631627187643466,
+   "min": 0.0719768760077903,
+   "spread": 0.5596503116356757,
+   "max_cell": {
+    "window": "md5sum/w000",
+    "vt": "ulvt",
+    "ambient_K": 300.0,
+    "solver": "pact",
+    "bs_s_crit_thermal": 3.0139860324178014,
+    "fs_s_crit_thermal": 4.77178008068757,
+    "ratio": 0.631627187643466
+   },
+   "passes_bar": true
+  },
+  "bs_kbeol0.6_tc50_kbs10": {
+   "fs_stack": "fs_kbeol0.6",
+   "valid_cells": 204,
+   "twin_substituted_cells": 2,
+   "excluded_cells": 0,
+   "total_cells": 204,
+   "max": 0.6299981794347317,
+   "min": 0.011924255537427575,
+   "spread": 0.6180739238973041,
+   "max_cell": {
+    "window": "md5sum/w000",
+    "vt": "ulvt",
+    "ambient_K": 300.0,
+    "solver": "pact",
+    "bs_s_crit_thermal": 3.006212763496086,
+    "fs_s_crit_thermal": 4.77178008068757,
+    "ratio": 0.6299981794347317
+   },
+   "passes_bar": true
+  },
+  "bs_kbeol1.2_tc50_kbs71": {
+   "fs_stack": "fs_kbeol1.2",
+   "valid_cells": 204,
+   "twin_substituted_cells": 0,
+   "excluded_cells": 0,
+   "total_cells": 204,
+   "max": 0.774040041834237,
+   "min": 0.3017588626536642,
+   "spread": 0.47228117918057283,
+   "max_cell": {
+    "window": "md5sum/w000",
+    "vt": "ulvt",
+    "ambient_K": 300.0,
+    "solver": "pact",
+    "bs_s_crit_thermal": 3.693548853279186,
+    "fs_s_crit_thermal": 4.77178008068757,
+    "ratio": 0.774040041834237
+   },
+   "passes_bar": true
+  },
+  "bs_kbeol1.2_tc50_kbs10": {
+   "fs_stack": "fs_kbeol1.2",
+   "valid_cells": 204,
+   "twin_substituted_cells": 2,
+   "excluded_cells": 0,
+   "total_cells": 204,
+   "max": 0.7735099085983873,
+   "min": 0.12547259762323787,
+   "spread": 0.6480373109751494,
+   "max_cell": {
+    "window": "md5sum/w000",
+    "vt": "ulvt",
+    "ambient_K": 300.0,
+    "solver": "pact",
+    "bs_s_crit_thermal": 3.6910191740642477,
+    "fs_s_crit_thermal": 4.77178008068757,
+    "ratio": 0.7735099085983873
+   },
+   "passes_bar": true
+  },
+  "bs_kbeol3.0_tc50_kbs71": {
+   "fs_stack": "fs_kbeol3.0",
+   "valid_cells": 204,
+   "twin_substituted_cells": 1,
+   "excluded_cells": 0,
+   "total_cells": 204,
+   "max": 0.8800273199486869,
+   "min": 0.7576538338882766,
+   "spread": 0.12237348606041032,
+   "max_cell": {
+    "window": "md5sum/w000",
+    "vt": "ulvt",
+    "ambient_K": 300.0,
+    "solver": "pact",
+    "bs_s_crit_thermal": 4.199296835792011,
+    "fs_s_crit_thermal": 4.77178008068757,
+    "ratio": 0.8800273199486869
+   },
+   "passes_bar": true
+  }
+ },
+ "exclusions": [],
+ "twin_substitutions": [
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs71",
+   "fs_stack": "fs_kbeol0.6",
+   "window": "qrduino/w002",
+   "vt": "svt",
+   "ambient_K": 300.0,
+   "solver": "pact",
+   "twin_solver": "ice",
+   "reason": "nonconverged",
+   "side": "bs",
+   "twin_ratio": 0.5937314961314245,
+   "twin_bs_s_crit_thermal": 132.7164647762878,
+   "twin_fs_s_crit_thermal": 223.5294331545965
+  },
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs10",
+   "fs_stack": "fs_kbeol0.6",
+   "window": "nsichneu/w001",
+   "vt": "lvt",
+   "ambient_K": 358.15,
+   "solver": "ice",
+   "twin_solver": "pact",
+   "reason": "nonconverged",
+   "side": "bs",
+   "twin_ratio": 0.5987276420106926,
+   "twin_bs_s_crit_thermal": 0.9092573672604063,
+   "twin_fs_s_crit_thermal": 1.5186493882374783
+  },
+  {
+   "stack": "bs_kbeol0.6_tc50_kbs10",
+   "fs_stack": "fs_kbeol0.6",
+   "window": "qrduino/w000",
+   "vt": "svt",
+   "ambient_K": 300.0,
+   "solver": "pact",
+   "twin_solver": "ice",
+   "reason": "nonconverged",
+   "side": "bs",
+   "twin_ratio": 0.5907974316225137,
+   "twin_bs_s_crit_thermal": 132.0675750404315,
+   "twin_fs_s_crit_thermal": 223.54121391105716
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs10",
+   "fs_stack": "fs_kbeol1.2",
+   "window": "nsichneu/w001",
+   "vt": "svt",
+   "ambient_K": 300.0,
+   "solver": "pact",
+   "twin_solver": "ice",
+   "reason": "nonconverged",
+   "side": "bs",
+   "twin_ratio": 0.7475004358015124,
+   "twin_bs_s_crit_thermal": 167.07954304102532,
+   "twin_fs_s_crit_thermal": 223.51765301898874
+  },
+  {
+   "stack": "bs_kbeol1.2_tc50_kbs10",
+   "fs_stack": "fs_kbeol1.2",
+   "window": "default",
+   "vt": "svt",
+   "ambient_K": 300.0,
+   "solver": "ice",
+   "twin_solver": "pact",
+   "reason": "nonconverged",
+   "side": "bs",
+   "twin_ratio": 0.13857032228726765,
+   "twin_bs_s_crit_thermal": 30.46297245822908,
+   "twin_fs_s_crit_thermal": 219.83763879163706
+  },
+  {
+   "stack": "bs_kbeol3.0_tc50_kbs71",
+   "fs_stack": "fs_kbeol3.0",
+   "window": "md5sum/w003",
+   "vt": "svt",
+   "ambient_K": 300.0,
+   "solver": "pact",
+   "twin_solver": "ice",
+   "reason": "nonconverged",
+   "side": "bs",
+   "twin_ratio": 0.8659034747734355,
+   "twin_bs_s_crit_thermal": 193.56511388065624,
+   "twin_fs_s_crit_thermal": 223.54121391105716
+  }
+ ],
+ "reproduction": {
+  "ok": true,
+  "stack": "fs_kbeol1.2",
+  "expected_stack": "fs_kbeol1.2",
+  "cases_checked": 12,
+  "cases_expected": 12,
+  "max_rel_diff": 0.0
+ },
+ "solver_gaps": {
+  "s_crit_thermal": 0.04637473940516498,
+  "worst_ir": 0.0017565909839432038
+ },
+ "ir_summary": {
+  "converged_rows": 1278,
+  "worst_ir_mV_min": 0.4550039516907433,
+  "worst_ir_mV_max": 0.9948096238172938,
+  "bs_over_fs_ir_min": 1.0045529865511809,
+  "bs_over_fs_ir_max": 1.1633213193141734
+ },
+ "inputs": {
+  "leak_sha256": "911286a81b296a989bc81405965ed05a25d06225669255a0865cdb57dc8b40ae",
+  "pdn_sha256": "43860e4f708275e6cfb82334841e7f6774a61bb32e3e8172ffae7d93b4427b5a",
+  "c7c_ref_sha256": "d852b81494c8999c5fe24019b596cb296aa2bc2da0912a0b86e1d4757e0b7069",
+  "power_manifest_sha256": "bb25013aa2dee34294f772afbd39897d5d777a27f4d28df3823e24de19c32b9b",
+  "g3_files_sha256": "15a29f2a55ff3299eb442aa68f22a384f506e8010e27b682ea1d8058152a9b59",
+  "g3_maps_sha256": {
+   "matmult-int/w000": "4d2086371e1c92daff66e6c3e6dd4e8c89d4616e4b44c22de012150b2094d935",
+   "matmult-int/w001": "2a9fae2897d9b424e5ee5df39290f9bbe93748e1e0077e9ce6a8669fc1117827",
+   "matmult-int/w002": "a161d0e736ec485bdadb038444ddeb66285780cc61f9580c91a605a77241bfa1",
+   "matmult-int/w003": "d8fd6bbb306a83c7ad66d240bb99ff492d9cffbda29424626436ae2822d35c89",
+   "md5sum/w000": "0ac00b02790e6053607f8f8cfc1e6f1e01980e86f007fbbb1fc06f5bde311eb6",
+   "md5sum/w001": "e7e1d87d20e07b2d21630857d530e787c4c22022117b2c2ee58cecfa2af1e7e9",
+   "md5sum/w002": "23e11459550e4f083f3e19eccabcefb8137742805b0598129643c8eb05bd1fd5",
+   "md5sum/w003": "8c97aa2faa883e78b9c44d76ce8c92e02a4204a33ce8953c162ec49361ddc39b",
+   "nsichneu/w000": "74741b4213662e72650c1a40b4c2cf0e6272faaea11dda879349ac0b80300e7a",
+   "nsichneu/w001": "33c622e73b0d0b8aea354f39276d8c1ea6e87ef65f8fc5ff081f2dffb54e9936",
+   "nsichneu/w002": "164135330b42f1dc3ec154ea10439e887566df2366d58da9469677ae644353e8",
+   "nsichneu/w003": "687e2c1eda93168ba60f54914ad3869ccaa772f3eee70b7c961335d6848e7ba1",
+   "qrduino/w000": "6df8283c0bf7c2e087bc3203a099b24d94059fc2b69e804f2c479ec2394ba0e1",
+   "qrduino/w001": "285ca53a094afa4f8b0bf013ddb46d3ce3b25c4d9dade514a4abbc0ad2b5772f",
+   "qrduino/w002": "5a18e29090ecee76f79c7f6cbb315f0b9f969597cd960c875a0c7ccb035f4bff",
+   "qrduino/w003": "c51633f5c1d252fdfceb899ca2f6f92c04f33e68c1ae7af4ece5428fadc19498",
+   "default": "8696def161b93152b6a706bf7c99d2b01be87f4c4982de375a7a8b7ceb3d0fda"
+  },
+  "g3_receipts_sha256": {
+   "matmult-int/w000": "def90be249b63e9ad308883a94f887b0d5b27ea3eb65d3cd249b8aa744290ffa",
+   "matmult-int/w001": "ccb9c41862ceaa6cf126a6e918361b35a283a2cadf471aa41e0252b599183565",
+   "matmult-int/w002": "5617616029f43f8de9d4f7bcdab186fc557c11d184aeb2bd84beee059e81a2cb",
+   "matmult-int/w003": "36d012207bc42058149af6df5327dbe87e0339be01865d802d575857d393a9e0",
+   "md5sum/w000": "8dac7c235aedbe4e4f7b813cf3efe131273dd4140027382c5a42bf948513636e",
+   "md5sum/w001": "394519ff3113fa950a49376a07fa27a182649ea1e4afd6a39d6f21a0ecc3dae1",
+   "md5sum/w002": "e3ae83f2ff9fa244499a1b51ed72bb0c55a77f1a0ba44749c78d48f2dcd4ca00",
+   "md5sum/w003": "2c2a37d3ffd55e76b21110e608a6fdce49b2004113e7d2903b0ef553c2907226",
+   "nsichneu/w000": "a38e5186152623fc1ea716ecf9df0adb0480541a4c500b0ebfaeec3c40c1a77a",
+   "nsichneu/w001": "989b89a5f843ec880bcec1336761d4a4470d2bf55f8b0727ad67093be99c9ee1",
+   "nsichneu/w002": "c539dd597076514a3adee89db767d15adcf994849583c4897e8dd1aebf9ed0b6",
+   "nsichneu/w003": "4ce39eafe78a2fbb51978dad5c1bc760ee7607cb1147b2cabc27a1fa8f0822d9",
+   "qrduino/w000": "a70544632520a5e3a42e3cfbd7084c0acc55d684ed92f62c9db93dacdc8b8bcf",
+   "qrduino/w001": "88fede5aa5465453deff6ed2785cd4a7ad2cc95c06a061b779dc056a6dee8fe5",
+   "qrduino/w002": "3dd5c956401ddc04d58b54ed3b24b1c001020c6306c6f08f34c3e231bd53cd48",
+   "qrduino/w003": "81dcda9799e6bf4c141a62e06f1a47bd9d2657e6d0e6eb7d33262d898d5ff62a",
+   "default": "0df5718294059acfae4e9506b9da7000efb830d4daf6b7caaa015bac4265b182"
+  }
+ },
+ "timing": {
+  "wall_s": 551.1180147919804,
+  "cgroup_peak_bytes": 128233472,
+  "self_maxrss_kb": 96272,
+  "children_maxrss_kb": 118544
+ },
+ "problems": []
+}
