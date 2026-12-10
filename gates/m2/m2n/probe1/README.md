@@ -34,22 +34,25 @@ Per design (`summarize.py`):
 | `rc` | `record/rc.txt` (3: Pin-3D task not ok; 98: skipped at the deadline) |
 | `wall_s`, `machine_peak_MiB` | `steps.log` and `memory.log` over the design's window |
 | `reached_pdn` | the launcher's stop marker in its run log |
-| `stage_s`, `stage_peak_MiB` | Pin-3D's `Elapsed: ... Peak: N KB` lines, TritonPart included |
+| `stage_s`, `stage_peak_MiB` | Pin-3D's `Elapsed: ... Peak: N KB` lines, TritonPart included; empty when no stage finished timing (a stage killed before GNU time's footer is not counted: use `wall_s`, `machine_peak_MiB`) |
 | `die_um` | `2_3_floorplan_3d.log` (the 3D die) |
 | `cut`, `area_ratio` | TritonPart's final line |
-| `std_cells_up_bot`, `macros_up_bot` | each tier's PDN database, that tier's own cells only (the other tier's appear as covers), tier from the master suffix |
+| `std_cells_up_bot`, `macros_up_bot` | each tier's PDN database, that tier's own cells only (the other tier's appear as covers), tier from Pin-3D's `pin3d_pdn_macro_tier_of_inst` (instance name `*_upper` first, then the master suffix; an instance named `*_upper` on the bottom tier would be miscounted: none in these three designs, fix before Probe 2) |
 | `cross_tier_nets` | nets with pins on both tiers, bottom PDN database |
-| `macro_pg_pins` | macro power/ground pins on both tiers |
-| `macro_pg_unbound` | of those, pins with no net or a net other than their tier's supply (VDD or VSS by pin type) |
-| `macro_pg_no_via` | pins with no via of their tier's supply net on the pin's layer overlapping one of the pin's own rectangles |
-| `pg_check` | OpenROAD's `check_power_grid` on the four supply nets (shape connectivity only) |
+| `macro_pg_pins_up_bot` | macro power/ground pins per tier |
+| `macro_pg_unbound_up_bot` | of those, pins with no net or a net other than their tier's supply (VDD or VSS by pin type) |
+| `macro_pg_no_via_up_bot` | pins with no via of their tier's supply net on the pin's layer overlapping one of the pin's own rectangles |
+| `pg_check` | OpenROAD's `check_power_grid` on the four supply nets (shape connectivity only); failing nets listed, `(incomplete)` when fewer than four ran |
+| `check_error` | the check script raised an error part way (values after it are missing) |
 | `partial_logs` | stages stopped mid-way: only Pin-3D's `<log>.tmp` exists; read for what it holds |
 
 `check_power_grid` alone is not proof: a cell moved off the rails still passed it on M2j's Ibex database. The pin-level
 via check caught that cell, and only it, of 24,222 pins (std cells treated as macros for the test; the placement
 transform matched OpenROAD's pin boxes on all 21,663 R0 and MX instances). A SRAM pin counts as connected when
-`unbound` and `no_via` are both 0; the via stack is not followed up to the M6 strap. For swerv_wrapper,
-`macros_up_bot` above 0 with `macro_pg_pins` 0 means the check did not run. The record is sealed
+`unbound` and `no_via` are both 0; the via stack is not followed up to the M6 strap. Per tier, `None` means the
+check did not finish there (its PDN failed first, or `check_error`); `macros_up_bot` above 0 with
+`macro_pg_pins_up_bot` 0 means it ran but found no power/ground pins on the macros. A failed log copy is printed as
+a warning above the table, since missing logs would otherwise read as "never reached". The record is sealed
 (`record/complete.txt`: run id and every record file, including the archive's hash when the archive was written, and
 `record_copy_failed.txt` when a log copy failed); the archive is kept only if tar finished.
 

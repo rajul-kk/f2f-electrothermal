@@ -42,20 +42,23 @@ def final_rc(rc_txt):
 
 def pdn_checks(texts):
     """Counts and power checks run_probe1.sh's probe1_pdn_check.tcl printed into the two PDN stage logs."""
-    pdn = texts.get("2_6_floorplan_pdn_bottom.log", "") + texts.get("2_6_floorplan_pdn_upper.log", "")
+    pdn = texts.get("2_6_floorplan_pdn_bottom.log", "") + "\n" + texts.get("2_6_floorplan_pdn_upper.log", "")
     n = {t: tuple(map(int, rest)) for t, *rest in COUNTS.findall(pdn)}   # each tier's own (std, macro, cross-tier)
     pg = {t: tuple(map(int, rest)) for t, *rest in MACRO_PG.findall(pdn)}   # (pins, no_net, wrong_net, no_via)
     checks = PG_CHECK.findall(pdn)
-    both = set(n) == {"upper", "bottom"}
+
+    def tiers(d, i):   # (upper, bottom); a tier whose check did not finish (e.g. its PDN failed) is None
+        return tuple(d[t][i] if t in d else None for t in ("upper", "bottom")) if d else None
+    fails = [f"{t}/{net}" for t, net, r in checks if r != "PASS"]
     return {
-        "std_cells_up_bot": (n["upper"][0], n["bottom"][0]) if both else None,
-        "macros_up_bot": (n["upper"][1], n["bottom"][1]) if both else None,
+        "std_cells_up_bot": tiers(n, 0),
+        "macros_up_bot": tiers(n, 1),
         "cross_tier_nets": n["bottom"][2] if "bottom" in n else None,
-        "macro_pg_pins": sum(v[0] for v in pg.values()) if len(pg) == 2 else None,
-        "macro_pg_unbound": sum(v[1] + v[2] for v in pg.values()) if len(pg) == 2 else None,
-        "macro_pg_no_via": sum(v[3] for v in pg.values()) if len(pg) == 2 else None,
-        "pg_check": ("PASS" if all(r == "PASS" for *_, r in checks) else
-                     " ".join(f"{t}/{net}" for t, net, r in checks if r != "PASS")) if len(checks) == 4 else None,
+        "macro_pg_pins_up_bot": tiers(pg, 0),
+        "macro_pg_unbound_up_bot": tuple(pg[t][1] + pg[t][2] if t in pg else None
+                                         for t in ("upper", "bottom")) if pg else None,
+        "macro_pg_no_via_up_bot": tiers(pg, 3),
+        "pg_check": (" ".join(fails) or "PASS") + ("" if len(checks) == 4 else " (incomplete)") if checks else None,
         "check_error": bool(CHECK_ERROR.search(pdn)),
     }
 
@@ -84,7 +87,9 @@ def summarize(run):
         rows.append({
             "design": d, "rc": rcs.get(d), "wall_s": secs,
             "reached_pdn": run_log.is_file() and STOP_MARK in run_log.read_text(encoding="utf-8", errors="replace"),
-            "stage_s": round(sum(s for s, _ in costs)), "stage_peak_MiB": round(max((p for _, p in costs), default=0)),
+            # a stage killed before GNU time's footer has no Elapsed line: rely on wall_s and machine_peak_MiB then
+            "stage_s": round(sum(s for s, _ in costs)) if costs else None,
+            "stage_peak_MiB": round(max(p for _, p in costs)) if costs else None,
             "machine_peak_MiB": max(window, default=None),
             "die_um": (float(die[3]) - float(die[1]), float(die[4]) - float(die[2])) if die else None,
             "cut": int(cut[1]) if cut else None, "area_ratio": (float(cut[2]), float(cut[3])) if cut else None,
@@ -95,6 +100,10 @@ def summarize(run):
 
 def main(run):
     rows = summarize(run)
+    failed_copy = Path(run) / "record" / "record_copy_failed.txt"
+    if failed_copy.is_file():   # missing logs then read as "never reached", so say so first
+        print("WARNING: record copy failed; values below may be missing, not absent: "
+              + failed_copy.read_text(encoding="utf-8").strip().replace("\n", "; "))
     cols = list(rows[0])
     print("| " + " | ".join(cols) + " |")
     print("|" + "---|" * len(cols))
