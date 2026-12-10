@@ -1,7 +1,7 @@
 """M2i G4c runner: coupled TT (P, T, V) at 300 K with composed upper 1.10 derate, and SS timing-only pass.
 
     PYTHONPATH=D:/Work/FYP-search/fyp/opentsense python -B gates/m2/m2i/run_m2i_g4c.py \
-        --layout {g1b,m2g} --out OUT_DIR [--corner {tt,ss}] [--temps-json PATH] [--check-inputs] [unit ...]
+        --layout {g1b,m2g} --out OUT_DIR [--corner {tt,ss}] [--power-scale S] [--temps-json PATH] [--check-inputs] [unit ...]
 
 Reuses gates/g4c/{coupled.py,sta_ir.py,evaluate.py}, gates/g4/{dry_loop.py,tierlib.py}, and
 gates/m2/m2g/runs/m2g-v1-r1/scale_lib.py without modifying any file outside gates/m2/m2i/.
@@ -20,6 +20,8 @@ import sys
 import tarfile
 import time
 from pathlib import Path
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
@@ -45,6 +47,9 @@ LAYOUTS = ("g1b", "m2g")
 CORNERS = ("tt", "ss")
 SS_TEMP_MODES = ("rebased", "g4c-25c")
 DEFAULT_UPPER_DERATE = 1.10
+DEFAULT_POWER_SCALE = 1.0
+POWER_SCALE_MIN = 0.1
+POWER_SCALE_MAX = 10.0
 ANCHOR_TOL_PS = 0.01
 ANCHORS_25C_PS = {"g1b": 1725.61, "m2g": 1574.53}
 UN_DERATED_REF_25C_PS = {"g1b": 1574.83, "m2g": 1544.22}
@@ -61,6 +66,7 @@ ARM = 1.0
 MESH = "n16"
 
 C0_TOL_K = 1e-6
+C_SCALE_TOL_K = 1e-6
 
 G1B_ARCHIVE_SHA = "afa5157fb45e0c8038d9dcb4d0e5771ffc2264617829fea1f338df92bb0aee08"
 M2G_ARCHIVE_SHA = "787519d8741cac6cf75a9cbfaa8ea7aafedee30a6bdfeb410b40e5abc1ea9c4c"
@@ -147,6 +153,28 @@ def _load_thermal_stack():
 # ---------------------------------------------------------------------------
 # Pure-Python core: derate composition, SS state, anchor check, parsing, refusals
 # ---------------------------------------------------------------------------
+
+def validate_power_scale(power_scale):
+    """Return finite float power_scale in [POWER_SCALE_MIN, POWER_SCALE_MAX], refusing out-of-range values."""
+    msg = (
+        f"power_scale must be finite and within [{POWER_SCALE_MIN:g}, {POWER_SCALE_MAX:g}] "
+        f"(smaller values fail C5 separation; larger values are outside the validated range), got {power_scale!r}"
+    )
+    if isinstance(power_scale, bool):
+        raise ValueError(msg)
+    s = float(power_scale)
+    if not (math.isfinite(s) and POWER_SCALE_MIN <= s <= POWER_SCALE_MAX):
+        raise ValueError(msg)
+    return s
+
+
+def scale_power_maps(dyn, leak_anchor, power_scale=DEFAULT_POWER_SCALE):
+    """Multiply dynamic and 25 C leakage anchor power maps by power_scale (unchanged at 1.0)."""
+    s = validate_power_scale(power_scale)
+    if s == 1.0:
+        return dyn, leak_anchor
+    return dyn * s, leak_anchor * s
+
 
 def compose_state(state, upper_derate=DEFAULT_UPPER_DERATE):
     """Compose M2's upper-tier cell derate multiplicatively onto G4c's temperature/voltage state.
@@ -738,19 +766,61 @@ def _annotate_loop_composed(loop_res, upper_derate):
     return loop_res
 
 
-def _c0_check(layout, case, g3_power_manifest_sha, maps_sha, margin_doc, unit):
-    """C0 thermal fixed-point check: unified tier-stat and Picard-certificate check for both G1b and M2g."""
+def _c_scale_check(case, r_op, dyn_raw, leak_raw, power_scale, *, tol_k=C_SCALE_TOL_K):
+    """Cheap control at every S: freeze leakage at its 25 C anchor and check dT == S * (R @ (dyn_raw + leak_raw)) per tile."""
+    s = validate_power_scale(power_scale)
+    ones_curve = np.ones(len(case.temps_c), dtype=float)
+    frozen = cp.ThermalCase(
+        case.r_op,
+        case.dyn,
+        case.leak_w[:, 0],
+        ones_curve,
+        case.temps_c,
+        case.t_amb,
+        case._classify,
+        case._leak_model,
+    )
+    t_frozen, status = frozen.solve({tier: cp.V_NOM for tier in cp.TIERS})
+    if status != "converged" or not np.all(np.isfinite(t_frozen)):
+        return {
+            "ok": False,
+            "max_abs_K": None,
+            "tol_K": float(tol_k),
+            "power_scale": s,
+            "status": status,
+        }
+    dt_actual = np.asarray(t_frozen, dtype=float) - case.t_amb
+    dt_expected = s * (
+        np.asarray(r_op, dtype=float)
+        @ (np.asarray(dyn_raw, dtype=float) + np.asarray(leak_raw, dtype=float))
+    )
+    max_abs_k = float(np.abs(dt_actual - dt_expected).max())
+    ok = math.isfinite(max_abs_k) and max_abs_k <= float(tol_k)
+    return {
+        "ok": bool(ok),
+        "max_abs_K": max_abs_k,
+        "tol_K": float(tol_k),
+        "power_scale": s,
+        "status": status,
+    }
+
+
+def _c0_check(layout, case, g3_power_manifest_sha, maps_sha, margin_doc, unit, *, power_scale=DEFAULT_POWER_SCALE):
+    """C0 thermal fixed-point check: G4 ref on unscaled G1b, Picard self-check on M2g and all scaled runs."""
     t, status = case.solve({tier: cp.V_NOM for tier in cp.TIERS})
     if status != "converged" or not all(math.isfinite(float(x)) for x in t):
         return {"ok": False, "max_abs_K": None, "status": status}
     stats = cp.tier_stats(t)
-    if layout == "g1b":
+    s = validate_power_scale(power_scale)
+    if layout == "g1b" and s == 1.0:
         ref_doc = json.loads((G1B_G4_C0_DIR / unit / "margin_n16.json").read_bytes())
         if ref_doc["power_manifest_sha256"] != g3_power_manifest_sha or ref_doc["maps_sha256"] != maps_sha:
             raise ValueError(f"{unit}: G4 C0 reference is on other power inputs")
         ref = ref_doc["ambients"][AMBIENT_NAME]["nominal"]
         mode = "g4_dry_v4_ref"
     else:
+        if margin_doc is None or "nominal" not in margin_doc:
+            return {"ok": False, "max_abs_K": None, "status": status, "mode": "picard_self_check"}
         ref = margin_doc["nominal"]
         mode = "picard_self_check"
 
@@ -778,11 +848,25 @@ def _c0_check(layout, case, g3_power_manifest_sha, maps_sha, margin_doc, unit):
     }
 
 
+def _c5_check(arm_res, bnd):
+    """Run G4c's C5 per-tier resistance-isolation check, dividing out any non-unit IR arm."""
+    arm = float(arm_res["arm"])
+    if arm == 1.0:
+        return g4c_eval.c5_case({"arms": {"x1": arm_res}, "bounds": bnd})
+    sp = arm_res["single_pass"]
+    scaled_sp = {
+        **sp,
+        "current_scale": {t: sp["current_scale"][t] * arm for t in cp.TIERS},
+    }
+    return g4c_eval.c5_case({"arms": {"x1": {"single_pass": scaled_sp}}, "bounds": bnd})
+
+
 def run_tt_unit(unit, ctx, out_dir, runner, settings_hash):
-    """Run one sealed test window in TT mode: 25 C base (derated), G4 s_crit, C0, coupled 1x loop, bounds + C5."""
+    """Run one sealed test window in TT mode: 25 C base (derated), G4 s_crit, C0, coupled loop, bounds + C5."""
     g4, dp, et, runaway = ctx["g4"], ctx["dp"], ctx["et"], ctx["runaway"]
     layout = ctx["layout"]
     upper_derate = ctx["upper_derate"]
+    power_scale = validate_power_scale(ctx.get("power_scale", DEFAULT_POWER_SCALE))
     node_counts = ctx["node_counts"]
 
     activity, vcd = unit_activity(unit, ctx["power_manifest"], ctx["vcd_dir"])
@@ -792,9 +876,10 @@ def run_tt_unit(unit, ctx, out_dir, runner, settings_hash):
     if ref_vcd_pins is None:
         raise ValueError(f"{unit}: G3 receipt has no VCD pin count")
 
-    dyn, leak_anchor, meta = g4.load_g3_unit_power(
+    dyn_raw, leak_raw, meta = g4.load_g3_unit_power(
         ctx["g3_power_dir"], unit, expected_manifest_sha=ctx["power_manifest_sha"]
     )
+    dyn, leak_anchor = scale_power_maps(dyn_raw, leak_raw, power_scale)
     calls = Path(out_dir) / "calls" / unit.replace("/", "_")
     evaluate = make_tt_evaluator(
         ctx["tt_stage_dir"],
@@ -836,48 +921,91 @@ def run_tt_unit(unit, ctx, out_dir, runner, settings_hash):
         return
 
     t0 = time.monotonic()
-    margin = g4.compute_mesh_margins(
-        ctx["r_mat"], dyn, leak_anchor, ctx["curve"], ambients={AMBIENT_NAME: T_AMB_K}
-    )[AMBIENT_NAME]
     case = cp.ThermalCase(ctx["r_op"], dyn, leak_anchor, ctx["curve"], g4.TEMPS_C, T_AMB_K, runaway.classify, et.LeakModel)
-    c0 = _c0_check(layout, case, ctx["power_manifest_sha"], meta["maps_sha256"], margin, unit)
+    c_scale = _c_scale_check(case, ctx["r_op"], dyn_raw, leak_raw, power_scale)
+    _, nom_status = case.solve({tier: cp.V_NOM for tier in cp.TIERS})
+    margin = None
+    margin_error = None
+    if nom_status == "runaway":
+        try:
+            margin = g4.compute_mesh_margins(
+                ctx["r_mat"], dyn, leak_anchor, ctx["curve"], ambients={AMBIENT_NAME: T_AMB_K}
+            )[AMBIENT_NAME]
+        except RuntimeError as exc:
+            if "bracket" not in str(exc):
+                raise
+            margin_error = str(exc)
+    else:
+        margin = g4.compute_mesh_margins(
+            ctx["r_mat"], dyn, leak_anchor, ctx["curve"], ambients={AMBIENT_NAME: T_AMB_K}
+        )[AMBIENT_NAME]
+    c0 = _c0_check(
+        layout, case, ctx["power_manifest_sha"], meta["maps_sha256"], margin, unit, power_scale=power_scale
+    )
+    # coupled.current_scale normalizes by case.p0 (which already carries power_scale), so pass
+    # arm = ARM * power_scale to scale PDNSim's unscaled 25 C IR consistently with current ~ power.
+    ir_arm = ARM if power_scale == 1.0 else ARM * power_scale
     arm_res = _annotate_loop_composed(
-        cp.coupled_loop(case, dp._tagged(evaluate, f"{AMBIENT_NAME}_x1"), ctx["grid"], arm=ARM),
+        cp.coupled_loop(case, dp._tagged(evaluate, f"{AMBIENT_NAME}_x1"), ctx["grid"], arm=ir_arm),
         upper_derate,
     )
     single = arm_res["single_pass"]
     bnd = _bounds(dp._tagged(evaluate, AMBIENT_NAME), single, ctx["grid"]) if single else None
-    c5 = g4c_eval.c5_case({"arms": {"x1": arm_res}, "bounds": bnd}) if bnd else None
+    c5 = _c5_check(arm_res, bnd) if bnd else None
     c5_ok = bool(c5 is not None and all(v["ok"] for v in c5.values()))
-    write_json_atomic(
-        nom_path,
+    s_crit = (
         {
-            "settings_hash": settings_hash,
-            "layout": layout,
-            "unit": unit,
-            "ambient": AMBIENT_NAME,
-            "T_amb_K": T_AMB_K,
-            "upper_derate": upper_derate,
-            "c0": c0,
-            "c5": c5,
-            "c5_ok": c5_ok,
-            "p0_W": case.p0,
-            "g3_tier_totals_W": rec.get("tier_totals_W", {}),
-            "s_crit": {
-                scope: {k: margin[scope][k] for k in ("s_lo", "s_hi", "s_star")}
-                for scope in ("stack", "bottom", "upper")
-            },
-            "s_crit_certificates": margin["certificates"],
-            "arms": {"x1": arm_res},
-            "bounds": bnd,
-            "wall_s": time.monotonic() - t0,
-            "g3_power_meta": {"maps_sha256": meta["maps_sha256"]},
-        },
+            scope: {k: margin[scope][k] for k in ("s_lo", "s_hi", "s_star")}
+            for scope in ("stack", "bottom", "upper")
+        }
+        if margin is not None
+        else {scope: {"s_lo": None, "s_hi": None, "s_star": None} for scope in ("stack", "bottom", "upper")}
     )
+    s_crit_certs = (
+        margin["certificates"]
+        if margin is not None
+        else {"bracket_unavailable": "thermal_runaway", "reason": margin_error}
+    )
+    nom_doc = {
+        "settings_hash": settings_hash,
+        "layout": layout,
+        "unit": unit,
+        "ambient": AMBIENT_NAME,
+        "T_amb_K": T_AMB_K,
+        "upper_derate": upper_derate,
+        "c0": c0,
+        "c_scale": c_scale,
+        "c5": c5,
+        "c5_ok": c5_ok,
+        "p0_W": case.p0,
+        "g3_tier_totals_W": rec.get("tier_totals_W", {}),
+        "s_crit": s_crit,
+        "s_crit_certificates": s_crit_certs,
+        "arms": {"x1": arm_res},
+        "bounds": bnd,
+        "wall_s": time.monotonic() - t0,
+        "g3_power_meta": {"maps_sha256": meta["maps_sha256"]},
+    }
+    if power_scale != 1.0:
+        nom_doc["power_scale"] = power_scale
+    write_json_atomic(nom_path, nom_doc)
 
 
-def summarize_tt(out_dir, layout, units, settings_hash, anchor, controls, *, skip_controls=False, failures=None):
+def summarize_tt(
+    out_dir,
+    layout,
+    units,
+    settings_hash,
+    anchor,
+    controls,
+    *,
+    skip_controls=False,
+    failures=None,
+    power_scale=DEFAULT_POWER_SCALE,
+):
     """Aggregate TT results into summary.json with per-window and worst-window metrics."""
+    s = validate_power_scale(power_scale)
+    scaled = s != 1.0
     cases, missing = {}, []
     for unit in units:
         bp = Path(out_dir) / "results" / unit / "base.json"
@@ -892,8 +1020,12 @@ def summarize_tt(out_dir, layout, units, settings_hash, anchor, controls, *, ski
             continue
         arm = ndoc["arms"]["x1"]
         fin = arm["final"]
+        c0_rec = ndoc["c0"]
+        c_scale_rec = ndoc["c_scale"]
         cases[unit] = {
-            "c0_ok": bool(ndoc["c0"]["ok"]),
+            "c0_ok": bool(c0_rec["ok"]),
+            "c_scale_ok": bool(c_scale_rec["ok"]),
+            "c_scale_max_abs_K": c_scale_rec["max_abs_K"],
             "c1_ok": bool(bdoc["c1_ok"]),
             "c5_ok": bool(ndoc["c5_ok"]),
             "base_period_min_ps": bdoc["timing"]["period_min_ps"],
@@ -921,18 +1053,21 @@ def summarize_tt(out_dir, layout, units, settings_hash, anchor, controls, *, ski
         controls is not None and controls["c2_ok"] and controls["c3"]["ok"] and controls["linearity"]["ok"]
     )
     c0_all = len(cases) == len(units) and all(c["c0_ok"] for c in cases.values())
+    c_scale_all = len(cases) == len(units) and all(c["c_scale_ok"] for c in cases.values())
+    c_scale_errs = [c["c_scale_max_abs_K"] for c in cases.values() if c["c_scale_max_abs_K"] is not None]
+    c_scale_max_abs = max(c_scale_errs) if c_scale_errs and len(c_scale_errs) == len(cases) else None
     c1_all = len(cases) == len(units) and all(c["c1_ok"] for c in cases.values())
     c5_all = len(cases) == len(units) and all(c["c5_ok"] for c in cases.values())
     conv_all = len(cases) == len(units) and all(c["status"] == "converged" and not c["out_of_grid"] for c in cases.values())
     complete = anchor_ok and not missing and (skip_controls or controls is not None)
-    valid = complete and controls_ok and c0_all and c1_all and c5_all and conv_all and not failures
+    valid = complete and controls_ok and c0_all and c_scale_all and c1_all and c5_all and conv_all and not failures
 
     worst_unit = None
     periods = [(u, c["period_min_ps"]) for u, c in cases.items() if c["period_min_ps"] is not None]
     if periods:
         worst_unit = max(periods, key=lambda kv: kv[1])[0]
 
-    return {
+    summary = {
         "gate": "M2i",
         "corner": "tt",
         "layout": layout,
@@ -946,6 +1081,12 @@ def summarize_tt(out_dir, layout, units, settings_hash, anchor, controls, *, ski
         "missing": missing,
         "controls_ok": controls_ok,
         "c0_all_ok": c0_all,
+        "c_scale_all_ok": c_scale_all,
+        "c_scale": {
+            "ok": c_scale_all,
+            "max_abs_K": c_scale_max_abs,
+            "tol_K": C_SCALE_TOL_K,
+        },
         "c1_all_ok": c1_all,
         "c5_all_ok": c5_all,
         "all_converged": conv_all,
@@ -956,10 +1097,14 @@ def summarize_tt(out_dir, layout, units, settings_hash, anchor, controls, *, ski
         "verdict": "COMPLETE" if valid else "INVALID",
         "end_marker": "M2I_TT_COMPLETE" if valid else "M2I_INVALID",
     }
+    if scaled:
+        summary["power_scale"] = s
+    return summary
 
 
-def build_tt_context(layout, m2g_g3_dir, upper_derate):
+def build_tt_context(layout, m2g_g3_dir, upper_derate, power_scale=DEFAULT_POWER_SCALE):
     """Authenticate all TT inputs (stage, G3 power manifest, n16 R operator, G92e curve, derate_tv150)."""
+    power_scale = validate_power_scale(power_scale)
     g4, dp, et, runaway = _load_thermal_stack()
     if layout == "g1b":
         tt_stage_dir, stage_pins = verify_g1b_stage()
@@ -1002,6 +1147,7 @@ def build_tt_context(layout, m2g_g3_dir, upper_derate):
     return {
         "layout": layout,
         "upper_derate": float(upper_derate),
+        "power_scale": power_scale,
         "node_counts": NODE_COUNTS[layout],
         "tt_stage_dir": tt_stage_dir,
         "g3_power_dir": g3_power_dir,
@@ -1041,8 +1187,9 @@ def check_tt_inputs(ctx, units):
     return out
 
 
-def run_tt_mode(ctx, out_dir, units, *, runner=si.docker_runner, no_resume=False, skip_controls=False):
-    """Execute TT coupled loop mode (anchor first; stop as INVALID if anchor fails)."""
+def build_tt_settings(ctx):
+    """Build deterministic TT settings dict and SHA-256 hash (includes power_scale)."""
+    power_scale = validate_power_scale(ctx.get("power_scale", DEFAULT_POWER_SCALE))
     code_files = (
         Path(__file__),
         ROOT / "gates/g4c/coupled.py",
@@ -1058,6 +1205,7 @@ def run_tt_mode(ctx, out_dir, units, *, runner=si.docker_runner, no_resume=False
         "ambient": AMBIENT_NAME,
         "T_amb_K": T_AMB_K,
         "arm": ARM,
+        "power_scale": power_scale,
         "upper_derate": ctx["upper_derate"],
         "anchor_expected_ps": ANCHORS_25C_PS[ctx["layout"]],
         "anchor_tol_ps": ANCHOR_TOL_PS,
@@ -1072,6 +1220,13 @@ def run_tt_mode(ctx, out_dir, units, *, runner=si.docker_runner, no_resume=False
         "code_sha256": {p.name: sha256(p) for p in code_files},
     }
     settings_hash = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
+    return settings, settings_hash
+
+
+def run_tt_mode(ctx, out_dir, units, *, runner=si.docker_runner, no_resume=False, skip_controls=False):
+    """Execute TT coupled loop mode (anchor first; stop as INVALID if anchor fails)."""
+    power_scale = validate_power_scale(ctx.get("power_scale", DEFAULT_POWER_SCALE))
+    settings, settings_hash = build_tt_settings(ctx)
     manifest = {"settings_hash": settings_hash, "settings": settings}
     check_out_dir(out_dir, manifest, no_resume=no_resume)
     out = Path(out_dir)
@@ -1085,6 +1240,7 @@ def run_tt_mode(ctx, out_dir, units, *, runner=si.docker_runner, no_resume=False
         summary = summarize_tt(
             out, ctx["layout"], units, settings_hash, anchor, None, skip_controls=skip_controls,
             failures={"anchor": anchor.get("reason") or "anchor mismatch"},
+            power_scale=power_scale,
         )
         write_json_atomic(out / "summary.json", summary)
         return summary, 1
@@ -1099,7 +1255,10 @@ def run_tt_mode(ctx, out_dir, units, *, runner=si.docker_runner, no_resume=False
             print(f"  FAILED {unit}: {exc}", flush=True)
         write_json_atomic(
             out / "summary.json",
-            summarize_tt(out, ctx["layout"], units, settings_hash, anchor, controls, skip_controls=skip_controls, failures=failures),
+            summarize_tt(
+                out, ctx["layout"], units, settings_hash, anchor, controls,
+                skip_controls=skip_controls, failures=failures, power_scale=power_scale,
+            ),
         )
 
     if not skip_controls:
@@ -1110,7 +1269,8 @@ def run_tt_mode(ctx, out_dir, units, *, runner=si.docker_runner, no_resume=False
             failures["controls"] = f"{type(exc).__name__}: {exc}"
 
     summary = summarize_tt(
-        out, ctx["layout"], units, settings_hash, anchor, controls, skip_controls=skip_controls, failures=failures
+        out, ctx["layout"], units, settings_hash, anchor, controls,
+        skip_controls=skip_controls, failures=failures, power_scale=power_scale,
     )
     write_json_atomic(out / "summary.json", summary)
     return summary, (0 if summary["verdict"] == "COMPLETE" else 1)
@@ -1285,6 +1445,12 @@ def parse_args(argv=None):
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--corner", choices=CORNERS, default="tt")
     ap.add_argument("--upper-derate", type=float, default=DEFAULT_UPPER_DERATE)
+    ap.add_argument(
+        "--power-scale",
+        type=float,
+        default=None,
+        help=f"scale dynamic and leakage maps in [{POWER_SCALE_MIN:g}, {POWER_SCALE_MAX:g}] (TT mode only; default 1.0)",
+    )
     ap.add_argument("--m2g-g3-dir", type=Path, default=DEFAULT_M2G_G3_DIR)
     ap.add_argument("--temps-json", type=Path, default=None, help="per-tier temperatures JSON for --corner ss")
     ap.add_argument("--ss-stock-dir", type=Path, default=DEFAULT_SS_STOCK_DIR)
@@ -1296,6 +1462,14 @@ def parse_args(argv=None):
     args = ap.parse_args(argv)
     if not (math.isfinite(args.upper_derate) and args.upper_derate > 0.0):
         ap.error("--upper-derate must be finite and positive")
+    if args.corner == "ss" and args.power_scale is not None:
+        ap.error("--power-scale is only valid with --corner tt")
+    if args.power_scale is None:
+        args.power_scale = DEFAULT_POWER_SCALE
+    try:
+        args.power_scale = validate_power_scale(args.power_scale)
+    except ValueError as exc:
+        ap.error(str(exc))
     if args.corner == "tt" and args.temps_json is not None:
         ap.error("--temps-json is only valid with --corner ss")
     if args.corner == "ss" and args.units:
@@ -1312,10 +1486,13 @@ def main(argv=None):
             units = validate_units(args.units)
         except ValueError as exc:
             raise SystemExit(str(exc)) from exc
-        ctx = build_tt_context(args.layout, args.m2g_g3_dir, args.upper_derate)
+        ctx = build_tt_context(args.layout, args.m2g_g3_dir, args.upper_derate, power_scale=args.power_scale)
         if args.check_inputs:
             checked = check_tt_inputs(ctx, units)
-            print(json.dumps({"layout": args.layout, "corner": "tt", "units": len(checked), "inputs": checked}, indent=1))
+            info = {"layout": args.layout, "corner": "tt", "units": len(checked), "inputs": checked}
+            if args.power_scale != DEFAULT_POWER_SCALE:
+                info["power_scale"] = args.power_scale
+            print(json.dumps(info, indent=1))
             print("M2I_INPUTS_OK", flush=True)
             return 0
         summary, rc = run_tt_mode(
