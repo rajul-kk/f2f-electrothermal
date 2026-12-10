@@ -1,0 +1,150 @@
+case written to gates/g6/runs/coarse_v3/case: expected cells lid=1800 sink=50400 air=151200 total=203400
+mesh rc=0 wall_s=51 cells_total=203400 cells_per_region=[151200 1800 50400] memory_peak_bytes 247894016
+lidBottom flux set: faces=900 die_faces=100 Q_in=10.0000000000 W q_max=8.625e+05 W/m^2 rel_err=1.78e-16
+solve rc=0 wall_s=1456 solver_exec_s=1278.55 iters=1500 cells_total=203400 memory_peak_bytes 343986176
+post rc=0
+{
+  "ok": true,
+  "reasons": [],
+  "case_dir": "gates\\g6\\runs\\coarse_v3\\case",
+  "latest_time": "1500",
+  "checkpoint_times": [
+    "1000",
+    "1500"
+  ],
+  "checkpoint_map_max_abs_diff": 2.8908392790683024e-08,
+  "checkpoint_h_mean_rel_diff": 2.7905884644492902e-08,
+  "checkpoint_map_tol": 0.005,
+  "checkpoint_ok": true,
+  "residuals_ok": true,
+  "solver_residuals": {
+    "path": "gates\\g6\\runs\\coarse_v3\\case\\solver.log",
+    "time": 1500.0,
+    "residuals": {
+      "air": {
+        "Ux": 1.884941798e-09,
+        "Uy": 2.095908789e-08,
+        "Uz": 2.613116015e-09,
+        "h": 7.368480088e-10,
+        "p_rgh": 1.03368879e-07,
+        "omega": 7.468729843e-10,
+        "k": 6.686661651e-10
+      },
+      "lid": {
+        "h": 1.983138807e-12
+      },
+      "sink": {
+        "h": 9.936153229e-13
+      }
+    },
+    "thresholds": {
+      "air": {
+        "p_rgh": 1e-06,
+        "Ux": 1e-06,
+        "Uy": 1e-06,
+        "Uz": 1e-06,
+        "h": 1e-07,
+        "k": 1e-06,
+        "omega": 1e-06
+      },
+      "lid": {
+        "h": 1e-08
+      },
+      "sink": {
+        "h": 1e-08
+      }
+    },
+    "missing": [],
+    "exceeded": [],
+    "ok": true
+  },
+  "same_time_ok": true,
+  "dat_times": {
+    "air_to_sink": 1500.0,
+    "lidBottom": 1500.0,
+    "lid_to_sink": 1500.0
+  },
+  "n_lid_top_faces": 900,
+  "bin_counts_min": 4,
+  "bin_counts_max": 9,
+  "T_amb_K": 300.0,
+  "T_lid_top_min_K": 317.836453,
+  "T_lid_top_max_K": 322.3111917,
+  "T_lid_top_mean_K": 319.0921293852222,
+  "T_lid_bottom_max_K": 322.902414,
+  "h_eff_shape": [
+    16,
+    16
+  ],
+  "h_eff_mean_W_m2K": 2180.846618470541,
+  "h_eff_min_W_m2K": 342.2786269109724,
+  "h_eff_max_W_m2K": 16009.227466429931,
+  "h_eff_max_over_min": 46.77250113719188,
+  "h_eff_all_positive": true,
+  "R_c_K_W": 2.0379445334681066,
+  "Q_prescribed_target_W": 10.0,
+  "Q_in_prescribed_W": 9.999999999999774,
+  "Q_lid_bottom_whf_W": 10.0,
+  "Q_lid_to_sink_field_W": 10.0000000000045,
+  "Q_lid_to_sink_whf_W": 10.0,
+  "Q_to_air_W": 10.0,
+  "energy_rel_errs": {
+    "prescribed": 2.255973186038318e-14,
+    "lid_bottom_whf": 0.0,
+    "lid_to_sink_field": 4.4995118742008346e-13,
+    "air_uptake": 0.0,
+    "spread": 4.725109192804666e-13
+  },
+  "lid_balance_rel_err": 4.725109192804773e-13,
+  "balance_rel_err": 4.725109192804666e-13,
+  "balance_tol_rel": 0.01,
+  "balance_ok": true
+}
+rc=0
+coarse_screen plain ice peak 332.628000 K
+coarse_screen plain pact peak 332.600000 K
+coarse_screen plain hotspot peak 332.621638 K
+coarse_screen openfoam ice peak 327.814000 K
+coarse_screen openfoam pact peak 327.800000 K
+coarse_screen openfoam hotspot peak 327.807595 K
+{
+  "solvers": {
+    "ice": {
+      "peak_rise_K": {
+        "plain": 32.627999999999986,
+        "openfoam": 27.81400000000002
+      },
+      "openfoam_rel": -0.14754198847615443
+    },
+    "pact": {
+      "peak_rise_K": {
+        "plain": 32.60000000000002,
+        "openfoam": 27.80000000000001
+      },
+      "openfoam_rel": -0.14723926380368121
+    },
+    "hotspot": {
+      "peak_rise_K": {
+        "plain": 32.62163800000002,
+        "openfoam": 27.807594999999992
+      },
+      "openfoam_rel": -0.14757208083787896
+    }
+  },
+  "pairwise": {
+    "plain_spread_K": 0.027999999999963165,
+    "openfoam_spread_K": 0.014000000000010004
+  },
+  "max_abs_rel": 0.14757208083787896,
+  "void_line": 0.05,
+  "verdict": "not VOID",
+  "predicted_void": false,
+  "near_threshold": false,
+  "near_threshold_band": [
+    0.04,
+    0.06
+  ],
+  "h_mean_W_m2K": 2180.846618470541,
+  "R_c_K_W": 2.0379445334681066
+}
+rc=0

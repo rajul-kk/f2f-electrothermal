@@ -1,0 +1,13 @@
+# solve (gates/g6/coarse/run_coarse.sh v3, launched 02:18; run's own list)
+8b5d95713d603548798a42474da7e0e564b660db051f8bdaa5d6940da8e887b2 *gates/g6/coarse/make_case.py
+72eae3175ee278ec35a8037b1746d354457f97863acd5f16151ba8b8e3d6dc2e *gates/g6/coarse/run_coarse.sh
+ae5b7ebd87b8f454b21a8bc95f54ba3f1c4497d874776cb1a389e03717282b3a *gates/g6/dry/scale_screen.py
+44eebadd075daf96ab331011c95ebf2d589dafd96ffcc6009393826b40c0003a *gates/g6/dry/patch_check.py
+70cda3bc8b3737e31d378a8d3d73d9138f65cc907be983b96ed0211ace64069c *gates/g6/v1_check.py
+image opencfd/openfoam-default@sha256:adbf625ac47ed81b34018602a6caeb4076bfacc2046b2f8cd36f82adb376946b
+# post.py and compare_screen.py as they ran (edited 02:23-02:24, before post ran at 02:43; the run's list holds their launch-time hashes)
+d0268a7c1604d4bfef860675fbbde8572cf6824d68b0bed8ead9e1eeec95d9e1 *gates/g6/coarse/post.py
+1cbfcf7495870ee8c57bf878cc21ed43e5a144e0b94a243f05feaff279f43754 *gates/g6/coarse/compare_screen.py
+b03ee3783db9fbba9a0a11c3c6521e74d1770a02b5a620c25d690f5c50ec7876 *gates/g6/coarse/run_screen.sh
+screen image sha256:a3df16665555139fa329b17bb733f800cf809f55d2f22619e165c84b6f1c39c3
+7552e899da73c7290c34a1118eca3d05d7d9f3954638d4aca56c49ad88055c19 *gates/g6/runs/coarse_v3/h_eff_n16.npy
