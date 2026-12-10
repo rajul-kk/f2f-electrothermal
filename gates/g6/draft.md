@@ -118,12 +118,23 @@ case is still predicted VOID. **Result, 30 Nov** (`record/2026-11-30_scale_scree
 by 6.0 to 13.3% (all three solvers within 0.03 K of each other), so not predicted VOID. The maps are made up
 (11:1, 16:1); a milder OpenFOAM map could still fall under 5%. Next: the A10 mesh probe for the 5 mm case.
 
+**A10 cost probe, 30 Nov** (`record/2026-11-30_a10_v2/README.md`): V1's plate in 3D, serial: 3.7 us per cell-step at 100k cells, 16.0 at 400k (pressure GAMG iterations 10.6 to 105.6 per step); about 1.4 kB per cell. A 1-3 M cell chip case is 1-33 h serial, so cell shape and the pressure solve set the plan. Next: the 5 mm case's geometry and mesh (lid, sink, duct), sized from this.
+
 Constraints: the solver grid stays n16 (HotSpot n32 was refused at the 6 GiB container cap, G2 dry v3); total power
 is set for realism only (it moves kelvin, not the bars; Ibex's own density, 7.8 W/mm2, on a 5 mm die would be about
 195 W).
 
 Owner decisions needed: die side; total power; framing, either one Ibex map stretched to the die (one core, coarse
 tiles) or an array of Ibex cores whose maps are averaged into the n16 tiles.
+
+### Coarse dry run (3 Dec): OpenFOAM's map changes the 5 mm die's peak rise by 14.8%
+
+Decision 20's coarse case (`gates/g6/coarse/`, v3: kOmegaSST, 203,400 cells, converged) gives a lid-top coefficient
+map with max/min 46.8, and with it the three patched solvers put the die's peak temperature rise above ambient
+14.7-14.8% below the uniform-h rise at the same total conductance: not VOID (`gates/g6/record/2026-12-03_coarse_v3`).
+Under decision 20, G6 goes to registration on decision 9's bars. Not yet measured: the map's sensitivity to the flow
+model (no converged laminar or second-order run), to the load it was fitted at, and to the stack layers OpenFOAM
+leaves out (it heats the lid directly), which the registration's OpenFOAM reference must include.
 
 ## Lints checked
 
