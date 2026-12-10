@@ -96,3 +96,14 @@ bridge nets (0 of 367), so (a) adds a buffer pair per moved crossing: limit it t
 (the over-capacity bins), and report the added cells and timing. Cut-layer obstructions with holes are dropped (they
 add cost, not a per-net assignment). Route guides only steer. First step: prove (a) on one net with the stock
 `dbWireEncoder` Tcl binding (untested), locally, before any Kaggle trial.
+
+**Prototype result (1 Dec, `proto/`, stock local OpenROAD on M2g's `5_1_grt.odb`):** (a) works. Net `_10355_` split
+by a `BUFx2` pair (bottom, upper; `FIRM`) and a pre-wired `FIXED` two-terminal bridge M1 -> M7 -> `hb_layer_0` at
+(10.000, 10.000) um -> M6_m -> M1_m: it survives ODB/DEF reload, and on a cropped design TritonRoute keeps it byte for
+byte with 0 DRVs, pushing a second crossing's bond via to 1.024 um away (spacing enforced). Cost: +36.3 ps of cell
+delay per buffered crossing (OpenSTA, TT 25 C, 1.10 upper derate; an inverter pair would roughly halve it). The full
+design was not routed locally (RAM). Site grid: 1.024 um = 16 x the 0.064 um M7/M6_m track pitch, offset 0.016 um, so
+every site is on track and >= 1.0 um apart. Consequence for the trial script: markers sit on 127 nets, mostly in bins
+**under** capacity (the router puts vias near pins, not on a grid), so bridging only the 2 over-capacity bins' excess
+will not reach 0; the trial pins every crossing in the crowded patch, highest slack first, and reports the cells and
+period added.
