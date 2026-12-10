@@ -107,3 +107,16 @@ every site is on track and >= 1.0 um apart. Consequence for the trial script: ma
 **under** capacity (the router puts vias near pins, not on a grid), so bridging only the 2 over-capacity bins' excess
 will not reach 0; the trial pins every crossing in the crowded patch, highest slack first, and reports the cells and
 period added.
+
+## Arm B status (2 Dec): parked, owner's choice
+
+Built (`armb/bond_bridges.tcl`, `armb/run_local_test.tcl`) and run locally on M2g's `4_cts.odb`: 94 nets bridged,
+188 cells, displacement median 1.81 / max 5.09 um, self-check PASS. Never routed: stock OpenROAD (orfs:latest)
+segfaults in `pin_access` and `global_route` on this 3D view. A second-model review found what would have to change
+before a Kaggle trial: Pin-3D's route-stage repair and its mask release can un-protect, resize or move the bridge
+cells (its re-protection reads only the split manifest, `placement_tier_metrics_policy.tcl:1637`); the slot picker can
+choose blocked or unpadded sites that tier legalization moves; a missing pin-slack lookup (STA-2204) silently ranks a
+net on its other pins; the harness's pre/post WNS (+83 to -11 ps) mixes two parasitic models; and no launcher yet
+checks bridge geometry at `5_1_grt`/`5_2_route`. Owner (2 Dec), asked what to do with arm B: "Park arm B
+(Recommended)"; if resumed, the 50 ps slack margin stays a ranking filter, "Report only (Recommended)". No Kaggle trial
+of decision 18 was used.
