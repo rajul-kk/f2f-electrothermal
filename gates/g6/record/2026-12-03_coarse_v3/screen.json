@@ -1,0 +1,40 @@
+{
+  "solvers": {
+    "ice": {
+      "peak_rise_K": {
+        "plain": 32.627999999999986,
+        "openfoam": 27.81400000000002
+      },
+      "openfoam_rel": -0.14754198847615443
+    },
+    "pact": {
+      "peak_rise_K": {
+        "plain": 32.60000000000002,
+        "openfoam": 27.80000000000001
+      },
+      "openfoam_rel": -0.14723926380368121
+    },
+    "hotspot": {
+      "peak_rise_K": {
+        "plain": 32.62163800000002,
+        "openfoam": 27.807594999999992
+      },
+      "openfoam_rel": -0.14757208083787896
+    }
+  },
+  "pairwise": {
+    "plain_spread_K": 0.027999999999963165,
+    "openfoam_spread_K": 0.014000000000010004
+  },
+  "max_abs_rel": 0.14757208083787896,
+  "void_line": 0.05,
+  "verdict": "not VOID",
+  "predicted_void": false,
+  "near_threshold": false,
+  "near_threshold_band": [
+    0.04,
+    0.06
+  ],
+  "h_mean_W_m2K": 2180.846618470541,
+  "R_c_K_W": 2.0379445334681066
+}
