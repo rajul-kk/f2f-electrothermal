@@ -57,6 +57,21 @@ G4 (`gates/g4/{dry_loop.py,tierlib.py}`), G4c (`gates/g4c/{coupled.py,sta_ir.py,
    `df(T, 0.63) / df(100 C, 0.63)` (TT BSIM-CMG slope proxy) and also records the un-derated `ss_native` period.
    Pass `--ss-temp-mode g4c-25c` only if an un-rebased 25 C-referenced comparison is needed.
 
+## Power-density scaling (`--power-scale`)
+
+`run_m2i_g4c.py` accepts `--power-scale S` in TT mode only (default `1.0`; finite and within `[0.1, 10]`, because very small `S` collapses the tier temperature separation below C5's `1e-4` threshold). At `S = 1.0`, dynamic and leakage maps, IR scaling, and C0/anchor checks match the unscaled TT flow. For `S != 1.0`, each unit's G3 dynamic map and 25 C leakage anchor are multiplied by `S` before thermal margin (`s_crit`) and `ThermalCase` solves, and the coupled loop scales PDNSim's linear 25 C IR drop by `arm = 1.0 * S` so current scales consistently with power.
+
+Controls and runaway handling under `--power-scale`:
+- `c_scale` runs at every `S` (including `1.0`): it freezes leakage at its 25 C anchor and checks tile by tile that the first-pass temperature rise equals `S * (R @ (dyn_raw + leak_raw))` within `1e-6 K`; any failure marks the run `INVALID`.
+- C0 keeps the shipped 1x behavior at `S = 1.0` (`g4_dry_v4_ref` on G1b, `picard_self_check` on M2g) and runs `picard_self_check` against the scaled margin's nominal fixed point for both layouts at `S != 1.0`.
+- The 25 C anchor and C5 still run. Before searching for `s_crit`, the runner classifies the nominal scaled point; if runaway makes the margin bracket unavailable, the unit is recorded with `status: "thermal_runaway"` instead of failing with an exception.
+- `power_scale` and `code_sha256` are hashed into `manifest.json` (`settings_hash`), so resume never mixes scales or code revisions. By design (A14), running a fresh `1x` control with the updated runner requires a new `--out` directory rather than the shipped `runs/g4c_{g1b,m2g}_tt` directories.
+
+To run G1b then M2g at `2.5x` power into `runs/g4c_{g1b,m2g}_tt_x2.5`, launch `gates/m2/m2i/runs/run_tt_density.sh` under a heavy slot.
+Then `python -B gates/m2/m2i/compare_power.py gates/m2/m2i/runs tt tt_x2.5` gives the M2g - G1b gap per scale
+(it refuses a pair whose verdicts, controls or power scales disagree). Result (2 Dec): the gap does not shrink,
+[record](../record/2026-12-02_m2i_x2.5/README.md).
+
 ## Pinned inputs (SHA-256)
 
 | Input | Path / identity | SHA-256 |

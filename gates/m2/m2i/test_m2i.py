@@ -1154,3 +1154,513 @@ def test_run_m2i_g3_sh_build_failure_stops_active_container(tmp_path):
     calls = log_path.read_text(encoding="utf-8").splitlines()
     assert "dry/build" in calls
     assert any(c.startswith("stop m2i-g3-build-") for c in calls), f"expected docker stop for build container, got {calls}"
+
+
+# ---------------------------------------------------------------------------
+# 6. Power-scale (--power-scale) tests
+# ---------------------------------------------------------------------------
+
+def test_scale_power_maps_unit_and_exact():
+    dyn = np.array([1.25e-3, 0.0, 2.5e-3, 3.75e-3], dtype=np.float64)
+    leak = np.array([1.0e-6, 2.0e-6, 0.0, 4.0e-6], dtype=np.float64)
+    dyn_orig = dyn.copy()
+    leak_orig = leak.copy()
+
+    # S=1 leaves arrays completely unchanged (bit-identical and untouched).
+    d1, l1 = m2i.scale_power_maps(dyn, leak, 1.0)
+    assert d1 is dyn and l1 is leak
+    assert np.array_equal(d1, dyn_orig)
+    assert np.array_equal(l1, leak_orig)
+
+    # S=2.5 scales both arrays exactly without mutating inputs.
+    d25, l25 = m2i.scale_power_maps(dyn, leak, 2.5)
+    assert np.array_equal(dyn, dyn_orig)
+    assert np.array_equal(leak, leak_orig)
+    assert np.array_equal(d25, dyn_orig * 2.5)
+    assert np.array_equal(l25, leak_orig * 2.5)
+
+
+@pytest.mark.parametrize(
+    "bad_s",
+    [0, 0.0, -0.0, -1.0, -2.5, 1e-4, 0.01, 0.09, 10.01, 100.0, float("nan"), float("inf"), float("-inf")],
+)
+def test_power_scale_refuses_out_of_range_or_nonfinite(tmp_path, bad_s):
+    dyn = np.array([1.0e-3, 2.0e-3], dtype=np.float64)
+    leak = np.array([1.0e-6, 2.0e-6], dtype=np.float64)
+    with pytest.raises(ValueError, match=r"\[0\.1, 10\]"):
+        m2i.validate_power_scale(bad_s)
+    with pytest.raises(ValueError, match=r"\[0\.1, 10\]"):
+        m2i.scale_power_maps(dyn, leak, bad_s)
+    with pytest.raises(SystemExit):
+        m2i.parse_args(["--layout", "g1b", "--out", str(tmp_path / "o"), "--power-scale", str(bad_s)])
+
+
+@pytest.mark.parametrize("good_s", [0.1, 1.0, 2.5, 10.0])
+def test_power_scale_accepts_bounds(tmp_path, good_s):
+    assert m2i.validate_power_scale(good_s) == good_s
+    args = m2i.parse_args(["--layout", "g1b", "--out", str(tmp_path / "o"), "--power-scale", str(good_s)])
+    assert args.power_scale == good_s
+
+
+def test_power_scale_refuses_bool_and_ss_corner(tmp_path):
+    with pytest.raises(ValueError, match=r"\[0\.1, 10\]"):
+        m2i.validate_power_scale(True)
+    with pytest.raises(ValueError, match=r"\[0\.1, 10\]"):
+        m2i.validate_power_scale(False)
+    with pytest.raises(SystemExit):
+        m2i.parse_args(["--layout", "g1b", "--out", str(tmp_path / "o"), "--corner", "ss", "--power-scale", "2.5"])
+    with pytest.raises(SystemExit):
+        m2i.parse_args(["--layout", "g1b", "--out", str(tmp_path / "o"), "--corner", "ss", "--power-scale", "1.0"])
+    args = m2i.parse_args(["--layout", "g1b", "--out", str(tmp_path / "o"), "--power-scale", "2.5"])
+    assert args.power_scale == 2.5
+
+
+def test_tt_settings_hash_differs_with_power_scale(tmp_path):
+    base_ctx = {
+        "layout": "g1b",
+        "upper_derate": 1.10,
+        "node_counts": m2i.NODE_COUNTS["g1b"],
+        "pins": {"stage": {"6_final.odb": "abc"}},
+    }
+    s1, h1 = m2i.build_tt_settings({**base_ctx, "power_scale": 1.0})
+    s25, h25 = m2i.build_tt_settings({**base_ctx, "power_scale": 2.5})
+    assert s1["power_scale"] == 1.0
+    assert s25["power_scale"] == 2.5
+    assert h1 != h25
+
+    out = tmp_path / "tt_run"
+    out.mkdir()
+    m2i.write_json_atomic(out / "manifest.json", {"settings_hash": h1, "settings": s1})
+    assert m2i.check_out_dir(out, {"settings_hash": h1, "settings": s1}) == "resume"
+    with pytest.raises(ValueError, match="other settings"):
+        m2i.check_out_dir(out, {"settings_hash": h25, "settings": s25})
+
+
+class _FakeLeak:
+    """Table-driven log-linear leakage model matching et.LeakModel (constant when all columns equal)."""
+
+    def __init__(self, temps_c, leak_w, tile, n, scale):
+        self.temps_c = np.asarray(temps_c, dtype=float)
+        self.leak_w = np.asarray(leak_w, dtype=float) * float(scale)
+
+    def tiles(self, t_k):
+        tc = np.asarray(t_k, dtype=float) - 273.15
+        k = np.clip(np.searchsorted(self.temps_c, tc) - 1, 0, len(self.temps_c) - 2)
+        w = (tc - self.temps_c[k]) / (self.temps_c[k + 1] - self.temps_c[k])
+        rows = np.arange(len(self.leak_w))
+        lo = self.leak_w[rows, k]
+        hi = self.leak_w[rows, k + 1]
+        pos = (lo > 0) & (hi > 0)
+        out = np.zeros(len(rows), dtype=float)
+        with np.errstate(over="ignore", invalid="ignore"):
+            out[pos] = np.exp(np.log(lo[pos]) + w[pos] * (np.log(hi[pos]) - np.log(lo[pos])))
+        return out
+
+
+class _FakeClassifyRes:
+    def __init__(self, t, status):
+        self.T = t
+        self.status = status
+
+
+def _fake_classify(r_op, dyn, leak, t_amb, max_it=400, T_cap=1000.0):
+    t = np.full(len(dyn), t_amb, dtype=float)
+    for _ in range(max_it):
+        with np.errstate(over="ignore", invalid="ignore"):
+            tn = t_amb + r_op @ (dyn + leak.tiles(t))
+        if not np.all(np.isfinite(tn)) or float(np.max(tn)) > T_cap:
+            return _FakeClassifyRes(tn, "runaway")
+        if float(np.abs(tn - t).max()) < 1e-11:
+            return _FakeClassifyRes(tn, "converged")
+        t = tn
+    return _FakeClassifyRes(t, "not_converged")
+
+
+def _fake_solve_direct(rm, dyn, leak_anchor, crv, temps_c, t_amb=300.0):
+    leak_w = np.asarray(leak_anchor, dtype=float)[:, None] * np.asarray(crv, dtype=float)[None, :]
+    n = len(dyn)
+    lk = _FakeLeak(temps_c, leak_w, np.arange(n), n, 1.0)
+    res = _fake_classify(rm, np.asarray(dyn, dtype=float), lk, t_amb)
+    return res.T, res.status
+
+
+def _fake_bracket(rm, dyn, leak_anchor, crv, temps_c, mask, lo=1e-2, hi=1e6, rtol=1e-4):
+    def probe(s):
+        la = np.where(mask, leak_anchor * s, leak_anchor)
+        _, st = _fake_solve_direct(rm, dyn, la, crv, temps_c)
+        return st
+
+    if probe(lo) != "converged" or probe(hi) != "runaway":
+        raise RuntimeError(f"bracket [{lo:g}, {hi:g}] does not contain the boundary")
+    a, b = float(lo), float(hi)
+    while b / a - 1.0 > rtol:
+        m = math.sqrt(a * b)
+        if probe(m) == "converged":
+            a = m
+        else:
+            b = m
+    return {"s_lo": a, "s_hi": b, "s_star": math.sqrt(a * b)}
+
+
+def _make_fake_tt_harness(
+    tmp_path,
+    real_grid,
+    *,
+    layout="m2g",
+    r_mat=None,
+    dyn_base=None,
+    leak_base=None,
+    curve=None,
+    margin_maps_override=None,
+):
+    unit = "matmult-int/w000"
+    node_counts = m2i.NODE_COUNTS[layout]
+    anchor_ps = m2i.ANCHORS_25C_PS[layout]
+    vcd_dir = tmp_path / f"vcd_{layout}"
+    vcd_file = vcd_dir / "matmult-int/w000.vcd"
+    vcd_file.parent.mkdir(parents=True, exist_ok=True)
+    vcd_file.write_text("$timescale 1ps $end\n", encoding="utf-8")
+    vcd_sha = _sha256_file(vcd_file)
+
+    g3_dir = tmp_path / f"g3_{layout}"
+    rec_dir = g3_dir / "results" / unit
+    rec_dir.mkdir(parents=True, exist_ok=True)
+    n_inst = node_counts["BOT_VDD"] + node_counts["TOP_VDD"]
+    (rec_dir / "receipt.json").write_text(
+        json.dumps({
+            "meta": {
+                "instance_count": n_inst,
+                "design_total_W": {"total": 0.006},
+                "annotation": {"vcd_pins": 50000},
+            },
+            "tier_totals_W": {"bottom": {"total": 0.004}, "upper": {"total": 0.002}},
+        }),
+        encoding="utf-8",
+    )
+
+    r_mat = np.array([[4000.0, 500.0], [500.0, 3000.0]], dtype=float) if r_mat is None else np.asarray(r_mat, float)
+    dyn_base = np.array([3.5e-3, 2.0e-3], dtype=float) if dyn_base is None else np.asarray(dyn_base, float)
+    leak_base = np.array([1.0e-6, 1.0e-6], dtype=float) if leak_base is None else np.asarray(leak_base, float)
+    curve = np.array([1.0, 2.0, 4.0, 8.0, 16.0], dtype=float) if curve is None else np.asarray(curve, float)
+    temps_c = np.array([25.0, 50.0, 75.0, 100.0, 125.0], dtype=float)
+
+    class FakeG4:
+        TEMPS_C = temps_c
+
+        @staticmethod
+        def load_g3_unit_power(g3_power_dir, u, expected_manifest_sha=None):
+            return dyn_base.copy(), leak_base.copy(), {"maps_sha256": "maps_sha"}
+
+        @staticmethod
+        def compute_mesh_margins(rm, dyn, leak_anchor, crv, ambients):
+            m_dyn, m_leak = margin_maps_override if margin_maps_override is not None else (dyn, leak_anchor)
+            t, st_nom = _fake_solve_direct(rm, m_dyn, m_leak, crv, temps_c)
+            all_mask = np.ones(len(m_dyn), dtype=bool)
+            half = len(m_dyn) // 2
+            bot_mask = np.arange(len(m_dyn)) < half
+            up_mask = ~bot_mask
+            stack_b = _fake_bracket(rm, m_dyn, m_leak, crv, temps_c, all_mask)
+            bot_b = _fake_bracket(rm, m_dyn, m_leak, crv, temps_c, bot_mask)
+            up_b = _fake_bracket(rm, m_dyn, m_leak, crv, temps_c, up_mask)
+            st = cp.tier_stats(t)
+            return {
+                m2i.AMBIENT_NAME: {
+                    "nominal": {
+                        "status": st_nom,
+                        "bottom_peak_K": st["bot_peak_K"],
+                        "upper_peak_K": st["up_peak_K"],
+                        "bottom_mean_K": st["bot_mean_K"],
+                        "upper_mean_K": st["up_mean_K"],
+                        "newton_picard_max_abs_K": 0.0 if st_nom == "converged" else None,
+                        "upper_solution_certified": st_nom == "converged",
+                    },
+                    "stack": stack_b,
+                    "bottom": bot_b,
+                    "upper": up_b,
+                    "certificates": {"all_converged_have_upper_solution": st_nom == "converged"},
+                }
+            }
+
+    class FakeDP:
+        @staticmethod
+        def _tagged(ev, prefix):
+            c = {"n": 0}
+
+            def call(state, tag=None):
+                c["n"] += 1
+                name = tag or f"k{c['n'] - 1}"
+                return ev(state, tag=f"{prefix}_{name}")
+
+            return call
+
+    class FakeET:
+        LeakModel = _FakeLeak
+
+    class FakeRunaway:
+        classify = staticmethod(_fake_classify)
+
+    calls = []
+
+    def fake_runner(stage_dir, tcl_path, call_dir, vcd_path=None):
+        calls.append(Path(call_dir).name)
+        tcl_txt = Path(tcl_path).read_text(encoding="utf-8")
+        wf_bot = float(tcl_txt.split("M7} ")[1].splitlines()[0])
+        wf_up = float(tcl_txt.split("M3_add} ")[1].splitlines()[0])
+        out = Path(call_dir)
+        for net, vnom in si.NETS.items():
+            wf = wf_bot if net.startswith("BOT_") else wf_up
+            base_drop = 0.001 if net.startswith("BOT_") else 0.0005
+            drop = base_drop * wf if "VDD" in net else -base_drop * wf
+            with open(out / f"v_{net}.csv", "w", encoding="utf-8", newline="\n") as fh:
+                fh.write("Voltage\n")
+                fh.write(f"{vnom - drop:.6f}\n" * node_counts[net])
+        is_anchor = Path(call_dir).name in ("anchor_25C", "base")
+        per = anchor_ps if is_anchor else anchor_ps + 20.0 * (wf_bot - 1.0)
+        vcd_pins = None if vcd_path is None else 50000
+        return _fake_openroad_log(per, power_w=0.006, vcd_pins=vcd_pins), 0.1, 1024
+
+    def make_ctx(power_scale):
+        return {
+            "layout": layout,
+            "upper_derate": 1.10,
+            "power_scale": power_scale,
+            "node_counts": node_counts,
+            "tt_stage_dir": tmp_path,
+            "g3_power_dir": g3_dir,
+            "vcd_dir": vcd_dir,
+            "power_manifest": {
+                "vcd_units": {unit: {"program": "matmult-int", "window_index": 0, "vcd_sha256": vcd_sha}}
+            },
+            "power_manifest_sha": "pm_sha",
+            "r_mat": r_mat,
+            "r_op": r_mat,
+            "curve": curve,
+            "grid": real_grid,
+            "g4": FakeG4,
+            "dp": FakeDP,
+            "et": FakeET,
+            "runaway": FakeRunaway,
+            "pins": {"stage": {"6_final.odb": "abc"}},
+        }
+
+    return unit, make_ctx, fake_runner, calls
+
+
+def test_power_scale_ir_arm_and_c5_check(real_grid):
+    # Verify coupled.current_scale cancels S when dyn/leak are scaled, so arm = ARM * S restores S-scaled IR,
+    # and _c5_check still verifies per-tier resistance isolation at S != 1.
+    r_mat = np.array([[4000.0, 500.0], [500.0, 3000.0]], dtype=float)
+    dyn = np.array([3.5e-3, 2.0e-3], dtype=float)
+    leak = np.array([1.0e-6, 1.0e-6], dtype=float)
+    curve = np.array([1.0, 2.0, 4.0, 8.0, 16.0], dtype=float)
+    temps_c = np.array([25.0, 50.0, 75.0, 100.0, 125.0], dtype=float)
+
+    def eval_state(state):
+        return {
+            "ir_raw": {
+                "bot": {
+                    "vdd_avg": 5e-4 * state["wf_bot"],
+                    "vss_avg": 4e-4 * state["wf_bot"],
+                    "vdd_max": 2e-3 * state["wf_bot"],
+                    "vss_max": 1.5e-3 * state["wf_bot"],
+                },
+                "up": {
+                    "vdd_avg": 3e-4 * state["wf_up"],
+                    "vss_avg": 2.5e-4 * state["wf_up"],
+                    "vdd_max": 6e-4 * state["wf_up"],
+                    "vss_max": 5e-4 * state["wf_up"],
+                },
+            },
+            "timing": {"period_min_ps": 1600.0, "wns_ps": -400.0, "tns_ps": -1000.0, "fmax_MHz": 625.0},
+            "composed_state": m2i.compose_state(state, upper_derate=1.10),
+        }
+
+    d25, l25 = m2i.scale_power_maps(dyn, leak, 2.5)
+    case1 = cp.ThermalCase(r_mat, dyn, leak, curve, temps_c, 300.0, _fake_classify, _FakeLeak)
+    case25 = cp.ThermalCase(r_mat, d25, l25, curve, temps_c, 300.0, _fake_classify, _FakeLeak)
+
+    loop1 = cp.coupled_loop(case1, eval_state, real_grid, arm=m2i.ARM)
+    loop25 = cp.coupled_loop(case25, eval_state, real_grid, arm=m2i.ARM * 2.5)
+    assert loop1["status"] == "converged" and loop25["status"] == "converged"
+    # At S=2.5, scaled IR must be > 2.5x unscaled IR (2.5x current + hotter wire resistance & leakage).
+    assert loop25["final"]["ir"]["bot"]["avg_V"] > 2.5 * loop1["final"]["ir"]["bot"]["avg_V"]
+    assert loop25["final"]["ir"]["up"]["avg_V"] > 2.5 * loop1["final"]["ir"]["up"]["avg_V"]
+    # And _c5_check passes at S=2.5 with uniform bounds.
+    bnd25 = m2i._bounds(lambda st, tag=None: eval_state(st), loop25["single_pass"], real_grid)
+    c5 = m2i._c5_check(loop25, bnd25)
+    assert all(v["ok"] for v in c5.values())
+
+
+def test_run_tt_mode_power_scale_controls_and_picard_check(tmp_path, real_grid):
+    unit, make_ctx, fake_runner, _ = _make_fake_tt_harness(tmp_path, real_grid, layout="m2g")
+
+    out1 = tmp_path / "out_x1"
+    summ1, rc1 = m2i.run_tt_mode(make_ctx(1.0), out1, (unit,), runner=fake_runner, skip_controls=True)
+    assert rc1 == 0
+    assert summ1["verdict"] == "COMPLETE"
+    assert summ1["c0_all_ok"] is True
+    assert summ1["c_scale_all_ok"] is True
+    assert summ1["c_scale"]["ok"] is True
+    assert summ1["c_scale"]["max_abs_K"] <= m2i.C_SCALE_TOL_K
+    assert "power_scale" not in summ1
+
+    out25 = tmp_path / "out_x25"
+    summ25, rc25 = m2i.run_tt_mode(make_ctx(2.5), out25, (unit,), runner=fake_runner, skip_controls=True)
+    assert rc25 == 0
+    assert summ25["verdict"] == "COMPLETE"
+    assert summ25["anchor_ok"] is True
+    assert summ25["c1_all_ok"] is True
+    assert summ25["c5_all_ok"] is True
+    assert summ25["c0_all_ok"] is True
+    assert summ25["c_scale_all_ok"] is True
+    assert summ25["c_scale"]["ok"] is True
+    assert summ25["c_scale"]["max_abs_K"] <= m2i.C_SCALE_TOL_K
+    assert summ25["power_scale"] == 2.5
+    assert summ25["cases"][unit]["c0_ok"] is True
+    assert summ25["cases"][unit]["c_scale_ok"] is True
+    nom1 = json.loads((out1 / "results" / unit / f"{m2i.AMBIENT_NAME}.json").read_bytes())
+    nom25 = json.loads((out25 / "results" / unit / f"{m2i.AMBIENT_NAME}.json").read_bytes())
+    assert nom25["c0"]["mode"] == "picard_self_check" and nom25["c0"]["ok"] is True
+    assert nom25["c_scale"]["ok"] is True and nom25["c_scale"]["power_scale"] == 2.5
+    assert math.isclose(nom25["p0_W"]["bot"], 2.5 * nom1["p0_W"]["bot"], rel_tol=1e-12)
+    assert summ25["cases"][unit]["ir_avg_V"]["bot"] > 2.5 * summ1["cases"][unit]["ir_avg_V"]["bot"]
+    assert summ25["cases"][unit]["final_T"]["bot_mean_K"] > summ1["cases"][unit]["final_T"]["bot_mean_K"]
+    assert summ25["cases"][unit]["s_crit_stack"] < summ1["cases"][unit]["s_crit_stack"]
+    assert summ1["settings_hash"] != summ25["settings_hash"]
+
+    # G1b at S != 1.0 also uses Picard self-check (does not read unscaled G4 reference files) and passes c_scale.
+    _, make_g1b_ctx, g1b_runner, _ = _make_fake_tt_harness(tmp_path, real_grid, layout="g1b")
+    out_g1b = tmp_path / "out_g1b_x25"
+    summ_g1b, rc_g1b = m2i.run_tt_mode(make_g1b_ctx(2.5), out_g1b, (unit,), runner=g1b_runner, skip_controls=True)
+    assert rc_g1b == 0 and summ_g1b["verdict"] == "COMPLETE"
+    assert summ_g1b["c0_all_ok"] is True and summ_g1b["c_scale"]["ok"] is True
+    nom_g1b = json.loads((out_g1b / "results" / unit / f"{m2i.AMBIENT_NAME}.json").read_bytes())
+    assert nom_g1b["c0"]["mode"] == "picard_self_check"
+
+    # Resume refuses mixing scales in the same out dir.
+    with pytest.raises(ValueError, match="other settings"):
+        m2i.run_tt_mode(make_ctx(2.5), out1, (unit,), runner=fake_runner, skip_controls=True)
+
+
+def test_power_scale_mutation_unscaled_maps_fails(tmp_path, real_grid, monkeypatch):
+    # Mutation 1: both margin and ThermalCase receive the unscaled maps (scale_power_maps made a no-op).
+    # Picard self-check alone would pass because both agree on the unscaled maps, so c_scale must catch it.
+    unit, make_ctx, fake_runner, _ = _make_fake_tt_harness(tmp_path, real_grid, layout="m2g")
+    with monkeypatch.context() as mp:
+        mp.setattr(m2i, "scale_power_maps", lambda dyn, leak, s=1.0: (dyn, leak))
+        summ_both, rc_both = m2i.run_tt_mode(
+            make_ctx(2.5), tmp_path / "mut_both", (unit,), runner=fake_runner, skip_controls=True
+        )
+    assert rc_both == 1
+    assert summ_both["verdict"] == "INVALID"
+    assert summ_both["c_scale"]["ok"] is False
+    assert summ_both["c_scale_all_ok"] is False
+    assert summ_both["cases"][unit]["c_scale_ok"] is False
+    assert summ_both["c_scale"]["max_abs_K"] > 1.0
+
+    # Mutation 2: only ThermalCase receives the unscaled maps while margin receives scaled maps.
+    orig_tc = cp.ThermalCase
+
+    def unscaled_main_tc(r_op, dyn, leak_anchor, rel_curve, temps_c, t_amb, classify, leak_model):
+        if not np.allclose(rel_curve, 1.0):
+            return orig_tc(r_op, dyn / 2.5, leak_anchor / 2.5, rel_curve, temps_c, t_amb, classify, leak_model)
+        return orig_tc(r_op, dyn, leak_anchor, rel_curve, temps_c, t_amb, classify, leak_model)
+
+    with monkeypatch.context() as mp:
+        mp.setattr(cp, "ThermalCase", unscaled_main_tc)
+        summ_tc, rc_tc = m2i.run_tt_mode(
+            make_ctx(2.5), tmp_path / "mut_tc", (unit,), runner=fake_runner, skip_controls=True
+        )
+    assert rc_tc == 1
+    assert summ_tc["verdict"] == "INVALID"
+    assert summ_tc["c_scale"]["ok"] is False
+    assert summ_tc["c0_all_ok"] is False
+
+    # Mutation 3: only margin receives the unscaled maps while ThermalCase receives scaled maps.
+    # c_scale passes for ThermalCase, and Picard self-check (c0) catches the unscaled margin.
+    dyn_unscaled = np.array([3.5e-3, 2.0e-3], dtype=float)
+    leak_unscaled = np.array([1.0e-6, 1.0e-6], dtype=float)
+    unit_m, make_ctx_m, runner_m, _ = _make_fake_tt_harness(
+        tmp_path, real_grid, layout="m2g", margin_maps_override=(dyn_unscaled, leak_unscaled)
+    )
+    summ_m, rc_m = m2i.run_tt_mode(
+        make_ctx_m(2.5), tmp_path / "mut_margin", (unit_m,), runner=runner_m, skip_controls=True
+    )
+    assert rc_m == 1
+    assert summ_m["verdict"] == "INVALID"
+    assert summ_m["c_scale"]["ok"] is True
+    assert summ_m["c0_all_ok"] is False
+    assert summ_m["cases"][unit_m]["c0_ok"] is False
+
+
+def test_power_scale_runaway_records_thermal_runaway_without_exception(tmp_path, real_grid):
+    # Synthetic high-S runaway case: frozen 25 C linear rise stays below T_cap (c_scale passes),
+    # while temperature-dependent leakage drives runaway even at the 0.01 bracket probe.
+    unit, make_ctx, fake_runner, calls = _make_fake_tt_harness(
+        tmp_path,
+        real_grid,
+        layout="m2g",
+        r_mat=[[20000.0, 2000.0], [2000.0, 15000.0]],
+        dyn_base=[3.5e-3, 2.0e-3],
+        leak_base=[2.0e-4, 2.0e-4],
+        curve=[1.0, 4.0, 16.0, 64.0, 256.0],
+    )
+    out_run = tmp_path / "out_runaway"
+    summ, rc = m2i.run_tt_mode(make_ctx(5.0), out_run, (unit,), runner=fake_runner, skip_controls=True)
+    assert rc == 1
+    assert summ["failures"] == {}
+    assert summ["missing"] == []
+    assert summ["complete"] is True
+    assert summ["c_scale"]["ok"] is True
+    assert summ["cases"][unit]["status"] == "thermal_runaway"
+    assert summ["cases"][unit]["iterations"] == 0
+    assert summ["cases"][unit]["s_crit_stack"] is None
+    assert summ["cases"][unit]["s_crit_bottom"] is None
+    assert summ["cases"][unit]["s_crit_upper"] is None
+    assert summ["all_converged"] is False
+    assert summ["verdict"] == "INVALID"
+    assert calls == ["anchor_25C", "base"]  # Zero coupled-loop or bound OpenROAD calls on runaway.
+    nom = json.loads((out_run / "results" / unit / f"{m2i.AMBIENT_NAME}.json").read_bytes())
+    assert nom["arms"]["x1"]["status"] == "thermal_runaway"
+    assert nom["s_crit_certificates"]["bracket_unavailable"] == "thermal_runaway"
+    assert nom["c_scale"]["ok"] is True
+
+
+def test_run_tt_density_sh_syntax():
+    script = HERE / "runs/run_tt_density.sh"
+    txt = script.read_text(encoding="utf-8")
+    assert "--power-scale 2.5" in txt
+    assert "g4c_g1b_tt_x2.5" in txt
+    assert "g4c_m2g_tt_x2.5" in txt
+    assert "--m2g-g3-dir gates/m2/m2i/runs/g3_m2g_b" in txt
+    assert "PYTHONPATH=D:/Work/FYP-search/fyp/opentsense" in txt
+    bash = Path(r"C:\Program Files\Git\bin\bash.exe")
+    if bash.is_file():
+        syn = subprocess.run([str(bash), "-n", str(script)], capture_output=True, text=True, check=False)
+        assert syn.returncode == 0, syn.stderr
+
+
+def test_compare_power_gap_and_refusals(tmp_path):
+    cmp_mod = _load("m2i_compare_power_under_test", HERE / "compare_power.py")
+    ok = {k: True for k in ("complete", *cmp_mod.CHECKS, "c_scale_all_ok")}
+
+    def write(lay, tag, period, scale, verdict="COMPLETE"):
+        case = {"unit": "u/w0", "period_min_ps": period, "base_period_min_ps": period - 30.0,
+                "final_T": {"bot_peak_K": 320.0, "up_peak_K": 315.0}, "ir_max_V": {},
+                "s_crit_stack": 80.0, "s_crit_bottom": 120.0, "s_crit_upper": 200.0}
+        doc = {**ok, "verdict": verdict, "cases": [case], **({"power_scale": scale} if scale != 1.0 else {})}
+        d = tmp_path / f"g4c_{lay}_{tag}"
+        d.mkdir()
+        (d / "summary.json").write_text(json.dumps(doc), encoding="utf-8")
+
+    write("g1b", "a", 1800.0, 2.5)
+    write("m2g", "a", 1650.0, 2.5)
+    good = cmp_mod.compare(tmp_path, "a")
+    assert good["failed_checks"] == [] and good["gap_ps"]["min"] == -150.0 and good["power_scale"] == 2.5
+    write("g1b", "mix", 1760.0, 1.0)   # a x1 G1b beside a x2.5 M2g must not be compared
+    write("m2g", "mix", 1650.0, 2.5)
+    assert any("power_scale mismatch" in b for b in cmp_mod.compare(tmp_path, "mix")["failed_checks"])
+    write("g1b", "inv", 1800.0, 2.5, verdict="INVALID")   # flags true but verdict INVALID
+    write("m2g", "inv", 1650.0, 2.5)
+    out = cmp_mod.compare(tmp_path, "inv")
+    assert "g1b:verdict=INVALID" in out["failed_checks"] and "gap_ps" not in out
