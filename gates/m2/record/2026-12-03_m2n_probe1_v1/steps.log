@@ -1,0 +1,32 @@
+[2026-12-02T07:14:16Z] start clone (at most 37787s)
+[2026-12-02T07:15:29Z] end clone rc=0 after 73s
+[2026-12-02T07:15:29Z] start checkout (at most 37714s)
+[2026-12-02T07:19:09Z] end checkout rc=0 after 220s
+[2026-12-02T07:19:23Z] start setup (at most 37480s)
+[2026-12-02T07:27:07Z] end setup rc=0 after 464s
+[2026-12-02T07:27:18Z] start versions (at most 37005s)
+[2026-12-02T07:27:18Z] end versions rc=0 after 0s
+[2026-12-02T07:27:18Z] start clone_pin3d (at most 37005s)
+[2026-12-02T07:27:28Z] end clone_pin3d rc=0 after 10s
+[2026-12-02T07:27:28Z] start add_layers (at most 36995s)
+[2026-12-02T07:27:28Z] end add_layers rc=0 after 0s
+[2026-12-02T07:27:28Z] Probe 1 (m2n-probe1-v1-r1): S8 direct view; stop after ord-3d-pdn-only; PIN3D_SPLIT_NET_FLOW=off; PAR_BAL_ITERATION=2; designs tpu jpeg swerv_wrapper
+[2026-12-02T07:27:28Z] Probe 1: tpu (cap 14400 s)
+[2026-12-02T07:27:28Z] start tpu_asap7_3D (at most 14400s)
+[2026-12-02T07:33:59Z] end tpu_asap7_3D rc=0 after 391s
+[2026-12-02T07:33:59Z] tpu asap7_3D ok
+[2026-12-02T07:33:59Z] tpu failed in 0 of 1 techs
+[2026-12-02T07:33:59Z] Probe 1: jpeg (cap 10800 s)
+[2026-12-02T07:33:59Z] start jpeg_asap7_3D (at most 10800s)
+[2026-12-02T07:41:59Z] end jpeg_asap7_3D rc=0 after 480s
+[2026-12-02T07:41:59Z] jpeg asap7_3D ok
+[2026-12-02T07:41:59Z] jpeg failed in 0 of 1 techs
+[2026-12-02T07:41:59Z] Probe 1: swerv_wrapper (cap 10800 s)
+[2026-12-02T07:41:59Z] start swerv_wrapper_asap7_3D (at most 10800s)
+[2026-12-02T08:05:30Z] end swerv_wrapper_asap7_3D rc=0 after 1411s
+[2026-12-02T08:05:30Z] swerv_wrapper_asap7_3D: run_experiments.py last status '[STATUS] failed=1'
+[2026-12-02T08:05:30Z] swerv_wrapper failed in 1 of 1 techs
+[2026-12-02T08:05:30Z] Probe 1: 1 of 3 designs failed
+[2026-12-02T08:05:30Z] exit status 0
+[2026-12-02T08:05:58Z] results tar rc=0
+peak machine memory in use MiB 14324
