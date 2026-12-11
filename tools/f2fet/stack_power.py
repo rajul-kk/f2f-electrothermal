@@ -29,6 +29,8 @@ _CU_K = 400.0
 _CU_CV = 3.45e6
 _OX_K = 1.4
 _OX_CV = 1.6e6
+GRIDS = (16, 32, 64)   # die cells per side; 64 is G2's n16 stack on a finer lateral grid
+G3_MAP_N = 32          # G3 records power at 32 x 32 per die
 
 
 def _finite_pos(value: float, name: str) -> float:
@@ -37,8 +39,50 @@ def _finite_pos(value: float, name: str) -> float:
     return float(value)
 
 
-def build_f2f_stack(
+def build_f2f_stack(out_dir: Path, **kwargs) -> dict:
+    """Build a folded F2F stack and write stack.yaml, stack.yaml.sha256, and stack_meta.json."""
+    stack, meta = _f2f_stack(**kwargs)
+    return _write_stack(out_dir, stack, {**meta, "variant": "f2f"})
+
+
+def build_m3d_stack(
     out_dir: Path,
+    *,
+    film_um: float = 0.1,
+    film_k: float = 65.0,
+    ild_um: float = 0.1,
+    ild_k: float = 1.38,
+    miv_fraction: float = 0.0,
+    name: str | None = None,
+    **kwargs,
+) -> dict:
+    """Monolithic 3D variant of the F2F stack (values: docs/m3d-params.md): the upper tier is a thin silicon film,
+    face up under its own BEOL, and an ILD with MIV copper columns at miv_fraction replaces the hybrid bond."""
+    if kwargs.keys() & {"hybrid_R_mm2K_W", "bond_metal_fraction", "si_thickness_scale"}:
+        raise ValueError("hybrid bond and upper-die thickness options do not apply to the M3D stack")
+    for value, label in ((film_um, "film_um"), (film_k, "film_k"), (ild_um, "ild_um"), (ild_k, "ild_k")):
+        _finite_pos(value, label)
+    if isinstance(miv_fraction, bool) or not 0.0 <= miv_fraction < 1.0:
+        raise ValueError(f"miv_fraction must be in [0, 1), got {miv_fraction!r}")
+    stack, meta = _f2f_stack(**kwargs)
+    by = {layer.name: layer for layer in stack.layers}
+
+    def recast(layer, material, **changes):
+        regions = [dataclasses.replace(r, material=material) for r in layer.regions]
+        return dataclasses.replace(layer, regions=regions, **changes)
+
+    film = recast(by["upper"], "silicon_film", thickness_um=film_um, source_um=film_um / 2, source_side="top")
+    ild = recast(by["hybrid"], "ild", name="ild", thickness_um=ild_um)
+    mats = dict(stack.materials)
+    mats["silicon_film"] = model.Material(film_k, mats["silicon"].cv)
+    mats["ild"] = model.bond_material(_CU_K, ild_k, miv_fraction, _CU_CV, _OX_CV)
+    layers = [by[k] for k in ("lid", "tim", "upper_beol")] + [film, ild] + [by[k] for k in ("bottom_beol", "bottom")]
+    stack = dataclasses.replace(stack, name=name or f"m3d_ibex_n{meta['n']}", materials=mats, layers=layers).validate()
+    m3d = {"film_um": film_um, "film_k": film_k, "ild_um": ild_um, "ild_k": ild_k, "miv_fraction": miv_fraction}
+    return _write_stack(out_dir, stack, {**meta, "variant": "m3d", "m3d": m3d})
+
+
+def _f2f_stack(
     *,
     n: int = 16,
     sublayer_factor: int = 1,
@@ -53,10 +97,9 @@ def build_f2f_stack(
     cooler_R_K_W: float = 0.5,
     name: str | None = None,
     package_root: Path | None = None,
-) -> dict:
-    """Build a folded F2F stack and write stack.yaml, stack.yaml.sha256, and stack_meta.json."""
+):
+    """The folded F2F stack in memory, and its build metadata."""
     g2 = load_g2()
-    g4 = load_g4()
 
     if hybrid_R_mm2K_W is not None and bond_metal_fraction is not None:
         raise ValueError("specify at most one of hybrid_R_mm2K_W and bond_metal_fraction")
@@ -70,6 +113,8 @@ def build_f2f_stack(
             raise ValueError(f"bond_metal_fraction must be in [0, 1], got {bond_metal_fraction!r}")
     if die_side_um is not None:
         die_side_um = _finite_pos(die_side_um, "die_side_um")
+    if n not in GRIDS:
+        raise ValueError(f"n must be 16, 32 or 64, got {n!r}")
 
     params = g2.StackParams(
         beol_thickness_scale=beol_thickness_scale,
@@ -81,7 +126,16 @@ def build_f2f_stack(
         cooler_R_K_W=cooler_R_K_W,
     )
     pkg_root = default_opentsense_root() if package_root is None else Path(package_root)
-    stack = g2.build_stack(n, pkg_root, sublayer_factor=sublayer_factor, params=params, name=name)
+    # G2 builds only its recorded 16/32 grids; n only sets the grid and the default name there.
+    g2_n = n if n in g2.GRIDS else g2.GRIDS[0]
+    stack = g2.build_stack(g2_n, pkg_root, sublayer_factor=sublayer_factor, params=params, name=name)
+    if n != g2_n:
+        grid_n = params.lid_widths * n
+        default = f"g2_ibex_n{n}" if sublayer_factor == 1 else f"g2_ibex_n{n}v{sublayer_factor}"
+        stack = dataclasses.replace(stack, name=name or default, grid=(grid_n, grid_n)).validate()
+        side = stack.size_um[0]
+        if abs(math.floor(side / grid_n * 1000) / 1000 * grid_n - side) >= 1e-10:
+            raise ValueError(f"3D-ICE effective grid differs from common grid for n={n}")
 
     effective_die_um = g2.PAD_UM if die_side_um is None else die_side_um
     if die_side_um is not None and die_side_um != g2.PAD_UM:
@@ -114,28 +168,29 @@ def build_f2f_stack(
         mats["hybrid"] = model.bond_material(_CU_K, _OX_K, float(bond_metal_fraction), _CU_CV, _OX_CV)
         stack = dataclasses.replace(stack, materials=mats).validate()
 
-    out_dir = Path(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    stack_path = out_dir / "stack.yaml"
-    yaml_bytes = yaml.safe_dump(g2.stack_document(stack), sort_keys=False).encode("utf-8")
-    g4.atomic_bytes(stack_path, yaml_bytes)
-    model.load(stack_path)  # round-trip contract check
-    stack_sha = g4.digest_file(stack_path)
-    write_sha256_sidecar(stack_path, stack_sha)
-
     meta = {
-        "name": stack.name,
-        "stack_yaml": stack_path.name,
-        "stack_sha256": stack_sha,
         "n": int(n),
         "sublayer_factor": int(sublayer_factor),
         "die_side_um": float(effective_die_um),
-        "grid": list(stack.grid),
-        "size_um": list(stack.size_um),
-        "thermal_planes": sum(1 for _ in stack.sublayers()),
         "params": dataclasses.asdict(params),
         "bond_metal_fraction": None if bond_metal_fraction is None else float(bond_metal_fraction),
     }
+    return stack, meta
+
+
+def _write_stack(out_dir: Path, stack, meta: dict) -> dict:
+    """Write stack.yaml (round-trip checked), its sha256 sidecar and stack_meta.json; return the metadata."""
+    g2, g4 = load_g2(), load_g4()
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stack_path = out_dir / "stack.yaml"
+    g4.atomic_bytes(stack_path, yaml.safe_dump(g2.stack_document(stack), sort_keys=False).encode("utf-8"))
+    model.load(stack_path)  # round-trip contract check
+    stack_sha = g4.digest_file(stack_path)
+    write_sha256_sidecar(stack_path, stack_sha)
+    meta = {"name": stack.name, "stack_yaml": stack_path.name, "stack_sha256": stack_sha, **meta,
+            "grid": list(stack.grid), "size_um": list(stack.size_um),
+            "thermal_planes": sum(1 for _ in stack.sublayers())}
     g4.write_json_atomic(out_dir / "stack_meta.json", meta)
     return meta
 
@@ -190,6 +245,19 @@ def _write_power_bundle(
     return meta
 
 
+def _g3_load_n(n: int) -> int:
+    """The grid G3 maps are loaded at: n itself up to G3_MAP_N, else G3_MAP_N (n must then be a multiple of it)."""
+    if n > G3_MAP_N and n % G3_MAP_N:
+        raise ValueError(f"n={n} above {G3_MAP_N} must be a multiple of {G3_MAP_N}")
+    return min(n, G3_MAP_N)
+
+
+def _split_to(a, n_g3: int, n: int) -> np.ndarray:
+    """Spread each n_g3 x n_g3 cell's power evenly over its (n/n_g3)^2 sub-cells (identity when n == n_g3)."""
+    split = np.full((n // n_g3, n // n_g3), (n_g3 / n) ** 2)
+    return np.kron(np.asarray(a, dtype=np.float64).reshape(n_g3, n_g3), split)
+
+
 def build_power_g3(
     g3_dir: Path,
     unit_id: str,
@@ -218,10 +286,11 @@ def build_power_g3(
         expected_sha = check_sha256_format(manifest_sha, "manifest_sha")
         corner_note, power_label = None, None
 
+    n_g3 = _g3_load_n(n)
     dyn, leak_anchor, g3_meta = g4.load_g3_unit_power(
-        Path(g3_dir), unit_id, n_coarse=n, expected_manifest_sha=expected_sha
+        Path(g3_dir), unit_id, n_coarse=n_g3, expected_manifest_sha=expected_sha
     )
-    half = n * n
+    half = n_g3 * n_g3
     extra = {
         "mode": "g3",
         "unit_id": unit_id,
@@ -232,15 +301,10 @@ def build_power_g3(
         "maps_sha256": g3_meta["maps_sha256"],
         "coarsening_rel_err": g3_meta["coarsening_rel_err"],
         "g3_tier_totals_W": g3_meta["tier_totals_W"],
+        "grid_resample": f"G3 maps loaded at {n_g3}x{n_g3}, written at {n}x{n}",
     }
-    return _write_power_bundle(
-        out_dir,
-        dyn[:half].reshape(n, n),
-        dyn[half:].reshape(n, n),
-        leak_anchor[:half].reshape(n, n),
-        leak_anchor[half:].reshape(n, n),
-        extra,
-    )
+    maps = [_split_to(a, n_g3, n) for a in (dyn[:half], dyn[half:], leak_anchor[:half], leak_anchor[half:])]
+    return _write_power_bundle(out_dir, *maps, extra)
 
 
 def build_power_g3_all(
@@ -259,7 +323,8 @@ def build_power_g3_all(
     g3_dir = Path(g3_dir)
     if manifest_sha is not None:
         verify_optional_sha(g3_dir / "power_manifest.json", manifest_sha, label="manifest_sha")
-    cases, maps_by_case, provenance = g2.load_g3_workload_maps(g3_dir, expected_corner=corner, n_coarse=n)
+    n_g3 = _g3_load_n(n)
+    cases, maps_by_case, provenance = g2.load_g3_workload_maps(g3_dir, expected_corner=corner, n_coarse=n_g3)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []
@@ -271,8 +336,8 @@ def build_power_g3_all(
         npz_path = unit_out / "power_total.npz"
         g4.write_npz_atomic(
             npz_path,
-            bottom_total_W=np.asarray(local["bottom"], dtype=np.float64),
-            upper_total_W=np.asarray(local["upper"], dtype=np.float64),
+            bottom_total_W=_split_to(local["bottom"], n_g3, n),
+            upper_total_W=_split_to(local["upper"], n_g3, n),
             n=np.array(n, dtype=np.int64),
         )
         sha = g4.digest_file(npz_path)
