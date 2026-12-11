@@ -1,0 +1,7 @@
+all=638 UB=374 UIO=17 BIO=246 UBIO=1 UNK=0
+cross_tier_all 638
+upper_bottom 374
+upper_io 17
+bottom_io 246
+upper_bottom_io 1
+unknown 0
