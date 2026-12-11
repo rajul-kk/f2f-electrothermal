@@ -873,13 +873,13 @@ def face_grid_overlaps(
 ) -> tuple[np.ndarray, np.ndarray]:
     """Return 1D interval overlap matrices (ox, oy) of shapes (N_faces, nx) and (N_faces, ny).
 
-    Each face is treated as [cx - dx/2, cx + dx/2] x [cy - dy/2, cy + dy/2].
+    Each face is treated as [cx - dx/2, cx + dx/2] x [cy - dy/2, cy + dy/2]; dx, dy are scalars or one per face.
     Touching-edge noise below 1e-12 * dx (or dy) is zeroed.
     """
     pts = np.asarray(centres, dtype=np.float64)
     if pts.ndim != 2 or pts.shape[1] < 2:
         raise ValueError(f"centres must have shape (N, 3) or (N, 2), got {pts.shape}")
-    if not (dx > 0 and dy > 0):
+    if not (np.all(np.asarray(dx) > 0) and np.all(np.asarray(dy) > 0)):
         raise ValueError("dx and dy must be positive")
     xe = np.asarray(x_edges, dtype=np.float64)
     ye = np.asarray(y_edges, dtype=np.float64)
@@ -892,8 +892,8 @@ def face_grid_overlaps(
     # 1D interval overlaps: (N_faces, nx) and (N_faces, ny); drop 1-ULP touching-edge noise.
     ox = np.maximum(0.0, np.minimum(fx1[:, None], xe[1:][None, :]) - np.maximum(fx0[:, None], xe[:-1][None, :]))
     oy = np.maximum(0.0, np.minimum(fy1[:, None], ye[1:][None, :]) - np.maximum(fy0[:, None], ye[:-1][None, :]))
-    ox[ox < 1e-12 * dx] = 0.0
-    oy[oy < 1e-12 * dy] = 0.0
+    ox[ox < 1e-12 * np.reshape(dx, (-1, 1))] = 0.0
+    oy[oy < 1e-12 * np.reshape(dy, (-1, 1))] = 0.0
     return ox, oy
 
 
