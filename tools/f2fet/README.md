@@ -42,7 +42,10 @@ Builds a folded F2F two-tier stack via `gates/g2/dry_stack.py` (`build_stack`, `
 
 - **Inputs**:
   - `--out <dir>` (required): output directory.
-  - `--n <16|32>` (default `16`): die grid cells per side.
+  - `--n <16|32|64>` (default `16`): die grid cells per side (64 is the n16 stack on a finer grid).
+  - `--variant {f2f,m3d}` (default `f2f`): `m3d` swaps the upper die and hybrid bond for a 100 nm silicon film
+    (k 65) on a 100 nm ILD (k 1.38), values from `docs/m3d-params.md`; the F2F-only options below are refused.
+  - `--miv-fraction <float>` (`m3d` only, default `0`): copper MIV area fraction mixed into the ILD's k.
   - `--sublayer-factor <int>` (default `1`): vertical sublayer multiplier (`1` = G2 `n16`, `2` = G2 `n16v2`).
   - `--die-side-um <float>` (default `52.352`): square die side in um.
   - `--beol-thickness-scale <float>` (default `1.0`): BEOL thickness scale.
@@ -67,7 +70,8 @@ power density specification.
 
 - **Inputs**:
   - `--out <dir>` (required): output directory.
-  - `--n <int>` (default `16`): target die grid cells per side.
+  - `--n <int>` (default `16`): target die grid cells per side. Above 32 (G3's map grid) it must be a multiple of
+    32; each G3 cell's power is then split evenly over its sub-cells (`power_meta.json` `grid_resample`).
   - Source (mutually exclusive, one required):
     - `--g3-dir <dir>`: G3 power record directory (`power_manifest.json` + `results/<unit>/{receipt.json,maps_32x32.npz}`).
       - Single-unit mode (`dry_loop.load_g3_unit_power`): `--unit <unit_id>` plus `--power-source {v2-ff,v3-tt,v4-tt-test}` and/or `--manifest-sha <64-hex>`.
@@ -97,6 +101,9 @@ corruption is refused rather than silently rebuilt.
   - `--no-d4`: disable D4 symmetry reduction for 3D-ICE.
 - **Outputs** (in `--cache-dir/<cache_key>/` and/or `--out`):
   - `R.npz` (`R`, `dies`, `die_n`, `ambient_K`), `R.npz.sha256`, `receipt.json` (hashes, matrix diagnostics, L88 cost projection, wall time, container peak RAM, `cache_key`, `cache_hit`).
+- **Memory budget**: the projected peak (the solver's own G2 cost prior, plus the dense `R`) is checked against the
+  container's cgroup `memory.max`, i.e. `f2fet.sh --memory`; over it, the build is refused (`refused-by-budget`,
+  exit 2). Set `--memory` above the printed projection (an n64 PACT operator projects about 20 GiB, 3D-ICE about 14).
 
 ### `f2fet margin`
 

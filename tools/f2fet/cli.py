@@ -10,7 +10,7 @@ from pathlib import Path
 from .margin import run_margin
 from .operator import SOLVERS, build_or_load_operator
 from .perron import run_perron
-from .stack_power import build_f2f_stack, build_power_g3, build_power_g3_all, build_power_uniform
+from .stack_power import build_f2f_stack, build_m3d_stack, build_power_g3, build_power_g3_all, build_power_uniform
 from .sweep import run_sweep
 
 
@@ -21,7 +21,7 @@ def build_parser() -> argparse.ArgumentParser:
     # stack
     p_st = sub.add_parser("stack", help="Build a folded F2F stack YAML and its SHA-256.")
     p_st.add_argument("--out", type=Path, required=True, help="Output directory for stack.yaml and metadata.")
-    p_st.add_argument("--n", type=int, default=16, help="Die grid cells per side (16 or 32; default 16).")
+    p_st.add_argument("--n", type=int, default=16, help="Die grid cells per side (16, 32 or 64; default 16).")
     p_st.add_argument("--sublayer-factor", type=int, default=1, help="Vertical sublayer multiplier (default 1).")
     p_st.add_argument("--die-side-um", type=float, default=None, help="Square die side in um (default 52.352).")
     p_st.add_argument("--beol-thickness-scale", type=float, default=1.0, help="BEOL thickness scale (default 1.0).")
@@ -38,6 +38,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_st.add_argument("--lid-widths", type=int, default=3, help="Lid width in die widths (default 3).")
     p_st.add_argument("--cooler-r", type=float, default=0.5, help="Cooler thermal resistance K/W (default 0.5).")
     p_st.add_argument("--name", type=str, default=None, help="Optional stack name override.")
+    p_st.add_argument("--variant", choices=("f2f", "m3d"), default="f2f",
+                      help="f2f (default) or m3d: thin top film and ILD in place of the bond (docs/m3d-params.md).")
+    p_st.add_argument("--miv-fraction", type=float, default=None, help="m3d only: MIV copper area fraction in the ILD.")
     p_st.add_argument("--package-root", type=Path, default=None, help="OpenTSense root with configs/ and gates/g93/.")
 
     # power
@@ -114,22 +117,32 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         if args.command == "stack":
-            res = build_f2f_stack(
-                args.out,
+            common = dict(
                 n=args.n,
                 sublayer_factor=args.sublayer_factor,
                 die_side_um=args.die_side_um,
                 beol_thickness_scale=args.beol_thickness_scale,
                 beol_k=args.beol_k,
-                hybrid_R_mm2K_W=args.hybrid_r,
-                bond_metal_fraction=args.bond_metal_fraction,
-                si_thickness_scale=args.si_thickness_scale,
                 tim_R_scale=args.tim_r_scale,
                 lid_widths=args.lid_widths,
                 cooler_R_K_W=args.cooler_r,
                 name=args.name,
                 package_root=args.package_root,
             )
+            if args.variant == "m3d":
+                if args.hybrid_r is not None or args.bond_metal_fraction is not None or args.si_thickness_scale != 1.0:
+                    ap.error("--hybrid-r, --bond-metal-fraction and --si-thickness-scale are f2f only")
+                res = build_m3d_stack(args.out, miv_fraction=args.miv_fraction or 0.0, **common)
+            else:
+                if args.miv_fraction is not None:
+                    ap.error("--miv-fraction is m3d only")
+                res = build_f2f_stack(
+                    args.out,
+                    hybrid_R_mm2K_W=args.hybrid_r,
+                    bond_metal_fraction=args.bond_metal_fraction,
+                    si_thickness_scale=args.si_thickness_scale,
+                    **common,
+                )
             print(json.dumps(res, indent=2))
             return 0
 
