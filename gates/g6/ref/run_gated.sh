@@ -23,11 +23,9 @@ printf '%s\n' "${jobs[@]}" | xargs -P 3 -L 1 sh -c \
     'bash gates/g6/ref/run_ref.sh window "$0" v4-tt-test "$1" '"$BASE"' > '"$R"'/gated-"$0".log 2>&1; rc=$?
      echo "window $0 $1 rc=$rc"; exit $rc' || invalid "a window run failed (gated-v1NN.log)"
 bash gates/g6/ref/run_eval.sh "$E" "${refs[@]}" || invalid "solvers on the windows failed"
-for _ in $(seq 360); do   # at most 12 h for the mesh (ref-dry.log) and flow-model (ref-flow-v4.log) runs
-    grep -q '^full_v3 rc=' "$R/ref-dry.log" && grep -q '^rc=' "$R/ref-flow-v4.log" 2>/dev/null && break; sleep 120
-done
-grep -q '^full_v3 rc=0$' "$R/ref-dry.log" && grep -q '^rc=0$' "$R/ref-flow-v4.log" \
-    || invalid "flow-model or mesh run failed or did not end within 12 h (ref-flow-v4.log, ref-dry.log)"
+# The flow-model run (ref_full_v4) is done; its ref.json ok is checked by the verdict step.
+for _ in $(seq 360); do grep -q '^full_v3 rc=' "$R/ref-dry.log" && break; sleep 120; done   # at most 12 h
+grep -q '^full_v3 rc=0$' "$R/ref-dry.log" || invalid "mesh run failed or did not end within 12 h (ref-dry.log)"
 bash gates/g6/ref/run_eval.sh "$E" "$R/ref_full_v1" "$R/ref_full_v4" "$R/ref_full_v3" \
     || invalid "solvers on the validity runs failed"
 PYTHONPATH=gates/g4/record/2026-11-22_dry_v1/stage/pkg python -B gates/g6/ref/evaluate.py verdict "$E" \
