@@ -1,0 +1,21 @@
+[2026-12-02T20:21:03Z] start clone (at most 37782s)
+[2026-12-02T20:22:30Z] end clone rc=0 after 87s
+[2026-12-02T20:22:30Z] start checkout (at most 37695s)
+[2026-12-02T20:26:27Z] end checkout rc=0 after 237s
+[2026-12-02T20:26:40Z] start setup (at most 37445s)
+[2026-12-02T20:36:27Z] end setup rc=0 after 587s
+[2026-12-02T20:36:39Z] start versions (at most 36846s)
+[2026-12-02T20:36:40Z] end versions rc=0 after 1s
+[2026-12-02T20:36:40Z] start clone_pin3d (at most 36845s)
+[2026-12-02T20:36:50Z] end clone_pin3d rc=0 after 10s
+[2026-12-02T20:36:50Z] start add_layers (at most 36835s)
+[2026-12-02T20:36:50Z] end add_layers rc=0 after 0s
+[2026-12-02T20:36:51Z] Probe 2 (m2n-probe2-v1-r1): S8 direct view; stop after ord-route; PIN3D_SPLIT_NET_FLOW=off; PAR_BAL_ITERATION=2; DETAILED_ROUTE_END_ITERATION=4; RAM_LIMIT_MIB=28672; design tpu
+[2026-12-02T20:36:51Z] start tpu_asap7_3D (at most 36834s)
+[2026-12-02T22:23:23Z] end tpu_asap7_3D rc=0 after 6392s
+[2026-12-02T22:23:23Z] tpu asap7_3D ok
+[2026-12-02T22:23:23Z] tpu failed in 0 of 1 techs
+[2026-12-02T22:23:23Z] Probe 2: tpu finished with run_case rc=0
+[2026-12-02T22:23:23Z] exit status 0
+[2026-12-02T22:23:42Z] results tar rc=0
+peak machine memory in use MiB 20990
