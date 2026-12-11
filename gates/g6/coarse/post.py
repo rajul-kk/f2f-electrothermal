@@ -92,7 +92,7 @@ def bin_h_eff(
 ) -> tuple[np.ndarray, np.ndarray]:
     """Bin per-face interface flux and temperature onto an (n_bins, n_bins) (ny, nx) grid by overlap area.
 
-    Each face is [cx - dx/2, cx + dx/2] x [cy - dy/2, cy + dy/2]; q*A and (T - T_amb)*A are accumulated
+    Each face is [cx - dx/2, cx + dx/2] x [cy - dy/2, cy + dy/2] (dx, dy scalars or one per face); q*A and (T - T_amb)*A are accumulated
     using exact rectangular face-bin overlap areas via `make_case.face_grid_overlaps`.
     Returns (h_eff_n16, overlap_counts).
     """
@@ -106,7 +106,7 @@ def bin_h_eff(
         raise ValueError(f"shape mismatch: centres {pts.shape}, q {q.shape}, T {t.shape}")
     if not (np.all(np.isfinite(pts)) and np.all(np.isfinite(q)) and np.all(np.isfinite(t))):
         raise ValueError("non-finite values in centres, heat flux, or temperature")
-    if not (math.isfinite(dx) and dx > 0 and math.isfinite(dy) and dy > 0):
+    if not (np.all(np.isfinite(dx) & (np.asarray(dx) > 0)) and np.all(np.isfinite(dy) & (np.asarray(dy) > 0))):
         raise ValueError("dx and dy must be positive and finite")
 
     x0, x1 = x_bounds
@@ -341,6 +341,7 @@ def _load_lid_top_h_eff(
     root: Path,
     time_name: str,
     centres: np.ndarray,
+    face_dxdy: tuple[object, object] = (mc.DX_M, mc.DY_M),
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, float]:
     """Read `<time_name>/lid/{T,wallHeatFlux}` on `lid_to_sink` and bin onto 16x16."""
     t_top = mc.parse_patch_field(root / time_name / "lid" / "T", "lid_to_sink", field_key="value")
@@ -352,9 +353,9 @@ def _load_lid_top_h_eff(
 
     # OpenFOAM wallHeatFlux is positive INTO the region; heat leaving lid into sink is -q_raw.
     q_out = -q_raw
-    face_area = mc.DX_M * mc.DY_M
+    face_area = face_dxdy[0] * face_dxdy[1]
     q_lid_top_field_w = float(np.sum(q_out * face_area))
-    h_eff, counts = bin_h_eff(centres, q_out, t_top)
+    h_eff, counts = bin_h_eff(centres, q_out, t_top, dx=face_dxdy[0], dy=face_dxdy[1])
     return h_eff, counts, t_top, q_out, q_lid_top_field_w
 
 
@@ -373,8 +374,15 @@ def evaluate_case(
     checkpoint_map_tol: float = CHECKPOINT_MAP_TOL,
     residual_thresholds: dict[str, dict[str, float]] = RESIDUAL_THRESHOLDS,
     solver_log: str | Path | None = None,
+    in_patch: str = "lidBottom",
+    q_in_w: float | None = None,
+    edges: tuple[np.ndarray, np.ndarray] | None = None,
 ) -> tuple[np.ndarray | None, dict[str, object]]:
-    """Validate convergence, energy balance, and map quality; write h_eff_n16.npy only if every check passes."""
+    """Validate convergence, energy balance, and map quality; write h_eff_n16.npy only if every check passes.
+
+    The heat enters the lid through `in_patch`; `q_in_w` is the prescribed total (default: `in_patch`'s flux `q` in
+    0/lid/T). `edges` (x, y cell edges) gives each lid-top face its own width; default the uniform DX_M x DY_M.
+    """
     if not (math.isfinite(balance_tol_rel) and balance_tol_rel > 0):
         raise ValueError("balance_tol_rel must be positive and finite")
     if not (math.isfinite(checkpoint_map_tol) and checkpoint_map_tol > 0):
@@ -399,6 +407,11 @@ def evaluate_case(
             centres = mc.parse_patch_field(c_path, "lid_to_sink", field_key="value")
         except (OSError, KeyError, ValueError) as exc:
             reasons.append(f"failed to read lid_to_sink face centres: {exc}")
+    if (edges is not None or in_patch != "lidBottom") and q_in_w is None:
+        raise ValueError("q_in_w is required when the input patch or face widths differ from the coarse case")
+    face_dxdy: tuple[object, object] = (mc.DX_M, mc.DY_M)
+    if edges is not None and centres is not None:
+        face_dxdy = tuple(np.diff(e)[np.searchsorted(e, centres[:, i]) - 1] for i, e in enumerate(edges))
 
     h_eff: np.ndarray | None = None
     counts: np.ndarray | None = None
@@ -409,7 +422,7 @@ def evaluate_case(
 
     if latest is not None and centres is not None:
         try:
-            h_eff, counts, t_top, _, q_lid_top_field_w = _load_lid_top_h_eff(root, latest, centres)
+            h_eff, counts, t_top, _, q_lid_top_field_w = _load_lid_top_h_eff(root, latest, centres, face_dxdy)
             all_positive = bool(np.all(np.isfinite(h_eff) & (h_eff > 0)))
             if not all_positive:
                 reasons.append("h_eff_n16 contains non-positive or non-finite entries")
@@ -419,10 +432,10 @@ def evaluate_case(
             reasons.append(f"failed to read/bin latest lid fields at time {latest}: {exc}")
 
         try:
-            t_bot = mc.parse_patch_field(root / latest / "lid" / "T", "lidBottom", field_key="value")
+            t_bot = mc.parse_patch_field(root / latest / "lid" / "T", in_patch, field_key="value")
             t_bot_max = float(np.max(t_bot))
         except (OSError, KeyError, ValueError) as exc:
-            reasons.append(f"failed to read lidBottom temperature at time {latest}: {exc}")
+            reasons.append(f"failed to read {in_patch} temperature at time {latest}: {exc}")
 
     # 1. Two-checkpoint lid map convergence (normalised 16x16 shape and mean h_eff each agree within 0.5%).
     checkpoint_ok = False
@@ -432,7 +445,7 @@ def evaluate_case(
         reasons.append("need at least 2 positive time checkpoints for lid map convergence check")
     elif centres is not None and h_eff is not None and all_positive:
         try:
-            h_prev, _, _, _, _ = _load_lid_top_h_eff(root, prev_time, centres)
+            h_prev, _, _, _, _ = _load_lid_top_h_eff(root, prev_time, centres, face_dxdy)
             if not np.all(np.isfinite(h_prev) & (h_prev > 0)):
                 reasons.append(f"checkpoint {prev_time} h_eff_n16 contains non-positive or non-finite entries")
             else:
@@ -483,19 +496,19 @@ def evaluate_case(
         reasons.append(f"failed to parse solver residuals: {exc}")
 
     # 3. Same-time energy balance across prescribed 10 W, lid-bottom input, lid-top field flux, and air uptake.
-    q_in_w: float | None = None
-    try:
-        q_in_field = mc.parse_patch_field(root / "0" / "lid" / "T", "lidBottom", field_key="q")
-        face_area = mc.DX_M * mc.DY_M
-        q_in_w = float(np.sum(q_in_field * face_area)) if q_in_field.ndim == 1 else float(q_in_field) * mc.LID_SIDE_M ** 2
-    except (OSError, KeyError, ValueError) as exc:
-        reasons.append(f"failed to read prescribed lidBottom flux: {exc}")
+    if q_in_w is None:
+        try:
+            q_in_field = mc.parse_patch_field(root / "0" / "lid" / "T", in_patch, field_key="q")
+            face_area = mc.DX_M * mc.DY_M
+            q_in_w = float(np.sum(q_in_field * face_area)) if q_in_field.ndim == 1 else float(q_in_field) * mc.LID_SIDE_M ** 2
+        except (OSError, KeyError, ValueError) as exc:
+            reasons.append(f"failed to read prescribed {in_patch} flux: {exc}")
 
     same_time_ok = False
     q_to_air_w: float | None = None
     q_lid_bot_whf_w: float | None = None
     q_lid_to_sink_whf_w: float | None = None
-    dat_times: dict[str, float | None] = {"air_to_sink": None, "lidBottom": None, "lid_to_sink": None}
+    dat_times: dict[str, float | None] = {"air_to_sink": None, in_patch: None, "lid_to_sink": None}
 
     if latest is not None:
         t_target = float(latest)
@@ -510,11 +523,11 @@ def evaluate_case(
 
         try:
             lid_whf_dat = v1_check.find_postproc_dat(root, "lidWallHeatFlux", "wallHeatFlux.dat", region="lid")
-            lid_bot_whf = parse_wall_heat_flux_at_time(lid_whf_dat, patch="lidBottom", target_time=t_target)
+            lid_bot_whf = parse_wall_heat_flux_at_time(lid_whf_dat, patch=in_patch, target_time=t_target)
             lid_top_whf = parse_wall_heat_flux_at_time(lid_whf_dat, patch="lid_to_sink", target_time=t_target)
             q_lid_bot_whf_w = float(lid_bot_whf["Q_signed_W"])
             q_lid_to_sink_whf_w = -float(lid_top_whf["Q_signed_W"])
-            dat_times["lidBottom"] = float(lid_bot_whf["time"])
+            dat_times[in_patch] = float(lid_bot_whf["time"])
             dat_times["lid_to_sink"] = float(lid_top_whf["time"])
         except (OSError, ValueError) as exc:
             same_time_errors.append(f"lidWallHeatFlux at time {latest}: {exc}")
