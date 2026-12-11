@@ -22,6 +22,7 @@ from opentsense.thermal import response, run, runaway
 from . import (
     IMAGE,
     check_sha256_format,
+    load_g2,
     load_g4,
     read_sha256_sidecar,
     verify_optional_sha,
@@ -49,6 +50,15 @@ def load_r(r_path: Path, r_sha: str) -> tuple[np.ndarray, int]:
     if dies != DIES or r_mat.shape != (n_total, n_total) or not np.isfinite(r_mat).all():
         raise ValueError(f"operator {r_path}: unexpected shape {r_mat.shape}, dies {dies} or nonfinite values")
     return r_mat, die_n
+
+
+def container_mem_cap_bytes(default: int, path: Path = Path("/sys/fs/cgroup/memory.max")) -> int:
+    """This container's cgroup v2 memory limit (f2fet.sh --memory); `default` when unlimited or not in one."""
+    try:
+        value = path.read_text(encoding="utf-8").strip()
+    except OSError:
+        return default
+    return int(value) if value.isdigit() else default
 
 
 def operator_cache_key(stack_sha256: str, solver: str, image: str = IMAGE) -> str:
@@ -268,7 +278,12 @@ def _build_general_operator(
     """General path for stacks whose die window is not centered-third (lid_widths != 3)."""
     g4 = load_g4()
     _, _, _, _, n = _die_window(stack)
-    proj = g4.project_operator_cost(stack, mem_cap_bytes=mem_cap_bytes)
+    proj = load_g2().project_cost(stack, solver, mem_cap_bytes=mem_cap_bytes)
+    r_bytes = (2 * n * n) ** 2 * 8  # the dense float64 R held beside the solver
+    proj["r_matrix_bytes"] = r_bytes
+    proj["projected_peak_bytes"] += r_bytes
+    proj["projected_peak_gib"] = proj["projected_peak_bytes"] / 1024**3
+    proj["exceeds_cap"] = proj["projected_peak_bytes"] > mem_cap_bytes
     build_dir.mkdir(parents=True, exist_ok=True)
     record = {
         "stage": "operator",
@@ -387,7 +402,7 @@ def build_or_load_operator(
         return True, {**cached, "cache_hit": True}
 
     mem_fn = g4.cgroup_peak_bytes if memory_peak is None else memory_peak
-    cap_bytes = g4.CONTAINER_MEM_CAP_BYTES if mem_cap_bytes is None else mem_cap_bytes
+    cap_bytes = container_mem_cap_bytes(g4.CONTAINER_MEM_CAP_BYTES) if mem_cap_bytes is None else mem_cap_bytes
 
     if build_fn is not None:
         effective_builder = build_fn
@@ -404,7 +419,7 @@ def build_or_load_operator(
     tmp_root = Path(tempfile.mkdtemp(prefix=f".f2fet-op-{cache_key[:12]}-", dir=target_dir.parent))
     build_dir = tmp_root / "build"
     try:
-        if _is_centered_third(stack, i0, i1, j0, j1, n):
+        if solver == "pact" and _is_centered_third(stack, i0, i1, j0, j1, n):  # G4's budget is PACT's
             stage_bundle = tmp_root / "bundle"
             (stage_bundle / "n16").mkdir(parents=True)
             shutil.copyfile(stack_path, stage_bundle / "n16" / "stack.yaml")

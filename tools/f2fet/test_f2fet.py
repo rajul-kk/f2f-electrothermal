@@ -17,6 +17,7 @@ if str(TOOLS_DIR) not in sys.path:
 
 import f2fet
 from f2fet import cli, margin, operator, perron, stack_power, sweep
+from opentsense.stack import model
 
 g2 = f2fet.load_g2()
 g4 = f2fet.load_g4()
@@ -159,7 +160,7 @@ def test_stack_custom_die_side_bond_fraction_and_arg_checks(tmp_path):
         stack_power.build_f2f_stack(tmp_path / "bad2", bond_metal_fraction=1.5)
     with pytest.raises(ValueError, match="die_side_um"):
         stack_power.build_f2f_stack(tmp_path / "bad3", die_side_um=-10.0)
-    with pytest.raises(ValueError, match="nested 16/32"):
+    with pytest.raises(ValueError, match="16, 32 or 64"):
         stack_power.build_f2f_stack(tmp_path / "bad4", n=8)
     with pytest.raises(ValueError, match="lid_widths"):
         stack_power.build_f2f_stack(tmp_path / "bad5", lid_widths=1)
@@ -624,3 +625,84 @@ def test_conflicting_sidecar_refused_beside_receipt(tmp_path):
     (pw_dir / "power.npz.sha256").write_text("0" * 64 + "  power.npz\n")
     with pytest.raises(ValueError):
         margin.load_power_verified(pw_dir)
+
+
+def test_n64_stack_is_the_n16_stack_on_a_finer_grid(tmp_path):
+    """f2fet-grid64: n=64 (beyond the recorded G2 16/32 grids) changes only the grid and the name."""
+    m16 = stack_power.build_f2f_stack(tmp_path / "s16", n=16)
+    m64 = stack_power.build_f2f_stack(tmp_path / "s64", n=64)
+    assert m64["n"] == 64 and m64["grid"] == [192, 192] and m64["size_um"] == m16["size_um"]
+    s16, s64 = (model.load(tmp_path / d / "stack.yaml") for d in ("s16", "s64"))
+    assert s64.name == "g2_ibex_n64" and s64.layers == s16.layers and s64.materials == s16.materials
+    with pytest.raises(ValueError, match="16, 32 or 64"):
+        stack_power.build_f2f_stack(tmp_path / "bad", n=48)
+
+
+def test_n64_g3_power_splits_each_32_cell_evenly(tmp_path):
+    g3_dir, man_sha = _write_synth_g3_record(tmp_path)
+    stack_power.build_power_g3(g3_dir, "prog/w000", tmp_path / "p32", n=32, manifest_sha=man_sha)
+    stack_power.build_power_g3(g3_dir, "prog/w000", tmp_path / "p64", n=64, manifest_sha=man_sha)
+    with np.load(tmp_path / "p32" / "power.npz") as a, np.load(tmp_path / "p64" / "power.npz") as b:
+        for key in ("bottom_dyn_W", "upper_dyn_W"):
+            assert b[key].shape == (64, 64)
+            np.testing.assert_allclose(b[key].reshape(32, 2, 32, 2).sum(axis=(1, 3)), a[key], rtol=1e-15, atol=0)
+            np.testing.assert_array_equal(b[key][0::2, 0::2], b[key][1::2, 1::2])
+    meta64 = json.loads((tmp_path / "p64" / "power_meta.json").read_text())
+    assert meta64["grid_resample"] == "G3 maps loaded at 32x32, written at 64x64"
+    rel = stack_power.build_power_g3_all(g3_dir, tmp_path / "all64", n=64, manifest_sha=man_sha)["cases"][0]["power_total_npz"]
+    stack_power.build_power_g3_all(g3_dir, tmp_path / "all32", n=32, manifest_sha=man_sha)
+    with np.load(tmp_path / "all64" / rel) as t64, np.load(tmp_path / "all32" / rel) as t32:
+        for key in ("bottom_total_W", "upper_total_W"):
+            np.testing.assert_allclose(t64[key].reshape(32, 2, 32, 2).sum(axis=(1, 3)), t32[key], rtol=1e-15, atol=0)
+
+
+def test_operator_cap_follows_the_container_and_ice_projects_as_ice(tmp_path, monkeypatch):
+    """L137: the cap is the container's memory.max; ICE is projected with ICE's own cost, plus the dense R."""
+    lim = tmp_path / "memory.max"
+    assert operator.container_mem_cap_bytes(7, lim) == 7
+    lim.write_text("max\n")
+    assert operator.container_mem_cap_bytes(7, lim) == 7
+    lim.write_text("3221225472\n")
+    assert operator.container_mem_cap_bytes(7, lim) == 3221225472
+    st_path, _ = _write_synth_stack(tmp_path / "s" / "stack.yaml", lid_widths=2, die_n=4)
+    recs = {}
+    for solver in ("pact", "ice"):
+        ok, recs[solver] = operator.build_or_load_operator(
+            st_path, solver=solver, out_dir=tmp_path / solver, build_fn=lambda *_: 1 / 0,
+            memory_peak=lambda: 1024, image=f2fet.IMAGE, mem_cap_bytes=1)
+        assert ok is False and recs[solver]["status"] == "refused-by-budget"
+    pact, ice = (recs[s]["cost_projection"] for s in ("pact", "ice"))
+    assert pact["solver_grid_nodes"] - ice["solver_grid_nodes"] == 8 * 8  # PACT adds one film plane
+    assert ice["r_matrix_bytes"] == (2 * 4 * 4) ** 2 * 8
+    # No cap passed: the container's limit is used; a centered-third ICE build takes the same ICE projection.
+    monkeypatch.setattr(operator, "container_mem_cap_bytes", lambda default: 5)
+    st3_path, _ = _write_synth_stack(tmp_path / "s3" / "stack.yaml", lid_widths=3, die_n=4)
+    ok, rec = operator.build_or_load_operator(
+        st3_path, solver="ice", out_dir=tmp_path / "ice3", build_fn=lambda *_: 1 / 0,
+        memory_peak=lambda: 1024, image=f2fet.IMAGE)
+    assert ok is False and rec["cost_projection"]["cap_bytes"] == 5 and "r_matrix_bytes" in rec["cost_projection"]
+
+
+def test_m3d_stack_replaces_the_bond_with_film_and_ild(tmp_path):
+    """a9-m3d-stack: G2's dies and footprint, the upper tier a thin film under its BEOL, an ILD for the bond."""
+    meta = stack_power.build_m3d_stack(tmp_path / "m3d", n=16, miv_fraction=6e-4)
+    f2f_meta = stack_power.build_f2f_stack(tmp_path / "f2f", n=16)
+    st, f2f = (model.load(tmp_path / d / "stack.yaml") for d in ("m3d", "f2f"))
+    assert [l.name for l in st.layers] == ["lid", "tim", "upper_beol", "upper", "ild", "bottom_beol", "bottom"]
+    by = {l.name: l for l in st.layers}
+    assert by["upper"].die and by["upper"].thickness_um == 0.1 and by["upper"].source_side == "top"
+    assert by["ild"].thickness_um == 0.1 and not by["ild"].die
+    assert st.materials["silicon_film"].k == 65.0
+    assert st.materials["ild"].k == pytest.approx(6e-4 * 400.0 + (1 - 6e-4) * 1.38)
+    assert st.size_um == f2f.size_um and st.grid == f2f.grid
+    assert [r.rect_um for r in by["ild"].regions] == [r.rect_um for r in {l.name: l for l in f2f.layers}["hybrid"].regions]
+    assert meta["variant"] == "m3d" and meta["stack_sha256"] != f2f_meta["stack_sha256"]
+
+
+def test_cli_m3d_variant_and_f2f_only_options(tmp_path, capsys):
+    assert cli.main(["stack", "--out", str(tmp_path / "m"), "--variant", "m3d", "--miv-fraction", "6e-4"]) == 0
+    assert json.loads((tmp_path / "m" / "stack_meta.json").read_text())["m3d"]["miv_fraction"] == 6e-4
+    with pytest.raises(SystemExit):
+        cli.main(["stack", "--out", str(tmp_path / "x"), "--variant", "m3d", "--hybrid-r", "2.0"])
+    with pytest.raises(SystemExit):
+        cli.main(["stack", "--out", str(tmp_path / "y"), "--miv-fraction", "0.1"])
