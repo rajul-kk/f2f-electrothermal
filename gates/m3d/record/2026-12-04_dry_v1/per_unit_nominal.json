@@ -1,0 +1,263 @@
+{
+ "crc32__w000": {
+  "f2f": {
+   "bottom_peak_K": 317.391,
+   "upper_peak_K": 314.764,
+   "bottom_mean_K": 317.282,
+   "upper_mean_K": 314.723,
+   "s_star_stack": 557.99,
+   "s_star_bottom": 916.97,
+   "s_star_upper": 1238.37
+  },
+  "m3d_f0": {
+   "bottom_peak_K": 315.274,
+   "upper_peak_K": 315.013,
+   "bottom_mean_K": 315.137,
+   "upper_mean_K": 314.543,
+   "s_star_stack": 627.95,
+   "s_star_bottom": 1219.11,
+   "s_star_upper": 1242.55
+  },
+  "m3d_f6e-4": {
+   "bottom_peak_K": 315.26,
+   "upper_peak_K": 315.008,
+   "bottom_mean_K": 315.123,
+   "upper_mean_K": 314.543,
+   "s_star_stack": 628.4,
+   "s_star_bottom": 1221.69,
+   "s_star_upper": 1242.9
+  }
+ },
+ "crc32__w001": {
+  "f2f": {
+   "bottom_peak_K": 317.349,
+   "upper_peak_K": 314.725,
+   "bottom_mean_K": 317.24,
+   "upper_mean_K": 314.684,
+   "s_star_stack": 558.58,
+   "s_star_bottom": 917.94,
+   "s_star_upper": 1239.85
+  },
+  "m3d_f0": {
+   "bottom_peak_K": 315.235,
+   "upper_peak_K": 314.974,
+   "bottom_mean_K": 315.097,
+   "upper_mean_K": 314.504,
+   "s_star_stack": 628.62,
+   "s_star_bottom": 1220.23,
+   "s_star_upper": 1244.04
+  },
+  "m3d_f6e-4": {
+   "bottom_peak_K": 315.221,
+   "upper_peak_K": 314.969,
+   "bottom_mean_K": 315.083,
+   "upper_mean_K": 314.504,
+   "s_star_stack": 629.06,
+   "s_star_bottom": 1222.8,
+   "s_star_upper": 1244.39
+  }
+ },
+ "crc32__w002": {
+  "f2f": {
+   "bottom_peak_K": 317.386,
+   "upper_peak_K": 314.759,
+   "bottom_mean_K": 317.277,
+   "upper_mean_K": 314.718,
+   "s_star_stack": 557.8,
+   "s_star_bottom": 916.46,
+   "s_star_upper": 1238.54
+  },
+  "m3d_f0": {
+   "bottom_peak_K": 315.269,
+   "upper_peak_K": 315.008,
+   "bottom_mean_K": 315.132,
+   "upper_mean_K": 314.538,
+   "s_star_stack": 627.78,
+   "s_star_bottom": 1218.34,
+   "s_star_upper": 1242.73
+  },
+  "m3d_f6e-4": {
+   "bottom_peak_K": 315.255,
+   "upper_peak_K": 315.003,
+   "bottom_mean_K": 315.118,
+   "upper_mean_K": 314.538,
+   "s_star_stack": 628.26,
+   "s_star_bottom": 1220.91,
+   "s_star_upper": 1243.08
+  }
+ },
+ "crc32__w003": {
+  "f2f": {
+   "bottom_peak_K": 317.355,
+   "upper_peak_K": 314.73,
+   "bottom_mean_K": 317.246,
+   "upper_mean_K": 314.689,
+   "s_star_stack": 558.42,
+   "s_star_bottom": 917.68,
+   "s_star_upper": 1239.41
+  },
+  "m3d_f0": {
+   "bottom_peak_K": 315.24,
+   "upper_peak_K": 314.98,
+   "bottom_mean_K": 315.103,
+   "upper_mean_K": 314.509,
+   "s_star_stack": 628.4,
+   "s_star_bottom": 1219.97,
+   "s_star_upper": 1243.6
+  },
+  "m3d_f6e-4": {
+   "bottom_peak_K": 315.226,
+   "upper_peak_K": 314.975,
+   "bottom_mean_K": 315.089,
+   "upper_mean_K": 314.509,
+   "s_star_stack": 628.88,
+   "s_star_bottom": 1222.55,
+   "s_star_upper": 1243.95
+  }
+ },
+ "default": {
+  "f2f": {
+   "bottom_peak_K": 344.737,
+   "upper_peak_K": 343.93,
+   "bottom_mean_K": 344.276,
+   "upper_mean_K": 340.81,
+   "s_star_stack": 244.45,
+   "s_star_bottom": 380.24,
+   "s_star_upper": 588.6
+  },
+  "m3d_f0": {
+   "bottom_peak_K": 344.369,
+   "upper_peak_K": 377.555,
+   "bottom_mean_K": 341.092,
+   "upper_mean_K": 340.302,
+   "s_star_stack": 278.39,
+   "s_star_bottom": 521.01,
+   "s_star_upper": 568.4
+  },
+  "m3d_f6e-4": {
+   "bottom_peak_K": 344.371,
+   "upper_peak_K": 377.163,
+   "bottom_mean_K": 341.073,
+   "upper_mean_K": 340.302,
+   "s_star_stack": 278.76,
+   "s_star_bottom": 522.14,
+   "s_star_upper": 569.28
+  }
+ },
+ "idle__w000": {
+  "f2f": {
+   "bottom_peak_K": 317.889,
+   "upper_peak_K": 315.171,
+   "bottom_mean_K": 317.787,
+   "upper_mean_K": 315.127,
+   "s_star_stack": 536.69,
+   "s_star_bottom": 885.31,
+   "s_star_upper": 1184.74
+  },
+  "m3d_f0": {
+   "bottom_peak_K": 315.699,
+   "upper_peak_K": 315.436,
+   "bottom_mean_K": 315.56,
+   "upper_mean_K": 314.942,
+   "s_star_stack": 604.57,
+   "s_star_bottom": 1181.17,
+   "s_star_upper": 1188.66
+  },
+  "m3d_f6e-4": {
+   "bottom_peak_K": 315.684,
+   "upper_peak_K": 315.431,
+   "bottom_mean_K": 315.545,
+   "upper_mean_K": 314.942,
+   "s_star_stack": 605.04,
+   "s_star_bottom": 1183.66,
+   "s_star_upper": 1188.91
+  }
+ },
+ "idle__w001": {
+  "f2f": {
+   "bottom_peak_K": 305.448,
+   "upper_peak_K": 304.792,
+   "bottom_mean_K": 305.397,
+   "upper_mean_K": 304.776,
+   "s_star_stack": 738.05,
+   "s_star_bottom": 1257.31,
+   "s_star_upper": 1561.01
+  },
+  "m3d_f0": {
+   "bottom_peak_K": 304.931,
+   "upper_peak_K": 304.868,
+   "bottom_mean_K": 304.861,
+   "upper_mean_K": 304.717,
+   "s_star_stack": 796.25,
+   "s_star_bottom": 1560.79,
+   "s_star_upper": 1560.35
+  },
+  "m3d_f6e-4": {
+   "bottom_peak_K": 304.928,
+   "upper_peak_K": 304.866,
+   "bottom_mean_K": 304.857,
+   "upper_mean_K": 304.718,
+   "s_star_stack": 796.64,
+   "s_star_bottom": 1563.31,
+   "s_star_upper": 1560.79
+  }
+ },
+ "idle__w002": {
+  "f2f": {
+   "bottom_peak_K": 317.984,
+   "upper_peak_K": 315.26,
+   "bottom_mean_K": 317.882,
+   "upper_mean_K": 315.216,
+   "s_star_stack": 535.59,
+   "s_star_bottom": 883.08,
+   "s_star_upper": 1183.24
+  },
+  "m3d_f0": {
+   "bottom_peak_K": 315.788,
+   "upper_peak_K": 315.525,
+   "bottom_mean_K": 315.649,
+   "upper_mean_K": 315.03,
+   "s_star_stack": 603.51,
+   "s_star_bottom": 1178.43,
+   "s_star_upper": 1187.16
+  },
+  "m3d_f6e-4": {
+   "bottom_peak_K": 315.774,
+   "upper_peak_K": 315.52,
+   "bottom_mean_K": 315.634,
+   "upper_mean_K": 315.03,
+   "s_star_stack": 603.98,
+   "s_star_bottom": 1180.92,
+   "s_star_upper": 1187.41
+  }
+ },
+ "idle__w003": {
+  "f2f": {
+   "bottom_peak_K": 305.448,
+   "upper_peak_K": 304.792,
+   "bottom_mean_K": 305.396,
+   "upper_mean_K": 304.776,
+   "s_star_stack": 738.05,
+   "s_star_bottom": 1257.22,
+   "s_star_upper": 1561.12
+  },
+  "m3d_f0": {
+   "bottom_peak_K": 304.931,
+   "upper_peak_K": 304.867,
+   "bottom_mean_K": 304.861,
+   "upper_mean_K": 304.717,
+   "s_star_stack": 796.25,
+   "s_star_bottom": 1560.68,
+   "s_star_upper": 1560.46
+  },
+  "m3d_f6e-4": {
+   "bottom_peak_K": 304.927,
+   "upper_peak_K": 304.866,
+   "bottom_mean_K": 304.857,
+   "upper_mean_K": 304.717,
+   "s_star_stack": 796.64,
+   "s_star_bottom": 1563.2,
+   "s_star_upper": 1560.79
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "units": [
+  "crc32__w000",
+  "crc32__w001",
+  "crc32__w002",
+  "crc32__w003",
+  "default",
+  "idle__w000",
+  "idle__w001",
+  "idle__w002",
+  "idle__w003"
+ ],
+ "summary": {
+  "f2f/nominal": {
+   "max_peak_rise_K": 44.73748271129182,
+   "min_s_star": 244.45495943657525,
+   "s_star_vs_f2f_min": 1.0,
+   "s_star_vs_f2f_max": 1.0,
+   "certificates_ok": true
+  },
+  "f2f/hot": {
+   "max_peak_rise_K": 45.04676470382179,
+   "min_s_star": 32.497958451694295,
+   "s_star_vs_f2f_min": 1.0,
+   "s_star_vs_f2f_max": 1.0,
+   "certificates_ok": true
+  },
+  "m3d_f0/nominal": {
+   "max_peak_rise_K": 77.55544381923028,
+   "min_s_star": 278.3917570771405,
+   "s_star_vs_f2f_min": 1.078844829190977,
+   "s_star_vs_f2f_max": 1.1388263822455615,
+   "certificates_ok": true
+  },
+  "m3d_f0/hot": {
+   "max_peak_rise_K": 77.83009844143265,
+   "min_s_star": 36.70650557067613,
+   "s_star_vs_f2f_min": 1.0759679035976049,
+   "s_star_vs_f2f_max": 1.129501892410796,
+   "certificates_ok": true
+  },
+  "m3d_f6e-4/nominal": {
+   "max_peak_rise_K": 77.16320992872079,
+   "min_s_star": 278.7636909017582,
+   "s_star_vs_f2f_min": 1.0793756275774617,
+   "s_star_vs_f2f_max": 1.1403478642620235,
+   "certificates_ok": true
+  },
+  "m3d_f6e-4/hot": {
+   "max_peak_rise_K": 77.43715334803846,
+   "min_s_star": 36.752963086981,
+   "s_star_vs_f2f_min": 1.0764972865187494,
+   "s_star_vs_f2f_max": 1.1309314442509193,
+   "certificates_ok": true
+  }
+ }
+}
