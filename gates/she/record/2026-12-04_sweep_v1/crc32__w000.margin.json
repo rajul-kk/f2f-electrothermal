@@ -1,0 +1,580 @@
+{
+  "status": "ok",
+  "die_n": 16,
+  "rtol": 0.0001,
+  "operator_sha256": "648baa23bd95f568cf1c7c94e482ab9af72d216d0c15c7bcc930bbecdfdfa882",
+  "stack_sha256": "9dd5b6a708cfc7697f9cc127d486031d744fecf1d2dec4bed1c89c58035ab291",
+  "solver": "pact",
+  "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e",
+  "power_mode": "g3",
+  "unit_id": "crc32/w000",
+  "power_manifest_sha256": "6c35e75f382090e96f93c101fe6acd1ea6ae8df0bbbe805a1849b1c2223b672e",
+  "maps_sha256": "da8d325c642d06a088eea3bfeb2975f4a33cc6f90d3b2c36297aafec40a934f5",
+  "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+  "operator_R_min_K_per_W": 2360.1703095086145,
+  "operator_R_projected_min_K_per_W": 2360.1703095086145,
+  "operator_positivity_ok": true,
+  "leakage_table_positive_nondecreasing": true,
+  "ambients": {
+    "nominal": {
+      "T_amb_K": 300.0,
+      "nominal": {
+        "status": "converged",
+        "rho": 0.0006777481949806864,
+        "iterations": 3,
+        "picard_it": 0,
+        "monotone": true,
+        "bottom_peak_K": 317.39115664708885,
+        "upper_peak_K": 314.7643936017845,
+        "bottom_mean_K": 317.2818499622455,
+        "upper_mean_K": 314.723240754455,
+        "picard_status": "converged",
+        "picard_iterations": 5,
+        "newton_picard_max_abs_K": 5.684341886080802e-14,
+        "upper_solution_certified": true,
+        "tarski_runaway_certified": false
+      },
+      "stack": {
+        "s_lo": 557.9721837129799,
+        "s_hi": 558.0113934167713,
+        "s_star": 557.9917882204707,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9948882409117441,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "bottom": {
+        "s_lo": 916.9408235638921,
+        "s_hi": 917.0052586363483,
+        "s_star": 916.9730405341442,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9889164493257931,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "upper": {
+        "s_lo": 1238.3245205830344,
+        "s_hi": 1238.4115398629679,
+        "s_star": 1238.368029458653,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.990897009016738,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "certificates": {
+        "all_converged_have_upper_solution": true,
+        "all_runaway_have_tarski": true,
+        "not_converged_probes": 0,
+        "api_citations": {
+          "operator": "opentsense/thermal/runaway.py:48-55",
+          "upper_solution": "opentsense/thermal/runaway.py:58-77",
+          "lowest_fixed_point": "opentsense/thermal/runaway.py:80-108",
+          "classify": "opentsense/thermal/runaway.py:111-147",
+          "critical_scale": "opentsense/thermal/runaway.py:158-183"
+        }
+      }
+    },
+    "she5": {
+      "T_amb_K": 305.0,
+      "nominal": {
+        "status": "converged",
+        "rho": 0.0008474936321889319,
+        "iterations": 3,
+        "picard_it": 0,
+        "monotone": true,
+        "bottom_peak_K": 322.3951815843237,
+        "upper_peak_K": 319.767921307983,
+        "bottom_mean_K": 322.2858718460473,
+        "upper_mean_K": 319.7267608458076,
+        "picard_status": "converged",
+        "picard_iterations": 5,
+        "newton_picard_max_abs_K": 5.684341886080802e-14,
+        "upper_solution_certified": true,
+        "tarski_runaway_certified": false
+      },
+      "stack": {
+        "s_lo": 450.3964623738948,
+        "s_hi": 450.4281125392504,
+        "s_star": 450.41228717856814,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9915362758732491,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "bottom": {
+        "s_lo": 740.1047864105674,
+        "s_hi": 740.1567948982604,
+        "s_star": 740.1307901975888,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9983013151890938,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "upper": {
+        "s_lo": 999.4380034155532,
+        "s_hi": 999.508235712459,
+        "s_star": 999.4731189471091,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9976293630055335,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "certificates": {
+        "all_converged_have_upper_solution": true,
+        "all_runaway_have_tarski": true,
+        "not_converged_probes": 0,
+        "api_citations": {
+          "operator": "opentsense/thermal/runaway.py:48-55",
+          "upper_solution": "opentsense/thermal/runaway.py:58-77",
+          "lowest_fixed_point": "opentsense/thermal/runaway.py:80-108",
+          "classify": "opentsense/thermal/runaway.py:111-147",
+          "critical_scale": "opentsense/thermal/runaway.py:158-183"
+        }
+      }
+    },
+    "she12": {
+      "T_amb_K": 312.0,
+      "nominal": {
+        "status": "converged",
+        "rho": 0.0011009506441622043,
+        "iterations": 3,
+        "picard_it": 0,
+        "monotone": true,
+        "bottom_peak_K": 329.40231169959,
+        "upper_peak_K": 326.7741776110642,
+        "bottom_mean_K": 329.292996613548,
+        "upper_mean_K": 326.73300352697595,
+        "picard_status": "converged",
+        "picard_iterations": 5,
+        "newton_picard_max_abs_K": 5.684341886080802e-14,
+        "upper_solution_certified": true,
+        "tarski_runaway_certified": false
+      },
+      "stack": {
+        "s_lo": 340.2987482235949,
+        "s_hi": 340.32266162556704,
+        "s_star": 340.31070471453364,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9906877500126178,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "bottom": {
+        "s_lo": 561.5515734177312,
+        "s_hi": 561.5910346516421,
+        "s_star": 561.5713036880724,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9945518951713855,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "upper": {
+        "s_lo": 750.1050171837583,
+        "s_hi": 750.1577284055622,
+        "s_star": 750.1313723316625,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9904791773697811,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "certificates": {
+        "all_converged_have_upper_solution": true,
+        "all_runaway_have_tarski": true,
+        "not_converged_probes": 0,
+        "api_citations": {
+          "operator": "opentsense/thermal/runaway.py:48-55",
+          "upper_solution": "opentsense/thermal/runaway.py:58-77",
+          "lowest_fixed_point": "opentsense/thermal/runaway.py:80-108",
+          "classify": "opentsense/thermal/runaway.py:111-147",
+          "critical_scale": "opentsense/thermal/runaway.py:158-183"
+        }
+      }
+    },
+    "she18": {
+      "T_amb_K": 318.0,
+      "nominal": {
+        "status": "converged",
+        "rho": 0.0014240258649833592,
+        "iterations": 3,
+        "picard_it": 0,
+        "monotone": true,
+        "bottom_peak_K": 335.41030106001006,
+        "upper_peak_K": 332.781181993357,
+        "bottom_mean_K": 335.3009799307596,
+        "upper_mean_K": 332.7399927562385,
+        "picard_status": "converged",
+        "picard_iterations": 5,
+        "newton_picard_max_abs_K": 1.1368683772161603e-13,
+        "upper_solution_certified": true,
+        "tarski_runaway_certified": false
+      },
+      "stack": {
+        "s_lo": 269.9065219783646,
+        "s_hi": 269.92548879263785,
+        "s_star": 269.9160052189031,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9913548236766396,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "bottom": {
+        "s_lo": 445.2670983643889,
+        "s_hi": 445.298388080157,
+        "s_star": 445.2827429474346,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9965151016529856,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "upper": {
+        "s_lo": 594.7336475504143,
+        "s_hi": 594.7754405480508,
+        "s_star": 594.7545436821368,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9924266236451192,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "certificates": {
+        "all_converged_have_upper_solution": true,
+        "all_runaway_have_tarski": true,
+        "not_converged_probes": 0,
+        "api_citations": {
+          "operator": "opentsense/thermal/runaway.py:48-55",
+          "upper_solution": "opentsense/thermal/runaway.py:58-77",
+          "lowest_fixed_point": "opentsense/thermal/runaway.py:80-108",
+          "classify": "opentsense/thermal/runaway.py:111-147",
+          "critical_scale": "opentsense/thermal/runaway.py:158-183"
+        }
+      }
+    },
+    "hot": {
+      "T_amb_K": 358.15,
+      "nominal": {
+        "status": "converged",
+        "rho": 0.005910128862014101,
+        "iterations": 4,
+        "picard_it": 0,
+        "monotone": true,
+        "bottom_peak_K": 375.7010391773424,
+        "upper_peak_K": 373.0547664787823,
+        "bottom_mean_K": 375.5916133384586,
+        "upper_mean_K": 373.01330652469903,
+        "picard_status": "converged",
+        "picard_iterations": 6,
+        "newton_picard_max_abs_K": 6.821210263296962e-13,
+        "upper_solution_certified": true,
+        "tarski_runaway_certified": false
+      },
+      "stack": {
+        "s_lo": 64.39741109515019,
+        "s_hi": 64.40193641646131,
+        "s_star": 64.39967371605685,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9904511256267354,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "bottom": {
+        "s_lo": 106.24442546632581,
+        "s_hi": 106.25189145221832,
+        "s_star": 106.24815839369334,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9934944346435897,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "upper": {
+        "s_lo": 140.24297098399396,
+        "s_hi": 140.25282610851738,
+        "s_star": 140.24789845969156,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9908397099953066,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "certificates": {
+        "all_converged_have_upper_solution": true,
+        "all_runaway_have_tarski": true,
+        "not_converged_probes": 0,
+        "api_citations": {
+          "operator": "opentsense/thermal/runaway.py:48-55",
+          "upper_solution": "opentsense/thermal/runaway.py:58-77",
+          "lowest_fixed_point": "opentsense/thermal/runaway.py:80-108",
+          "classify": "opentsense/thermal/runaway.py:111-147",
+          "critical_scale": "opentsense/thermal/runaway.py:158-183"
+        }
+      }
+    },
+    "hot_she5": {
+      "T_amb_K": 363.15,
+      "nominal": {
+        "status": "converged",
+        "rho": 0.006818714429100178,
+        "iterations": 4,
+        "picard_it": 0,
+        "monotone": true,
+        "bottom_peak_K": 380.73444607355975,
+        "upper_peak_K": 378.084096626879,
+        "bottom_mean_K": 380.6249953234703,
+        "upper_mean_K": 378.04257259159954,
+        "picard_status": "converged",
+        "picard_iterations": 6,
+        "newton_picard_max_abs_K": 1.4210854715202004e-12,
+        "upper_solution_certified": true,
+        "tarski_runaway_certified": false
+      },
+      "stack": {
+        "s_lo": 54.19356910328266,
+        "s_hi": 54.19737738235814,
+        "s_star": 54.19547320936975,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9914547937365541,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "bottom": {
+        "s_lo": 89.30940927562892,
+        "s_hi": 89.31568520763,
+        "s_star": 89.31254718650378,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9891784682377934,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "upper": {
+        "s_lo": 117.85556593389698,
+        "s_hi": 117.86384785540726,
+        "s_star": 117.8597068219065,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9901811142126831,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "certificates": {
+        "all_converged_have_upper_solution": true,
+        "all_runaway_have_tarski": true,
+        "not_converged_probes": 0,
+        "api_citations": {
+          "operator": "opentsense/thermal/runaway.py:48-55",
+          "upper_solution": "opentsense/thermal/runaway.py:58-77",
+          "lowest_fixed_point": "opentsense/thermal/runaway.py:80-108",
+          "classify": "opentsense/thermal/runaway.py:111-147",
+          "critical_scale": "opentsense/thermal/runaway.py:158-183"
+        }
+      }
+    },
+    "hot_she12": {
+      "T_amb_K": 370.15,
+      "nominal": {
+        "status": "converged",
+        "rho": 0.00869794708206877,
+        "iterations": 4,
+        "picard_it": 0,
+        "monotone": true,
+        "bottom_peak_K": 387.7921449604696,
+        "upper_peak_K": 385.1347444551679,
+        "bottom_mean_K": 387.6826511297265,
+        "upper_mean_K": 385.09310980996395,
+        "picard_status": "converged",
+        "picard_iterations": 6,
+        "newton_picard_max_abs_K": 5.8548721426632255e-12,
+        "upper_solution_certified": true,
+        "tarski_runaway_certified": false
+      },
+      "stack": {
+        "s_lo": 42.5656076793521,
+        "s_hi": 42.56859884077111,
+        "s_star": 42.567103233788245,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9931017369861922,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "bottom": {
+        "s_lo": 70.01882906978173,
+        "s_hi": 70.02374941819296,
+        "s_star": 70.02128920076865,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9948730964628787,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "upper": {
+        "s_lo": 92.34716852370897,
+        "s_hi": 92.35365792448822,
+        "s_star": 92.35041316709788,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9933763010328611,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "certificates": {
+        "all_converged_have_upper_solution": true,
+        "all_runaway_have_tarski": true,
+        "not_converged_probes": 0,
+        "api_citations": {
+          "operator": "opentsense/thermal/runaway.py:48-55",
+          "upper_solution": "opentsense/thermal/runaway.py:58-77",
+          "lowest_fixed_point": "opentsense/thermal/runaway.py:80-108",
+          "classify": "opentsense/thermal/runaway.py:111-147",
+          "critical_scale": "opentsense/thermal/runaway.py:158-183"
+        }
+      }
+    },
+    "hot_she18": {
+      "T_amb_K": 376.15,
+      "nominal": {
+        "status": "converged",
+        "rho": 0.010720339430835266,
+        "iterations": 4,
+        "picard_it": 0,
+        "monotone": true,
+        "bottom_peak_K": 393.85423907057833,
+        "upper_peak_K": 391.1892486481391,
+        "bottom_mean_K": 393.7446988693239,
+        "upper_mean_K": 391.14749500011715,
+        "picard_status": "converged",
+        "picard_iterations": 7,
+        "newton_picard_max_abs_K": 2.8421709430404007e-13,
+        "upper_solution_certified": true,
+        "tarski_runaway_certified": false
+      },
+      "stack": {
+        "s_lo": 34.60621110461797,
+        "s_hi": 34.60864294499704,
+        "s_star": 34.60742700344703,
+        "probes": 20,
+        "bracket_rel_width": 7.02717894112137e-05,
+        "rho_at_s_lo": 0.9949218751909903,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "bottom": {
+        "s_lo": 56.81003395182242,
+        "s_hi": 56.81402609456474,
+        "s_star": 56.81202998812793,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9911101294304929,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "upper": {
+        "s_lo": 74.88410584175807,
+        "s_hi": 74.88936808187405,
+        "s_star": 74.88673691559431,
+        "probes": 20,
+        "bracket_rel_width": 7.027178941143575e-05,
+        "rho_at_s_lo": 0.9929781669695166,
+        "s_lo_status": "converged",
+        "s_hi_status": "runaway",
+        "s_lo_upper_solution_certified": true,
+        "s_hi_tarski_runaway_certified": true,
+        "not_converged_probes": 0
+      },
+      "certificates": {
+        "all_converged_have_upper_solution": true,
+        "all_runaway_have_tarski": true,
+        "not_converged_probes": 0,
+        "api_citations": {
+          "operator": "opentsense/thermal/runaway.py:48-55",
+          "upper_solution": "opentsense/thermal/runaway.py:58-77",
+          "lowest_fixed_point": "opentsense/thermal/runaway.py:80-108",
+          "classify": "opentsense/thermal/runaway.py:111-147",
+          "critical_scale": "opentsense/thermal/runaway.py:158-183"
+        }
+      }
+    }
+  }
+}
