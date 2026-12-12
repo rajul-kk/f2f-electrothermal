@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "kind": "parity",
+  "power": "v3-tt",
+  "unit": "crc32/w000",
+  "columns": [
+   36,
+   40
+  ],
+  "blockMesh_cells": 20160,
+  "die_cells": 3840,
+  "power_W": {
+   "bottom": 6.27195650436644,
+   "upper": 3.7280434956335595
+  },
+  "source_z_m": {
+   "upper": [
+    -4.9999999999999996e-05,
+    -4.7999999999999994e-05
+   ],
+   "bottom": [
+    -5.2e-05,
+    -4.9999999999999996e-05
+   ]
+  },
+  "films": {
+   "tim": [
+    [
+     2.4999999999999998e-05,
+     4.0
+    ]
+   ],
+   "mid": [
+    [
+     6e-07,
+     2.0
+    ],
+    [
+     1e-06,
+     0.8333333333333334
+    ],
+    [
+     7e-07,
+     2.0
+    ]
+   ]
+  },
+  "k_si": 130.0,
+  "h_parity": 2180.846618470541
+ },
+ "time": "1500",
+ "upper_peak_rise_K": 32.0387255,
+ "bottom_peak_rise_K": 32.67597096000003,
+ "peak_rise_K": 32.67597096000003,
+ "ok": true,
+ "reasons": [],
+ "solver_residuals": {
+  "path": "gates\\g6\\runs\\ref_parity_v1\\case\\solver.log",
+  "time": 1500.0,
+  "residuals": {
+   "lid": {
+    "h": 9.409274821e-13
+   },
+   "upper": {
+    "h": 8.770814733e-13
+   },
+   "bottom": {
+    "h": 4.189067455e-13
+   }
+  },
+  "thresholds": {
+   "lid": {
+    "h": 1e-08
+   },
+   "upper": {
+    "h": 1e-08
+   },
+   "bottom": {
+    "h": 1e-08
+   }
+  },
+  "missing": [],
+  "exceeded": [],
+  "ok": true
+ }
+}

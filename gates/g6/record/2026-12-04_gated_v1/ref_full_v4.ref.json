@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "kind": "full",
+  "power": "v3-tt",
+  "unit": "crc32/w000",
+  "refine": 1,
+  "second_order": true,
+  "columns": [
+   126,
+   70
+  ],
+  "blockMesh_cells": 396900,
+  "die_cells": 3840,
+  "power_W": {
+   "bottom": 6.27195650436644,
+   "upper": 3.7280434956335595
+  },
+  "source_z_m": {
+   "upper": [
+    -4.9999999999999996e-05,
+    -4.7999999999999994e-05
+   ],
+   "bottom": [
+    -5.2e-05,
+    -4.9999999999999996e-05
+   ]
+  },
+  "films": {
+   "tim": [
+    [
+     2.4999999999999998e-05,
+     4.0
+    ]
+   ],
+   "mid": [
+    [
+     6e-07,
+     2.0
+    ],
+    [
+     1e-06,
+     0.8333333333333334
+    ],
+    [
+     7e-07,
+     2.0
+    ]
+   ]
+  },
+  "k_si": 130.0,
+  "h_parity": null
+ },
+ "time": "1500",
+ "upper_peak_rise_K": 27.363637600000004,
+ "bottom_peak_rise_K": 28.096862199999975,
+ "peak_rise_K": 28.096862199999975,
+ "residual_check": "waived: validity re-solve (registration, flow model and mesh)",
+ "ok": true,
+ "reasons": [],
+ "h_eff_mean_W_m2K": 2159.050093855474
+}
