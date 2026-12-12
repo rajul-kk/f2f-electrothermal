@@ -152,3 +152,18 @@ Lints checked: A2, A3, A5, A6, A7, A8, A9, A10, A11, A14, A15, A16, A17, A18, A1
 4. **M2g orientation experiment & recovery bar:** Is `0.200 um` bond pitch held fixed during the orientation experiment or tested separately? Once `(P_derate - P_base)` clears the dry-run noise floor, choose the recovery bar: `recovery >= 0.50`, `recovery > 0`, or report-only (gating M2m if global swap is structurally limited).
 5. **M2j `0.200 um` bond-pitch DRC bar:** Keep `0 hb_layer DRC markers` (non-bond markers reported), require total DRC cleanliness (`0 total DRC markers`), or make `0.200 um` report-only?
 6. **Electrothermal end-state claim (G2 / G3 / G4c):** Alongside keeping the G2/G3/G4c integrity checks (and deferring design-sensitive bars until after a dry run), does M2n require a certified runaway margin, or is a completed coupled electrothermal + IR analysis with deltas reported sufficient?
+
+## 7. Bars and choices set under decision 29's delegation (4 Dec 2026), not by the owner
+
+The owner, asleep for 8 h, delegated the pending bars and choices, each to be recorded (`goals.md` decision 29).
+Fixed before any swapped tpu run exists; the dry run's TT periods (`dry/runs/tt-v2`) are the noise check below, not
+an input to the bar.
+
+| Question | Choice | Reason |
+|---|---|---|
+| Q4 recovery bar | `recovery = (P_derate - P_new) / (P_derate - P_base) >= 0.50` PASS, else FAIL; TT 25 C vectorless, G4c's state runner, as M2g | the bar M2g passed on Ibex (1.002); the same number makes the two designs comparable, and 0.50 means the swap wins back at least half of the slow tier's loss |
+| Q4 validity | INVALID unless `P_derate - P_base > 18.1 ps` at TT (twice M2h's largest seed shift, 9.07 ps) | the loss must be larger than placement-seed noise for a ratio to mean anything |
+| Q4 pitch and settings | the swapped run uses the dry arms' settings unchanged (`dry/run_dry.sh`: bond pitch, seed, `PAR_BAL_ITERATION 11`, `-allow_congestion`); only the orientation changes | matched three-period comparison (A29) |
+| Q5 DRC | report-only: hb_layer and total markers of all three runs reported, no bar | M2j's 0-marker bar was a pitch question on Ibex; here the question is timing recovery, and the dry arms already end with 9 and 11 markers |
+| Q6 electrothermal end state | a completed coupled electrothermal + IR analysis with deltas reported is enough; no certified runaway margin is required | G4's margins sit hundreds of times above operating power (f2fet margin s* about 558 on crc32/w000, `gates/m3d/runs/dry_v1`), so a margin bar would not discriminate |
+| Q1, Q2, Q3 | already settled (decisions 19, 22: tpu, no macros, Kaggle session rules) | |
