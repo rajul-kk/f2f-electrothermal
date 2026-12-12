@@ -3,6 +3,13 @@
 Does Pin-3D's own 3D useful-skew clock tree (`ord-cts-3d`, TaiWei-Pin-3D 51a19d6 `scripts_3dcts/`) change Ibex's
 final timing, power, DRC or clock tree compared with Pin-3D's default clock tree, from the same placement? No bar.
 
+## Result (run n3d-v1-r2, 4 Dec; `record/2026-12-04_n3d-v1-r2/README.md`)
+
+At its shipped defaults the 3D clock tree makes Ibex's timing much worse: WNS -155.72 ps against -21.47 ps for the
+default tree on the same S2 build (period +11.0%), with 450 clock-tree cells against 114, area +4.3% and power
++1.9%. The S2 build alone costs 10.54 ps against S1, and arm a (S1) reproduces G1b r1 exactly. Run r1 failed at the
+S2 build (PATH), `record/2026-12-03_n3d-v1-r1`.
+
 ## Why a new OpenROAD build
 
 `ord-cts-3d` calls C++ commands in the `dcts::` namespace (`scripts_3dcts/cts_3d.tcl:503`). They live in
