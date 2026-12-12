@@ -1,0 +1,6 @@
+threads_4: PASS
+rcx_rules: PASS
+lib_upper_3_5_lg_upper.log: PASS
+lib_upper_6_report.log: PASS
+drc_match: PASS (9)
+drc_report_nonempty: PASS
