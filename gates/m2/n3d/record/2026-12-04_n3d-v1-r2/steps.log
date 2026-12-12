@@ -1,0 +1,31 @@
+[2026-12-03T19:31:24Z] start clone (at most 38976s)
+[2026-12-03T19:32:30Z] end clone rc=0 after 66s
+[2026-12-03T19:32:30Z] start checkout (at most 38910s)
+[2026-12-03T19:36:27Z] end checkout rc=0 after 237s
+[2026-12-03T19:36:39Z] start setup (at most 38661s)
+[2026-12-03T19:45:42Z] end setup rc=0 after 543s
+[2026-12-03T19:45:53Z] start versions (at most 38107s)
+[2026-12-03T19:45:53Z] end versions rc=0 after 0s
+[2026-12-03T19:45:53Z] start clone_pin3d (at most 38107s)
+[2026-12-03T19:46:05Z] end clone_pin3d rc=0 after 12s
+[2026-12-03T19:46:09Z] start add_layers (at most 38091s)
+[2026-12-03T19:46:09Z] end add_layers rc=0 after 0s
+[2026-12-03T19:46:09Z] start build_s2 (at most 29991s)
+[2026-12-03T22:13:39Z] end build_s2 rc=0 after 8850s
+[2026-12-03T22:13:39Z] start check_s2 (at most 29241s)
+[2026-12-03T22:13:39Z] end check_s2 rc=0 after 0s
+[2026-12-03T22:13:43Z] start arm_b_flow (at most 29237s)
+[2026-12-03T23:51:37Z] end arm_b_flow rc=0 after 5874s
+[2026-12-03T23:51:37Z] arm b (std, OpenROAD) rc=0
+[2026-12-03T23:51:39Z] start arm_c_cts3d (at most 23361s)
+[2026-12-04T00:05:12Z] end arm_c_cts3d rc=0 after 813s
+[2026-12-04T00:05:12Z] start arm_c_route (at most 22548s)
+[2026-12-04T01:42:00Z] end arm_c_route rc=0 after 5808s
+[2026-12-04T01:42:00Z] arm c (3d, OpenROAD) rc=0
+[2026-12-04T01:42:03Z] start arm_a_flow (at most 16737s)
+[2026-12-04T03:31:26Z] end arm_a_flow rc=0 after 6563s
+[2026-12-04T03:31:26Z] arm a (std, OpenROAD) rc=0
+[2026-12-04T03:31:26Z] n3d: 0 of the 2 required S2 arms failed or skipped
+[2026-12-04T03:31:26Z] exit status 0
+[2026-12-04T03:32:29Z] results tar rc=0
+peak machine memory in use MiB 25473
