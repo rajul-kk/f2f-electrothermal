@@ -1,6 +1,7 @@
 # G6 registration (DRAFT, 4 Dec 2026): does OpenFOAM's per-tile cooling coefficient bring the three solvers to OpenFOAM's die temperature?
 
-Status: **registered 4 Dec 2026** (this file and the pinned files queued before the gated run starts). Bars are
+Status: **registered 4 Dec 2026; gated run v1 PASS** (`record/2026-12-04_gated_v1/README.md`, including why the
+runner's own INVALID on a stale log line was set aside without re-running any window). Bars are
 decision 9's (`goals.md` decision 9, 27 Nov; kept by decisions 13 and 20); nothing here changes them. The amendments
 dated 4 Dec below were made under decision 29's delegation (owner, 4 Dec: "do your recommendations for all bars and other
 choices though do record them"), not by the owner; each was made on dry training data, before the gated run.
