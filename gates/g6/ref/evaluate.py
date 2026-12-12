@@ -24,7 +24,7 @@ import make_ref as mr  # noqa: E402
 
 ss, pc, g4 = cs.ss, cs.pc, cs.g4
 LINE, CLOSE = 0.05, 0.80                      # decision 9
-FLOW_PP, MESH_REL, SPREAD_REL = 0.01, 0.01, 0.005  # registration, validity (spread amended 4 Dec)
+FLOW_PP, MESH_PP, SPREAD_REL = 0.01, 0.01, 0.005  # registration, validity (mesh and spread amended 4 Dec)
 CASES = ("uniform", "map")
 INPUTS = ("ref.json", "h_eff_n16.npy")          # a solve archive records their sha256 and is read only if they match
 BASE_UNIT = ("v3-tt", "crc32/w000")            # registration: the base window of the validity checks
@@ -159,13 +159,15 @@ def validity(base, flow, mesh, parity_ref, windows):
     e_flow = max(abs(flow["solvers"][s]["e_map"] - base["solvers"][s]["e_map"]) for s in pc.SOLVERS)
     if d_flow > FLOW_PP or e_flow > FLOW_PP:
         reasons.append(f"flow model: dT_OF moved {d_flow:.4f}, e_map moved {e_flow:.4f} (limit {FLOW_PP})")
-    d_mesh = abs(mesh["dT_OF_K"] - base["dT_OF_K"]) / base["dT_OF_K"]
-    if d_mesh > MESH_REL:
-        reasons.append(f"mesh: dT_OF moved {d_mesh:.4f} (limit {MESH_REL})")
+    d_mesh = abs(mesh["dT_OF_K"] - base["dT_OF_K"]) / base["dT_OF_K"]   # reported (amended 4 Dec: was the rule)
+    e_mesh = max(abs(mesh["solvers"][s][e] - base["solvers"][s][e]) for s in pc.SOLVERS for e in ("e_map", "e_uni"))
+    if e_mesh > MESH_PP:
+        reasons.append(f"mesh: e_map or e_uni moved {e_mesh:.4f} (limit {MESH_PP})")
     for name, w in windows.items():
         if w["map_spread_K"] > SPREAD_REL * w["dT_OF_K"]:
             reasons.append(f"solver agreement: {name} spread {w['map_spread_K']:.3f} K over {SPREAD_REL} x dT_OF")
-    return reasons, {"parity_rel": par, "flow_dT_rel": d_flow, "flow_e_map_pp": e_flow, "mesh_dT_rel": d_mesh}
+    return reasons, {"parity_rel": par, "flow_dT_rel": d_flow, "flow_e_map_pp": e_flow, "mesh_dT_rel": d_mesh,
+                     "mesh_e_pp": e_mesh}
 
 
 def verdict(out, base, flow, mesh, parity_ref, refs):
