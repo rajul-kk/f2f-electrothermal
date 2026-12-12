@@ -1,0 +1,21 @@
+[2026-12-04T03:36:22Z] start clone (at most 37783s)
+[2026-12-04T03:37:45Z] end clone rc=0 after 83s
+[2026-12-04T03:37:45Z] start checkout (at most 37700s)
+[2026-12-04T03:41:33Z] end checkout rc=0 after 228s
+[2026-12-04T03:41:44Z] start setup (at most 37461s)
+[2026-12-04T03:55:40Z] end setup rc=0 after 836s
+[2026-12-04T03:55:49Z] start versions (at most 36616s)
+[2026-12-04T03:55:49Z] end versions rc=0 after 0s
+[2026-12-04T03:55:49Z] start clone_pin3d (at most 36616s)
+[2026-12-04T03:55:59Z] end clone_pin3d rc=0 after 10s
+[2026-12-04T03:55:59Z] start add_layers (at most 36606s)
+[2026-12-04T03:56:00Z] end add_layers rc=0 after 1s
+[2026-12-04T03:56:00Z] M2n gated (m2n-gated-v1-r1): S8 direct view; tpu 1p10s inverted full flow (DRT 0..20 + ord-final); PIN3D_SPLIT_NET_FLOW=off; PAR_BAL_ITERATION=11(default); RAM_LIMIT_MIB=28672
+[2026-12-04T03:56:00Z] start scale_libs (at most 36605s)
+[2026-12-04T03:56:02Z] end scale_libs rc=0 after 2s
+[2026-12-04T03:56:02Z] start tpu_asap7_3D_1p10s (at most 36603s)
+[2026-12-04T06:12:34Z] end tpu_asap7_3D_1p10s rc=0 after 8192s
+[2026-12-04T06:13:00Z] arm 1p10s results tar rc=0
+[2026-12-04T06:13:00Z] M2n gated (1p10s): tpu finished with rc=0 after 8192s
+[2026-12-04T06:13:00Z] exit status 0
+peak machine memory in use MiB 23155
