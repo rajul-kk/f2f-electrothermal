@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "kind": "full",
+  "power": "v4-tt-test",
+  "unit": "nsichneu/w002",
+  "columns": [
+   126,
+   70
+  ],
+  "blockMesh_cells": 396900,
+  "die_cells": 3840,
+  "power_W": {
+   "bottom": 6.84863826174843,
+   "upper": 3.1513617382515697
+  },
+  "source_z_m": {
+   "upper": [
+    -4.9999999999999996e-05,
+    -4.7999999999999994e-05
+   ],
+   "bottom": [
+    -5.2e-05,
+    -4.9999999999999996e-05
+   ]
+  },
+  "films": {
+   "tim": [
+    [
+     2.4999999999999998e-05,
+     4.0
+    ]
+   ],
+   "mid": [
+    [
+     6e-07,
+     2.0
+    ],
+    [
+     1e-06,
+     0.8333333333333334
+    ],
+    [
+     7e-07,
+     2.0
+    ]
+   ]
+  },
+  "k_si": 130.0,
+  "h_parity": null,
+  "restart_from": "gates\\g6\\runs\\ref_full_v1\\case",
+  "restart_time": "1500",
+  "frozen_flow": true
+ },
+ "time": "2500",
+ "upper_peak_rise_K": 27.278751,
+ "bottom_peak_rise_K": 28.45057589999999,
+ "peak_rise_K": 28.45057589999999,
+ "ok": true,
+ "reasons": [],
+ "h_eff_mean_W_m2K": 2166.001201041235
+}
