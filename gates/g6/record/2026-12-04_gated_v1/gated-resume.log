@@ -1,0 +1,36 @@
+g6 uniform ice peak 332.773000 K
+g6 uniform pact peak 332.750000 K
+g6 uniform hotspot peak 332.767091 K
+g6 map ice peak 328.054000 K
+g6 map pact peak 328.040000 K
+g6 map hotspot peak 328.047567 K
+g6 uniform ice peak 332.836000 K
+g6 uniform pact peak 332.810000 K
+g6 uniform hotspot peak 332.829972 K
+g6 map ice peak 328.115000 K
+g6 map pact peak 328.100000 K
+g6 map hotspot peak 328.108840 K
+g6 uniform ice peak 333.478000 K
+g6 uniform pact peak 333.450000 K
+g6 uniform hotspot peak 333.471626 K
+g6 map ice peak 328.744000 K
+g6 map pact peak 328.730000 K
+g6 map hotspot peak 328.737118 K
+solve validity rc=0
+{
+ "verdict": "PASS",
+ "invalid_reasons": [],
+ "validity": {
+  "parity_rel": {
+   "ice": 0.0014702390584787092,
+   "pact": 0.0023303975460124667,
+   "hotspot": 0.001665549718870972
+  },
+  "flow_dT_rel": 0.002186998410249439,
+  "flow_e_map_pp": 4.710260576328831e-05,
+  "mesh_dT_rel": 0.018188474714520456,
+  "mesh_e_pp": 0.006305559309137183
+ },
+ "max_e_uni": 0.1753924790093057,
+ "max_e_map": 0.0018425846724455257
+}
