@@ -63,6 +63,7 @@ Every gate below was registered before its run; the verdict and numbers come fro
 | G4 (`gates/g4/`) | Electrothermal fixed point and certified runaway margin | PASS | leakage-scale margin s* 557.5-598.7 at 300 K and 64.5-67.8 at 358.15 K; mesh change 0.21% |
 | G4b (`gates/g4b/`) | Does the left-Perron ranking beat the leakage ranking on two tiers | PASS | 16/16 windows; the z set lowers s* more than the leakage set by 9.9-27.6 ties, most likely a tier effect |
 | G4c (`gates/g4c/`) | Timing and static IR at each tier's temperature, coupled to the loop | PASS | 64/64 loops converge in 3-5 iterations; per-tier vs uniform-temperature timing gap 3.40-4.67 ps |
+| M2n (`gates/m2/m2n/`) | Does swapping which partition sits on a 1.10x slower upper tier recover the timing loss on a second, larger design (tpu) | FAIL | recovery 0.094 (bar 0.50, set under decision 29's delegation); Ibex's swap (M2g) recovered 1.002; `gated/record/2026-12-04_gated-v1-r1` |
 | G5 (`gates/g5/`) | Sensors on the folded stack; the right-Perron peak as a runaway early warning; off-manifold shifts | PASS (a, b1, c, d); FAIL (b2, predicted) | 8 calibrated ring-oscillator sensors recover each tier to 0.054 / 0.058 K on 16 unseen windows (train mean 0.69 / 0.67 K); the Perron peak alarms first, but only 0.14-0.25% earlier, below one sensor's gain error; every regime shift is flagged (OOD 0.31-4.20 vs 0.025-0.029 nominal) with error <= 0.55 K |
 
 Dry studies (no bars): S8 (`dry/rs/record/2026-11-20_s8_v1/`) runs every stage of TaiWei-Pin-3D's `ord` flow on
