@@ -1,0 +1,5 @@
+# TaiWei-Pin-3D (BSD-3) commit 51a19d6 files, fetched from raw.githubusercontent.com/CODA-Team/TaiWei-Pin-3D/51a19d6ffa8e4483a1a3357fb69c5038d720b0b8/; kept untracked
+d58079d007fbeb64199019f61d2ac093aac1307595230c8d578217fce3519b64 *lef/asap7_tech_1x_2A6M7M.lef
+bf43b5364996971b845416d6457142239f5a3ba47cbc2eb59c57bfe7c03f292c *config.mk
+1bcc9f2b317b73c887b13cc300a5934c5920c047af2eb488e1c340566c3cf481 *setRC_2A6M7M.tcl
+bf9e0fc04f298b5346a97110caba824b8d961d3db2acf16c94854062f665c311 *openRoad/make_tracks.2A6M7M.tcl
