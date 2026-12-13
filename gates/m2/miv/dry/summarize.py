@@ -53,7 +53,7 @@ def def_records(text, section, optional=False):
 
 
 def hb_cut_shapes(text):
-    if not re.search(r"^END DESIGN\s*$", text):
+    if not re.search(r"^END DESIGN\s*\Z", text, re.M):
         raise ValueError("truncated 6_final.def")
     cuts_per_via = {}
     for via in def_records(text, "VIAS", optional=True):
