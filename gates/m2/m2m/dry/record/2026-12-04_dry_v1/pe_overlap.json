@@ -1,0 +1,53 @@
+{
+ "a": "runs/census_v1/dry_1p10/census.log",
+ "b": "runs/census_v1/gated_1p10s/census.log",
+ "bands": {
+  "25ps": {
+   "a": 3,
+   "b": 3,
+   "both": 0
+  },
+  "50ps": {
+   "a": 6,
+   "b": 8,
+   "both": 0
+  },
+  "100ps": {
+   "a": 22,
+   "b": 19,
+   "both": 4
+  },
+  "150ps": {
+   "a": 33,
+   "b": 38,
+   "both": 30
+  }
+ },
+ "top10": {
+  "a": [
+   "g_pe_row[5].g_pe_col[7]",
+   "g_pe_row[7].g_pe_col[3]",
+   "g_pe_row[6].g_pe_col[3]",
+   "g_pe_row[4].g_pe_col[6]",
+   "g_pe_row[4].g_pe_col[5]",
+   "g_pe_row[3].g_pe_col[6]",
+   "g_pe_row[5].g_pe_col[4]",
+   "g_pe_row[5].g_pe_col[5]",
+   "g_pe_row[6].g_pe_col[5]",
+   "g_pe_row[6].g_pe_col[4]"
+  ],
+  "b": [
+   "g_pe_row[3].g_pe_col[2]",
+   "g_pe_row[7].g_pe_col[1]",
+   "g_pe_row[6].g_pe_col[0]",
+   "g_pe_row[3].g_pe_col[0]",
+   "g_pe_row[7].g_pe_col[0]",
+   "g_pe_row[5].g_pe_col[0]",
+   "g_pe_row[4].g_pe_col[0]",
+   "g_pe_row[6].g_pe_col[1]",
+   "g_pe_row[5].g_pe_col[1]",
+   "g_pe_row[4].g_pe_col[2]"
+  ]
+ },
+ "top10_both": 0
+}
