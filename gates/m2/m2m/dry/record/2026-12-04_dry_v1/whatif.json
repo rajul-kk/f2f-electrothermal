@@ -1,0 +1,94 @@
+{
+ "nominal": {
+  "period_min_ps": 1040.5,
+  "exempt": 0,
+  "freed": 0,
+  "wall_s": 19.375,
+  "recovery": 1.0
+ },
+ "derated": {
+  "period_min_ps": 1142.58,
+  "exempt": 0,
+  "freed": 0,
+  "wall_s": 20.608999999938533,
+  "recovery": 0.0
+ },
+ "cone_25ps": {
+  "period_min_ps": 1108.25,
+  "exempt": 158,
+  "freed": 158,
+  "wall_s": 20.094000000040978,
+  "recovery": 0.3363048589341688
+ },
+ "cone_50ps": {
+  "period_min_ps": 1108.25,
+  "exempt": 305,
+  "freed": 305,
+  "wall_s": 19.109000000054948,
+  "recovery": 0.3363048589341688
+ },
+ "cone_100ps": {
+  "period_min_ps": 1108.25,
+  "exempt": 1151,
+  "freed": 1151,
+  "wall_s": 19.06299999996554,
+  "recovery": 0.3363048589341688
+ },
+ "cone_150ps": {
+  "period_min_ps": 1101.53,
+  "exempt": 2080,
+  "freed": 2080,
+  "wall_s": 19.15700000000652,
+  "recovery": 0.4021355799373039
+ },
+ "random_150ps_size": {
+  "period_min_ps": 1142.58,
+  "exempt": 2080,
+  "freed": 2080,
+  "wall_s": 18.515999999945052,
+  "recovery": 0.0
+ },
+ "swap": {
+  "period_min_ps": 1113.25,
+  "exempt": 0,
+  "freed": 0,
+  "wall_s": 18.656000000075437,
+  "recovery": 0.28732366771159823
+ },
+ "fanin_25ps": {
+  "period_min_ps": 1097.7,
+  "exempt": 0,
+  "freed": 1720,
+  "wall_s": 19.81299999996554,
+  "endpoints": 9,
+  "cone_cells": 1752,
+  "recovery": 0.43965517241379226
+ },
+ "fanin_50ps": {
+  "period_min_ps": 1092.12,
+  "exempt": 0,
+  "freed": 3360,
+  "wall_s": 20.39000000001397,
+  "endpoints": 29,
+  "cone_cells": 3598,
+  "recovery": 0.49431818181818254
+ },
+ "fanin_100ps": {
+  "period_min_ps": 1040.5,
+  "exempt": 0,
+  "freed": 12112,
+  "wall_s": 21.20299999997951,
+  "endpoints": 202,
+  "cone_cells": 14027,
+  "recovery": 1.0
+ },
+ "fanin_150ps": {
+  "period_min_ps": 1040.5,
+  "exempt": 0,
+  "freed": 14490,
+  "wall_s": 21.32799999997951,
+  "endpoints": 372,
+  "cone_cells": 20955,
+  "recovery": 1.0
+ }
+}
