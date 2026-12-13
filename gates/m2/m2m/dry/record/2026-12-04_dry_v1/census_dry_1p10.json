@@ -1,0 +1,29 @@
+{
+ "stage": "gates/m2/m2n/dry/runs/tt-v2/stage_1p10",
+ "df_up": 1.1,
+ "period_min_ps": 1142.58,
+ "wall_s": 24.108999999938533,
+ "peak_bytes": 829718528,
+ "paths": 2000,
+ "slack_ps": [
+  -362.583,
+  109.347
+ ],
+ "kind": {
+  "up": 606,
+  "mixed": 378,
+  "bot": 1016
+ },
+ "crossings_mean": 0.1895,
+ "crossings_max": 2,
+ "upper_share_mean": 0.4551585651381295,
+ "cells_on_paths": {
+  "up": 5765,
+  "bot": 5864
+ },
+ "pes_by_worst_path_kind": {
+  "up": 20,
+  "mixed": 20,
+  "bot": 24
+ }
+}

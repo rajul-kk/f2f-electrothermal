@@ -1,0 +1,47 @@
+{
+ "nominal": {
+  "period_min_ps": 1040.5,
+  "slow_regs": 0,
+  "slow_cells": 0,
+  "fast_cells": 45864,
+  "slow_area_share": 0.0,
+  "wall_s": 18.844000000040978,
+  "recovery": 1.0
+ },
+ "rows_0_3_slow": {
+  "period_min_ps": 1125.79,
+  "slow_regs": 1256,
+  "slow_cells": 17513,
+  "fast_cells": 28351,
+  "slow_area_share": 0.37270394829350095,
+  "wall_s": 21.14000000001397,
+  "recovery": 0.1644788401253916
+ },
+ "rows_0_2_slow": {
+  "period_min_ps": 1040.5,
+  "slow_regs": 880,
+  "slow_cells": 11540,
+  "fast_cells": 34324,
+  "slow_area_share": 0.24686850784161268,
+  "wall_s": 20.125,
+  "recovery": 1.0
+ },
+ "rows_4_7_slow": {
+  "period_min_ps": 1142.58,
+  "slow_regs": 1504,
+  "slow_cells": 24756,
+  "fast_cells": 21108,
+  "slow_area_share": 0.5263772330371417,
+  "wall_s": 21.85999999998603,
+  "recovery": 0.0
+ },
+ "cols_0_3_slow": {
+  "period_min_ps": 1141.27,
+  "slow_regs": 1412,
+  "slow_cells": 20537,
+  "fast_cells": 25327,
+  "slow_area_share": 0.43577157684987994,
+  "wall_s": 21.42099999997299,
+  "recovery": 0.012833072100312955
+ }
+}

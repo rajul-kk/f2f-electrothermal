@@ -1,0 +1,29 @@
+{
+ "stage": "gates/m2/m2n/gated/runs/eval-v1/stage_1p10s",
+ "df_up": 1.1,
+ "period_min_ps": 1133.79,
+ "wall_s": 29.45299999997951,
+ "peak_bytes": 833036288,
+ "paths": 2000,
+ "slack_ps": [
+  -353.789,
+  195.716
+ ],
+ "kind": {
+  "up": 841,
+  "mixed": 629,
+  "bot": 530
+ },
+ "crossings_mean": 0.322,
+ "crossings_max": 2,
+ "upper_share_mean": 0.498845796617468,
+ "cells_on_paths": {
+  "up": 5768,
+  "bot": 5900
+ },
+ "pes_by_worst_path_kind": {
+  "up": 24,
+  "mixed": 28,
+  "bot": 12
+ }
+}
