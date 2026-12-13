@@ -3,7 +3,7 @@ set -uo pipefail
 
 LEF_NAME=asap7_tech_1x_2A6M7M
 DIRECT_SHA=d58079d007fbeb64199019f61d2ac093aac1307595230c8d578217fce3519b64
-M3D_SHA=07544420c86fde8b89832c192d110f9b5224104c31904cfece0d25e2532f07ce
+M3D_SHA=a951ab03b3924ff7c0e73b12f2ea87a6c3eb18a0034ac82ee200cbf7e01c29ce
 S8_SHA=81f54ec5bcb06fa7dbb03d5036a65bac7f3231cb41485ce26e34ab242110bd1d
 CASE=asap7_3D/ibex/openroad
 ARM_MIN_S=7800
@@ -49,7 +49,13 @@ prepare_arm() {
             check_sha e331a03addecde361252cb46d6a0bc4333559a1416270062762eba79bb5f40c5 "$config" &&
             check_sha "$S8_SHA" "$lef" || return 1
     else
-        generate_m3d "$lef" > "$R/m3d_view.log" 2>&1 || return 1
+        # the M3D view has no M7 or V6, so their tracks and RC lines go too
+        generate_m3d "$lef" > "$R/m3d_view.log" 2>&1 &&
+            patch_once "$platform/openRoad/make_tracks.2A6M7M.tcl" \
+                'make_tracks M7 -x_offset 0.016 -x_pitch 0.064 -y_offset 0.016 -y_pitch 0.064' '' &&
+            patch_once "$platform/setRC_2A6M7M.tcl" \
+                'set_layer_rc -layer M7 -resistance 1.25311E-02 -capacitance 1.47030E-01' '' &&
+            patch_once "$platform/setRC_2A6M7M.tcl" 'set_layer_rc -via V6 -resistance 8.20E-03' '' || return 1
     fi
     patch_platform "$config" "$arm" && cp -- "$config" "$config.orig" "$lef" "$R/" &&
         (cd -- "$R" && sha256sum -- "${lef##*/}") > "$R/tech_lef.sha256" || return 1
@@ -124,7 +130,7 @@ run_arm() (
     if [[ -d $P ]]; then
         OUT=$R TAR_RESERVE_S=750 save_flow
         if [[ -e $R/record_copy_failed.txt ]] ||
-            { [[ -d $P/results || -d $P/objects ]] && ! sha256sum -c "$R/flow_results.sha256"; }; then
+            { [[ -d $P/results || -d $P/objects ]] && ! (cd -- "$R" && sha256sum -c flow_results.sha256); }; then
             log 'Arm archive or record copy failed'
             rc=5
         fi
@@ -153,7 +159,7 @@ main() {
         '43bddc33bf472264c177e2295fd810deaa7f908d143f0afb08108cbcb3920522  rs_lib.sh' \
         'ee3ca9c1241ed36f9170bd3761009cb7712c344da79d7e5f21f42a4860a9a950  add_layers.py' \
         '796e31a15abf3707cca682102a45752b293eb2240f2d8fcc45333fe4e9b37564  scale_lib.py' \
-        'b2f38687b781336f944ae0075ad24d5ace49229d1e52913195be103cdb426521  m3d_view.py' \
+        'ef2dacc2008776f80115addd4c1c3ccc26d85ff78ccf5ed0a8e1fc18cd3a8c59  m3d_view.py' \
         '9393143fa80e23f126159b7023831c987f941bfe4a22e34fec2ac89b794f49c1  probe_lib.sh' \
         '304320e86df93c5681ee3d102289e133f645cf74b062fc66604933a524b6b313  dry_control.py' \
         '2963d8fcca95823c297c7dcadd5d92a8cdf0ee42accf49257515a4a48c7afd30  drt_watchdog.py')
@@ -165,7 +171,7 @@ main() {
     session_start
     trap 'finish_d1 $?' EXIT
     mv -- "$B/pin3d" "$B/pin3d_seed" || exit 2
-    for arm in f2f m3d m3d_slow; do
+    for arm in m3d m3d_slow f2f; do   # f2f last: r1 already has it, so it is the arm to skip on a short budget
         run_arm "$arm" || failed=1
         [[ ! -e $B/pin3d ]] || exit 1
         log "$arm: $(cat "$R/$arm/exit_status.txt")"
