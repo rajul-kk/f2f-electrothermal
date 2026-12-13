@@ -43,6 +43,8 @@ Not modelled in D1: the MIV keep-out (`koz_design.md`; area 0.9% of the top tier
 
 ## D1 (dry, no bar): one Kaggle CPU session, Ibex, three arms
 
+**Status 4 Dec:** pushed as `rajulkabir/open3d-miv-d1-v1-r1` (runner `dry/run_d1.sh`, sha 0778b070; tests `dry/test_d1.py`). The F2F arm keeps S8's routing setup (`add_layers.py --view direct`, top layer M3_add), the MIV arms route to M6_m on the M3D view, so the arms differ in routing layers as well as the bond. All three arms run without OpenRCX: the final report estimates parasitics from global routing on `5_route.odb`.
+
 | Arm | View | Upper libraries | Orientation | Compared with |
 |---|---|---|---|---|
 | f2f | S8 direct (G1b) | as shipped | default | control |
