@@ -42,7 +42,8 @@ with the pinned files unchanged (`PINS.sha256` verified), logged in `gated-resum
 - The registration was amended four times before the gated run, all under decision 29's delegation, not the owner:
   solver agreement relative (0.5%), flow model with a limited scheme, residuals waived on the validity re-solves, and
   the mesh rule changed to the errors after the dry mesh run missed the 1% dT_OF limit. **Under the mesh rule as
-  first registered the gate is INVALID** (dT_OF +1.82% on the 2x mesh).
+  first registered the gate is INVALID** (dT_OF +1.82% on the 2x mesh). The owner accepted the amended mesh rule on 4 Dec
+  (decision 30: "the amend is fine").
 - OpenFOAM's absolute die rise is mesh-uncertain by about 2%; the solvers match each mesh's own reference to within
   0.7% (`runs/eval_validity_dry`).
 - One cooler (30 x 30 mm plate-fin sink, 2 m/s, kOmegaSST), one die size (5 mm), 10 W per window; the second-order
