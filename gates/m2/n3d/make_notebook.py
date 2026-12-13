@@ -10,7 +10,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-RUN_ID = re.compile(r"n3d-v1-r\d+")   # run_n3d.sh's own rule
+RUN_ID = re.compile(r"n3d-(v1|v2)-r\d+")   # the runners' own rules
+SCRIPTS = {"v1": "run_n3d.sh", "v2": "run_n3d2.sh"}
 G1B_KERNEL = "open3d-g1-v1-r1"        # its output holds G1b's flow_results.tgz (hash pinned in run_n3d.sh)
 
 
@@ -23,13 +24,15 @@ def main(argv=None):
     spec = importlib.util.spec_from_file_location("_n3d_make_notebooks", ROOT / "dry" / "rs" / "make_notebooks.py")
     mn = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mn)
-    text, sha = mn.script_text(HERE / "run_n3d.sh")
     libs = [(p.name, *mn.script_text(p)) for p in mn.G1_LIBS]
     for run_id in args.run_ids:
-        if not RUN_ID.fullmatch(run_id):
+        m = RUN_ID.fullmatch(run_id)
+        if not m:
             raise SystemExit(f"bad run id {run_id!r}")
-        k = mn.write_kernel(args.parent, args.owner, mn.g1_slug(run_id), "run_n3d.sh", text, sha, libs,
-                            ["s1_build"], {"G1_RUN_ID": run_id}, notes="notebook")   # run_n3d.sh creates record/
+        script = SCRIPTS[m[1]]
+        text, sha = mn.script_text(HERE / script)
+        k = mn.write_kernel(args.parent, args.owner, mn.g1_slug(run_id), script, text, sha, libs,
+                            ["s1_build"], {"G1_RUN_ID": run_id}, notes="notebook")   # the runner creates record/
         extra = f"{args.owner}/{G1B_KERNEL}"
         for name, key in (("kernel-metadata.json", "kernel_sources"), ("launch.json", "attached")):
             doc = json.loads((k / name).read_text(encoding="utf-8"))

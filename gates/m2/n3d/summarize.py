@@ -9,8 +9,10 @@ import sys
 from pathlib import Path
 
 CASE = "asap7_3D/ibex"
-ARMS = {"b": "S2, default CTS", "c": "S2, 3D CTS", "a": "S1, default CTS"}
-REQUIRED = ("b", "c")
+ARMS = {"b": "S2, default CTS", "c": "S2, 3D CTS", "a": "S1, default CTS",
+        "e": "S2, 3D CTS + post-CTS repair", "f": "S2, 3D CTS all 3D knobs + post-CTS repair",
+        "g": "S2, 3D CTS all 3D knobs, no repair"}
+RUNS = {"v1": (("b", "c", "a"), ("b", "c")), "v2": (("e", "f", "g", "b"), ("e", "f"))}   # arms, required arms
 SUMMARY = {"wns_ps": "WNS", "tns_ps": "TNS", "power_W": "Total Power", "drc": "DRC Violations",
            "hb_vias": "HB VIA Count (Phys)", "cross_tier_nets": "Cross-Tier Nets (All)", "area_um2": "StdCell Area"}
 
@@ -71,9 +73,10 @@ def arm_row(run, arm):
 
 def main(argv=None):
     run = Path((argv or sys.argv[1:])[0])
-    rows = [arm_row(run, a) for a in ARMS]
+    arms, required = RUNS[re.fullmatch(r"n3d-(v\d)-r\d+", (run / "record/run_id.txt").read_text().strip())[1]]
+    rows = [arm_row(run, a) for a in arms]
     print(json.dumps(rows, indent=1))
-    return 0 if all(r["status"] == "ok" for r in rows if r["arm"] in REQUIRED) else 1
+    return 0 if all(r["status"] == "ok" for r in rows if r["arm"] in required) else 1
 
 
 if __name__ == "__main__":
