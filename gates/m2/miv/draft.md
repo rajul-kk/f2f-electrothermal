@@ -43,7 +43,12 @@ Not modelled in D1: the MIV keep-out (`koz_design.md`; area 0.9% of the top tier
 
 ## D1 (dry, no bar): one Kaggle CPU session, Ibex, three arms
 
-**Status 4 Dec:** pushed as `rajulkabir/open3d-miv-d1-v1-r1` (runner `dry/run_d1.sh`, sha 0778b070; tests `dry/test_d1.py`). The F2F arm keeps S8's routing setup (`add_layers.py --view direct`, top layer M3_add), the MIV arms route to M6_m on the M3D view, so the arms differ in routing layers as well as the bond. All three arms run without OpenRCX: the final report estimates parasitics from global routing on `5_route.odb`.
+**Status 4 Dec:** r1 (`rajulkabir/open3d-miv-d1-v1-r1`) completed the F2F arm and stopped both MIV arms in upper-tier
+placement: OpenROAD's global router refuses adjacent routing layers with one preferred direction (GRT-0126), and the
+first M3D view put M7 (vertical) under M1_m (vertical). The view now drops M7 and V6, so the MIV lands on M6 (bottom
+tier M1..M6, as limited bottom-tier wiring in sequential M3D); this is a further difference from the F2F arm, which
+keeps M7. r2 (`rajulkabir/open3d-miv-d1-v1-r2`, runner sha c0a32562) runs the MIV arms first, then F2F if time remains.
+Earlier status: pushed as `rajulkabir/open3d-miv-d1-v1-r1` (runner `dry/run_d1.sh`, sha 0778b070; tests `dry/test_d1.py`). The F2F arm keeps S8's routing setup (`add_layers.py --view direct`, top layer M3_add), the MIV arms route to M6_m on the M3D view, so the arms differ in routing layers as well as the bond. All three arms run without OpenRCX: the final report estimates parasitics from global routing on `5_route.odb`.
 
 | Arm | View | Upper libraries | Orientation | Compared with |
 |---|---|---|---|---|
