@@ -1,6 +1,6 @@
 # M2n draft: second design through the Pin-3D and electrothermal chain
 
-Status: draft, 2 Dec 2026 (design only; no runs launched). Bars and candidate choice: **TBD (owner)**.
+Status: gated run done 4 Dec 2026: **FAIL**, recovery 0.094 against 0.50 (`gated/record/2026-12-04_gated-v1-r1/README.md`). Bars set under decision 29's delegation (section 7).
 Task: `m2n-second-design` (`goals.md:234-235`).
 
 ## Goal and gap closed

@@ -69,3 +69,8 @@ Verify these SHA-256 values against the LF bytes before registration is committe
 | S1 build, Pin-3D and ORFS checkout | Build and commit pins in [`rs_lib.sh`](../../../../dry/rs/rs_lib.sh) |
 
 **Lints checked** — A10 uses the measured dry cost, A13/A17 check sealed completion before timing, A19 verifies the exact patch on the pinned upstream call, A25 cites the source records, and A29 keeps the incremental routing flag matched.
+
+## Result (4 Dec 2026)
+
+Run `m2n-gated-v1-r1`: **FAIL**, recovery 0.094 (P_new 1133.79 ps; bar 0.50), valid (delta 93.34 ps > 18.1 ps, no
+validity reasons). Record: [`record/2026-12-04_gated-v1-r1/README.md`](record/2026-12-04_gated-v1-r1/README.md).
