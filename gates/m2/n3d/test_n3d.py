@@ -1,5 +1,6 @@
 """Tests for the n3d probe: the summarizer on G1b r1's real files, and the runner's pins."""
 import hashlib
+import json
 import importlib.util
 import re
 import shutil
@@ -32,7 +33,16 @@ def g1b_as_arm_a(tmp_path_factory):
         dst = run / "results" / "asap7_3D" / "ibex" / "n3d_a" / "6_final.def"
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(t.extractfile(f"results/{case}/6_final.def").read())
+    (run / "record" / "run_id.txt").write_text("n3d-v1-r1\n")
     return run
+
+
+def test_v2_run_summarizes_its_own_arms(g1b_as_arm_a, tmp_path, capsys):
+    run = tmp_path / "v2"
+    shutil.copytree(g1b_as_arm_a, run)
+    (run / "record" / "run_id.txt").write_text("n3d-v2-r1\n")
+    assert summ.main([str(run)]) == 1   # arms e and f are required and absent
+    assert [r["arm"] for r in json.loads(capsys.readouterr().out)] == ["e", "f", "g", "b"]
 
 
 def test_summarizer_reads_g1b_record_values(g1b_as_arm_a):
@@ -48,8 +58,9 @@ def test_missing_arm_reported_not_crashed(g1b_as_arm_a):
     assert summ.main([str(g1b_as_arm_a)]) == 1   # arms b and c are required
 
 
-def test_runner_pins_match_files():
-    text = (HERE / "run_n3d.sh").read_text(encoding="utf-8")
+@pytest.mark.parametrize("script", ["run_n3d.sh", "run_n3d2.sh"])
+def test_runner_pins_match_files(script):
+    text = (HERE / script).read_text(encoding="utf-8")
     for sha, name in re.findall(r"'([0-9a-f]{64})  ([\w.]+)'", text):
         if name in ("rs_lib.sh", "add_layers.py"):
             data = (ROOT / "dry" / "rs" / name).read_bytes().replace(b"\r\n", b"\n")
@@ -60,8 +71,18 @@ def test_runner_pins_match_files():
 
 
 @pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
-def test_runner_syntax():
-    subprocess.run(["bash", "-n", "run_n3d.sh"], check=True, cwd=HERE)
+@pytest.mark.parametrize("script", ["run_n3d.sh", "run_n3d2.sh"])
+def test_runner_syntax(script):
+    subprocess.run(["bash", "-n", script], check=True, cwd=HERE)
+
+
+def test_v2_notebook_ships_the_v2_runner(tmp_path):
+    spec2 = importlib.util.spec_from_file_location("n3d_mk2", HERE / "make_notebook.py")
+    mk = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(mk)
+    mk.main([str(tmp_path), "n3d-v2-r1"])
+    meta = json.loads((tmp_path / "open3d-n3d-v2-r1" / "kernel-metadata.json").read_text(encoding="utf-8"))
+    assert meta["code_file"] == "run_n3d2.ipynb"
 
 
 def test_notebook_attaches_s1_and_g1b(tmp_path):
