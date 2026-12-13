@@ -41,6 +41,12 @@ def test_miv_config_anchors_are_single_whole_lines_of_the_pinned_config():
         assert lines.count(a) == 1, a
 
 
+def test_def_end_is_found_after_the_first_line():
+    assert sm.hb_cut_shapes("VERSION 5.8 ;\nNETS 0 ;\nEND NETS\nEND DESIGN\n") == 0
+    with pytest.raises(ValueError):
+        sm.hb_cut_shapes("VERSION 5.8 ;\nNETS 0 ;\nEND NETS\n")
+
+
 def test_summary_marks_skipped_and_empty_arms(tmp_path):
     (tmp_path / "record/f2f").mkdir(parents=True)
     (tmp_path / "record/f2f/exit_status.txt").write_text("skipped\n")
