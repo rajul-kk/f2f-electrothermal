@@ -75,3 +75,8 @@ gates/g4/record/*/opentsense_pkg.tgz
 gates/g4/record/*/results/*/
 gates/g4/dry-v*.log
 pin3d_51a19d6/
+
+# backups of the local planning notes and logs (<file>.bak-<date><tag>), never tracked
+*.bak-*
+# G2's per-unit solver outputs stay local (no tracked file sits this deep; summaries are two levels up)
+gates/g2/record/*/results/*/*/*
