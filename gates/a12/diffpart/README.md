@@ -55,3 +55,28 @@ check. Hashes of the code, the census and each round's STA script and log: `reco
   timing allows, not a proposed die split.
 - An earlier run (`runs/milp_v1`, stopped) did not charge the crossing into the capturing flip-flop. It was
   replaced by v2. Its 0 ps rounds match v2's to within 5 fast cells and 0.03 recovery.
+
+## Toward a flow run: the split cuts too many nets
+
+`make_partition.py` turns the best round (21 ps, target 1.0, round 5) into a Pin-3D partition. It starts from
+TritonPart's tpu partition (M2n dry 1.10x arm), moves the fast cells it knows to the bottom tier, then moves
+non-fast cells up, best cut gain first, until the area share is back at TritonPart's 0.488.
+`o3dt/partition.py` reproduces TritonPart's own cut (423) and share (0.487786) for that partition.
+
+| Partition | Cut nets | Bottom share of area |
+|---|---|---|
+| TritonPart (M2n) | 423 | 0.488 |
+| Fast cells moved down, no rebalance | 6,018 | 0.605 |
+| Fast cells moved down, then rebalanced | 15,357 | 0.488 |
+| Only the fast set on the bottom tier | 11,150 | 0.233 |
+
+Source: `record/2026-12-05_milp_v2/partition_c21_t1_r5.json` (first and last rows). The middle rows were computed
+with the same functions in a one-off check and are not recorded. 1,474 of the 9,787 fast cells are buffers that
+the flow adds after partitioning, so the partition does not know them.
+
+The program charges crossings only along the paths it has seen, so it never counts the other nets that a scattered
+fast set cuts. With 15,357 cut nets instead of 423, Pin-3D would need about 36x the bond vias, each with the split
+buffers M2e measured. That would undo the static gain, so no Kaggle run is made from this split. The next version
+puts the cut into the program: every cell starts at TritonPart's label, every net gets a cut variable, and the cut
+is capped at a small multiple of TritonPart's. This is the bond-aware cut term of the differentiable partitioner,
+which the plan already names.
