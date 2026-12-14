@@ -1,0 +1,11 @@
+clone 0
+checkout 0
+setup 0
+versions 0
+clone_resyn 0
+fetch_and_patch 0
+build_openroad 0
+apt_tools 0
+build_tools 0
+run_cell 0
+compare 0
