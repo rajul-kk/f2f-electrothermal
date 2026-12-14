@@ -1,4 +1,4 @@
-"""Write session.json for one downloaded G1 replicate (registration.md receipt; Sol G1-R1).
+"""Write session.json for one downloaded G1 replicate (registration.md receipt; review G1-R1).
 
 run_id and kernel come from the packaged launch.json, job_id is <kernel>@v<N> with N read from that replicate's
 push receipt ("Kernel version N successfully pushed"), image_id is null (Kaggle exposes none), complete_sha256 hashes

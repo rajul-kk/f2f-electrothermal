@@ -168,7 +168,7 @@ even on two tiers, and G5 loses its reason to place sensors by `x`/`z`.
 
 ## Owner decisions (24-25 Nov 2026)
 
-The owner wrote "do recommended" in the Neon review thread on 24 Nov, accepting the recommended answer to each
+The owner wrote "do recommended" in a review thread on 24 Nov, accepting the recommended answer to each
 question above. On 25 Nov the owner answered one more question directly.
 1. Bar (a): keep the split. a1 requires `z` to beat `leak` by at least 2e-5 in every gated case. a2 requires that
    `z` never loses to `hot`, `w` or `slope` by more than 2e-5. `z − hot` is reported, not gated.
