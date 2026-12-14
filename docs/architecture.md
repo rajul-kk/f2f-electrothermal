@@ -7,7 +7,8 @@ How the code of this repository is laid out, where shared code lives, and the ru
 The repository is a set of registered experiments (gates). Each experiment folder holds its runner, evaluator,
 tests and `record/`. Every registered file is pinned by sha256 in its registration, so it never changes after its
 run. Code that several experiments need lives in the package `o3dt/`, and the command line `o3dt` is its entry
-point. Experiment folders call the package. They never import another experiment's files by path.
+point. New experiment code calls the package rather than another experiment's files; the exceptions left are listed
+in step 5 of the migration order.
 
 ## Layout
 
