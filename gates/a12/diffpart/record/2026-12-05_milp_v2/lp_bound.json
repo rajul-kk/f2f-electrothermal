@@ -1,0 +1,234 @@
+{
+ "stage": "gates\\m2\\m2n\\dry\\runs\\tt-v2\\stage_1p10",
+ "df": 1.1,
+ "p_base_ps": 1040.5,
+ "p_derate_ps": 1142.58,
+ "total_area_um2": 5495.158,
+ "census": "gates\\m2\\m2m\\dry\\runs\\census_v1\\dry_1p10\\census.log",
+ "results": [
+  {
+   "crossing_ps": 0.0,
+   "target": 0.5,
+   "rounds": [
+    {
+     "round": 0,
+     "paths": 2000,
+     "feasible": true,
+     "fast_cells": 139,
+     "model_slow_share": 0.997728822355975,
+     "model_slow_share_bound": 0.9977341288457989,
+     "checked_period_ps": 1120.11,
+     "checked_recovery": 0.2201214733542324,
+     "checked_slow_share": 0.9977288224634316,
+     "wall_s": 23.59299999999348,
+     "peak_bytes": 1679650816
+    },
+    {
+     "round": 1,
+     "paths": 4000,
+     "feasible": true,
+     "fast_cells": 170,
+     "model_slow_share": 0.9971238825162116,
+     "model_slow_share_bound": 0.997126535761124,
+     "checked_period_ps": 1112.43,
+     "checked_recovery": 0.29535658307209917,
+     "checked_slow_share": 0.9971238826522896,
+     "wall_s": 32.60899999993853,
+     "peak_bytes": 1644785664
+    },
+    {
+     "round": 2,
+     "paths": 6000,
+     "feasible": true,
+     "fast_cells": 175,
+     "model_slow_share": 0.9968983566987555,
+     "model_slow_share_bound": 0.996924889147869,
+     "checked_period_ps": 1109.2,
+     "checked_recovery": 0.32699843260187994,
+     "checked_slow_share": 0.9968983568455041,
+     "wall_s": 65.82799999997951,
+     "peak_bytes": 1669623808
+    },
+    {
+     "round": 3,
+     "paths": 8000,
+     "feasible": true,
+     "fast_cells": 184,
+     "model_slow_share": 0.9967842671675718,
+     "model_slow_share_bound": 0.9968134528615966,
+     "checked_period_ps": 1101.94,
+     "checked_recovery": 0.3981191222570523,
+     "checked_slow_share": 0.9967842673197186,
+     "wall_s": 57.70299999997951,
+     "peak_bytes": 1690038272
+    },
+    {
+     "round": 4,
+     "paths": 10000,
+     "feasible": true,
+     "fast_cells": 183,
+     "model_slow_share": 0.9967550814735481,
+     "model_slow_share_bound": 0.9967736541879278,
+     "checked_period_ps": 1100.73,
+     "checked_recovery": 0.40997257053291475,
+     "checked_slow_share": 0.9967550816270758,
+     "wall_s": 30.17200000002049,
+     "peak_bytes": 1654837248
+    },
+    {
+     "round": 5,
+     "paths": 12000,
+     "feasible": true,
+     "fast_cells": 191,
+     "model_slow_share": 0.9967365087591693,
+     "model_slow_share_bound": 0.9967603879633721,
+     "checked_period_ps": 1093.82,
+     "checked_recovery": 0.47766457680250807,
+     "checked_slow_share": 0.9967365089135759,
+     "wall_s": 53.65599999995902,
+     "peak_bytes": 1680384000
+    }
+   ]
+  },
+  {
+   "crossing_ps": 0.0,
+   "target": 1.0,
+   "rounds": [
+    {
+     "round": 0,
+     "paths": 14000,
+     "feasible": false
+    }
+   ]
+  },
+  {
+   "crossing_ps": 21.0,
+   "target": 0.5,
+   "rounds": [
+    {
+     "round": 0,
+     "paths": 2000,
+     "feasible": true,
+     "fast_cells": 350,
+     "model_slow_share": 0.99167677071342,
+     "model_slow_share_bound": 0.9937171160501692,
+     "checked_period_ps": 1126.81,
+     "checked_recovery": 0.1544866771159874,
+     "checked_slow_share": 0.9916767711072255,
+     "wall_s": 41.04700000002049,
+     "peak_bytes": 1669431296
+    },
+    {
+     "round": 1,
+     "paths": 4000,
+     "feasible": true,
+     "fast_cells": 1383,
+     "model_slow_share": 0.9684741439645631,
+     "model_slow_share_bound": 0.9913504215893378,
+     "checked_period_ps": 1094.75,
+     "checked_recovery": 0.46855407523510934,
+     "checked_slow_share": 0.9684741454561852,
+     "wall_s": 35.625,
+     "peak_bytes": 1657905152
+    },
+    {
+     "round": 2,
+     "paths": 6000,
+     "feasible": true,
+     "fast_cells": 3124,
+     "model_slow_share": 0.9280386915171555,
+     "model_slow_share_bound": 0.9909259024035395,
+     "checked_period_ps": 1077.02,
+     "checked_recovery": 0.6422413793103448,
+     "checked_slow_share": 0.9280386949219518,
+     "wall_s": 74.93699999991804,
+     "peak_bytes": 1607241728
+    }
+   ]
+  },
+  {
+   "crossing_ps": 21.0,
+   "target": 1.0,
+   "rounds": [
+    {
+     "round": 0,
+     "paths": 6000,
+     "feasible": true,
+     "fast_cells": 4530,
+     "model_slow_share": 0.8948280249630727,
+     "model_slow_share_bound": 0.9498563244223416,
+     "checked_period_ps": 1073.47,
+     "checked_recovery": 0.6770180250783694,
+     "checked_slow_share": 0.8948280299392055,
+     "wall_s": 30.094000000040978,
+     "peak_bytes": 1605017600
+    },
+    {
+     "round": 1,
+     "paths": 8000,
+     "feasible": true,
+     "fast_cells": 6477,
+     "model_slow_share": 0.8484360376899072,
+     "model_slow_share_bound": 0.9411244954194204,
+     "checked_period_ps": 1063.24,
+     "checked_recovery": 0.777233542319749,
+     "checked_slow_share": 0.8484360448610555,
+     "wall_s": 31.155999999959022,
+     "peak_bytes": 1666506752
+    },
+    {
+     "round": 2,
+     "paths": 10000,
+     "feasible": true,
+     "fast_cells": 7829,
+     "model_slow_share": 0.815830310975576,
+     "model_slow_share_bound": 0.9340137990572648,
+     "checked_period_ps": 1061.32,
+     "checked_recovery": 0.7960423197492168,
+     "checked_slow_share": 0.8158303196894638,
+     "wall_s": 34.0,
+     "peak_bytes": 1658744832
+    },
+    {
+     "round": 3,
+     "paths": 12000,
+     "feasible": true,
+     "fast_cells": 8902,
+     "model_slow_share": 0.7897223810488941,
+     "model_slow_share_bound": 0.9291397881552951,
+     "checked_period_ps": 1053.69,
+     "checked_recovery": 0.8707876175548583,
+     "checked_slow_share": 0.7897223909980786,
+     "wall_s": 31.030999999959022,
+     "peak_bytes": 1681174528
+    },
+    {
+     "round": 4,
+     "paths": 14000,
+     "feasible": true,
+     "fast_cells": 9182,
+     "model_slow_share": 0.7821181811332545,
+     "model_slow_share_bound": 0.9254491244837455,
+     "checked_period_ps": 1051.42,
+     "checked_recovery": 0.8930250783699052,
+     "checked_slow_share": 0.7821181914422343,
+     "wall_s": 31.17200000002049,
+     "peak_bytes": 1633959936
+    },
+    {
+     "round": 5,
+     "paths": 16000,
+     "feasible": true,
+     "fast_cells": 9787,
+     "model_slow_share": 0.7678861754293195,
+     "model_slow_share_bound": 0.9236900231075842,
+     "checked_period_ps": 1050.04,
+     "checked_recovery": 0.9065438871473357,
+     "checked_slow_share": 0.7678861864116964,
+     "wall_s": 30.32799999997951,
+     "peak_bytes": 1613156352
+    }
+   ]
+  }
+ ]
+}
