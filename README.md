@@ -8,6 +8,24 @@ part is gated on one design (Ibex, ASAP7 face to face) so far; the Status sectio
 
 Separate from the FYP (OpenTSense), started 13 Nov 2026; it reuses OpenTSense as an installed package.
 
+## Layout and command line
+
+Each experiment is a gate folder (`gates/<id>/`: draft, registration, runner, evaluator, tests, `record/`), frozen
+once it has run. Code that several gates need lives in the package `o3dt/`, with one command line, `o3dt`. How the
+code is laid out and the rules for adding to it: [docs/architecture.md](docs/architecture.md).
+
+```bash
+pip install -e .                       # installs the o3dt command (Python 3.10+, no other dependencies)
+o3dt kernel gates/m2/m2g/run_m2g.sh m2g-v1-r2 --parent runs/kernels   # build a Kaggle kernel for a flow runner
+o3dt push runs/kernels/open3d-m2g-v1-r2                                 # start it (Kaggle CLI in WSL)
+o3dt watch rajulkabir/open3d-m2g-v1-r2                                  # poll until it ends
+o3dt pull rajulkabir/open3d-m2g-v1-r2 runs/m2g-v1-r2 --kernel-dir runs/kernels/open3d-m2g-v1-r2
+```
+
+`o3dt kernel` ships each file the runner reads as `"$bundle/<name>"`, found in the repository by the sha256 the
+runner pins, so a kernel never carries a stale copy. `o3dt pull` retries until every file the run's end marker
+lists has arrived. Tests: `python -m pytest o3dt`.
+
 ## The 3D flow
 
 The physical design comes from TaiWei-Pin-3D (github.com/CODA-Team/TaiWei-Pin-3D, BSD-3), the open Pin-3D-style
@@ -49,7 +67,7 @@ version it used (a commit, or for c6 v3 an archive of the working tree with its 
 into OpenTSense through its own review and commit process, not into a fork here. Gated results are registered with
 their bars fixed before the run; dry runs (`dry/`) set no bars and claim no verdict.
 
-## Status (27 Nov 2026)
+## Status (5 Dec 2026)
 
 Every gate below was registered before its run; the verdict and numbers come from the gate's `README.md` and record.
 
@@ -63,6 +81,10 @@ Every gate below was registered before its run; the verdict and numbers come fro
 | G4 (`gates/g4/`) | Electrothermal fixed point and certified runaway margin | PASS | leakage-scale margin s* 557.5-598.7 at 300 K and 64.5-67.8 at 358.15 K; mesh change 0.21% |
 | G4b (`gates/g4b/`) | Does the left-Perron ranking beat the leakage ranking on two tiers | PASS | 16/16 windows; the z set lowers s* more than the leakage set by 9.9-27.6 ties, most likely a tier effect |
 | G4c (`gates/g4c/`) | Timing and static IR at each tier's temperature, coupled to the loop | PASS | 64/64 loops converge in 3-5 iterations; per-tier vs uniform-temperature timing gap 3.40-4.67 ps |
+| M2b, M2e, M2f (`gates/m2/`) | Does moving critical cells onto the fast tier recover a 1.10x slower upper tier's timing loss (Ibex) | FAIL (all three) | recovery 0.038, -0.48, 0.075 (bar 0.50): the moved cells add tier crossings and split buffers (`record/2026-11-29_diag` under `m2e/`) |
+| M2c (`gates/m2/m2c/`) | Does a finer bond-cut spacing clear the 99 hb_layer DRC markers | PASS | 0 markers; spacing relaxed to 0.064 um (`gates/m2/record/2026-11-29_m2c_v1`) |
+| M2g, M2h (`gates/m2/`) | Does putting the less critical partition on the slow tier (the swap) recover it; under a new placement seed | PASS, PASS | recovery 1.002; holds under another seed (`gates/m2/record/2026-11-30_m2g_v1`, `..._m2h_v1`) |
+| M2j arm A (`gates/m2/m2j/`) | Is M2g's bond layer DRC-clean at a realistic 0.200 um hybrid-bond pitch | PASS | `gates/m2/record/2026-12-01_m2j_a_v1` |
 | M2n (`gates/m2/m2n/`) | Does swapping which partition sits on a 1.10x slower upper tier recover the timing loss on a second, larger design (tpu) | FAIL | recovery 0.094 (bar 0.50, set under decision 29's delegation); Ibex's swap (M2g) recovered 1.002; `gated/record/2026-12-04_gated-v1-r1` |
 | G5 (`gates/g5/`) | Sensors on the folded stack; the right-Perron peak as a runaway early warning; off-manifold shifts | PASS (a, b1, c, d); FAIL (b2, predicted) | 8 calibrated ring-oscillator sensors recover each tier to 0.054 / 0.058 K on 16 unseen windows (train mean 0.69 / 0.67 K); the Perron peak alarms first, but only 0.14-0.25% earlier, below one sensor's gain error; every regime shift is flagged (OOD 0.31-4.20 vs 0.025-0.029 nominal) with error <= 0.55 K |
 
@@ -78,6 +100,13 @@ coefficient of the same total conductance misses by 10.4-17.5%; OpenFOAM's own d
 
 Earlier dry work: G6 (`gates/g6/`, OpenFOAM package and forced-air cooling; V0, solid conduction against an
 exact slab solution, agrees to 1e-8 K, `record/2026-11-27_v0_v3`; V1, laminar air over a heated flat plate,
-gives a mean Nusselt number 0.94% / 1.09% above the textbook correlation on two meshes, `record/2026-11-27_v1_v3`) and M2 (`gates/m2/`, a monolithic-3D variant; M2a,
+gives a mean Nusselt number 0.94% / 1.09% above the textbook correlation on two meshes, `record/2026-11-27_v1_v3`) and M2 (`gates/m2/`, a slower upper tier and tier assignment; M2a,
 `record/2026-11-27_derate_v1`: a 5 / 10 / 15% slower upper tier lengthens the minimum period by 4.8 / 9.6 / 14.4%,
 while halving or doubling the inter-tier nets' delay moves it by at most 0.14%).
+
+Later dry studies (no bars): M2m (`gates/m2/m2m/dry/record/2026-12-04_dry_v1`) finds no equal-area tier split of
+tpu's processing elements that recovers much of the slow tier's loss statically (best 0.164 with 37% of cell area
+slow); MIV D1 (`gates/m2/miv/dry/record/2026-12-05_d1_v1`) runs Pin-3D's flow on a monolithic 3D view with MIVs as
+a cut layer (1 DRC marker on the arm with the slow, swapped upper tier; the plain arm stopped in global routing);
+n3d (`gates/m2/n3d/record/2026-12-04_n3d-v1-r2`) finds Pin-3D's 3D clock tree at its defaults much worse than the
+default tree on Ibex (WNS -155.72 against -21.47 ps).
