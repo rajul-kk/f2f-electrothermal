@@ -133,7 +133,8 @@ def kaggle(*args, timeout=900, check=False):
     (check: a non-zero exit raises ValueError)."""
     env = dict(os.environ, KAGGLE_API_TOKEN=TOKEN.read_text(encoding="utf-8").strip(), WSLENV="KAGGLE_API_TOKEN")
     cmd = "~/kgl/bin/kaggle " + " ".join(map(shlex.quote, args))
-    r = subprocess.run(["wsl", "-e", "bash", "-lc", cmd], env=env, capture_output=True, text=True, timeout=timeout)
+    r = subprocess.run(["wsl", "-e", "bash", "-lc", cmd], env=env, capture_output=True, text=True, timeout=timeout,
+                       encoding="utf-8", errors="replace")      # the CLI prints non-UTF-8 bytes (progress bars)
     out = (r.stdout + r.stderr).strip()
     if check and r.returncode:
         raise ValueError(f"kaggle {' '.join(args[:2])} exited {r.returncode}: {out}")
