@@ -10,6 +10,10 @@ default tree on the same S2 build (period +11.0%), with 450 clock-tree cells aga
 +1.9%. The S2 build alone costs 10.54 ps against S1, and arm a (S1) reproduces G1b r1 exactly. Run r1 failed at the
 S2 build (PATH), `record/2026-12-03_n3d-v1-r1`.
 
+Run n3d-v2-r1 (5 Dec, `run_n3d2.sh`, `record/2026-12-05_n3d-v2-r1/README.md`): post-CTS repair does not rescue
+the 3D tree (arm e, WNS -159.12 ps), and arm b repeats r2's -21.47 ps exactly. The two arms with all 3D knobs on
+stopped in Pin-3D's `cts_3d_finalize_tier.tcl`, which rejects a tie-high cell as not `CORE`.
+
 ## Why a new OpenROAD build
 
 `ord-cts-3d` calls C++ commands in the `dcts::` namespace (`scripts_3dcts/cts_3d.tcl:503`). They live in

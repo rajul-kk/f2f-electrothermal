@@ -1,0 +1,56 @@
+[
+ {
+  "arm": "e",
+  "what": "S2, 3D CTS + post-CTS repair",
+  "missing": [],
+  "wns_ps": -159.12,
+  "tns_ps": -17815.41,
+  "power_W": 0.022,
+  "drc": 86.0,
+  "hb_vias": 395.0,
+  "cross_tier_nets": 623.0,
+  "area_um2": 2646.999,
+  "period_min_ps": 1359.12,
+  "clock_nets": 451,
+  "clock_tree_cells": 450,
+  "invalid": [],
+  "status": "ok"
+ },
+ {
+  "arm": "f",
+  "what": "S2, 3D CTS all 3D knobs + post-CTS repair",
+  "missing": [
+   "final_summary.txt",
+   "6_report.log",
+   "6_final.def"
+  ],
+  "status": "missing"
+ },
+ {
+  "arm": "g",
+  "what": "S2, 3D CTS all 3D knobs, no repair",
+  "missing": [
+   "final_summary.txt",
+   "6_report.log",
+   "6_final.def"
+  ],
+  "status": "missing"
+ },
+ {
+  "arm": "b",
+  "what": "S2, default CTS",
+  "missing": [],
+  "wns_ps": -21.47,
+  "tns_ps": -711.22,
+  "power_W": 0.0213,
+  "drc": 80.0,
+  "hb_vias": 402.0,
+  "cross_tier_nets": 638.0,
+  "area_um2": 2521.87344,
+  "period_min_ps": 1221.47,
+  "clock_nets": 115,
+  "clock_tree_cells": 114,
+  "invalid": [],
+  "status": "ok"
+ }
+]
