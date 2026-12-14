@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "o3dt"
+version = "0.1.0"
+description = "Open F2F and monolithic 3D flows with electrothermal analysis: Kaggle jobs, tech views, run summaries"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+o3dt = "o3dt.cli:main"
+
+[tool.setuptools]
+packages = ["o3dt"]
