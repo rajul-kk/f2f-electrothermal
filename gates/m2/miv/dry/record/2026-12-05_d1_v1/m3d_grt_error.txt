@@ -1,0 +1,2 @@
+[ERROR GRT-0116] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+Error: global_route.tcl, 273 GRT-0116
