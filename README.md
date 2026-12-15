@@ -26,6 +26,10 @@ o3dt pull rajulkabir/open3d-m2g-v1-r2 runs/m2g-v1-r2 --kernel-dir runs/kernels/o
 runner pins, so a kernel never carries a stale copy. `o3dt pull` retries until every file the run's end marker
 lists has arrived. Tests: `python -m pytest o3dt`.
 
+Downloads land in the folder given to `o3dt pull`, under a gate's `runs/` (ignored by git). The small `record/`
+committed beside each gate holds the summaries, logs and sha256 lists its README cites. A gate's runner, inputs and
+evaluator are pinned by sha256 in its `registration.md`, committed before the run.
+
 ## The 3D flow
 
 The physical design comes from TaiWei-Pin-3D (github.com/CODA-Team/TaiWei-Pin-3D, BSD-3), the open Pin-3D-style
@@ -110,3 +114,11 @@ slow); MIV D1 (`gates/m2/miv/dry/record/2026-12-05_d1_v1`) runs Pin-3D's flow on
 a cut layer (1 DRC marker on the arm with the slow, swapped upper tier; the plain arm stopped in global routing);
 n3d (`gates/m2/n3d/record/2026-12-04_n3d-v1-r2`) finds Pin-3D's 3D clock tree at its defaults much worse than the
 default tree on Ibex (WNS -155.72 against -21.47 ps).
+
+Ambition a12 (5 Dec, dry, no bars). Heat does not change tier assignment: at 5.5 W/mm², on dies from 52 µm to
+3.2 mm, the two tiers' delay factors differ by at most 0.93%, below M2n's 1.7% noise floor (uniform power;
+`gates/a12/heat/README.md`). A cut-capped tier assignment
+recovers 0.646 of the slow tier's loss statically on tpu at a balanced split, against 0.094 for M2n's swap; its
+flow run is in progress (`gates/a12/diffpart/README.md`). ReSynP3D reproduces its published `dynamic_node` numbers
+exactly on our toolchain (`gates/a12/resyn/README.md`). With all its 3D knobs on, Pin-3D's 3D clock tree stops in
+its own finalize script (`gates/m2/n3d/record/2026-12-05_n3d-v2-r1/README.md`).
