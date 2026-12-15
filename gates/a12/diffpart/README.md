@@ -111,3 +111,41 @@ loss statically, against 0.164 for M2m's best array-row split and 0.094 for M2n'
 Doubling the cut only gives 0.283. The static check leaves placement and routing as they are and assumes repair
 buffers sit on whichever tier helps, so a flow run is the test: this partition in place of TritonPart's on M2n's
 1.10x tpu (M2e's partition-replace step).
+
+# a12-dpf: the 0.646 split in the flow (dry, no bar; 5 Dec 2026)
+
+**Answer: it does not survive the flow.** With the cut-capped split forced in place of TritonPart's on M2n's tpu
+at 1.10x upper-tier derate, the routed design is slower than with no change at all: recovery **-1.44**, against
+0.646 predicted statically and 0.094 for M2n's whole-partition swap. No gate follows.
+
+| Measure | M2n unswapped (dry 1p10) | a12 split (`a12-dpf-v1-r1`) | Source |
+|---|---|---|---|
+| TT 25 C period, upper tier 1.10x | 1142.58 ps | 1277.32 ps | `result.json` `p_derate_ps`, `p_new_ps` |
+| TT 25 C period, upper tier 1.00x | 1049.24 ps | 1244.04 ps | `p_base_ps`, `p_new_at_df_up_1p00_ps` |
+| Recovery (P_derate - P_new) / (P_derate - P_base) | 0 | -1.44 | `recovery` |
+| Cross-tier nets | 866 | 2,545 | `final_summary.txt` |
+| Bond vias | 661 | 2,338 | `arm_summary.bond_vias` |
+| DRC markers (on the bond layer) | 11 (11) | 6,982 (6,764) | `drc` |
+| Wirelength | 120,318 um | 138,860 um | `arm_summary.wirelength_um` |
+| Detailed routing | 4,034 s | 15,856 s | `arm_summary.drt_s` |
+
+Baseline column: M2n's dry run `gates/m2/m2n/dry/runs/m2n-dry-v1-r1`, arm `1p10`, read with M2n's own summarizer.
+The a12 column: `record/2026-12-05_dpf_v1/result.json` (`evaluate_flow.py`, run twice with identical output).
+
+Checks before timing: TritonPart's own pick in the run (`partition_sweep/part.ub1.5`) is M2n's split (sha256
+8829d29a...); the flow's final `partition.txt`, both in the sealed list and inside the timed archive, is
+`partition_a12.txt` (9a58257f...); Pin-3D mapped label 0 to the bottom (fast) tier, as in M2n's baseline
+(`2_4_floorplan_io.log`: `TritonPart label 0 -> bottom`, ports upper 111, bottom 278 in both).
+
+Why the static number did not hold: the split nearly triples the nets that cross tiers. The static model priced a
+crossing at 21 ps with placement fixed; in the flow every crossing is a bond via that placement must reach, and
+2,338 of them on a 64 um die crowd the bond layer (6,764 bond-layer markers, so the route is not clean). The cost
+shows even without the derate: at 1.00x the period is 195 ps longer than the baseline's. Gains from putting
+critical cells on the fast tier are smaller than what extra crossings cost here.
+
+Caveats: one run, one seed. The route ends with 6,982 DRC markers, so the STA is on an unclean layout; a clean
+route would need either fewer crossings or a finer bond pitch, and would likely be slower still, not faster.
+
+Consequence for a12: a partition-only change on tpu does not beat M2n's swap. What is left is the local fix-up
+track (`a12-swap-resyn`: ReSynP3D-style moves that change tier only for new cells) and its baseline
+(`a12-resyn-baseline`).
