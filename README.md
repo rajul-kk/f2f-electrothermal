@@ -26,6 +26,12 @@ o3dt pull rajulkabir/open3d-m2g-v1-r2 runs/m2g-v1-r2 --kernel-dir runs/kernels/o
 runner pins, so a kernel never carries a stale copy. `o3dt pull` retries until every file the run's end marker
 lists has arrived. Tests: `python -m pytest o3dt`.
 
+`o3dt smoke <scratch dir>` runs the thermal chain end to end: the f2fet n16 stack, its PACT operator in the pinned
+container, one G3 power window and the certified runaway margin. It checks the result against G2's stack hash and
+G4's dry v4 margins (input hashes exact, margins to 1e-9 relative, because a rebuilt operator differs from G4's in
+its last bits). It takes about 70 s and 0.9 GB, and needs docker. The same check runs as a test with
+`O3DT_SMOKE=1 python -m pytest o3dt/test_smoke.py`.
+
 Downloads land in the folder given to `o3dt pull`, under a gate's `runs/` (ignored by git). The small `record/`
 committed beside each gate holds the summaries, logs and sha256 lists its README cites. A gate's runner, inputs and
 evaluator are pinned by sha256 in its `registration.md`, committed before the run.
