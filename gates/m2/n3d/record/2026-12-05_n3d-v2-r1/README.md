@@ -25,7 +25,8 @@ exactly, so the S2 build and the default flow are repeatable across sessions.
   `arm_f_knobs.txt` (the same for f and g) most likely makes the tree touch a tie cell (not traced further). Pin-3D's check accepts only class
   `CORE`, not its `CORE TIEHIGH` subclass. This is a bug in Pin-3D's script, not in our setup.
 
-The session exited 1 because the required arms f and g are missing (`summarize.py` exits nonzero for that).
+The session exited 1 because arm f, which the v2 run requires, failed; `summarize.py` also exits nonzero when a required
+arm is missing.
 
 ## Files
 
