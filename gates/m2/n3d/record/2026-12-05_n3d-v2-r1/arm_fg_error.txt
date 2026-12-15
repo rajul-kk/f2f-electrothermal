@@ -1,0 +1,1 @@
+Error: cts_3d_finalize_tier.tcl, 97 3DCTS dirty instance _37857__12 is not CORE in the bottom view: TIEHIx1_ASAP7_75t_R_bottom type=CORE_TIEHIGH
