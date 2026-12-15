@@ -1,9 +1,10 @@
 """o3dt: the command line for this repository's flows. `o3dt <command> --help` for each command."""
 import argparse
+import json
 import sys
 from pathlib import Path
 
-from o3dt import kaggle
+from o3dt import kaggle, smoke
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,6 +31,12 @@ def _pull(a):
     gaps = kaggle.pull(a.kernel, a.dest, a.kernel_dir)
     print("\n".join(gaps) or "complete")
     return 2 if gaps else 0
+
+
+def _smoke(a):
+    r = smoke.run(a.out)
+    print(json.dumps(r, indent=1))
+    return 0 if r["ok"] else 1
 
 
 def parser():
@@ -62,6 +69,10 @@ def parser():
     p.add_argument("dest", type=Path)
     p.add_argument("--kernel-dir", type=Path, help="its kernel folder: launch.json is copied beside the download")
     p.set_defaults(fn=_pull)
+    p = sub.add_parser("smoke", help="run the F2F thermal chain end to end and check it against G2/G4 records "
+                                     "(PACT container, about 2 GB; exit 1 on a mismatch)")
+    p.add_argument("out", type=Path, help="scratch folder for the chain's outputs")
+    p.set_defaults(fn=_smoke)
     return ap
 
 
