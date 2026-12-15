@@ -2,6 +2,10 @@
 
 Task `a12-heat-tiled` (ambitions a12, a11).
 
+**Status (5 Dec): run; answer no (`README.md`, second part).** Changes from this draft: a tile is tpu's 3D die
+(64.789 µm), not its 97 µm 2D one. f2fet's grid takes 16, 32 or 64 cells, so the arrays are 16 x 16 and 32 x 32,
+and 32 x 32 is not yet run (RAM). G72's inputs were already on disk.
+
 ## Question
 
 On a tiled tpu array (native tile about 97 µm; 13 x 13 and 32 x 32 tiles) on f2fet's F2F n16 stack with G2's sink,
@@ -20,14 +24,15 @@ Two layouts differ only in how the power splits between tiers. So under uniform 
 loss difference between any two layouts is at most 0.93%. That is below 1.7%. Condition 2 can therefore only be met
 through hotspots: a tile whose power density is well above the die mean, under critical paths.
 
-**Prediction:** neither condition holds, unless a tile's density exceeds about 10 W/mm² (1.7 / 0.93 x 5.5) under a
-path within 1.7% of the critical one.
+**Prediction:** neither condition holds at the die mean. The open case is a tile denser than about 10 W/mm²
+(1.7 / 0.93 x 5.5) under a path within 1.7% of the critical one. tpu W1's mean is already 8.9 W/mm², so its hot
+tiles will pass 10. The outcome is genuinely open.
 
 ## Inputs
 
 | Input | From | State |
 |---|---|---|
-| Tile power per tier from simulated activity (G72-style tpu stimulus) | OpenTSense (read only), F54's tiling | expected 6-7 Dec |
+| Tile power from simulated activity | OpenTSense G72 `gates/g72/runs/main/maps.npz` (32 x 32 W per tile) and `power/tpu_W{1,2,3}.txt` (read only) | present. W1 is 8.868 W/mm² (G72 README), above the probe's 5.5. Scaling the probe linearly gives about 1.5% (0.93 x 8.868 / 5.5), close to the 1.7% floor. G72's tpu netlist is a separate synthesis: of our 40,259 partition names, 34,740 also appear there, but the `_NNNNN_` auto-names are not the same cells. Per-tier shares therefore need our own netlist's power |
 | Vectorless tile power (control) | M2n's tpu run, OpenSTA `report_power` per instance | can be made now |
 | Per-cell tier labels of the three layouts | M2n dry partition.txt, its inversion, `../diffpart/runs/partition_a12.txt` | present |
 | Thermal operators | f2fet, as `run_probe.sh`, at 13 x 13 x 97 µm and 32 x 32 x 97 µm | build with the probe's code |
