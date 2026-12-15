@@ -52,3 +52,48 @@ def test_a_crossing_cost_keeps_a_path_on_one_tier(scale):
     # y slow costs 5 ps of derate plus one crossing: with c = 10 the 5 ps budget no longer allows it
     z, slow, _ = lb.solve(paths, {"x": 1.0, "y": 3.0}, target=0.95, crossing_ps=10.0)
     assert z == {"x": 0, "y": 0} and slow == pytest.approx(0.0)
+
+
+def test_cut_capped_milp_trades_a_neighbour_to_keep_balance():
+    import lp_cut
+    labels = {"a": "1", "b": "0", "c": "0", "d": "1"}
+    masters = dict.fromkeys(labels, "X")
+    nets = [{"a", "b"}, {"c", "d"}]
+    paths = [(lb.CLOCK_PS - 1000.0, {"a": 100.0}, {"a": "X_upper"})]   # 1000 ps all fast; a slow adds 10
+    new, info = lp_cut.solve(paths, labels, masters, nets, {"X": 1.0}, {}, cap=2, crossing_ps=0.0, time_limit_s=10,
+                             neighbours=True)
+    assert new == {"a": "0", "b": "1", "c": "0", "d": "1"}
+    assert info["model_period_ps"] == pytest.approx(1000.0)
+    assert lp_cut.solve(paths, labels, masters, nets, {"X": 1.0}, {}, cap=1, crossing_ps=0.0,
+                        time_limit_s=10) is None     # both nets are already cut
+
+
+def test_cut_capped_milp_without_neighbours_cannot_rebalance():
+    import lp_cut
+    labels = {"a": "1", "b": "0", "c": "0", "d": "1"}
+    paths = [(lb.CLOCK_PS - 1000.0, {"a": 100.0}, {"a": "X_upper"})]
+    new, info = lp_cut.solve(paths, labels, dict.fromkeys(labels, "X"), [{"a", "b"}, {"c", "d"}], {"X": 1.0}, {},
+                             cap=2, crossing_ps=0.0, time_limit_s=10)
+    assert new == labels and info["model_period_ps"] == pytest.approx(1010.0)   # a alone cannot move: balance
+
+
+def test_free_buffers_lets_a_layout_only_buffer_change_tier():
+    import lp_cut
+    labels = {"a": "1", "b": "0"}
+    args = (labels, dict.fromkeys(labels, "X"), [{"a", "b"}], {"X": 1.0}, {"buf": 1})
+    paths = [(lb.CLOCK_PS - 1000.0, {"a": 100.0, "buf": 50.0}, {})]
+    _, fixed = lp_cut.solve(paths, *args, cap=1, crossing_ps=0.0, time_limit_s=10, neighbours=True)
+    new, free = lp_cut.solve(paths, *args, cap=1, crossing_ps=0.0, time_limit_s=10, neighbours=True,
+                             free_buffers=True)
+    assert fixed["model_period_ps"] == pytest.approx(1005.0) and free["model_period_ps"] == pytest.approx(1000.0)
+    assert new["buf"] == "0" and "buf" not in labels
+
+
+def test_solve_starts_from_a_given_split():
+    import lp_cut
+    labels = {"a": "1", "b": "0", "c": "0", "d": "1"}
+    paths = [(lb.CLOCK_PS - 1000.0, {"a": 100.0}, {"a": "X_upper"})]
+    start = {"a": "0", "b": "1", "c": "0", "d": "1"}          # already optimal, so a 0 s limit must keep it
+    new, info = lp_cut.solve(paths, labels, dict.fromkeys(labels, "X"), [{"a", "b"}, {"c", "d"}], {"X": 1.0}, {},
+                             cap=2, crossing_ps=0.0, time_limit_s=0.0, neighbours=True, start=start)
+    assert new == start and info["start_period_ps"] == pytest.approx(1000.0)
