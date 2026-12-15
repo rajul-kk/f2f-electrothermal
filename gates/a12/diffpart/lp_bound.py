@@ -51,8 +51,8 @@ foreach c [get_cells *] {
 }
 puts "SPLIT slow_cells=[llength $s] fast_cells=[llength $f] slow_area=$a_s fast_area=$a_f"
 foreach e {-early -late} {
-  set_timing_derate -cell_delay $e 1 $f
-  set_timing_derate -cell_check $e 1 $f
+  set_timing_derate -cell_delay $e %(fb)g $f
+  set_timing_derate -cell_check $e %(fb)g $f
   set_timing_derate -cell_delay $e %(df)g $s
   set_timing_derate -cell_check $e %(df)g $s
 }
@@ -151,13 +151,14 @@ def solve(paths, areas_of, target, crossing_ps, time_limit_s=600):
     return z, float(area @ res.x[:len(cells)]), float(-res.mip_dual_bound)
 
 
-def verify(out_dir, fast, n_paths):
-    """Static timing with `fast` cells nominal and every other cell derated: (period, slow share, paths text)."""
+def verify(out_dir, fast, n_paths, df=DF, fb=1.0):
+    """Static timing with `fast` cells derated by fb (nominal by default) and every other cell by df: (period, slow
+    share, paths text)."""
     d = Path(out_dir)
     d.mkdir(parents=True, exist_ok=True)
     names = " ".join("{" + n + "}" for n in sorted(fast))
     tcl = d / "verify.tcl"
-    tcl.write_text(si.render(si.vectorless_activity(), VERIFY_TCL % {"fast": names, "df": DF, "n": n_paths}),
+    tcl.write_text(si.render(si.vectorless_activity(), VERIFY_TCL % {"fast": names, "df": df, "fb": fb, "n": n_paths}),
                    encoding="utf-8", newline="\n")
     text, wall, peak = si.docker_runner(STAGE, tcl, d, timeout_s=3600)
     (d / "verify.log").write_text(text, encoding="utf-8", newline="\n")
