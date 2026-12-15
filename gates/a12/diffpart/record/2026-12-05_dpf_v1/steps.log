@@ -1,0 +1,21 @@
+[2026-12-05T06:04:17Z] start clone (at most 37785s)
+[2026-12-05T06:05:31Z] end clone rc=0 after 74s
+[2026-12-05T06:05:31Z] start checkout (at most 37711s)
+[2026-12-05T06:09:14Z] end checkout rc=0 after 223s
+[2026-12-05T06:09:28Z] start setup (at most 37474s)
+[2026-12-05T06:19:02Z] end setup rc=0 after 574s
+[2026-12-05T06:19:15Z] start versions (at most 36887s)
+[2026-12-05T06:19:15Z] end versions rc=0 after 0s
+[2026-12-05T06:19:15Z] start clone_pin3d (at most 36887s)
+[2026-12-05T06:19:26Z] end clone_pin3d rc=0 after 11s
+[2026-12-05T06:19:26Z] start add_layers (at most 36876s)
+[2026-12-05T06:19:26Z] end add_layers rc=0 after 0s
+[2026-12-05T06:19:26Z] a12 flow (a12-dpf-v1-r1): S8 direct view; tpu 1p10p unswapped full flow with partition_a12.txt (DRT 0..20 + ord-final); PIN3D_SPLIT_NET_FLOW=off; PAR_BAL_ITERATION=11(default); RAM_LIMIT_MIB=28672
+[2026-12-05T06:19:26Z] start scale_libs (at most 36876s)
+[2026-12-05T06:19:29Z] end scale_libs rc=0 after 3s
+[2026-12-05T06:19:29Z] start tpu_asap7_3D_1p10p (at most 36873s)
+[2026-12-05T12:09:34Z] end tpu_asap7_3D_1p10p rc=0 after 21005s
+[2026-12-05T12:10:09Z] arm 1p10p results tar rc=0
+[2026-12-05T12:10:09Z] a12 flow (1p10p): tpu finished with rc=0 after 21005s
+[2026-12-05T12:10:09Z] exit status 0
+peak machine memory in use MiB 22755
