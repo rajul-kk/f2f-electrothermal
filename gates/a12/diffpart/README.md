@@ -80,3 +80,34 @@ buffers M2e measured. That would undo the static gain, so no Kaggle run is made 
 puts the cut into the program: every cell starts at TritonPart's label, every net gets a cut variable, and the cut
 is capped at a small multiple of TritonPart's. This is the bond-aware cut term of the differentiable partitioner,
 which the plan already names.
+
+## With the cut capped: 0.646 at a balanced split (cut_v4)
+
+`lp_cut.py` keeps the cut in the program. Every cell starts at TritonPart's label, and the cells on known paths
+(optionally their net neighbours too) may change tier. The cut is capped, and the bottom tier's area share must stay
+within 0.01 of TritonPart's. The program minimises the worst known path's delay. Repair buffers (the cells the flow
+adds after partitioning, which the partition does not list) may take either tier, as re-inserted buffers would.
+Each round is checked by static timing like lp_bound's and adds the 2,000 worst paths. The next round starts from
+the best split so far. The solver is HiGHS (scipy's bundled copy), started at that split, with a 15 min (paths) or
+30 min (neighbours) limit per solve.
+
+| Cells free | Cut cap (TritonPart: 423) | Best round | Cut | Cells moved | Bottom area share | Checked recovery |
+|---|---|---|---|---|---|---|
+| on known paths | 846 (2x) | 3 of 4 | 846 | 328 | 0.495 | 0.283 |
+| on known paths | 2,115 (5x) | 2 of 4 | 2,115 | 1,268 | 0.498 | **0.646** |
+| and their net neighbours | 2,115 (5x) | 0 of 3 | 2,115 | 8,871 | 0.498 | 0.625 |
+
+Source: `record/2026-12-05_cut_v4/lp_cut_paths.json` and `lp_cut_neighbours.json`, key `results[].rounds[]`.
+Every solve stopped at its time limit, so these splits are good, not proven best. The program's own lower bound
+on the period stays near 1040 ps (recovery 1.0 under the model). The best split's partition is
+`runs/cut_v4/paths/cap2115_r2/partition.txt` (sha256 in `inputs.sha256`).
+
+Two earlier runs are superseded. cut_v2 held repair buffers at their layout tier, and every setting stopped at
+0.013: a buffer left on the slow tier makes each neighbour that moves pay a 21 ps crossing. cut_v3 restarted each
+round from TritonPart's split, and one round fell back to it.
+
+What this means: a split that keeps the tiers balanced and cuts five times TritonPart's nets recovers 0.646 of the
+loss statically, against 0.164 for M2m's best array-row split and 0.094 for M2n's whole-partition swap in the flow.
+Doubling the cut only gives 0.283. The static check leaves placement and routing as they are and assumes repair
+buffers sit on whichever tier helps, so a flow run is the test: this partition in place of TritonPart's on M2n's
+1.10x tpu (M2e's partition-replace step).

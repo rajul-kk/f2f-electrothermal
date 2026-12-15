@@ -1,0 +1,68 @@
+{
+ "crossing_ps": 21.0,
+ "bal_tol": 0.01,
+ "results": [
+  {
+   "cap": 2115,
+   "rounds": [
+    {
+     "round": 0,
+     "paths": 2000,
+     "feasible": true,
+     "free": 28679,
+     "tracked_nets": 35808,
+     "start_period_ps": 1142.583,
+     "model_period_ps": 1057.6697727272726,
+     "model_bound_ps": 1039.5423636363637,
+     "status": "Time limit reached",
+     "cut": 2115,
+     "ratio0": 0.4977438597860475,
+     "moved": 8871,
+     "checked_period_ps": 1078.73,
+     "checked_recovery": 0.6254898119122253,
+     "checked_slow_share": 0.5007575013863356,
+     "wall_s": 19.92200000002049,
+     "peak_bytes": 1719746560
+    },
+    {
+     "round": 1,
+     "paths": 4000,
+     "feasible": true,
+     "free": 29802,
+     "tracked_nets": 37355,
+     "start_period_ps": 1224.446,
+     "model_period_ps": 1218.146909090909,
+     "model_bound_ps": 1039.5423636363637,
+     "status": "Time limit reached",
+     "cut": 2067,
+     "ratio0": 0.49778288815967264,
+     "moved": 8503,
+     "checked_period_ps": 1081.63,
+     "checked_recovery": 0.5970807210031335,
+     "checked_slow_share": 0.49868001071912665,
+     "wall_s": 21.188000000081956,
+     "peak_bytes": 1703043072
+    },
+    {
+     "round": 2,
+     "paths": 6000,
+     "feasible": true,
+     "free": 30008,
+     "tracked_nets": 37557,
+     "start_period_ps": 1224.446,
+     "model_period_ps": 1214.7037,
+     "model_bound_ps": 1040.4295454545454,
+     "status": "Time limit reached",
+     "cut": 2115,
+     "ratio0": 0.49777988597708567,
+     "moved": 8580,
+     "checked_period_ps": 1081.63,
+     "checked_recovery": 0.5970807210031335,
+     "checked_slow_share": 0.497998126809208,
+     "wall_s": 20.281000000075437,
+     "peak_bytes": 1743589376
+    }
+   ]
+  }
+ ]
+}
