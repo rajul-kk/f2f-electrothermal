@@ -1,0 +1,62 @@
+{
+ "recovery": -1.443539747160917,
+ "p_base_ps": 1049.24,
+ "p_derate_ps": 1142.58,
+ "p_new_ps": 1277.32,
+ "delta_ps": 93.34,
+ "reasons": [],
+ "run_id": "a12-dpf-v1-r1",
+ "p_new_at_df_up_1p00_ps": 1244.04,
+ "drc": {
+  "total": 6982,
+  "hb_layer": 6764
+ },
+ "arm_summary": {
+  "arm": "1p10p",
+  "derate": "1.10x",
+  "rc": 0,
+  "wall_s": null,
+  "flow_completed": true,
+  "drt_complete": true,
+  "final_complete": true,
+  "stop_reason": "none",
+  "machine_sampled_peak_MiB": null,
+  "die_um": [
+   64.171,
+   64.171
+  ],
+  "cut": 423,
+  "area_ratio": [
+   0.487786,
+   0.512214
+  ],
+  "std_cells_up_bot": [
+   20425,
+   19445
+  ],
+  "cross_tier_nets_pdn": 2000,
+  "pg_check": "PASS",
+  "frontend_pdn_s": 1039,
+  "placement_s": 1055,
+  "cts_s": 635,
+  "grt_s": 2304,
+  "drt_s": 15856,
+  "final_s": 81,
+  "grt_usage_pct": 17.27,
+  "grt_overflow_H_V_tot": "0/0/0",
+  "drt_iters_done": 21,
+  "drt_last_markers": 6982,
+  "drt_log_peak_MB": 7977.72,
+  "drc_total": 6982,
+  "drc_hb_nonhb": "6764/218",
+  "ff_period_min_ps": 973.03,
+  "ff_wns_ps": "-193.03",
+  "ff_tns_ps": "-34811.12",
+  "ff_fep": 531,
+  "bond_vias": 2338,
+  "cross_tier_all": 2545,
+  "wirelength_um": "138860.19",
+  "partial_logs": null
+ },
+ "m2n_swap_recovery": 0.094
+}
