@@ -1,0 +1,6 @@
+arm_b_flow Elapsed (wall clock) time (h:mm:ss or m:ss): 1:40:30 Exit status: 0 
+arm_e_cts3d Elapsed (wall clock) time (h:mm:ss or m:ss): 14:12.02 Exit status: 0 
+arm_e_post Elapsed (wall clock) time (h:mm:ss or m:ss): 15:58.42 Exit status: 0 
+arm_e_route Elapsed (wall clock) time (h:mm:ss or m:ss): 2:08:33 Exit status: 0 
+arm_f_cts3d Elapsed (wall clock) time (h:mm:ss or m:ss): 27:28.40 Exit status: 2 
+arm_g_cts3d Elapsed (wall clock) time (h:mm:ss or m:ss): 27:51.90 Exit status: 2 
