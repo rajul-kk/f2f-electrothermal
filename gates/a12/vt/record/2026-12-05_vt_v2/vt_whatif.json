@@ -1,0 +1,178 @@
+{
+ "stage": "gates/m2/m2n/dry/runs/tt-v2/stage_1p10",
+ "df": 1.1,
+ "p_base_ps": 1040.5,
+ "p_derate_ps": 1142.58,
+ "upper_cells": 24779,
+ "lvt_rvt_delay_ratio_upper": {
+  "min": 0.7697883050203668,
+  "median": 0.7933219839931671,
+  "max": 0.8284108605357187
+ },
+ "rows": [
+  {
+   "arm": "control",
+   "swapped": 0,
+   "period_ps": 1142.58,
+   "recovery": 0.0,
+   "extra_leakage_uW": 0.0,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 33.34399999992456,
+   "peak_bytes": 1662906368
+  },
+  {
+   "arm": "all_upper",
+   "swapped": 24779,
+   "period_ps": 1012.9,
+   "recovery": 1.2703761755485898,
+   "extra_leakage_uW": 15.95947425333632,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 47.0,
+   "peak_bytes": 1564581888
+  },
+  {
+   "arm": "w25_r0",
+   "swapped": 158,
+   "period_ps": 1097.7,
+   "recovery": 0.43965517241379226,
+   "extra_leakage_uW": 0.11655489315304819,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 36.82900000002701,
+   "peak_bytes": 1666912256,
+   "window_ps": 25,
+   "round": 0
+  },
+  {
+   "arm": "w25_r1",
+   "swapped": 730,
+   "period_ps": 1070.73,
+   "recovery": 0.7038597178683381,
+   "extra_leakage_uW": 0.533287403638085,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 35.375,
+   "peak_bytes": 1658839040,
+   "window_ps": 25,
+   "round": 1
+  },
+  {
+   "arm": "w25_r2",
+   "swapped": 1273,
+   "period_ps": 1047.0,
+   "recovery": 0.9363244514106582,
+   "extra_leakage_uW": 0.925847150209749,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 35.76600000006147,
+   "peak_bytes": 1713479680,
+   "window_ps": 25,
+   "round": 2
+  },
+  {
+   "arm": "w25_r3",
+   "swapped": 1776,
+   "period_ps": 1045.6,
+   "recovery": 0.9500391849529789,
+   "extra_leakage_uW": 1.2947787176803507,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 44.95299999997951,
+   "peak_bytes": 1691025408,
+   "window_ps": 25,
+   "round": 3
+  },
+  {
+   "arm": "w50_r0",
+   "swapped": 305,
+   "period_ps": 1093.16,
+   "recovery": 0.48413009404388596,
+   "extra_leakage_uW": 0.22956132193916814,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 45.625,
+   "peak_bytes": 1679089664,
+   "window_ps": 50,
+   "round": 0
+  },
+  {
+   "arm": "w50_r1",
+   "swapped": 1212,
+   "period_ps": 1068.96,
+   "recovery": 0.721199059561128,
+   "extra_leakage_uW": 0.8920263368198624,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 48.31299999996554,
+   "peak_bytes": 1688264704,
+   "window_ps": 50,
+   "round": 1
+  },
+  {
+   "arm": "w50_r2",
+   "swapped": 1798,
+   "period_ps": 1047.0,
+   "recovery": 0.9363244514106582,
+   "extra_leakage_uW": 1.319343757048396,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 49.03099999995902,
+   "peak_bytes": 1695199232,
+   "window_ps": 50,
+   "round": 2
+  },
+  {
+   "arm": "w50_r3",
+   "swapped": 2517,
+   "period_ps": 1044.38,
+   "recovery": 0.9619905956112842,
+   "extra_leakage_uW": 1.859474269277844,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 46.92200000002049,
+   "peak_bytes": 1639206912,
+   "window_ps": 50,
+   "round": 3
+  },
+  {
+   "arm": "w100_r0",
+   "swapped": 1153,
+   "period_ps": 1087.31,
+   "recovery": 0.5414380877742949,
+   "extra_leakage_uW": 0.8602110229011163,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 53.26600000006147,
+   "peak_bytes": 1684078592,
+   "window_ps": 100,
+   "round": 0
+  },
+  {
+   "arm": "w100_r1",
+   "swapped": 2441,
+   "period_ps": 1047.0,
+   "recovery": 0.9363244514106582,
+   "extra_leakage_uW": 1.8300470153204131,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 47.125,
+   "peak_bytes": 1634877440,
+   "window_ps": 100,
+   "round": 1
+  },
+  {
+   "arm": "w100_r2",
+   "swapped": 3628,
+   "period_ps": 1044.38,
+   "recovery": 0.9619905956112842,
+   "extra_leakage_uW": 2.697417371421967,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 42.81200000003446,
+   "peak_bytes": 1620115456,
+   "window_ps": 100,
+   "round": 2
+  },
+  {
+   "arm": "w100_r3",
+   "swapped": 4232,
+   "period_ps": 1037.4,
+   "recovery": 1.030368338557993,
+   "extra_leakage_uW": 3.134830050191541,
+   "upper_rvt_leakage_uW": 1.847485090200472,
+   "wall_s": 26.65700000000652,
+   "peak_bytes": 1571368960,
+   "window_ps": 100,
+   "round": 3
+  }
+ ]
+}
