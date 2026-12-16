@@ -2,8 +2,8 @@
 
 Command line for building folded face-to-face (F2F) two-tier stacks, preparing two-tier power maps,
 building content-addressed linear thermal operators, and computing certified electrothermal runaway
-margins. Reuses `gates/g2/dry_stack.py`, `gates/g4/dry_loop.py`, and installed `opentsense` modules
-unchanged by import.
+margins. Uses `_g2.py`, `_g4.py` and `_g4b.py` (the parts of G2's `dry_stack.py`, G4's `dry_loop.py` and
+G4b's `dry_perron.py` it needs, copied unchanged) and installed `opentsense` modules.
 
 ## Running
 
@@ -37,7 +37,7 @@ read-only at `/in/<name>`. Pass container paths (`/out`, `/cache`, `/in/<name>`)
 
 ### `f2fet stack`
 
-Builds a folded F2F two-tier stack via `gates/g2/dry_stack.py` (`build_stack`, `StackParams`) and
+Builds a folded F2F two-tier stack via `_g2.py` (`build_stack`, `StackParams`) and
 `opentsense.stack.model`.
 
 - **Inputs**:
@@ -74,8 +74,8 @@ power density specification.
     32; each G3 cell's power is then split evenly over its sub-cells (`power_meta.json` `grid_resample`).
   - Source (mutually exclusive, one required):
     - `--g3-dir <dir>`: G3 power record directory (`power_manifest.json` + `results/<unit>/{receipt.json,maps_32x32.npz}`).
-      - Single-unit mode (`dry_loop.load_g3_unit_power`): `--unit <unit_id>` plus `--power-source {v2-ff,v3-tt,v4-tt-test}` and/or `--manifest-sha <64-hex>`.
-      - All-units mode (`dry_stack.load_g3_workload_maps`): `--all-units [--corner tt] [--manifest-sha <64-hex>]`.
+      - Single-unit mode (`_g4.load_g3_unit_power`): `--unit <unit_id>` plus `--power-source {v2-ff,v3-tt,v4-tt-test}` and/or `--manifest-sha <64-hex>`.
+      - All-units mode (`_g2.load_g3_workload_maps`): `--all-units [--corner tt] [--manifest-sha <64-hex>]`.
     - `--uniform-density <W/mm^2>`: uniform total stack power density over `die_side_um^2`.
       - `--die-side-um <float>` (default `52.352`), `--bottom-fraction <float>` (default `0.5`), `--leak-share <float>` (default `0.0`).
 - **Outputs** (in `--out`):
@@ -85,7 +85,7 @@ power density specification.
 ### `f2fet operator`
 
 Builds or retrieves a linear two-tier thermal operator `R` (`R[i, j] = dT_i / dP_j`) via PACT capture
-(`dry_loop.build_operator` / `opentsense.thermal.response.build`) or 3D-ICE (`opentsense.thermal.run.run_3dice`,
+(`_g4.build_operator` / `opentsense.thermal.response.build`) or 3D-ICE (`opentsense.thermal.run.run_3dice`,
 with exact D4 symmetry on centered square stacks unless `--no-d4`).
 
 Uses a content-addressed cache keyed by `SHA-256(stack_sha256 + "\n" + solver + "\n" + image_digest + "\n")`.
@@ -104,12 +104,15 @@ corruption is refused rather than silently rebuilt.
 - **Memory budget**: the projected peak (the solver's own G2 cost prior, plus the dense `R`) is checked against the
   container's cgroup `memory.max`, i.e. `f2fet.sh --memory`; over it, the build is refused (`refused-by-budget`,
   exit 2). Set `--memory` above the printed projection (an n64 PACT operator projects about 20 GiB, 3D-ICE about 14).
+  The 3D-ICE projection is low at n64: one steady solve measured 0.53 GiB at n16 and 3.75 GiB at n32 (x7), and n64
+  failed to allocate its system matrix on a 32 GiB Kaggle machine (`gates/grid64/record/2026-12-04_grid64-v1-r1`).
+  n16 is within 0.37% of n32 on every die peak there, so n16 stays the working grid.
 
 ### `f2fet margin`
 
 Computes nominal fixed points (with Newton-vs-Picard B2 check and upper-solution certificate) and
 certified runaway scale brackets (`stack`, `bottom`, `upper`) per ambient via
-`dry_loop.compute_mesh_margins` / `two_tier_margins` and `opentsense.thermal.{runaway,electrothermal}`.
+`_g4.compute_mesh_margins` / `two_tier_margins` and `opentsense.thermal.{runaway,electrothermal}`.
 
 - **Inputs**:
   - `--operator <path>` (required): operator directory (`R.npz` + `receipt.json`) or `R.npz` file.
@@ -126,7 +129,7 @@ certified runaway scale brackets (`stack`, `bottom`, `upper`) per ambient via
 
 Computes left-Perron margin sensitivity (`z`, `w`, `leak`, `hot`, `slope`, `zlow` sets; equal-power and
 1.1x leakage perturbations; first-order predictions and tie-margin summaries) per ambient via
-`gates/g4b/dry_perron.py` (`unit`).
+`_g4b.py` (`unit`).
 
 - **Inputs**:
   - `--operator <path>` (required): operator directory (`R.npz` + `receipt.json`) or `R.npz` file.

@@ -48,8 +48,9 @@ What was wrong with this, in the untangle skill's terms:
 
 ## The rule from now on
 
-1. Frozen files stay where they are. They are immutable, so a frozen copy of a hub never drifts in a way that
-   matters. It is a historical record, checked by its sha256 pin.
+1. Frozen files are never edited. Since decision 31 (5 Dec), a closed gate's code that no live code or open task
+   reaches leaves `main`; its README, registration and record stay, and git history keeps the bytes its sha256
+   pins name (`git log --diff-filter=D -1 -- <file>` names the removing commit; its parent has the file).
 2. A hub moves into `o3dt/` the first time new code needs it. New code calls the package, never the gate file. A
    parity test shows that the package gives byte-identical output to the frozen file on recorded data.
 3. One command per job: `o3dt kernel`, `o3dt push`, `o3dt status`, `o3dt watch`, `o3dt pull`. `o3dt --help`
@@ -65,5 +66,5 @@ What was wrong with this, in the untangle skill's terms:
 | 1 | Kaggle kernel builder (`dry/rs/make_notebooks.py` core) into `o3dt/kaggle.py`; push, status, pull and watch as code | `o3dt kernel` rebuilds M2g's recorded kernel folder byte-identically | done (`o3dt/test_kaggle.py`); the frozen builders stay |
 | 2 | Tech views (`add_layers.py`, `scale_lib.py`, `m3d_view.py`) into `o3dt/views.py` | Each view's output sha equals the recorded one | deferred: no new caller yet |
 | 3 | Run summaries (n3d and miv `summarize.py`) | - | dropped: summaries are gate-specific (rule 3) |
-| 4 | f2fet into the package | G2's n16 stack sha and G4 dry v4 margins reproduced | waits on the owner's choice for branch `cli/f2f-et` |
-| 5 | STA state runner and thermal hubs | Parity with G4c `sta_ir.py` | partial: the delay-temperature curve is `o3dt/derate.py` (parity with G4c, `o3dt/test_derate.py`); the a12 dry scripts still call `sta_ir.py` and `cone_census.py` by path (marked `shortcut:`), to move when a registered gate needs them |
+| 4 | f2fet into the package | G2's n16 stack sha and G4 dry v4 margins reproduced | partial (5 Dec): the parts of G2 `dry_stack.py`, G4 `dry_loop.py` and G4b `dry_perron.py` that f2fet uses are in `tools/f2fet/_g2.py`, `_g4.py`, `_g4b.py` (887 of 2,514 lines); `o3dt smoke` reproduces the G2 stack sha and G4 margins and the same operator bytes. Moving f2fet itself into `o3dt` waits on the owner's choice for branch `cli/f2f-et` |
+| 5 | STA state runner and thermal hubs | Parity with G4c `sta_ir.py` | partial (5 Dec): the delay-temperature curve is `o3dt/derate.py` (`o3dt/test_derate.py`); the part of `sta_ir.py` the a12 scripts use is `o3dt/sta.py` (138 of 399 lines), giving a12's recorded 1076.65 ps period. M2n's evaluator (used by a12's `evaluate_flow.py`) still loads `sta_ir.py` by path |
