@@ -1,6 +1,6 @@
 """`f2fet operator` command: PACT capture or 3D-ICE linear thermal operator with content-addressed cache.
 
-Reuses gates/g4/dry_loop.py (build_operator, project_operator_cost, cgroup_peak_bytes)
+Uses _g4.py, from gates/g4/dry_loop.py (build_operator, project_operator_cost, cgroup_peak_bytes)
 and opentsense.thermal.{response,run,runaway} unchanged.
 """
 
@@ -19,11 +19,11 @@ import numpy as np
 from opentsense.stack import model
 from opentsense.thermal import response, run, runaway
 
+from . import _g2 as g2
+from . import _g4 as g4
 from . import (
     IMAGE,
     check_sha256_format,
-    load_g2,
-    load_g4,
     read_sha256_sidecar,
     verify_optional_sha,
     write_sha256_sidecar,
@@ -35,7 +35,7 @@ DIES = ("bottom", "upper")
 
 def load_r(r_path: Path, r_sha: str) -> tuple[np.ndarray, int]:
     """Verify R.npz against r_sha (and any R.npz.sha256 beside it), load it, check shape, dies and finiteness."""
-    load_g4().verify_file(r_path, r_sha)
+    g4.verify_file(r_path, r_sha)
     sidecar = r_path.with_name(r_path.name + ".sha256")
     if sidecar.is_file() and read_sha256_sidecar(sidecar) != r_sha:
         raise ValueError(f"{sidecar} disagrees with R_sha256 {r_sha}")
@@ -247,7 +247,6 @@ def verify_cached_entry(
 
 
 def _copy_operator_artifacts(src_dir: Path, dst_dir: Path, receipt: dict, *, cache_hit: bool) -> dict:
-    g4 = load_g4()
     dst_dir = Path(dst_dir)
     dst_dir.mkdir(parents=True, exist_ok=True)
     expected_r_sha = check_sha256_format(receipt["R_sha256"], "R_sha256")
@@ -276,9 +275,8 @@ def _build_general_operator(
     mem_cap_bytes: int,
 ) -> tuple[bool, dict]:
     """General path for stacks whose die window is not centered-third (lid_widths != 3)."""
-    g4 = load_g4()
     _, _, _, _, n = _die_window(stack)
-    proj = load_g2().project_cost(stack, solver, mem_cap_bytes=mem_cap_bytes)
+    proj = g2.project_cost(stack, solver, mem_cap_bytes=mem_cap_bytes)
     r_bytes = (2 * n * n) ** 2 * 8  # the dense float64 R held beside the solver
     proj["r_matrix_bytes"] = r_bytes
     proj["projected_peak_bytes"] += r_bytes
@@ -364,7 +362,6 @@ def build_or_load_operator(
     mem_cap_bytes: int | None = None,
 ) -> tuple[bool, dict]:
     """Build or load a content-addressed thermal operator R, verifying all hashes strictly."""
-    g4 = load_g4()
     if solver not in SOLVERS:
         raise ValueError(f"unsupported solver {solver!r}; expected one of {SOLVERS}")
     if out_dir is None and cache_dir is None:

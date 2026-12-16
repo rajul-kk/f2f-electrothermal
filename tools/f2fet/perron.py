@@ -1,6 +1,6 @@
 """`f2fet perron` command: left-Perron margin sensitivity on two tiers.
 
-Reuses gates/g4b/dry_perron.py (unit, boundary, rebracket, certified) unchanged by import.
+Uses _g4b.py, from gates/g4b/dry_perron.py (unit, boundary, rebracket, certified).
 """
 
 from __future__ import annotations
@@ -11,7 +11,9 @@ from pathlib import Path
 import numpy as np
 from opentsense.thermal import runaway
 
-from . import load_g4, load_g4b, write_sha256_sidecar
+from . import _g4 as g4
+from . import _g4b as dp
+from . import write_sha256_sidecar
 from .margin import load_leak_curve, load_operator_verified, load_power_verified, parse_ambients
 
 
@@ -29,8 +31,6 @@ def run_perron(
     memory_peak=None,
 ) -> dict:
     """Compute left-Perron margin sensitivity per ambient via dry_perron.unit."""
-    g4 = load_g4()
-    dp = load_g4b()
     amb_map = dict(g4.AMBIENTS_K) if ambients is None else parse_ambients(ambients)
 
     r_mat, op_n, op_meta = load_operator_verified(

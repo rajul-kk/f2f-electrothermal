@@ -1,6 +1,6 @@
 """`f2fet margin` command: fixed point and certified runaway margins per ambient.
 
-Reuses gates/g4/dry_loop.py (compute_mesh_margins, two_tier_margins,
+Uses _g4.py, from gates/g4/dry_loop.py (compute_mesh_margins, two_tier_margins,
 load_g92e_rvt_curve, cgroup_peak_bytes) and opentsense.thermal.{runaway,electrothermal}.
 """
 
@@ -14,9 +14,9 @@ from pathlib import Path
 import numpy as np
 from opentsense.thermal import runaway
 
+from . import _g4 as g4
 from . import (
     check_sha256_format,
-    load_g4,
     read_sha256_sidecar,
     verify_optional_sha,
     write_sha256_sidecar,
@@ -113,7 +113,6 @@ def load_operator_verified(
 
 def load_power_verified(power_path: Path, *, expected_power_sha: str | None = None) -> tuple[np.ndarray, np.ndarray, int, dict]:
     """Load and hash-verify a `f2fet power` output directory (power.npz + power_meta.json) or power.npz file."""
-    g4 = load_g4()
     p = Path(power_path)
     if p.is_dir():
         npz_path = p / "power.npz"
@@ -180,7 +179,6 @@ def load_leak_curve(
     expected_sha: str | None = None,
 ) -> tuple[np.ndarray, np.ndarray, str]:
     """Load a verified relative leakage curve: G92e result.json or custom {temps_C, rel_curve} JSON."""
-    g4 = load_g4()
     curve_path = Path(curve_path)
     if not curve_path.is_file():
         raise ValueError(f"missing leakage curve file: {curve_path}")
@@ -223,7 +221,6 @@ def run_margin(
     memory_peak=None,
 ) -> dict:
     """Compute fixed points and certified runaway margins per ambient via dry_loop.compute_mesh_margins."""
-    g4 = load_g4()
     if isinstance(rtol, bool) or not isinstance(rtol, (int, float)) or not math.isfinite(rtol) or rtol <= 0:
         raise ValueError(f"rtol must be finite and > 0, got {rtol!r}")
     amb_map = dict(g4.AMBIENTS_K) if ambients is None else parse_ambients(ambients)
