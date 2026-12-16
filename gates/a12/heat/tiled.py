@@ -7,7 +7,8 @@ A linear model from three timing runs per layout finds the worst tile, and one e
 period. Heat matters if the ranking by period flips against 25 C, or one layout's period moves against another's
 by more than M2n's noise floor.
 
-    python -B gates/a12/heat/tiled.py <run_tiled.sh out dir> <shares.json> <out dir>   (writes tiled.json)
+    python -B gates/a12/heat/tiled.py <run_tiled.sh out dir> <shares.json> <out dir> [power scale] [upper K]
+    (writes tiled.json)
 """
 import json
 import sys
@@ -49,8 +50,11 @@ def fast_sets(tiers):
     return out
 
 
-def main(ops_dir, shares_path, out):
+def main(ops_dir, shares_path, out, scale=1.0, up_offset_K=0.0):
+    """scale multiplies every tile's power; up_offset_K is added to the upper tier's temperatures (device
+    self-heating above the tile on an oxide-isolated top tier)."""
     out = Path(out)
+    scale, up_offset_K = float(scale), float(up_offset_K)
     shares = json.loads(Path(shares_path).read_text())["layouts"]
     tiers = {n: int(t == "upper") for n, t in lp_cut.CELL.findall(TIERS_LOG.read_text())}
     fast = fast_sets(tiers)
@@ -64,7 +68,7 @@ def main(ops_dir, shares_path, out):
         p0 = period(lay, 1.0, 1.0, "25C")
         model[lay] = {"p25": p0, "dp_dfb": (period(lay, 1 + STEP, 1.0, "fb") - p0) / STEP,
                       "dp_dfu": (period(lay, 1.0, 1 + STEP, "fu") - p0) / STEP}
-    res = {"noise_fraction": NOISE, "model": model, "cases": {}}
+    res = {"noise_fraction": NOISE, "power_scale": scale, "up_offset_K": up_offset_K, "model": model, "cases": {}}
     for op in sorted(Path(ops_dir).glob("op_*")):
         stack = Path(ops_dir) / op.name.replace("op_", "stack_", 1)
         sha = json.loads((stack / "stack_meta.json").read_text())["stack_sha256"]
@@ -75,7 +79,8 @@ def main(ops_dir, shares_path, out):
                 w = shares[lay]["workloads"]
                 p = np.concatenate([np.array([w[k]["bottom_W"] for k in grid.ravel()]),
                                     np.array([w[k]["upper_W"] for k in grid.ravel()])])
-                t = AMBIENT_C + r @ p
+                t = AMBIENT_C + r @ (scale * p)
+                t[n * n:] += up_offset_K
                 fb = np.array([derate.delay_factor(x, table) for x in t[:n * n]])
                 fu = np.array([derate.delay_factor(x, table) for x in t[n * n:]])
                 lin = m["p25"] + m["dp_dfb"] * (fb - 1) + m["dp_dfu"] * (fu - 1)
@@ -95,4 +100,4 @@ def main(ops_dir, shares_path, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:6])

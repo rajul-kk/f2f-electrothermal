@@ -1,0 +1,75 @@
+== TIMING
+worst slack max -267.0027
+tns max -177622.1406
+core_clock period_min = 1047.00 fmax = 955.11
+== PATHS
+Startpoint: u_array.g_pe_row[4].g_pe_col[5].u_pe.w_south[5]$_SDFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: u_array.g_pe_row[4].g_pe_col[5].u_pe.psum_south[31]$_SDFFE_PP0N_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock core_clock (rise edge)
+ 129.697  129.697   clock network delay (propagated)
+   0.000  129.697 ^ u_array.g_pe_row[4].g_pe_col[5].u_pe.w_south[5]$_SDFFE_PP0P_/CLK (DFFHQNx2_ASAP7_75t_R_upper)
+  83.344  213.041 v u_array.g_pe_row[4].g_pe_col[5].u_pe.w_south[5]$_SDFFE_PP0P_/QN (DFFHQNx2_ASAP7_75t_R_upper)
+  32.780  245.821 v place6714/Y (BUFx3_ASAP7_75t_R_upper)
+  28.240  274.060 v _49491_/Y (OR2x2_ASAP7_75t_R_upper)
+  24.281  298.342 ^ _79815_/CON (FAx1_ASAP7_75t_R_upper)
+  21.020  319.362 v _77161_/Y (INVx1_ASAP7_75t_R_upper)
+  49.277  368.638 v _79824_/SN (FAx1_ASAP7_75t_R_upper)
+  20.650  389.288 ^ _77162_/Y (INVx1_ASAP7_75t_R_upper)
+  44.583  433.871 v _79826_/SN (FAx1_ASAP7_75t_R_upper)
+  18.908  452.779 ^ _77174_/Y (INVx1_ASAP7_75t_R_upper)
+  54.237  507.016 v _79827_/SN (FAx1_ASAP7_75t_R_upper)
+  35.829  542.845 ^ _83585_/CON (HAxp5_ASAP7_75t_R_upper)
+  23.133  565.978 v _83585_/SN (HAxp5_ASAP7_75t_R_upper)
+  24.921  590.899 v _55933_/Y (AND3x1_ASAP7_75t_R_upper)
+  26.713  617.612 v _55934_/Y (AO21x1_ASAP7_75t_R_upper)
+  40.323  657.935 v _55942_/Y (OR5x1_ASAP7_75t_R_upper)
+  34.932  692.867 v _55944_/Y (OA211x2_ASAP7_75t_R_upper)
+  27.240  720.107 v _55952_/Y (AO221x1_ASAP7_75t_R_upper)
+  32.160  752.268 v _55960_/Y (XNOR2x2_ASAP7_75t_R_upper)
+  32.852  785.120 v rebuffer23/Y (BUFx3_ASAP7_75t_R_bottom)
+  16.571  801.691 v rebuffer22/Y (BUFx3_ASAP7_75t_R_bottom)
+  17.705  819.396 v rebuffer8/Y (BUFx3_ASAP7_75t_R_bottom)
+  26.634  846.030 v place3095/Y (BUFx3_ASAP7_75t_R_bottom)
+  63.768  909.798 v _83609_/SN (HAxp5_ASAP7_75t_R_bottom)
+  34.364  944.163 v _67347_/Y (OA21x2_ASAP7_75t_R_bottom)
+  24.001  968.164 v _67360_/Y (OA21x2_ASAP7_75t_R_bottom)
+  24.810  992.974 v _67361_/Y (OA21x2_ASAP7_75t_R_bottom)
+  24.955 1017.928 v _67376_/Y (OA21x2_ASAP7_75t_R_bottom)
+  22.753 1040.681 v _67396_/Y (OR2x2_ASAP7_75t_R_bottom)
+  19.895 1060.577 v _67397_/Y (AO21x1_ASAP7_75t_R_bottom)
+  19.724 1080.301 v _67398_/Y (AO21x1_ASAP7_75t_R_bottom)
+  35.072 1115.373 v _67399_/Y (OA211x2_ASAP7_75t_R_bottom)
+  28.815 1144.188 v _67401_/Y (XNOR2x2_ASAP7_75t_R_bottom)
+  14.709 1158.897 ^ _67402_/Y (OAI22x1_ASAP7_75t_R_bottom)
+   0.061 1158.959 ^ u_array.g_pe_row[4].g_pe_col[5].u_pe.psum_south[31]$_SDFFE_PP0N_/D (DFFHQNx1_ASAP7_75t_R_bottom)
+         1158.959   data arrival time
+
+ 780.000  780.000   clock core_clock (rise edge)
+ 126.537  906.537   clock network delay (propagated)
+   0.785  907.322   clock reconvergence pessimism
+          907.322 ^ u_array.g_pe_row[4].g_pe_col[5].u_pe.psum_south[31]$_SDFFE_PP0N_/CLK (DFFHQNx1_ASAP7_75t_R_bottom)
+ -15.366  891.956   library setup time
+          891.956   data required time
+-----------------------------------------------------------
+          891.956   data required time
+         -1158.959   data arrival time
+-----------------------------------------------------------
+         -267.003   slack (VIOLATED)
+
+
+Startpoint: u_array.g_pe_row[4].g_pe_col[5].u_pe.w_south[5]$_SDFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: u_array.g_pe_row[4].g_pe_col[5].u_pe.psum_south[31]$_SDFFE_PP0N_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
