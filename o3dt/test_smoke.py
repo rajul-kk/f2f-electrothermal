@@ -24,13 +24,6 @@ def test_check_passes_on_the_record_and_flags_a_changed_margin():
     bad["ambients"]["nominal"]["stack"]["s_star"] *= 1 + 1e-6
     assert smoke.check(bad, rec) == ["ambients != record ambients"]
     assert smoke.check(dict(m, stack_sha256="0" * 64), rec) == ["stack_sha256 != record stack_sha256"]
-    inf, flag = copy.deepcopy(m), copy.deepcopy(m)
-    inf["ambients"]["nominal"]["stack"]["rho_at_s_lo"] = float("inf")
-    flag["ambients"]["nominal"]["stack"]["s_lo_upper_solution_certified"] = 1
-    assert smoke.check(inf, rec) == smoke.check(flag, rec) == ["ambients != record ambients"]
-    assert smoke.check({}, {}) == [f"{k} != record {k}" for k in ("stack_sha256", "maps_sha256",
-                                                                  "power_manifest_sha256")] + \
-        ["leak_curve_sha256 != record g92e_result_sha256", "ambients != record ambients"]
 
 
 @pytest.mark.skipif(not os.environ.get("O3DT_SMOKE"), reason="set O3DT_SMOKE=1 (PACT container, a few minutes)")

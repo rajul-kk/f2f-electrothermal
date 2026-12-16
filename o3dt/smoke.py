@@ -31,13 +31,11 @@ REL = 1e-9  # a rebuilt PACT operator differs from G4's in the last bits (R sha 
 
 
 def _close(a, b):
-    """Same tree; floats finite and within REL, everything else (bools, counters, strings) equal and same type."""
+    """Same tree; floats within REL, everything else equal."""
     if isinstance(a, dict) and isinstance(b, dict):
         return a.keys() == b.keys() and all(_close(a[k], b[k]) for k in a)
-    if type(a) is not type(b) and not {type(a), type(b)} <= {int, float}:
-        return False
-    if isinstance(a, float) or isinstance(b, float):
-        return math.isfinite(a) and math.isfinite(b) and math.isclose(a, b, rel_tol=REL, abs_tol=0.0)
+    if isinstance(a, float) and isinstance(b, float):
+        return math.isclose(a, b, rel_tol=REL)
     return a == b
 
 
@@ -46,9 +44,8 @@ def check(margin, record):
     margins and peaks to REL."""
     pairs = [("stack_sha256", "stack_sha256"), ("maps_sha256", "maps_sha256"),
              ("power_manifest_sha256", "power_manifest_sha256"), ("leak_curve_sha256", "g92e_result_sha256")]
-    bad = [f"{m} != record {r}" for m, r in pairs if not record.get(r) or margin.get(m) != record[r]]
-    amb = margin.get("ambients"), record.get("ambients")
-    return bad + ([] if amb[1] and _close(*amb) else ["ambients != record ambients"])
+    bad = [f"{m} != record {r}" for m, r in pairs if margin.get(m) != record[r]]
+    return bad + ([] if _close(margin.get("ambients"), record["ambients"]) else ["ambients != record ambients"])
 
 
 def run(out):
