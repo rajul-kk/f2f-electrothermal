@@ -55,7 +55,7 @@ EOF
     OUT_DIR="$(cd "$OUT_DIR" && pwd)"
 
     STAGE="$OUT_DIR/.f2fet_stage_$$"
-    mkdir -p "$STAGE/tools/f2fet" "$STAGE/gates/g2" "$STAGE/gates/g4" "$STAGE/gates/g4b" "$STAGE/pkg"
+    mkdir -p "$STAGE/tools/f2fet" "$STAGE/pkg"
 
     ACTIVE_CONTAINER=""
     SLOT_ID=""
@@ -142,15 +142,12 @@ EOF
         DOCKER_IN_ARGS+=(-v "$h_in:/in/$name:ro")
     done
 
-    # Stage f2fet code, gate modules (read-only copy), and OpenTSense package snapshot.
+    # Stage f2fet code and an OpenTSense package snapshot.
     local f
     for f in "$REPO_ROOT"/tools/f2fet/*.py "$REPO_ROOT/tools/f2fet/f2fet.sh"; do
         [[ -f "$f" && ! -L "$f" ]] || continue
         cp "$f" "$STAGE/tools/f2fet/"
     done
-    cp "$REPO_ROOT/gates/g2/dry_stack.py" "$REPO_ROOT/gates/g2/inspect_tiers.py" "$STAGE/gates/g2/"
-    cp "$REPO_ROOT/gates/g4/dry_loop.py" "$STAGE/gates/g4/"
-    cp "$REPO_ROOT/gates/g4b/dry_perron.py" "$STAGE/gates/g4b/"
 
     local -a PKG_PATHS=(opentsense gates/g93/stacks.py configs/stacks/g71_3d.yaml)
     [[ -z "$(cd "$OTR" && find "${PKG_PATHS[@]}" -type l)" ]] || { echo "f2fet.sh: opentsense contains symlink" >&2; exit 2; }

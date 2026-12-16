@@ -1,58 +1,19 @@
 """f2fet: command line for the face-to-face electrothermal chain.
 
-Reuses gates/g2/dry_stack.py, gates/g4/dry_loop.py, and installed opentsense
-modules unchanged by import.
+Uses the G2, G4 and G4b code moved into _g2.py, _g4.py and _g4b.py, and installed opentsense modules.
 """
 
 from __future__ import annotations
 
-import importlib.util
 import os
 import re
-import sys
 from pathlib import Path
+
+from . import _g4 as g4
 
 IMAGE = "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
-
-_CACHE: dict[str, object] = {}
-
-
-def _load_module(key: str, path: Path, extra_sys_path: Path | None = None):
-    if key in _CACHE:
-        return _CACHE[key]
-    if extra_sys_path is not None:
-        s = str(extra_sys_path)
-        if s not in sys.path:
-            sys.path.insert(0, s)
-    spec = importlib.util.spec_from_file_location(key, path)
-    if spec is None or spec.loader is None:
-        raise ImportError(f"cannot load module {key} from {path}")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[key] = mod
-    spec.loader.exec_module(mod)
-    _CACHE[key] = mod
-    return mod
-
-
-def load_g2():
-    """Import gates/g2/dry_stack.py unchanged."""
-    g2_dir = REPO_ROOT / "gates" / "g2"
-    return _load_module("_f2fet_g2_dry_stack", g2_dir / "dry_stack.py", extra_sys_path=g2_dir)
-
-
-def load_g4():
-    """Import gates/g4/dry_loop.py unchanged."""
-    g4_dir = REPO_ROOT / "gates" / "g4"
-    return _load_module("_f2fet_g4_dry_loop", g4_dir / "dry_loop.py")
-
-
-def load_g4b():
-    """Import gates/g4b/dry_perron.py unchanged."""
-    g4_dir = REPO_ROOT / "gates" / "g4"
-    g4b_dir = REPO_ROOT / "gates" / "g4b"
-    return _load_module("_f2fet_g4b_dry_perron", g4b_dir / "dry_perron.py", extra_sys_path=g4_dir)
 
 
 def default_opentsense_root() -> Path:
@@ -73,7 +34,6 @@ def check_sha256_format(value: str, label: str = "sha256") -> str:
 
 def verify_optional_sha(path: Path, expected: str | None, label: str = "sha256") -> str:
     """Return file SHA-256; if expected is given, validate format and refuse on mismatch."""
-    g4 = load_g4()
     if expected is None:
         return g4.digest_file(path)
     check_sha256_format(expected, label=label)
@@ -82,7 +42,6 @@ def verify_optional_sha(path: Path, expected: str | None, label: str = "sha256")
 
 def write_sha256_sidecar(path: Path, digest_hex: str | None = None) -> Path:
     """Write <path>.sha256 in standard LF sha256sum format."""
-    g4 = load_g4()
     path = Path(path)
     h = g4.digest_file(path) if digest_hex is None else check_sha256_format(digest_hex)
     sidecar = path.with_name(path.name + ".sha256")

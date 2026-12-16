@@ -83,7 +83,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_mg.add_argument("--leak-curve-sha", type=str, default=None, help="Expected SHA-256 of leakage curve JSON.")
 
     # perron
-    p_pr = sub.add_parser("perron", help="Compute left-Perron margin sensitivity via gates/g4b/dry_perron.py.")
+    p_pr = sub.add_parser("perron", help="Compute left-Perron margin sensitivity (G4b left-Perron probe).")
     p_pr.add_argument("--operator", type=Path, required=True, help="Operator directory or R.npz file.")
     p_pr.add_argument("--power", type=Path, required=True, help="Power directory or power.npz file.")
     p_pr.add_argument("--leak-curve", type=Path, required=True, help="G92e result.json or 5-point curve JSON.")
