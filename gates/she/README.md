@@ -57,11 +57,18 @@ tier would see the larger dT_she.
 | Rth 1.05 K/mW, 7 nm bulk FinFET, whole device | S.-W. Yoo, H. Kim, M. Kang, H. Shin, "Analysis on self-heating effect in 7 nm node bulk FinFET device", JSTS 16(2):204-209, 2016, doi:10.5573/JSTS.2016.16.2.204: Sentaurus 3D, ITRS 2013 LP device with contact vias and pads in SiO2; total Rth 1.05 K/mW from the slope of hot-spot rise against power (Fig. 4(b), p. 206; per node: gate 3.45, source 2.06, drain 1.96, substrate 1.18 K/mW); 1.05-1.13 K/mW from 300 to 375 K (Fig. 7(b), p. 207); hot spot 337.1 K at 300 K (p. 205) | read (4 Dec); TCAD, not a measurement; the paper does not state a fin count |
 | Average gate self-heating 5 K bulk / 12 K SOI FinFET / 18 K GAAFET | V. A. Chhabria, S. S. Sapatnekar, "Impact of Self-heating on Performance and Reliability in FinFET and GAAFET Designs", ISQED 2019 (author copy https://par.nsf.gov/servlets/purl/10110526): FDM thermal LUTs per fin/gate template inside STA, ASAP7, 1 GHz, 0.7 V; fin k 13, BOX k 0.8 W/(m K) (Table IV) | read (4 Dec); model output, not a measurement; per-gate power only in figures |
 | x10 for oxide-isolated devices | assumed, not sourced | an upper scenario only; Chhabria and Sapatnekar's SOI/bulk ratio is 12/5 = 2.4 |
-| BSIM-CMG self-heating in the open model cards | MATRIX-A5 `GT_A5_*.inc`: `shmod = 0`, `rth0 = 0.01` | placeholders, not calibrated; no ASAP7 card on disk |
+| BSIM-CMG self-heating model | BSIM-CMG 110.0.0 Verilog-A (UC Berkeley, BSIM group; header "released by Sourabh Khandelwal on 01/01/2016"), `bsimcmg_body.include` lines 2150-2161: compiled in only when `__SHMOD__` is defined (`bsimcmg.va` line 78 defines it), then with SHMOD != 0 and RTH0 > 0, `gth = (WTH0*NF^BSHEXP + FPITCH*NFINtotal^ASHEXP) / RTH0`, `cth = CTH0*(same)`; the device's channel power (plus source/drain resistor power when RDSMOD != 2) flows into a thermal node, lines 3893-3899. Defaults: SHMOD 0, RTH0 1e-2 ohm*m*K/W, CTH0 1e-5 W*s/m/K, WTH0 0, ASHEXP 1, BSHEXP 1 (lines 173, 715-719) | read (5 Dec) in the 110.0.0 source on disk; the OSDI build used here is 111.2.1 (`dry/c1/bsimcmg_111_2_1.osdi`), whose manual (bsim.gitbooks.io, section 3.21.1) refused automated reads |
+| BSIM-CMG self-heating in the open model cards | MATRIX-A5 `dry/c1/GT_A5_TTG.inc` (version 111.2.1): `shmod = 0`, `rth0 = 0.01`, `cth0 = 1e-5`, `wth0 = 0`, `fpitch = 22 nm`, `nfin = 1` (lines 18, 43, 63, 129) | the self-heating values equal the model defaults, so they are placeholders, not calibrated; no ASAP7 card on disk |
 
 Why no SPICE run: BSIM-CMG's self-heating network (SHMOD=1) needs a calibrated RTH0; the only open cards on disk
 carry placeholders, so a SPICE run would return the assumed number with extra steps. It becomes useful once a
 calibrated 7 nm card or a measured Rth is found.
+
+What the placeholder would mean (5 Dec, arithmetic only, not a result): the card's RTH0 through the model's own
+formula gives Rth = 0.01 / (22 nm x NFIN) = 455 K/mW for one fin, about 430 times Yoo et al.'s whole-device 1.05 K/mW and
+about 100 times below the 5e4 K/mW implied by Chhabria and Sapatnekar's 5 K. On a one-fin device it would put the
+average cell 0.18 K and the hottest-tile upper-bound cell 18 K above the tile. The three Rth scales span nearly five
+orders of magnitude, which is why the table above reports a bound per source rather than one number.
 
 ## Limits
 
