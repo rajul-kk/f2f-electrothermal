@@ -12,7 +12,9 @@ Separate from the FYP (OpenTSense), started 13 Nov 2026; it reuses OpenTSense as
 
 Each experiment is a gate folder (`gates/<id>/`: draft, registration, runner, evaluator, tests, `record/`), frozen
 once it has run. Code that several gates need lives in the package `o3dt/`, with one command line, `o3dt`. How the
-code is laid out and the rules for adding to it: [docs/architecture.md](docs/architecture.md).
+code is laid out and the rules for adding to it: [docs/architecture.md](docs/architecture.md). A closed gate's code
+that nothing live reaches is kept in git history, not in `main`; its README, registration and record stay, and
+[docs/frozen-code.md](docs/frozen-code.md) shows how to get the code back.
 
 ```bash
 pip install -e .                       # installs the o3dt command (Python 3.10+, no other dependencies)
