@@ -1,0 +1,13 @@
+efc4365d199f37234eefd2dd42d9dcd136af01e141995f98cbb1c9c5ba41a6d0  stack_f2f_adverse stack_sha256
+300c46a7bc7b2714fbbbac8baf24ccc1107b803f8d010a646d7527752fa09656  stack_f2f_beolk1 stack_sha256
+6f5e6ac84ec75a5b0fbc711e98c6f46371c580c35f4ab2ccbc92bf07572828ec  stack_f2f_beolt2 stack_sha256
+4b81ee107961504b1d5e1468b018ab5ed59380c66d3fd07a9aba313fcd3cd4d2  stack_f2f_bond12 stack_sha256
+e4d266042d25bef531708401d8dcebf09bc11f9518974af9d19a2c82ffe5d5b6  stack_f2f_bond2p5 stack_sha256
+031619acb1d0b0679eecc7d2ca1bc11336cc08a5485048726d7f1cd50fee9bbb  stack_f2f_n16 stack_sha256
+61abf4d1c8ac9a385d013acbacdc3f38dbcd1f1f88dabbdace276ae569364908  stack_m3d_n16 stack_sha256
+8a1adb01ab42e40cd604bbe15e74fd85862b498f1e93a3b27c394ad9d8f4d18f *gates/a12/heat/run_stacks.sh
+626e09a69031ea2535cb6a83857377aa3aedbc4b753108ad45c5e0c78468b333 *gates/a12/heat/tiled.py
+eb5d351423f5c51d9097fee5eb5cc09b0fec6a7999675a51feb4b377f36b1808 *gates/a12/heat/run_tiled_sta.sh
+478530845b38f5d69d06320c4706d32193c9e58d5d1ece1ee3da6e450b951fc2 *gates/a12/heat/record/2026-12-05_tiled_v1/shares.json
+46d3130572c84a260ddf243c953757d8d0680bf7635c664a66aaccd12cf8d485 *gates/a12/diffpart/lp_bound.py (as run; the committed version before the o3dt.sta move)
+power_scale 0.437 = (105 - 25) / (208.1 - 25), base F2F all_W1 peak of record/2026-12-05_tiled_v1 at 105 C
