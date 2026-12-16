@@ -55,7 +55,7 @@ def lvt_of(master):
 
 def reported(text):
     """[(slack as reported, with every derate and clock term, {instances on the path})] from a verify run."""
-    slacks = [float(m[1]) for m in (lb.cc._SLACK.search(c) for c in
+    slacks = [float(m[1]) for m in (lb._SLACK.search(c) for c in
                                     text.split("== PATHS\n", 1)[1].split("== PATHS END", 1)[0].split("Startpoint:")[1:])]
     paths = lb.parse_paths(text, lambda inst, m: 1.0)   # instance sets only; its slack is not used
     if len(slacks) != len(paths):

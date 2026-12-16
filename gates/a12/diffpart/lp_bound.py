@@ -25,12 +25,10 @@ from scipy import sparse
 from scipy.optimize import Bounds, LinearConstraint, milp
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "gates" / "m2" / "m2m" / "dry"))
-# shortcut: G4c's STA runner is reached through M2m's census module by path; promote gates/g4c/sta_ir.py into o3dt
-# when a second new caller needs it (docs/architecture.md, step 5)
-import cone_census as cc  # noqa: E402
+sys.path.insert(0, str(ROOT))
+from o3dt import sta as si  # noqa: E402
 
-si = cc.si
+_SLACK = re.compile(r"^\s*(-?\d+\.\d+)\s+slack \((?:VIOLATED|MET)\)", re.MULTILINE)  # as M2m cone_census
 STAGE = ROOT / "gates/m2/m2n/dry/runs/tt-v2/stage_1p10"
 CENSUS = ROOT / "gates/m2/m2m/dry/runs/census_v1/dry_1p10/census.log"   # upper tier derated 1.10
 DF = 1.10
@@ -86,7 +84,7 @@ def parse_paths(text, df_of):
     body = text.split("== PATHS\n", 1)[1].split("== PATHS END", 1)[0]
     out = []
     for chunk in body.split("Startpoint:")[1:]:
-        m = cc._SLACK.search(chunk)
+        m = _SLACK.search(chunk)
         if not m:
             raise ValueError("path without a slack line")
         delays, masters, slack = {}, {}, float(m[1])
