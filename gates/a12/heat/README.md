@@ -102,3 +102,66 @@ Input hashes: `record/2026-12-05_tiled_v1/inputs.sha256`.
 
 Consequence for a11 and a12: tier assignment stays timing-only. Heat is a whole-die derate of 10-18% at these powers,
 the same for every layout to within 0.82%.
+
+# a12-heat-stacks: stacks where the tiers' temperatures part (dry, no bar; 5 Dec 2026)
+
+**Of the stacks tested, heat moved the layouts apart by more than M2n's noise floor (1.73%) only in the two stress
+stacks, with the bond's thermal resistance at 10x the default.** There it did so for the all-W1 and default workloads
+(gaps 1.87-3.39%, bond 12 and adverse) but not for the W1 block in the bond 12 stack (1.63%); the base layout's peaks
+in those two stacks are 123-240 C. For BEOL changes and a bond up to twice G2's value, the three layouts' heat
+shifts agree to within 0.6%, a third of the noise floor. No value between 2.5 and 12 mm² K/W was run. The one rank
+flip is swap against a12 by 1.13 ps, inside the noise.
+
+The G2 package puts the heat sink on the upper die, so the bottom die's heat crosses both BEOLs and the bond. Each
+variant makes that path worse. The power is scaled by 0.437 so the default F2F stack peaks at 105 C on the
+calibration workload (all W1, base layout); the same stack peaks at 146.7 C on the default workload. Every variant
+runs the same power.
+
+| Stack | Change from default | Peak C (W1 / def / W1 block) | Gap between layouts' heat shift | Rank flips |
+|---|---|---|---|---|
+| F2F default | none | 105.0 / 146.7 / 84.7 | 0.20-0.30% | no |
+| F2F BEOL k 1.0 | BEOL conductivity 2.0 to 1.0 W/(m K) | 108.2 / 151.4 / 87.0 | 0.30-0.45% | no |
+| F2F BEOL x2 | BEOL twice as thick | 108.2 / 151.4 / 87.0 | 0.30-0.45% | no |
+| F2F bond 2.5 | bond R'' 1.2 to 2.5 mm² K/W | 111.4 / 156.2 / 89.3 | 0.39-0.59% | no |
+| F2F bond 12 | bond R'' 1.2 to 12 mm² K/W | 158.0 / 225.4 / 122.8 | **1.63-2.91%** | no |
+| F2F adverse | all three changes | 167.6 / 239.6 / 129.7 | **1.87-3.39%** | def: swap and a12 trade places (1210.5 / 1211.7 ps) |
+| M3D | none | 97.5 / 135.6 / 80.7 | 0.03-0.05% | no |
+| M3D + 12 K | 12 K added to the upper tier | 107.4 / 144.5 / 91.4 | 0.20-0.23% | no |
+
+Sources: `record/2026-12-05_stacks_v1/tiled.json` (F2F rows and M3D) and `tiled_m3d_up12K.json` (last row), keys
+`cases.<op>/<scenario>.layouts.base.peak_C`, `max_shift_gap` and `rank_25C` / `rank_hot`. The 25 C periods equal the
+a12-heat-tiled record's (`model` keys identical).
+
+What the numbers show:
+
+- **a12 pays most when the bottom die is hot.** Its critical path runs partly on the bottom tier (above), so in the
+  bond 12 and adverse stacks its heat shift is 6.7-12.5% against base's 5.1-9.2%. It stays ahead of base in every
+  case (adverse all_def: 1211.7 against 1247.1 ps), but its lead over swap shrinks from 28.5 ps at 25 C to between
+  -1.13 and +14.64 ps.
+- **BEOL k 1.0 and BEOL x2 gave the same temperatures to 0.1 K** on these workloads. Both double the BEOL's
+  through-plane resistance (thickness over conductivity), though they change its in-plane conductance in opposite
+  directions; the agreement is an observed result for this stack, not a general equivalence. The two stack hashes
+  differ.
+- **M3D's self-heating case uses Chhabria and Sapatnekar's 12 K SOI average** (`../../she/README.md`), added to the
+  whole upper tier. It keeps the ranking and the spread of heat shifts within 0.23 percentage points on every workload,
+  though its cost differs by layout (all W1: +10.12 ps base, +9.14 swap, +7.16 a12).
+
+## How it was computed
+
+`run_stacks.sh` builds the five F2F variants (G2's own sensitivity values for BEOL k, BEOL thickness and bond R'',
+plus a 10x bond stress case) and one PACT operator each. `tiled.py` runs as in a12-heat-tiled, with the power scale
+and an upper-tier offset as its two new arguments. The default F2F and M3D operators are a12-heat-tiled's
+(`runs/tiled_ops_v1`, same stack hashes). Input hashes: `record/2026-12-05_stacks_v1/inputs.sha256`.
+
+## Caveats
+
+- **The bond 12 and adverse stacks are stress cases.** 12 mm² K/W is 10x G2's hybrid bond value. Their bottom dies
+  run at 123-240 C, past the delay table's 150 C end, where the curve is extended linearly.
+- **The self-heating offset is uniform.** Real self-heating follows each cell's power; 12 K is an average from a
+  model, not a measurement, and no calibrated BSIM-CMG card exists to check it (`../../she/README.md`).
+- **Backside power and memory-on-logic are not run.** C7 covers the backside heat path's runaway margin; tpu has no
+  memory tier to place.
+
+Consequence for a11 and a12: unchanged. Tier assignment stays timing-only for any stack with a bonded interface near
+G2's value. In the tested stacks only the 10x bond stress cases make heat worth a place in the cost, and even there the best layout by
+period at 25 C stays within noise of the best when hot.
