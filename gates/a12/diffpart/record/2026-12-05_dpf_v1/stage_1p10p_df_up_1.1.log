@@ -1,0 +1,101 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+BTERM BOT_VDD boxes=12
+BTERM BOT_VSS boxes=12
+BTERM TOP_VDD boxes=12
+BTERM TOP_VSS boxes=12
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13178, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13211, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13244, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13277, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13310, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13343, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 13376, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 14772, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 14805, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.bottom.lib line 14838, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13178, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13211, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13244, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13277, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13310, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13343, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 13376, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 14772, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 14805, timing group from output port.
+[WARNING STA-1212] /stage/libs/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.upper.lib line 14838, timing group from output port.
+ACTIVITY vectorless 0.2 0.5
+== POWER
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           8.08528904e-03 6.47739565e-04 8.99828478e-07 8.73392820e-03   4.7%
+Combinational        9.87600461e-02 7.25455061e-02 3.18641446e-06 1.71308741e-01  92.5%
+Clock                2.97597400e-03 2.09659361e-03 1.72954756e-07 5.07274037e-03   2.7%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                1.09821156e-01 7.52897933e-02 4.25938424e-06 1.85115218e-01 100.0%
+                              59.3%          40.7%           0.0%
+== IR BOT_VDD
+[INFO PSM-0040] All shapes on net BOT_VDD are connected.
+########## IR report #################
+Net              : BOT_VDD
+Corner           : default
+Total power      : 9.82e-02 W
+Supply voltage   : 7.00e-01 V
+Worstcase voltage: 6.69e-01 V
+Average voltage  : 6.94e-01 V
+Average IR drop  : 5.75e-03 V
+Worstcase IR drop: 3.09e-02 V
+Percentage drop  : 4.42 %
+######################################
+== IR BOT_VSS
+[INFO PSM-0040] All shapes on net BOT_VSS are connected.
+########## IR report #################
+Net              : BOT_VSS
+Corner           : default
+Total power      : 9.82e-02 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 2.80e-02 V
+Average voltage  : 5.67e-03 V
+Average IR drop  : 5.67e-03 V
+Worstcase IR drop: 2.80e-02 V
+Percentage drop  : 4.00 %
+######################################
+== IR TOP_VDD
+[INFO PSM-0040] All shapes on net TOP_VDD are connected.
+########## IR report #################
+Net              : TOP_VDD
+Corner           : default
+Total power      : 8.69e-02 W
+Supply voltage   : 7.00e-01 V
+Worstcase voltage: 6.78e-01 V
+Average voltage  : 6.95e-01 V
+Average IR drop  : 5.11e-03 V
+Worstcase IR drop: 2.21e-02 V
+Percentage drop  : 3.15 %
+######################################
+== IR TOP_VSS
+[INFO PSM-0040] All shapes on net TOP_VSS are connected.
+########## IR report #################
+Net              : TOP_VSS
+Corner           : default
+Total power      : 8.69e-02 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 2.22e-02 V
+Average voltage  : 5.03e-03 V
+Average IR drop  : 5.03e-03 V
+Worstcase IR drop: 2.22e-02 V
+Percentage drop  : 3.18 %
+######################################
+NETTIERS bot=24429 up=26775 hb=2169
+== TIMING
+worst slack max -497.3228
+tns max -245494.4844
+core_clock period_min = 1277.32 fmax = 782.89
+G4C_STATE_DONE
+RC=0
+PEAK_BYTES=940007424
