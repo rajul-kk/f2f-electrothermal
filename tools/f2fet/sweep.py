@@ -9,7 +9,8 @@ from pathlib import Path
 
 import yaml
 
-from . import load_g4, verify_optional_sha, write_sha256_sidecar
+from . import _g4 as g4
+from . import verify_optional_sha, write_sha256_sidecar
 from .margin import load_leak_curve, parse_ambients, run_margin
 from .operator import SOLVERS, build_or_load_operator
 from .perron import run_perron
@@ -131,7 +132,6 @@ def run_sweep(
     mem_cap_bytes: int | None = None,
 ) -> dict:
     """Run the Cartesian product of axes in spec_path; write one JSON line per cell to cells.jsonl."""
-    g4 = load_g4()
     spec, spec_sha = load_sweep_spec(spec_path, expected_spec_sha=expected_spec_sha)
     _, _, verified_curve_sha = load_leak_curve(leak_curve_path, expected_sha=expected_leak_curve_sha)
     out_dir = Path(out_dir)

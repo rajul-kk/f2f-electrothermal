@@ -1,7 +1,7 @@
 """`f2fet stack` and `f2fet power` commands.
 
-Reuses gates/g2/dry_stack.py (build_stack, StackParams, stack_document,
-load_g3_workload_maps) and gates/g4/dry_loop.py (load_g3_unit_power,
+Uses _g2.py, from gates/g2/dry_stack.py (build_stack, StackParams, stack_document,
+load_g3_workload_maps) and _g4.py, from gates/g4/dry_loop.py (load_g3_unit_power,
 coarsen_power_map) unchanged.
 """
 
@@ -15,11 +15,11 @@ import numpy as np
 import yaml
 from opentsense.stack import model
 
+from . import _g2 as g2
+from . import _g4 as g4
 from . import (
     check_sha256_format,
     default_opentsense_root,
-    load_g2,
-    load_g4,
     verify_optional_sha,
     write_sha256_sidecar,
 )
@@ -99,7 +99,6 @@ def _f2f_stack(
     package_root: Path | None = None,
 ):
     """The folded F2F stack in memory, and its build metadata."""
-    g2 = load_g2()
 
     if hybrid_R_mm2K_W is not None and bond_metal_fraction is not None:
         raise ValueError("specify at most one of hybrid_R_mm2K_W and bond_metal_fraction")
@@ -180,7 +179,6 @@ def _f2f_stack(
 
 def _write_stack(out_dir: Path, stack, meta: dict) -> dict:
     """Write stack.yaml (round-trip checked), its sha256 sidecar and stack_meta.json; return the metadata."""
-    g2, g4 = load_g2(), load_g4()
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     stack_path = out_dir / "stack.yaml"
@@ -203,7 +201,6 @@ def _write_power_bundle(
     upper_leak: np.ndarray,
     extra_meta: dict,
 ) -> dict:
-    g4 = load_g4()
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     b_dyn = np.asarray(bottom_dyn, dtype=np.float64)
@@ -268,7 +265,6 @@ def build_power_g3(
     manifest_sha: str | None = None,
 ) -> dict:
     """Authenticate one G3 unit via dry_loop.load_g3_unit_power and write n x n tier maps."""
-    g4 = load_g4()
     if not isinstance(n, int) or isinstance(n, bool) or n <= 0:
         raise ValueError(f"n must be a positive integer, got {n!r}")
     if power_source is None and manifest_sha is None:
@@ -316,8 +312,6 @@ def build_power_g3_all(
     manifest_sha: str | None = None,
 ) -> dict:
     """Authenticate a G3 record via dry_stack.load_g3_workload_maps and write per-unit n x n total maps."""
-    g2 = load_g2()
-    g4 = load_g4()
     if not isinstance(n, int) or isinstance(n, bool) or n <= 0:
         raise ValueError(f"n must be a positive integer, got {n!r}")
     g3_dir = Path(g3_dir)
@@ -358,7 +352,6 @@ def build_power_uniform(
     leak_share: float = 0.0,
 ) -> dict:
     """Build a uniform n x n two-tier power map at the requested total stack power density (W/mm^2)."""
-    g2 = load_g2()
     if not isinstance(n, int) or isinstance(n, bool) or n <= 0:
         raise ValueError(f"n must be a positive integer, got {n!r}")
     density = _finite_pos(density_W_mm2, "density_W_mm2")

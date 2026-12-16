@@ -16,11 +16,10 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 import f2fet
+from f2fet import _g2 as g2
+from f2fet import _g4 as g4
 from f2fet import cli, margin, operator, perron, stack_power, sweep
 from opentsense.stack import model
-
-g2 = f2fet.load_g2()
-g4 = f2fet.load_g4()
 
 
 def _write_synth_stack(path: Path, *, lid_widths: int = 3, die_n: int = 4) -> tuple[Path, str]:
