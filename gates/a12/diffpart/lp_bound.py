@@ -55,7 +55,7 @@ foreach e {-early -late} {
   set_timing_derate -cell_check $e %(fb)g $f
   set_timing_derate -cell_delay $e %(df)g $s
   set_timing_derate -cell_check $e %(df)g $s
-}
+}%(override)s
 puts "== TIMING"
 report_worst_slack -max -digits 4
 report_tns -digits 4
@@ -151,14 +151,18 @@ def solve(paths, areas_of, target, crossing_ps, time_limit_s=600):
     return z, float(area @ res.x[:len(cells)]), float(-res.mip_dual_bound)
 
 
-def verify(out_dir, fast, n_paths, df=DF, fb=1.0):
-    """Static timing with `fast` cells derated by fb (nominal by default) and every other cell by df: (period, slow
-    share, paths text)."""
+def verify(out_dir, fast, n_paths, df=DF, fb=1.0, override=None):
+    """Static timing with `fast` cells derated by fb (nominal by default) and every other cell by df, then each
+    instance in `override` ({inst: factor}) by its own factor: (period, slow share, paths text)."""
     d = Path(out_dir)
     d.mkdir(parents=True, exist_ok=True)
     names = " ".join("{" + n + "}" for n in sorted(fast))
+    ov = "".join(f"\nforeach e {{-early -late}} {{ set_timing_derate -cell_delay $e {f:g} [get_cells {{{i}}}]; "
+                 f"set_timing_derate -cell_check $e {f:g} [get_cells {{{i}}}] }}"
+                 for i, f in sorted((override or {}).items()))
     tcl = d / "verify.tcl"
-    tcl.write_text(si.render(si.vectorless_activity(), VERIFY_TCL % {"fast": names, "df": df, "fb": fb, "n": n_paths}),
+    tcl.write_text(si.render(si.vectorless_activity(), VERIFY_TCL % {"fast": names, "df": df, "fb": fb, "n": n_paths,
+                                                                     "override": ov}),
                    encoding="utf-8", newline="\n")
     text, wall, peak = si.docker_runner(STAGE, tcl, d, timeout_s=3600)
     (d / "verify.log").write_text(text, encoding="utf-8", newline="\n")
