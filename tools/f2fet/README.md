@@ -7,11 +7,15 @@ G4b's `dry_perron.py` it needs, copied unchanged) and installed `opentsense` mod
 
 ## Running
 
-Direct Python invocation (with `tools` and the OpenTSense checkout on `PYTHONPATH`):
+Installed with the repository (`pip install -e` of an OpenTSense checkout, then `pip install -e .` at the root):
 
 ```bash
-PYTHONPATH=tools:D:/Work/FYP-search/fyp/opentsense python -B -m f2fet <command> [options]
+f2fet <command> [options]
 ```
+
+Without installing, put `tools` and the OpenTSense checkout on `PYTHONPATH` and run `python -B -m f2fet`.
+OpenTSense's data files are read from `OPENTSENSE_ROOT` if set, else from the checkout `opentsense` is imported
+from.
 
 Host launcher (runs inside the pinned solver image `sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98`,
 stages code read-only, mounts `--in` paths read-only, writes `inputs.sha256` and `status.txt` beside
@@ -27,6 +31,9 @@ bash tools/f2fet/f2fet.sh \
   [--slot <job>:<class>:<gb>:<min>] \
   -- <command> [container_args...]
 ```
+
+`--opentsense` defaults to the same checkout as above. `--slot` needs `SLOTS_PY`, the path of the `slots.py`
+job-slot tool.
 
 Inside the container, `--out` is mounted at `/out`, `--cache` at `/cache`, and each `--in <name>=<path>`
 read-only at `/in/<name>`. Pass container paths (`/out`, `/cache`, `/in/<name>`) to the subcommand.
@@ -164,5 +171,5 @@ Runs the Cartesian product of a YAML/JSON sweep specification's `axes` through `
 ## Tests
 
 ```bash
-PYTHONPATH=tools:D:/Work/FYP-search/fyp/opentsense pytest tools/f2fet/test_f2fet.py
+python -m pytest tools/f2fet   # pyproject.toml puts tools on the path; OpenTSense installed or on PYTHONPATH
 ```

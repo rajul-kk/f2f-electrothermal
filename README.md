@@ -17,16 +17,19 @@ that nothing live reaches is kept in git history, not in `main`; its README, reg
 [docs/frozen-code.md](docs/frozen-code.md) shows how to get the code back.
 
 ```bash
-pip install -e .                       # installs the o3dt command (Python 3.10+, no other dependencies)
+pip install -e <OpenTSense checkout>  # f2fet's solvers and stack format (any clone of github.com/rajul-kk/OpenTSense)
+pip install -e .                       # the o3dt and f2fet commands (Python 3.10+; numpy, scipy, pyyaml)
 o3dt kernel gates/m2/m2g/run_m2g.sh m2g-v1-r2 --parent runs/kernels   # build a Kaggle kernel for a flow runner
-o3dt push runs/kernels/open3d-m2g-v1-r2                                 # start it (Kaggle CLI in WSL)
+o3dt push runs/kernels/open3d-m2g-v1-r2                                 # start it (Kaggle CLI; through WSL on Windows)
 o3dt watch rajulkabir/open3d-m2g-v1-r2                                  # poll until it ends
 o3dt pull rajulkabir/open3d-m2g-v1-r2 runs/m2g-v1-r2 --kernel-dir runs/kernels/open3d-m2g-v1-r2
 ```
 
 `o3dt kernel` ships each file the runner reads as `"$bundle/<name>"`, found in the repository by the sha256 the
 runner pins, so a kernel never carries a stale copy. `o3dt pull` retries until every file the run's end marker
-lists has arrived. Tests: `python -m pytest o3dt`.
+lists has arrived. Tests: `python -m pytest` runs every folder listed in `pyproject.toml` in one process; GitHub
+Actions runs the same on Linux for each push (`.github/workflows/tests.yml`). f2fet finds OpenTSense's data files
+(stacks, G92e's leakage curve) in the checkout it imports, or in `OPENTSENSE_ROOT` if set.
 
 `o3dt smoke <scratch dir>` runs the thermal chain end to end: the f2fet n16 stack, its PACT operator in the pinned
 container, one G3 power window and the certified runaway margin. It checks the result against G2's stack hash and
@@ -97,7 +100,7 @@ Every gate below was registered before its run; the verdict and numbers come fro
 | M2c (`gates/m2/m2c/`) | Does a finer bond-cut spacing clear the 99 hb_layer DRC markers | PASS | 0 markers; spacing relaxed to 0.064 um (`gates/m2/record/2026-11-29_m2c_v1`) |
 | M2g, M2h (`gates/m2/`) | Does putting the less critical partition on the slow tier (the swap) recover it; under a new placement seed | PASS, PASS | recovery 1.002; holds under another seed (`gates/m2/record/2026-11-30_m2g_v1`, `..._m2h_v1`) |
 | M2j arm A (`gates/m2/m2j/`) | Is M2g's bond layer DRC-clean at a realistic 0.200 um hybrid-bond pitch | PASS | `gates/m2/record/2026-12-01_m2j_a_v1` |
-| M2n (`gates/m2/m2n/`) | Does swapping which partition sits on a 1.10x slower upper tier recover the timing loss on a second, larger design (tpu) | FAIL | recovery 0.094 (bar 0.50, set under decision 29's delegation); Ibex's swap (M2g) recovered 1.002; `gated/record/2026-12-04_gated-v1-r1` |
+| M2n (`gates/m2/m2n/`) | Does swapping which partition sits on a 1.10x slower upper tier recover the timing loss on a second, larger design (tpu) | FAIL | recovery 0.094 (bar 0.50, delegated under decision 29); Ibex's swap (M2g) recovered 1.002; `gated/record/2026-12-04_gated-v1-r1` |
 | G5 (`gates/g5/`) | Sensors on the folded stack; the right-Perron peak as a runaway early warning; off-manifold shifts | PASS (a, b1, c, d); FAIL (b2, predicted) | 8 calibrated ring-oscillator sensors recover each tier to 0.054 / 0.058 K on 16 unseen windows (train mean 0.69 / 0.67 K); the Perron peak alarms first, but only 0.14-0.25% earlier, below one sensor's gain error; every regime shift is flagged (OOD 0.31-4.20 vs 0.025-0.029 nominal) with error <= 0.55 K |
 
 Dry studies (no bars): S8 (`dry/rs/record/2026-11-20_s8_v1/`) runs every stage of TaiWei-Pin-3D's `ord` flow on
