@@ -11,18 +11,15 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OPENTSENSE = Path(os.environ.get("OPENTSENSE_REPO", "D:/Work/FYP-search/fyp/opentsense"))
 G3_DIR = ROOT / "gates/g3/record/2026-11-23_power_v4"
-G92E = OPENTSENSE / "gates/g92e/record/asap7/result.json"
 UNIT = "matmult-int/w000"
 # f2fet.sh needs Git Bash on Windows: "bash" there can resolve to System32's WSL bash, which cannot reach docker
-GIT_BASH = Path("C:/Program Files/Git/bin/bash.exe")
+GIT_BASH = Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "Git/bin/bash.exe"
 BASH = os.environ.get("O3DT_BASH") or (str(GIT_BASH) if GIT_BASH.exists() else shutil.which("bash"))
 RECORD = ROOT / "gates/g4/record/2026-11-23_dry_v4/results" / UNIT / "margin_n16.json"
 
 
-def _f2fet(*args):
-    env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT / "tools"), str(OPENTSENSE)]))
+def _f2fet(env, *args):
     subprocess.run([sys.executable, "-B", "-m", "f2fet", *map(str, args)], check=True, env=env, cwd=ROOT,
                    stdout=subprocess.DEVNULL)
 
@@ -53,17 +50,21 @@ def run(out):
     out = Path(out).resolve()
     if not BASH:
         raise ValueError("no bash found for f2fet.sh (set O3DT_BASH)")
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT / "tools"), os.environ.get("PYTHONPATH", "")]))
+    ots = Path(subprocess.run([sys.executable, "-c", "import f2fet; print(f2fet.default_opentsense_root())"],
+                              env=env, check=True, capture_output=True, text=True).stdout.strip())
+    env.update(OPENTSENSE_ROOT=str(ots), PYTHONPATH=os.pathsep.join([env["PYTHONPATH"], str(ots)]))
     t0 = time.monotonic()
-    _f2fet("stack", "--out", out / "stack", "--n", 16)
+    _f2fet(env, "stack", "--out", out / "stack", "--n", 16)
     sha = json.loads((out / "stack/stack_meta.json").read_text())["stack_sha256"]
     subprocess.run([BASH, (ROOT / "tools/f2fet/f2fet.sh").as_posix(), "--out", (out / "op").as_posix(), "--in",
                     f"stack={(out / 'stack').as_posix()}", "--memory", "2g", "--cpus", "2", "--timeout", "1800", "--",
                     "operator", "--stack", "/in/stack", "--solver", "pact", "--out", "/out", "--stack-sha", sha],
-                   check=True, cwd=ROOT)
-    _f2fet("power", "--out", out / "power", "--n", 16, "--g3-dir", G3_DIR, "--unit", UNIT,
+                   check=True, cwd=ROOT, env=env)
+    _f2fet(env, "power", "--out", out / "power", "--n", 16, "--g3-dir", G3_DIR, "--unit", UNIT,
            "--power-source", "v4-tt-test")
-    _f2fet("margin", "--operator", out / "op", "--power", out / "power", "--leak-curve", G92E, "--out",
-           out / "margin")
+    _f2fet(env, "margin", "--operator", out / "op", "--power", out / "power", "--leak-curve",
+           ots / "gates/g92e/record/asap7/result.json", "--out", out / "margin")
     margin = json.loads((out / "margin/margin.json").read_text())
     op = json.loads((out / "op/receipt.json").read_text())
     bad = check(margin, json.loads(RECORD.read_text()))

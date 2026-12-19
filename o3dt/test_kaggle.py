@@ -1,5 +1,6 @@
 """o3dt.kaggle builds the same kernel folders as the frozen builders, and its checks refuse what would fail on Kaggle."""
 import importlib.util
+import os
 from pathlib import Path
 
 import pytest
@@ -88,8 +89,10 @@ def test_missing_lists_what_a_download_lacks(tmp_path):
     assert kaggle.missing(tmp_path / "empty") == ["notebook/notebook_exit_code.txt", "notebook/script.sha256"]
 
 
-def test_wsl_path():
-    assert kaggle.wsl_path("D:/Work/x y/z") == "/mnt/d/Work/x y/z"
+def test_cli_path(tmp_path):
+    assert kaggle.cli_path(tmp_path, windows=False) == str(tmp_path.resolve())
+    if os.name == "nt":
+        assert kaggle.cli_path("D:/Work/x y/z") == "/mnt/d/Work/x y/z"
 
 
 def test_kaggle_quotes_its_arguments_and_a_failed_push_raises(tmp_path, monkeypatch):
@@ -99,11 +102,14 @@ def test_kaggle_quotes_its_arguments_and_a_failed_push_raises(tmp_path, monkeypa
     seen = []
 
     def run(cmd, env, **_):
-        seen.append(cmd[-1])
+        seen.append(cmd)
         return type("R", (), {"returncode": 1, "stdout": "", "stderr": "403"})()
     monkeypatch.setattr(kaggle.subprocess, "run", run)
     assert kaggle.kaggle("kernels", "output", "a/b", "-p", "/mnt/d/my runs") == "403"
-    assert seen[0].endswith("'/mnt/d/my runs'")
+    if os.name == "nt":   # one shell string for WSL: the spaced path must stay one argument
+        assert seen[0][-1].endswith("'/mnt/d/my runs'")
+    else:
+        assert seen[0] == ["kaggle", "kernels", "output", "a/b", "-p", "/mnt/d/my runs"]
     with pytest.raises(ValueError, match="exited 1"):
         kaggle.push(tmp_path)
 

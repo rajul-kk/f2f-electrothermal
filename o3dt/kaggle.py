@@ -1,8 +1,8 @@
 """Kaggle jobs: build a kernel folder for a flow runner, push it, poll it, download it, and check the download.
 
 A kernel runs the runner unchanged (embedded as text, run with bash) with its sidecar files beside it; every file's
-sha256 goes in the notebook and in launch.json, so what ran is exactly the reviewed bytes. The CLI goes through WSL
-(`~/kgl/bin/kaggle`, token in ~/.kaggle/access_token).
+sha256 goes in the notebook and in launch.json, so what ran is exactly the reviewed bytes. The CLI runs through WSL
+on Windows (`~/kgl/bin/kaggle`) and natively elsewhere; the token is in ~/.kaggle/access_token.
 """
 import hashlib
 import json
@@ -122,18 +122,23 @@ def flow_kernel(parent, runner, run_id, sidecars=(), attach=(S1_BUILD,), owner=O
                         {"G1_RUN_ID": run_id}, notes="notebook")
 
 
-def wsl_path(path):
-    """D:\\a\\b -> /mnt/d/a/b"""
+def cli_path(path, windows=os.name == "nt"):
+    """The path as the Kaggle CLI sees it: through WSL on Windows (D:\\a\\b -> /mnt/d/a/b), unchanged elsewhere."""
+    if not windows:
+        return str(Path(path).resolve())
     p = Path(path).resolve()
     return f"/mnt/{p.drive[0].lower()}{p.as_posix()[2:]}"
 
 
 def kaggle(*args, timeout=900, check=False):
-    """Run the Kaggle CLI in WSL with the token passed through the environment; returns its stdout and stderr
-    (check: a non-zero exit raises ValueError)."""
+    """Run the Kaggle CLI (in WSL on Windows, where it is ~/kgl/bin/kaggle; `kaggle` on PATH elsewhere) with the token
+    passed through the environment; returns its stdout and stderr (check: a non-zero exit raises ValueError)."""
     env = dict(os.environ, KAGGLE_API_TOKEN=TOKEN.read_text(encoding="utf-8").strip(), WSLENV="KAGGLE_API_TOKEN")
-    cmd = "~/kgl/bin/kaggle " + " ".join(map(shlex.quote, args))
-    r = subprocess.run(["wsl", "-e", "bash", "-lc", cmd], env=env, capture_output=True, text=True, timeout=timeout,
+    if os.name == "nt":
+        cmd = ["wsl", "-e", "bash", "-lc", "~/kgl/bin/kaggle " + " ".join(map(shlex.quote, args))]
+    else:
+        cmd = ["kaggle", *args]
+    r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout,
                        encoding="utf-8", errors="replace")      # the CLI prints non-UTF-8 bytes (progress bars)
     out = (r.stdout + r.stderr).strip()
     if check and r.returncode:
@@ -142,7 +147,7 @@ def kaggle(*args, timeout=900, check=False):
 
 
 def push(kernel_dir):
-    return kaggle("kernels", "push", "-p", wsl_path(kernel_dir), check=True)
+    return kaggle("kernels", "push", "-p", cli_path(kernel_dir), check=True)
 
 
 def status(kernel):
@@ -181,7 +186,7 @@ def pull(kernel, dest, kernel_dir=None, tries=3):
     dest.mkdir(parents=True, exist_ok=True)
     gaps = []
     for _ in range(tries):
-        kaggle("kernels", "output", kernel, "-p", wsl_path(dest), "--page-size", "200", timeout=3600)
+        kaggle("kernels", "output", kernel, "-p", cli_path(dest), "--page-size", "200", timeout=3600)
         if kernel_dir:
             (dest / "launch.json").write_bytes((Path(kernel_dir) / "launch.json").read_bytes())
         gaps = missing(dest)
