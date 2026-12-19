@@ -127,7 +127,7 @@ def peak_mib(path):
 
 
 def lef_hash(path, arm):
-    name = "asap7_tech_1x_2A6M7M" + ("_add" if arm == "f2f" else "") + ".lef"
+    name = "asap7_tech_1x_2A6M7M" + ("_add" if arm.startswith("f2f") else "") + ".lef"
     hashes = g1.read_hashes(g1.text(path), base_names=False)
     if hashes and set(hashes) == {name} and hashes[name] == g1.sha256(path.parent / name):
         return hashes[name]
@@ -170,21 +170,25 @@ def arm_row(run, arm):
                "hb_layer_cut_shapes": read(archive, lambda path: hb_cut_shapes(final_def(path))),
                **{key: metrics.get(key) for key in ("cross_tier_nets", "wns_ps", "tns_ps", "period_min_ps",
                                                     "wirelength_um", "core_area_um2")}}
+    # r3 lets post-repair overflow through (-allow_congestion): GRT-0115 marks an arm that used it
+    congested = read(logs / "5_1_grt.log", lambda path: "[WARNING GRT-0115]" in path.read_text(encoding="utf-8"))
     digest = read(record / "tech_lef.sha256", lambda path: lef_hash(path, arm))
     invalid.extend(key for key, val in numeric.items() if val is None)
     invalid.extend(f"stage_seconds.{stage}" for stage, val in stages.items() if val is None or val < 0)
     if digest is None:
         invalid.append("tech_lef_sha256")
     status = "incomplete" if missing or invalid else ("failed" if numeric["rc"] else "ok")
-    return {"arm": arm, "status": status, **numeric, "stage_seconds": stages, "tech_lef_sha256": digest,
+    return {"arm": arm, "status": status, **numeric, "grt_congested": congested, "stage_seconds": stages,
+            "tech_lef_sha256": digest,
             "reason": reason or None, "missing": sorted(set(missing)), "invalid": invalid}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
+    parser.add_argument("--arms", nargs="+", default=ARMS, help=f"the run's arms (default r1/r2: {' '.join(ARMS)})")
     args = parser.parse_args(argv)
-    rows = [arm_row(args.run, arm) for arm in ARMS]
+    rows = [arm_row(args.run, arm) for arm in args.arms]
     body = json.dumps(rows, indent=2, allow_nan=False) + "\n"
     (args.run / "summary.json").write_text(body, encoding="utf-8", newline="\n")
     print(body, end="")
