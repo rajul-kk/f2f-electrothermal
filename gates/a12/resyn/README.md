@@ -38,10 +38,39 @@ Source: `record/2026-12-05_resyn-par-v1-r1/step_times.txt`. The binaries' hashes
 commits in `commits.txt`, and the record's own hashes in `complete.txt`. Machine: 4 threads, Intel Xeon 2.20 GHz,
 Ubuntu 24.04.
 
+# a12-resyn-baseline on Ibex: ReSynP3D unchanged with a 1.10x slower upper tier (dry, no bar; 5 Dec 2026)
+
+**ReSynP3D recovers about half of the slow tier's timing loss on Ibex: worst register-to-register slack goes from
+-456.05 ps (Pin-3D, upper tier 1.10x slower) to -405.49 ps, against -350.90 ps with no slowdown, a recovery of
+0.48. It does so on the worst paths only: total negative slack gets worse (-499,910 to -544,752 ps) and failing
+endpoints rise from 1,655 to 1,688 of 1,937.** One Kaggle CPU session (`resyn-ibex-v1-r1`, runner `run_ibex.sh`).
+
+| Arm | Upper tier | Sign-off WNS (ps) | TNS (ps) | Failing endpoints | Min period (ps) | Cross-tier nets (final DEF) | Wall time |
+|---|---|---:|---:|---:|---:|---:|---|
+| pin3d | 1.00 (no slowdown) | -350.90 | -401,676 | 1,632 / 1,936 | 1,200.90 | 258 | 1 h 29 min |
+| pin3d | 1.10 | -456.05 | -499,910 | 1,655 / 1,937 | 1,306.05 | 279 | 1 h 44 min |
+| resynp3d | 1.10 | -405.49 | -544,752 | 1,688 / 1,937 | 1,255.49 | 298 | 2 h 01 min |
+
+Sources: `record/2026-12-05_resyn-ibex-v1-r1/<arm>/signoff.txt` (WNS, TNS, endpoints), `<arm>/hbt.json`
+(`6_final_def_scan.cross_tier_nets`), `steps.log` (wall time). Minimum period is the 850 ps clock of ReSynP3D's
+Ibex setup (`create_clock -period 850` in the seed's `2_floorplan.sdc`) minus WNS. Recovery = (1306.05 - 1255.49)
+/ (1306.05 - 1200.90) = 0.48.
+
+What ReSynP3D did (`resynp3d_110/hook_summary_iter1.json`): it took the cells on the 500 worst paths, 890 cells
+(4.3% of the design, 864 of them on the upper tier), and resynthesised them into 1,257 cells with 21 logic levels
+instead of 54 and 36% more area. Cross-tier nets rose from 279 to 298.
+
+## Caveats
+
+- **Not comparable with M2's numbers.** This is ReSynP3D's own Ibex setup (its seed, its 850 ps clock, its sign-off
+  script), not the Pin-3D flow M2g and G1b ran (G1b's period 1236.65 ps). M2g's 1.002 is a recovery in that other
+  flow. The comparison that holds is within this table.
+- **One run per arm**, Ibex only, no seed spread. The two 1.10 arms ran side by side on the session's 4 threads,
+  so their wall times are not a clean cost comparison.
+- **ReSynP3D does not see the slowdown.** Its resynthesis maps with the 2D libraries (`draft.md`), so it shortened
+  the worst paths without knowing which tier is slow. That is the gap a12-swap-resyn targets.
+
 ## Next
 
-The OpenROAD rebuild takes over half the session, so the next runs should cache the patched build as a Kaggle
-output (as S1 is) and attach it. Then run ReSynP3D unchanged on Ibex F2F with the 1.10x slower upper tier and on
-M2n's tpu, beside Pin-3D's default flow and the M2g swap (the table this task promises). Its resynthesis drops the
-`_upper` library suffix (`draft.md`), so on a slow upper tier it does not see the slowdown. That is the gap
-a12-swap-resyn targets.
+tpu from the cached build (`resyn_openroad.tgz`, sha in `record/2026-12-05_resyn-ibex-v1-r1/resyn_openroad.sha256`),
+then a12-swap-resyn: the M2g swap first, then ReSynP3D, then ReSynP3D with the slow tier in its delay model.

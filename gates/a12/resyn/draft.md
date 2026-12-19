@@ -39,3 +39,14 @@ it as the anchor); build time of the three tools on Kaggle (S2 took about 3 h).
 script skips an arm whose `meta.json` is missing. The record must therefore show both `dynamic_node` rows (pin3d and
 resynp3d) in the comparison output; one row only means the parity is not shown. The next runner passes the two
 expected rows with `--require-all`.
+
+## tpu (6 Dec)
+
+`run_tpu.sh`, one Kaggle CPU session. TaiWei 9e8b632e (ReSynP3D's base) has no tpu, so the runner copies M2n's tpu
+inputs (config, SDC with its 780 ps clock, RTL) from Pin-3D 51a19d6, pinned by sha256. ReSynP3D's tools come from
+resyn-ibex-v1-r1's cached build (`resyn_openroad.tgz`, sha in that record), checked against its binary hashes. Arms
+run one after another: pin3d 1.10, resynp3d 1.10, then pin3d 1.00 if 3.5 h remain (one tpu flow peaked at 22.5 GiB
+in M2n Probe 2, so two at once would not fit). Caveat: 51a19d6's tpu config sets `PIN3D_SPLIT_PORT_DRIVEN_NETS` and
+`PIN3D_INACTIVE_TIER_DONT_TOUCH`, which 9e8b632e's Ibex config does not; the flow may ignore them.
+Its `DETAILED_ROUTE_END_ITERATION = 20` is changed to `?= $(PIN3D_DR_END_ITER)` after the hash check, as ReSynP3D's flow
+patch does to every asap7_3D config, so tpu gets the same route budget as Ibex did (copy in `record/tpu_config.mk`).
