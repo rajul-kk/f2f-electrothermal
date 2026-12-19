@@ -1,0 +1,24 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: rajul-kk/OpenTSense
+          ref: f615161570981521fa9e8b2168e2a894a49b291f
+          path: _deps/opentsense  # not ./opentsense: from the repo root that folder imports as an empty namespace package
+      - run: echo _deps/ >> .git/info/exclude  # o3dt kaggle finds sidecars among untracked files
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install numpy==2.2.6 scipy==1.15.3 pyyaml==6.0.3 pytest==9.0.2 -e ./_deps/opentsense -e .
+      # testpaths in pyproject.toml; Docker and Kaggle tests skip themselves
+      - run: python -B -m pytest -q -p no:cacheprovider
