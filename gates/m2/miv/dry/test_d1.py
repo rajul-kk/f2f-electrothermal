@@ -41,6 +41,22 @@ def test_miv_config_anchors_are_single_whole_lines_of_the_pinned_config():
         assert lines.count(a) == 1, a
 
 
+def test_reroute_anchor_is_one_whole_line_of_the_pinned_global_route():
+    grt = CONFIG.parent / "scripts_openroad/global_route.tcl"
+    if not grt.exists():
+        pytest.skip("fetch Pin-3D 51a19d6 files listed in ../pin3d_51a19d6.sha256")
+    anchor = re.search(r"local reroute='([^']+)'", RUNNER)[1]
+    assert grt.read_text(encoding="utf-8").splitlines().count(anchor) == 1
+    assert 'patch_once "$grt" "$reroute" "$reroute -allow_congestion"' in RUNNER
+
+
+def test_summary_reads_the_arms_it_is_given(tmp_path):
+    assert sm.main([str(tmp_path), "--arms", "f2f_slow", "m3d"]) == 1
+    rows = json.loads((tmp_path / "summary.json").read_text())
+    assert [r["arm"] for r in rows] == ["f2f_slow", "m3d"]
+    assert rows[0]["grt_congested"] is None and "5_1_grt.log" in rows[0]["missing"]
+
+
 def test_def_end_is_found_after_the_first_line():
     assert sm.hb_cut_shapes("VERSION 5.8 ;\nNETS 0 ;\nEND NETS\nEND DESIGN\n") == 0
     with pytest.raises(ValueError):

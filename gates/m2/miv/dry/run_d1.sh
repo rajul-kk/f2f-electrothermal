@@ -15,7 +15,7 @@ check_sha() {
 
 patch_platform() {
     local config=$1 arm=$2 old_rcx
-    if [[ $arm == f2f ]]; then
+    if [[ $arm == f2f* ]]; then
         old_rcx='override export RCX_RULES := $(PLATFORM_DIR)/asap7_tech_1x_2A6M7M.rcx_patterns.rules'
     else
         old_rcx='export RCX_RULES         ?= $(PLATFORM_DIR)/asap7_tech_1x_6M7M.rcx_patterns.rules'
@@ -23,7 +23,7 @@ patch_platform() {
     fi
     local edit=$config.d1
     cp -- "$config" "$edit" || return 1
-    if [[ $arm != f2f ]]; then
+    if [[ $arm != f2f* ]]; then
         patch_once "$edit" 'export ASAP7_HBT_RDL ?= 1' 'override export ASAP7_HBT_RDL := 0' &&
         patch_once "$edit" '  export MAX_ROUTING_LAYER ?= M2_m' '  override export MAX_ROUTING_LAYER := M6_m' &&
         patch_once "$edit" 'export MAX_ROUTING_LAYER ?= M2_m' 'export MAX_ROUTING_LAYER ?= M6_m' || return 1
@@ -42,8 +42,10 @@ prepare_arm() {
     local arm=$1 platform=$P/platforms/asap7_3D
     local lef=$platform/lef/$LEF_NAME.lef config=$platform/config.mk
     local report=$P/scripts_openroad/final_report.tcl views=$P/scripts_openroad/generate_3d_views.tcl
+    local grt=$P/scripts_openroad/global_route.tcl
     local chooser='  set adjusted_part_map [::pin3d::choose_partition_orientation $part_map $cell_map $norm_to_base $top_pins]'
-    if [[ $arm == f2f ]]; then
+    local reroute='  log_cmd global_route -end_incremental -congestion_report_file [file join $::env(REPORTS_DIR) $report_name]'
+    if [[ $arm == f2f* ]]; then
         lef=$platform/lef/${LEF_NAME}_add.lef
         step add_layers python3 "$bundle/add_layers.py" "$P" --view direct --config &&
             check_sha e331a03addecde361252cb46d6a0bc4333559a1416270062762eba79bb5f40c5 "$config" &&
@@ -65,12 +67,17 @@ prepare_arm() {
         'load_design [file join $RESULTS_DIR 5_route.odb] $SDC_IN "Starting final report"' &&
     patch_once "$report" '  puts "OpenRCX is not enabled for this platform."' \
         $'  puts "OpenRCX is not enabled for this platform."\n  log_cmd estimate_parasitics -global_routing' || return 1
+    # m3d only: post-repair overflow warns (GRT-0115) instead of stopping (GRT-0116), so the congested arm reaches
+    # DRC. The flag also skips the router's overflow recovery, so f2f_slow runs without it, as r2's m3d_slow did.
+    if [[ $arm == m3d ]]; then
+        patch_once "$grt" "$reroute" "$reroute -allow_congestion" || return 1
+    fi
 
     local -a libs
     mapfile -t libs < <(sed -n 's|^  $(PLATFORM_DIR)/\(lib_upper/NLDM/[^ ]*\.upper\.lib\).*|\1|p' "$config")
     [[ ${#libs[@]} == 5 ]] || return 1
     (cd -- "$platform" && sha256sum -- "${libs[@]}") > "$R/upper_libs_before.sha256" || return 1
-    if [[ $arm == m3d_slow ]]; then
+    if [[ $arm == *_slow ]]; then
         [[ $(sed -n '897p' "$views") == "$chooser" ]] &&
         grep -Fq 'proc ::pin3d::swap_partition_labels {part_map} {' "$views" &&
         patch_once "$views" "$chooser" \
@@ -171,7 +178,8 @@ main() {
     session_start
     trap 'finish_d1 $?' EXIT
     mv -- "$B/pin3d" "$B/pin3d_seed" || exit 2
-    for arm in m3d m3d_slow f2f; do   # f2f last: r1 already has it, so it is the arm to skip on a short budget
+    # r3: f2f_slow pairs with r2's m3d_slow (only the stack differs); m3d retries r2's congested arm
+    for arm in f2f_slow m3d; do
         run_arm "$arm" || failed=1
         [[ ! -e $B/pin3d ]] || exit 1
         log "$arm: $(cat "$R/$arm/exit_status.txt")"
