@@ -1,0 +1,40 @@
+{
+ "hook": {},
+ "3_place": {
+  "def": "/tmp/rs/work100/results/asap7_3D/ibex/pin3d/3_place.def",
+  "components": 22048,
+  "nets": 22771,
+  "cross_tier_nets": 201,
+  "cross_tier_incl_splitbuf": 446,
+  "split_buffer_instances": 246,
+  "split_branch_nets": 245,
+  "instances_unknown_tier": 0,
+  "nets_touching_unknown_tier": 0,
+  "source": "def_scan",
+  "label": "3_place"
+ },
+ "6_final_def_scan": {
+  "def": "/tmp/rs/work100/results/asap7_3D/ibex/pin3d/6_final.def",
+  "components": 22363,
+  "nets": 22999,
+  "cross_tier_nets": 258,
+  "cross_tier_incl_splitbuf": 503,
+  "split_buffer_instances": 246,
+  "split_branch_nets": 245,
+  "instances_unknown_tier": 0,
+  "nets_touching_unknown_tier": 0,
+  "source": "def_scan",
+  "label": "6_final"
+ },
+ "signoff_flow_report": {
+  "source": "flow_report",
+  "report": "/tmp/rs/work100/logs/asap7_3D/ibex/pin3d/cross_tier_nets.summary.rpt",
+  "cross_tier_nets": 754,
+  "upper_bottom": 490,
+  "bottom_io": 248,
+  "upper_io": 0,
+  "upper_bottom_io": 16,
+  "unknown": 0,
+  "label": "signoff_flow_report"
+ }
+}
