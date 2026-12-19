@@ -1,16 +1,28 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "o3dt"
 version = "0.1.0"
-description = "Open F2F and monolithic 3D flows with electrothermal analysis: Kaggle jobs, tech views, run summaries"
+description = "Open F2F and monolithic 3D flows with electrothermal analysis: Kaggle jobs, the f2fet thermal chain"
 requires-python = ">=3.10"
-dependencies = []
+# f2fet also imports opentsense: install an OpenTSense checkout with `pip install -e` (README, Install)
+dependencies = ["numpy", "scipy", "pyyaml"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
 
 [project.scripts]
 o3dt = "o3dt.cli:main"
+f2fet = "f2fet.cli:main"
 
 [tool.setuptools]
-packages = ["o3dt"]
+packages = ["o3dt", "f2fet"]
+package-dir = {"f2fet" = "tools/f2fet"}
+
+[tool.pytest.ini_options]
+pythonpath = ["tools"]
+# c7 and dry/c7 read G3 power maps kept outside git; run them by name on a machine that has them
+testpaths = ["o3dt", "tools/f2fet", "gates/a12/diffpart", "gates/a12/vt", "gates/m3d", "gates/m2/miv",
+             "gates/m2/miv/dry", "dry/rs"]

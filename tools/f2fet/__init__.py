@@ -12,7 +12,6 @@ from pathlib import Path
 from . import _g4 as g4
 
 IMAGE = "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98"
-REPO_ROOT = Path(__file__).resolve().parents[2]
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 

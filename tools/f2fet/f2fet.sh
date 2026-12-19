@@ -11,13 +11,13 @@ main() {
     REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
     OUT_DIR=""
-    local OPENTSENSE_REPO="${OPENTSENSE_REPO:-D:/Work/FYP-search/fyp/opentsense}"
+    local OPENTSENSE_REPO="${OPENTSENSE_ROOT:-}"
     local CACHE_DIR=""
     local MEM="6g"
     local CPUS="4"
     local TIMEOUT="900"
     local SLOT_SPEC=""
-    SLOTS_PY="${SLOTS_PY:-C:/Users/rajul/.looptools/slots.py}"
+    SLOTS_PY="${SLOTS_PY:-}"
     IN_MOUNTS=()
 
     usage() {
@@ -46,6 +46,11 @@ EOF
     done
 
     [[ -n "$OUT_DIR" && $# -ge 1 ]] || usage
+    if [[ -z "$OPENTSENSE_REPO" ]]; then   # same rule as f2fet.default_opentsense_root: the imported package's checkout
+        OPENTSENSE_REPO="$(python -c 'import sys; sys.path.insert(0, sys.argv[1]); import f2fet
+print(f2fet.default_opentsense_root())' "$SCRIPT_DIR/..")" ||
+            { echo "f2fet.sh: no OpenTSense checkout: pass --opentsense, set OPENTSENSE_ROOT or install it" >&2; exit 2; }
+    fi
     [[ -d "$OPENTSENSE_REPO/opentsense" ]] || { echo "f2fet.sh: invalid --opentsense repo: $OPENTSENSE_REPO" >&2; exit 2; }
     [[ "$TIMEOUT" =~ ^[1-9][0-9]*$ ]] || { echo "f2fet.sh: --timeout must be a positive integer" >&2; exit 2; }
 
@@ -168,6 +173,7 @@ EOF
             echo "f2fet.sh: --slot expects <job>:<class>:<gb>:<min>" >&2
             exit 2
         }
+        [[ -f "$SLOTS_PY" ]] || { echo "f2fet.sh: --slot needs SLOTS_PY (the slots.py job-slot tool)" >&2; exit 2; }
         local winpid
         winpid="$(cat /proc/$$/winpid 2>/dev/null || echo $$)"
         SLOT_ID="$(python "$SLOTS_PY" acquire "$s_job" "$s_cls" "$s_gb" "$s_min" "$winpid" 2>&1 | tail -1)"
