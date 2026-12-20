@@ -1,0 +1,3 @@
+72:[INFO IFP-0104] Effective utilization:                1.312
+391:Total Placement Failures:       9572
+393:[INFO DPL-0034] Detailed placement failed on the following 9572 instances:
