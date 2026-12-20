@@ -72,5 +72,6 @@ instead of 54 and 36% more area. Cross-tier nets rose from 279 to 298.
 
 ## Next
 
-tpu from the cached build (`resyn_openroad.tgz`, sha in `record/2026-12-05_resyn-ibex-v1-r1/resyn_openroad.sha256`),
-then a12-swap-resyn: the M2g swap first, then ReSynP3D, then ReSynP3D with the slow tier in its delay model.
+tpu from the cached build (`resyn_openroad.tgz`, sha in `record/2026-12-05_resyn-ibex-v1-r1/resyn_openroad.sha256`):
+r1 stopped in every arm on a config setting the base flow cannot run, r2 is running (`draft.md`, "tpu"). Then
+a12-swap-resyn: the M2g swap first, then ReSynP3D, then ReSynP3D with the slow tier in its delay model.

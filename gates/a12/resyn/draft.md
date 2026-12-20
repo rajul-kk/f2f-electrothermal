@@ -50,3 +50,15 @@ in M2n Probe 2, so two at once would not fit). Caveat: 51a19d6's tpu config sets
 `PIN3D_INACTIVE_TIER_DONT_TOUCH`, which 9e8b632e's Ibex config does not; the flow may ignore them.
 Its `DETAILED_ROUTE_END_ITERATION = 20` is changed to `?= $(PIN3D_DR_END_ITER)` after the hash check, as ReSynP3D's flow
 patch does to every asap7_3D config, so tpu gets the same route budget as Ibex did (copy in `record/tpu_config.mk`).
+
+**r1 (`rajulkabir/open3d-resyn-tpu-v1-r1`, runner 1bad7c48): all three arms stopped in `ord-grt-judge`, no result.**
+Each arm failed in the same place: after `repair_design`, `detailed_placement` could not place 9,572 of 45,093 cells
+(DPL-0036; pin3d 1.10's `5_0_grt_judge.log`, lines in `record/2026-12-06_resyn-tpu-v1-r1/pin3d_110_grt_judge_dpl.txt`;
+the run's config and output hashes are in the same folder). That step runs only when `SKIP_INCREMENTAL_REPAIR = 0`. 51a19d6's tpu
+config sets 0; all four design configs that ReSynP3D's flow patch touches (aes and ibex, asap7_3D and nangate45_3D)
+have 1. In the base flow's tier view the step tries to place all 45,093 cells (5,427 um^2 of instances) in one
+4,136 um^2 core (effective utilization 1.31), so it cannot succeed. The hooks still ran in the resynp3d arm before the failure (CEC equivalent, 2,617 new cells). Arms took 110,
+69 and 80 min.
+
+**r2 (`rajulkabir/open3d-resyn-tpu-v1-r2`, runner 09820f6c, pushed 6 Dec ~13:40):** the runner also sets
+`SKIP_INCREMENTAL_REPAIR = 1` after the hash check, to match those configs; nothing else changed.

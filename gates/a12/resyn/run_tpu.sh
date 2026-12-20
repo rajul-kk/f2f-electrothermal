@@ -100,11 +100,19 @@ restore_cache() {
 port_tpu() {
     git -C "$TAIWEI_ROOT" checkout -q "$PIN3D_COMMIT" -- designs/asap7_3D/tpu designs/src/tpu/asap7 || return 1
     (cd -- "$TAIWEI_ROOT" && sha256sum -c -) <<< "$TPU_FILES" || return 1
-    # as ReSynP3D's flow patch does to its own design configs, so its route-iteration budget reaches tpu
-    local cfg=$TAIWEI_ROOT/designs/asap7_3D/tpu/config.mk new='export DETAILED_ROUTE_END_ITERATION ?= $(PIN3D_DR_END_ITER)'
-    [[ $(grep -cxF 'export DETAILED_ROUTE_END_ITERATION = 20' "$cfg") == 1 ]] &&
-        sed -i "s/^export DETAILED_ROUTE_END_ITERATION = 20\$/$new/" "$cfg" && grep -qxF "$new" "$cfg" &&
+    # set as ReSynP3D's flow patch sets its own design configs: its route-iteration budget reaches tpu, and the
+    # post-CTS repair stays off because the base flow's detailed_placement there places both tiers on one die
+    # (r1: DPL-0036 in every arm)
+    local cfg=$TAIWEI_ROOT/designs/asap7_3D/tpu/config.mk
+    swap_line "$cfg" 'export DETAILED_ROUTE_END_ITERATION = 20' 'export DETAILED_ROUTE_END_ITERATION ?= $(PIN3D_DR_END_ITER)' &&
+        swap_line "$cfg" 'export SKIP_INCREMENTAL_REPAIR = 0' 'export SKIP_INCREMENTAL_REPAIR = 1' &&
         cp -- "$cfg" "$R/tpu_config.mk"
+}
+
+# swap_line FILE OLD NEW: replace the one line exactly OLD with NEW, or fail
+swap_line() {
+    [[ $(grep -cxF -- "$2" "$1") == 1 ]] || return 1
+    awk -v o="$2" -v n="$3" '$0 == o { $0 = n } 1' "$1" > "$1.tmp" && mv -- "$1.tmp" "$1" && grep -qxF -- "$3" "$1"
 }
 
 # ReSynP3D's flow on tpu up to the tier partition (2D platform asap7), then the files a run needs, gzipped as a
@@ -125,7 +133,7 @@ make_seed() {
 }
 
 trap 'finish_tpu $?' EXIT
-export -f restore_cache port_tpu make_seed
+export -f restore_cache port_tpu swap_line make_seed
 export LIBDIR R RESYNP3D_ROOT TAIWEI_ROOT WORK_HOME CACHE_SHA EXPECT_BINARIES TPU_FILES PIN3D_COMMIT CLOCK_PS
 start_memory
 machine_and_tools
