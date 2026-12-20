@@ -1,0 +1,69 @@
+{
+ "hook": {
+  "iter1": {
+   "before": {
+    "def": "/tmp/rs/work/results/asap7_3D/ibex/resynp3d/itl/iter1/before.def",
+    "components": 20781,
+    "nets": 21504,
+    "cross_tier_nets": 220,
+    "cross_tier_incl_splitbuf": 465,
+    "split_buffer_instances": 245,
+    "split_branch_nets": 245,
+    "instances_unknown_tier": 0,
+    "nets_touching_unknown_tier": 0,
+    "source": "def_scan",
+    "label": "hook_iter1_before"
+   },
+   "after": {
+    "def": "/tmp/rs/work/results/asap7_3D/ibex/resynp3d/ibex_core_3D.tmp.def",
+    "components": 21148,
+    "nets": 21856,
+    "cross_tier_nets": 227,
+    "cross_tier_incl_splitbuf": 469,
+    "split_buffer_instances": 245,
+    "split_branch_nets": 245,
+    "instances_unknown_tier": 0,
+    "nets_touching_unknown_tier": 0,
+    "source": "def_scan",
+    "label": "hook_iter1_after"
+   }
+  }
+ },
+ "3_place": {
+  "def": "/tmp/rs/work/results/asap7_3D/ibex/resynp3d/3_place.def",
+  "components": 22699,
+  "nets": 23407,
+  "cross_tier_nets": 236,
+  "cross_tier_incl_splitbuf": 478,
+  "split_buffer_instances": 243,
+  "split_branch_nets": 242,
+  "instances_unknown_tier": 0,
+  "nets_touching_unknown_tier": 0,
+  "source": "def_scan",
+  "label": "3_place"
+ },
+ "6_final_def_scan": {
+  "def": "/tmp/rs/work/results/asap7_3D/ibex/resynp3d/6_final.def",
+  "components": 22998,
+  "nets": 23619,
+  "cross_tier_nets": 298,
+  "cross_tier_incl_splitbuf": 540,
+  "split_buffer_instances": 243,
+  "split_branch_nets": 242,
+  "instances_unknown_tier": 0,
+  "nets_touching_unknown_tier": 0,
+  "source": "def_scan",
+  "label": "6_final"
+ },
+ "signoff_flow_report": {
+  "source": "flow_report",
+  "report": "/tmp/rs/work/logs/asap7_3D/ibex/resynp3d/cross_tier_nets.summary.rpt",
+  "cross_tier_nets": 791,
+  "upper_bottom": 527,
+  "bottom_io": 248,
+  "upper_io": 0,
+  "upper_bottom_io": 16,
+  "unknown": 0,
+  "label": "signoff_flow_report"
+ }
+}

@@ -1,0 +1,421 @@
+{
+ "iter": 1,
+ "design": "ibex_core",
+ "nickname": "ibex",
+ "status": "ok",
+ "rewrote_def": true,
+ "wall_s": 164,
+ "knobs": {
+  "ITL_TOPK": 500,
+  "ITL_SPLIT_TARGET": 150,
+  "ITL_DELAY_PS": 300,
+  "ITL_SPLIT_NEW_XNETS": 0,
+  "ITL_WORKERS": 2,
+  "ITL_NEW_CELL_PLACEMENT": "slot",
+  "ITL_SPLIT_MODE": "whole",
+  "ITL_WHOLE_TARGET": 0,
+  "ITL_RETIER": "local_partition",
+  "ITL_RETIER_SEED": 1,
+  "ITL_RETIER_PARTITIONER": "auto",
+  "ITL_RETIER_UB": 0.0,
+  "ITL_RETIER_BALANCE": "off",
+  "ITL_PHYS": 1,
+  "ITL_ARRIVAL": 1,
+  "ITL_LOAD": 1,
+  "ITL_REQUIRED": 1,
+  "ITL_TIER_COST": 1,
+  "ITL_PHYS_GATE": "sta",
+  "ITL_PHYS_GATE_MARGIN_PS": 0.0,
+  "ITL_CONE_BUDGET_FRAC": 0.05
+ },
+ "cone_budget": {
+  "frac": 0.05,
+  "enabled": true,
+  "design_cells": 20781,
+  "budget_cells": 1039,
+  "k_requested": 500,
+  "k_effective": 500,
+  "triggered": false,
+  "attempts": 0
+ },
+ "phys_abc": {
+  "enabled": true,
+  "arrival": 1,
+  "load": 1,
+  "required": 1,
+  "tier_cost": 1,
+  "abc_bin": "/opt/abc-phys/abc",
+  "gate": "sta",
+  "gate_margin_ps": 0.0,
+  "timing": {
+   "hbt_penalty_ps": 22.8212,
+   "hbt_n_samples": 122,
+   "n_cone_cells": 890,
+   "n_nets": 1886,
+   "clock_period_ps": 850.0
+  },
+  "decision": {
+   "gate": "sta",
+   "choice": "uniform",
+   "reason": "reg2reg WNS -804.778 < -767.850 + 0.0",
+   "margin_ps": 0.0,
+   "before": {
+    "reg2reg_wns_ps": -640.873,
+    "reg2reg_tns_ps": -716488.269
+   },
+   "phys": {
+    "reg2reg_wns_ps": -804.778,
+    "reg2reg_tns_ps": -788273.044,
+    "reg2reg_viol_endpoints": 1699
+   },
+   "uniform": {
+    "reg2reg_wns_ps": -767.85,
+    "reg2reg_tns_ps": -854719.1630000001,
+    "reg2reg_viol_endpoints": 1700
+   },
+   "delta_wns_ps": -36.928
+  },
+  "judge_after_phys": {
+   "stage": "gp_handoff_candidate",
+   "source_rpt": null,
+   "def": "/tmp/rs/work/results/asap7_3D/ibex/resynp3d/itl/iter1/cand_phys.def",
+   "def_md5": "fa8f5e2efa76cf93c35024daaceecb94",
+   "reg2reg_wns_ps": -804.778,
+   "reg2reg_wns_source": "sta_fallback",
+   "reg2reg_tns_ps": -788273.044,
+   "reg2reg_tns_source": "sta_fallback",
+   "reg2reg_viol_endpoints": 1699,
+   "allpath_wns_ps": -804.778,
+   "allpath_wns_source": "sta_fallback",
+   "sta_allpath_wns_ps": -804.778,
+   "sta_allpath_tns_ps": -798886.447,
+   "sta_reg2reg_wns_ps": -804.778,
+   "paths_rpt": "/tmp/rs/work/results/asap7_3D/ibex/resynp3d/itl/iter1/cand_phys.paths.rpt",
+   "paths_rpt_blocks": 20,
+   "design": "ibex_core",
+   "iter": "1",
+   "recipe": "phys",
+   "note": "ITL_PHYS_GATE=sta candidate, same judge as judge_before.json"
+  },
+  "judge_after_uniform": {
+   "stage": "gp_handoff_candidate",
+   "source_rpt": null,
+   "def": "/tmp/rs/work/results/asap7_3D/ibex/resynp3d/itl/iter1/cand_uniform.def",
+   "def_md5": "3d166d6d066bac31e903561294d4d491",
+   "reg2reg_wns_ps": -767.85,
+   "reg2reg_wns_source": "sta_fallback",
+   "reg2reg_tns_ps": -854719.1630000001,
+   "reg2reg_tns_source": "sta_fallback",
+   "reg2reg_viol_endpoints": 1700,
+   "allpath_wns_ps": -767.85,
+   "allpath_wns_source": "sta_fallback",
+   "sta_allpath_wns_ps": -767.85,
+   "sta_allpath_tns_ps": -865654.954,
+   "sta_reg2reg_wns_ps": -767.85,
+   "paths_rpt": "/tmp/rs/work/results/asap7_3D/ibex/resynp3d/itl/iter1/cand_uniform.paths.rpt",
+   "paths_rpt_blocks": 20,
+   "design": "ibex_core",
+   "iter": "1",
+   "recipe": "uniform",
+   "note": "ITL_PHYS_GATE=sta candidate, same judge as judge_before.json"
+  }
+ },
+ "timing_before": {
+  "reg2reg_wns_ps": -640.873,
+  "reg2reg_tns_ps": -716488.269,
+  "reg2reg_viol_endpoints": 1737,
+  "allpath_wns_ps": -640.873,
+  "note": "GP handoff, unlegalized, estimate_parasitics -placement"
+ },
+ "select": {
+  "n_paths": 500,
+  "n_cells": 890,
+  "worst_slack_ps": -640.873,
+  "worst_path_levels": 54,
+  "n_splitbuf_excluded": 245,
+  "n_skipped_flow_cells": 0
+ },
+ "cone": {
+  "cells_before": 890,
+  "cells_after": 1257,
+  "design_cells": 20781,
+  "cone_frac_of_design": 0.04283,
+  "cells_before_stat": 890,
+  "levels_before": 54,
+  "levels_after": 21,
+  "area_before": 90.396,
+  "area_after": 123.31764,
+  "n_cone_inputs": 981,
+  "n_cone_outputs": 545,
+  "tier_hist": {
+   "bottom": 26,
+   "upper": 864
+  }
+ },
+ "blocks": {
+  "n_blocks": 1,
+  "sizes": [
+   890
+  ],
+  "tiers": [
+   "mixed"
+  ],
+  "per_block": [
+   {
+    "block": 0,
+    "n_cells": 890,
+    "tier": "mixed",
+    "levels_before": 54,
+    "levels_after": 21,
+    "abc_delay_ps": 445.81,
+    "area_before": 90.396,
+    "area_after": 123.02604,
+    "cells_before": 890,
+    "cells_after": 1253,
+    "wall_s": 5.42,
+    "cpu_s": 5.35,
+    "cec": "EQUIV"
+   }
+  ],
+  "n_cut_driver_sink_edges": 0
+ },
+ "split_mode": {
+  "mode": "whole",
+  "whole_target": 0,
+  "split_cone_mode": "cluster",
+  "split_cone_target": 100000000,
+  "n_blocks": 1
+ },
+ "retier": {
+  "policy": "local_partition_fixed_boundary",
+  "mode": "local_partition",
+  "seed": 1,
+  "info": {
+   "policy": "local_partition",
+   "n_movable": 1257,
+   "n_fixed": 3051,
+   "n_local_hyperedges": 2238,
+   "cut_reference_majority": 47,
+   "majority": {
+    "policy": "majority",
+    "sweeps": 2,
+    "n_seeded_by_fixed_neighbours": 1101,
+    "default_tier": "upper"
+   },
+   "net_weighting": "timing",
+   "wcut_reference_majority": 21264,
+   "cut_definition": "local hyperedges spanning both tiers (fixed old cells pinned)",
+   "objective_definition": "sum of the cut nets' timing weights",
+   "attempts": [
+    {
+     "engine": "tritonpart",
+     "setting": "m5",
+     "ok": false,
+     "why": "TritonPart fixed constraint violated on 215/3051 vertices (see /tmp/rs/work/results/asap7_3D/ibex/resynp3d/itl/iter1/retier_uniform/tritonpart/tritonpart_m5.log)"
+    },
+    {
+     "engine": "tritonpart",
+     "setting": "m1",
+     "ok": false,
+     "why": "TritonPart fixed constraint violated on 215/3051 vertices (see /tmp/rs/work/results/asap7_3D/ibex/resynp3d/itl/iter1/retier_uniform/tritonpart/tritonpart_m1.log)"
+    },
+    {
+     "engine": "tritonpart",
+     "setting": "m20",
+     "ok": false,
+     "why": "TritonPart fixed constraint violated on 215/3051 vertices (see /tmp/rs/work/results/asap7_3D/ibex/resynp3d/itl/iter1/retier_uniform/tritonpart/tritonpart_m20.log)"
+    },
+    {
+     "engine": "mincut",
+     "setting": "m5",
+     "ok": true,
+     "cut": 18843,
+     "cut_hbt": 45,
+     "cut_before_rebalance": 18843,
+     "frac_bottom_solver": null,
+     "frac_bottom_final": null,
+     "rebalance_moves": null,
+     "label_note": "ok",
+     "wall_s": 0.33
+    },
+    {
+     "engine": "mincut",
+     "setting": "m1",
+     "ok": true,
+     "cut": 18843,
+     "cut_hbt": 45,
+     "cut_before_rebalance": 18843,
+     "frac_bottom_solver": null,
+     "frac_bottom_final": null,
+     "rebalance_moves": null,
+     "label_note": "ok",
+     "wall_s": 0.32
+    },
+    {
+     "engine": "mincut",
+     "setting": "m20",
+     "ok": true,
+     "cut": 18843,
+     "cut_hbt": 45,
+     "cut_before_rebalance": 18843,
+     "frac_bottom_solver": null,
+     "frac_bottom_final": null,
+     "rebalance_moves": null,
+     "label_note": "ok",
+     "wall_s": 0.33
+    }
+   ],
+   "cut_best_per_engine": {
+    "mincut": 18843
+   },
+   "partitioner": "mincut_mtkahypar",
+   "wall_s": 0.33,
+   "net_weighted": true,
+   "n_hyperedges": 2238,
+   "n_vertices": 4308,
+   "balance_constraint": 28.105,
+   "base_balance": [
+    0.157671,
+    0.842329
+   ],
+   "label_note": "ok",
+   "seed": 1,
+   "log": "/tmp/rs/work/results/asap7_3D/ibex/resynp3d/itl/iter1/retier_uniform/mincut/mincut_m5.log",
+   "weights": {
+    "w_movable": 1387,
+    "w_fixed_bottom": 253.0,
+    "w_fixed_upper": 4363.0
+   },
+   "balance": {
+    "mode": "off",
+    "movable_weight_bottom": 35,
+    "movable_weight_upper": 1352.0,
+    "movable_weight_frac_bottom": 0.025234
+   },
+   "fell_back_from": "tritonpart: no attempt verified",
+   "cut_final": 45,
+   "wcut_final": 18843,
+   "cut_delta_vs_majority": -2,
+   "cut_profile": {
+    "cut": 45,
+    "wcut": 18843,
+    "top_frac": 0.1,
+    "weight_threshold_top": 838,
+    "n_nets_top": 225,
+    "n_cut_in_top": 0,
+    "mean_weight_of_cut": 418.733,
+    "mean_weight_all": 660.708
+   },
+   "cut_profile_majority": {
+    "cut": 47,
+    "wcut": 21264,
+    "top_frac": 0.1,
+    "weight_threshold_top": 838,
+    "n_nets_top": 225,
+    "n_cut_in_top": 0,
+    "mean_weight_of_cut": 452.426,
+    "mean_weight_all": 660.708
+   },
+   "movable_bottom": 34,
+   "movable_upper": 1223,
+   "split_mode": "whole",
+   "balance_mode": "off"
+  },
+  "slot_mode": "neighbour",
+  "slot_from_neighbours": 1101,
+  "slot_fallback": 156,
+  "block_tiers_mode": [
+   "mixed"
+  ],
+  "block_tiers_applied": [
+   "mixed"
+  ],
+  "n_blocks_tier_changed": 0,
+  "n_cells_tier_changed_vs_block_mode": null,
+  "per_block": [
+   {
+    "block": 0,
+    "tier": "mixed",
+    "tier_id": "mixed",
+    "tier_mode": "mixed",
+    "tier_mode_id": "mixed",
+    "n_cells_before": 890,
+    "n_cells_after": 1253,
+    "n_cells_bottom": 34,
+    "n_cells_upper": 1219
+   }
+  ],
+  "new_cells_bottom": 34,
+  "new_cells_upper": 1223
+ },
+ "cec": {
+  "blocks": "EQUIV",
+  "merged": "EQUIV"
+ },
+ "def": {
+  "components_before": 20781,
+  "components_after": 21148,
+  "nets_before": 21504,
+  "nets_after": 21856,
+  "cone_cells_removed": 890,
+  "new_cells": 1257,
+  "new_cells_prefixed": 1257,
+  "tie_cells": 0,
+  "merge_buffers": 4,
+  "internal_nets_dropped": 360
+ },
+ "cross_tier": {
+  "before": 465,
+  "after": 227,
+  "new": 21,
+  "split_buffers_inserted": 0,
+  "examples": [
+   "_10466_",
+   "_10517_",
+   "_10707_",
+   "_10722_",
+   "_10744_",
+   "_15262___BRANCH_upper",
+   "_15650___BRANCH_upper",
+   "net1908",
+   "net3295",
+   "rsyn1_n105"
+  ]
+ },
+ "hbt": {
+  "hook_before": {
+   "def": "/tmp/rs/work/results/asap7_3D/ibex/resynp3d/itl/iter1/before.def",
+   "components": 20781,
+   "nets": 21504,
+   "cross_tier_nets": 220,
+   "cross_tier_incl_splitbuf": 465,
+   "split_buffer_instances": 245,
+   "split_branch_nets": 245,
+   "instances_unknown_tier": 0,
+   "nets_touching_unknown_tier": 0,
+   "source": "def_scan",
+   "label": "hook_iter1_before"
+  },
+  "hook_after": {
+   "def": "/tmp/rs/work/results/asap7_3D/ibex/resynp3d/ibex_core_3D.tmp.def",
+   "components": 21148,
+   "nets": 21856,
+   "cross_tier_nets": 227,
+   "cross_tier_incl_splitbuf": 469,
+   "split_buffer_instances": 245,
+   "split_branch_nets": 245,
+   "instances_unknown_tier": 0,
+   "nets_touching_unknown_tier": 0,
+   "source": "def_scan",
+   "label": "hook_iter1_after"
+  }
+ },
+ "verify": {
+  "insts": 21148,
+  "nets": 21860,
+  "new_insts": 1257,
+  "new_insts_unplaced": 0,
+  "tiers_line": "IT_VERIFY_TIERS upper=10216 bottom=10932 unknown=0"
+ },
+ "problems": []
+}
