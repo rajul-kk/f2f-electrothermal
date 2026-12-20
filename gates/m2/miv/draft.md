@@ -1,7 +1,7 @@
 # m2-miv draft: Ibex as monolithic 3D (MIVs, face-up upper tier, slower top tier) on Pin-3D
 
-Status: draft, 4 Dec 2026 (decision 30: "do cones then miv"). D0 done; D1 (dry, no bar) is being prepared. Bar for any
-gated run: **owner**.
+Status: draft, 4 Dec 2026 (decision 30: "do cones then miv"). D0 done; D1 (dry, no bar) done 6 Dec over runs r1 to r3
+(`dry/record/2026-12-05_d1_v1/README.md`). Bar for any gated run: **owner**.
 
 ## Question
 
@@ -42,6 +42,10 @@ Not modelled in D1: the MIV keep-out (`koz_design.md`; area 0.9% of the top tier
 (the view keeps the cut's 3 ohm and setRC's 63 ohm, both F2F values), and a thinner or tungsten bottom back end.
 
 ## D1 (dry, no bar): one Kaggle CPU session, Ibex, three arms
+
+**Status 6 Dec:** done. r3 (`rajulkabir/open3d-miv-d1-v1-r3`, runner sha e3c322e0) ran `f2f_slow` and `m3d` (the
+latter with `global_route -allow_congestion`), giving both F2F/M3D pairs; results and readings in
+`dry/record/2026-12-05_d1_v1/README.md`.
 
 **Status 4 Dec:** r1 (`rajulkabir/open3d-miv-d1-v1-r1`) completed the F2F arm and stopped both MIV arms in upper-tier
 placement: OpenROAD's global router refuses adjacent routing layers with one preferred direction (GRT-0126), and the
