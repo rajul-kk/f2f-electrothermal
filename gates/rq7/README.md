@@ -69,7 +69,7 @@ G3 bottom plus upper map on the n16 footprint, a synthetic projection: a tier ca
 twice the folded design's power density (for aha-mont64, 1.67 times its bottom tier and 2.50 times its upper tier),
 10-13 mW per pair. Every ordered pair (400) on the F2F and M3D operators of `../m3d/runs/dry_v2`, the upper core
 aligned or rotated 180 degrees: 1,600 bracket attempts, 1,597 certified, at 300 K (rtol 1e-4, G4b's iteration
-limits), 4 worker processes, 44 min. `analyse.py` gives the second table. Operator, leakage-curve and map hashes: `summary.json`;
+limits), 4 worker processes, 44 min. `analyse.py` gives the second table; `write_record.py` writes each `record/` folder. Operator, leakage-curve and map hashes: `summary.json`;
 script and output hashes: `inputs.sha256`.
 
 ## Caveats
