@@ -61,4 +61,6 @@ have 1. In the base flow's tier view the step tries to place all 45,093 cells (5
 69 and 80 min.
 
 **r2 (`rajulkabir/open3d-resyn-tpu-v1-r2`, runner 09820f6c, pushed 6 Dec ~13:40):** the runner also sets
-`SKIP_INCREMENTAL_REPAIR = 1` after the hash check, to match those configs; nothing else changed.
+`SKIP_INCREMENTAL_REPAIR = 1` after the hash check, to match those configs; nothing else changed. After that change,
+r2's tpu config differs from ReSynP3D's Ibex config only in design settings (`CORE_MARGIN` 0.2 against 2,
+`PLACE_DENSITY_LB_ADDON` 0.08 against 0.10, no macro halos since tpu has no macros) and the two flags above.
