@@ -27,6 +27,17 @@ several kelvin above its tile on bulk, and more on an SOI-like M3D top tier. So 
 the device temperature is **unproven**, not shown. Next step: a calibrated BSIM-CMG self-heating card, or a third,
 measured source.
 
+**6 Dec: a measured source (Paliwoda 2018, below) on bulk.** On a 14 nm bulk FinFET wafer, ring oscillators
+switching at their own (high) frequency heat their M1 by under 2.5 °C at nominal supply, the densest layout
+(13 stages, 8 fins per active region, 10 fingers) about 2 °C, and up to about 18 °C only past twice the nominal supply
+(Fig. 5.6, PDF p. 107; text PDF p. 108, 123; all page numbers here are the PDF's). A ring oscillator switches every gate every cycle, so this is a high-activity
+case. That puts measured bulk self-heating at nominal supply between Yoo et al.'s scale (0.04 K here) and Chhabria
+and Sapatnekar's 5 K average. It is a local M1 rise in those ring oscillators, not a channel temperature or an
+offset from a modelled tile temperature. Not covered: 7 nm, and the SOI-like M3D top tier. The same work measures a 2-fin SOI FinFET's thermal
+resistance at about 5x the bulk device's (Fig. 3.26, p. 84; p. 87, 119); scaling the 2.5 °C by 5 for the M3D top tier
+is my inference, not a measurement. Absolute thermal resistances are not given (power in arbitrary units in every
+figure), so the card's RTH0 still cannot be calibrated from it.
+
 ## What self-heating would do to the runaway margin (4 Dec, decision 29, no bar)
 
 `run_margin_sweep.sh` (record `record/2026-12-04_sweep_v1`): f2fet margin on the M3D dry run's F2F PACT operator and
@@ -56,9 +67,10 @@ tier would see the larger dT_she.
 | Program power, hottest tile | G3 records, `maps_32x32.npz` (not `default`) | read |
 | Rth 1.05 K/mW, 7 nm bulk FinFET, whole device | S.-W. Yoo, H. Kim, M. Kang, H. Shin, "Analysis on self-heating effect in 7 nm node bulk FinFET device", JSTS 16(2):204-209, 2016, doi:10.5573/JSTS.2016.16.2.204: Sentaurus 3D, ITRS 2013 LP device with contact vias and pads in SiO2; total Rth 1.05 K/mW from the slope of hot-spot rise against power (Fig. 4(b), p. 206; per node: gate 3.45, source 2.06, drain 1.96, substrate 1.18 K/mW); 1.05-1.13 K/mW from 300 to 375 K (Fig. 7(b), p. 207); hot spot 337.1 K at 300 K (p. 205) | read (4 Dec); TCAD, not a measurement; the paper does not state a fin count |
 | Average gate self-heating 5 K bulk / 12 K SOI FinFET / 18 K GAAFET | V. A. Chhabria, S. S. Sapatnekar, "Impact of Self-heating on Performance and Reliability in FinFET and GAAFET Designs", ISQED 2019 (author copy https://par.nsf.gov/servlets/purl/10110526): FDM thermal LUTs per fin/gate template inside STA, ASAP7, 1 GHz, 0.7 V; fin k 13, BOX k 0.8 W/(m K) (Table IV) | read (4 Dec); model output, not a measurement; per-gate power only in figures |
+| Measured self-heating, 14 nm bulk and SOI FinFET | P. C. Paliwoda, "Characterization of self-heating effects and assessment of its impact on reliability in FinFET technology", PhD dissertation, New Jersey Institute of Technology, 2018 (Dissertations 1389, digitalcommons.njit.edu/dissertations/1389; copy in the repo root, untracked): wafer-level thermometry. Ring oscillators < 2.5 °C at nominal supply, ~18 °C at > 2x nominal (Fig. 5.6, p. 107; PDF page numbers); 2-fin SOI thermal resistance ~5x bulk (Fig. 3.26, p. 84); heat spreads ~1 um in bulk, ~1.5 um in SOI (p. 100, 120); 20-fin NFET/PFET thermal resistance rises 70% / 45% from -40 to 175 °C (Fig. 4.6, p. 96); 2 to 5 fins per active region doubles the rise, 5 to 20 adds 1.25x (p. 92, 100) | read (6 Dec); measured, 14 nm not 7 nm; power in arbitrary units, so no absolute Rth |
 | x10 for oxide-isolated devices | assumed, not sourced | an upper scenario only; Chhabria and Sapatnekar's SOI/bulk ratio is 12/5 = 2.4 |
 | BSIM-CMG self-heating model | BSIM-CMG 110.0.0 Verilog-A (UC Berkeley, BSIM group; header "released by Sourabh Khandelwal on 01/01/2016"), `bsimcmg_body.include` lines 2150-2161: compiled in only when `__SHMOD__` is defined (`bsimcmg.va` line 78 defines it), then with SHMOD != 0 and RTH0 > 0, `gth = (WTH0*NF^BSHEXP + FPITCH*NFINtotal^ASHEXP) / RTH0`, `cth = CTH0*(same)`; the device's channel power (plus source/drain resistor power when RDSMOD != 2) flows into a thermal node, lines 3893-3899. Defaults: SHMOD 0, RTH0 1e-2 ohm*m*K/W, CTH0 1e-5 W*s/m/K, WTH0 0, ASHEXP 1, BSHEXP 1 (lines 173, 715-719) | read (5 Dec) in the 110.0.0 source on disk; the OSDI build used here is 111.2.1 (`dry/c1/bsimcmg_111_2_1.osdi`), whose manual (bsim.gitbooks.io, section 3.21.1) refused automated reads |
-| BSIM-CMG self-heating in the open model cards | MATRIX-A5 `dry/c1/GT_A5_TTG.inc` (version 111.2.1): `shmod = 0`, `rth0 = 0.01`, `cth0 = 1e-5`, `wth0 = 0`, `fpitch = 22 nm`, `nfin = 1` (lines 18, 43, 63, 129) | the self-heating values equal the model defaults, so they are placeholders, not calibrated; no ASAP7 card on disk |
+| BSIM-CMG self-heating in the open model cards | MATRIX-A5 `dry/c1/GT_A5_TTG.inc` (version 111.2.1): `shmod = 0`, `rth0 = 0.01`, `cth0 = 1e-5`, `wth0 = 0`, `fpitch = 22 nm`, `nfin = 1` (lines 18, 43, 63, 129) | the self-heating values equal the model defaults, so they are placeholders, not calibrated. 6 Dec: the ASAP7 card is on disk after all (`D:/Work/FYP-search/fyp/opentsense/docker/models/7nm_TT.pm`, "ASAP TT models v1.0 8/3/16", BSD 3-clause, Clark and Vashishtha, ASU; version 107): `shmod = 0` but non-default `rth0` 0.225 (nmos) and 0.15 (pmos), `cth0` 1.243e-6, `wth0` 260 nm, `fpitch` 27 nm (lines 18, 41). Through the formula above: nmos 784 K/mW at 1 fin, 660 at 3; pmos 523 and 440. Their source is not stated in the card; the ASAP7 paper was not read for it |
 
 Why no SPICE run: BSIM-CMG's self-heating network (SHMOD=1) needs a calibrated RTH0; the only open cards on disk
 carry placeholders, so a SPICE run would return the assumed number with extra steps. It becomes useful once a
