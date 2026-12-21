@@ -1,0 +1,87 @@
+Warning: Model issue on line 99 :
+  .model nmos_rvt bsimcmg type=1 version=107 bulkmod=1 igcmod=1 igbmod=0 g ...
+unrecognized parameter (version) - ignored
+unrecognized parameter (coremod) - ignored
+unrecognized parameter (capmod) - ignored
+
+Warning: Model issue on line 355 :
+  .model pmos_rvt bsimcmg type=0 version=107 bulkmod=1 igcmod=1 igbmod=0 g ...
+unrecognized parameter (version) - ignored
+unrecognized parameter (coremod) - ignored
+unrecognized parameter (capmod) - ignored
+
+
+Note: No compatibility mode selected!
+
+
+Circuit: * asap7 tt rvt off-state current against drain bias (vdd), nfin 3, gate and source at their rails
+
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 7
+* asap7 tt rvt off-state current against drain bias (vdd), nfin 3, gate and source at their rails
+DC transfer characteristic  Wed Dec  9 21:19:24  2026
+--------------------------------------------------------------------------------
+Index   v-sweep         -i(vdn)         
+--------------------------------------------------------------------------------
+0	4.500000e-01	2.694378e-11	
+1	5.000000e-01	2.967226e-11	
+2	5.500000e-01	3.308287e-11	
+3	6.000000e-01	3.683454e-11	
+4	6.500000e-01	4.126832e-11	
+5	7.000000e-01	4.604317e-11	
+6	7.500000e-01	5.115908e-11	
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 7
+* asap7 tt rvt off-state current against drain bias (vdd), nfin 3, gate and source at their rails
+DC transfer characteristic  Wed Dec  9 21:19:24  2026
+--------------------------------------------------------------------------------
+Index   v-sweep         i(vdp)          
+--------------------------------------------------------------------------------
+0	4.500000e-01	4.142863e-11	
+1	5.000000e-01	4.405691e-11	
+2	5.500000e-01	4.710636e-11	
+3	6.000000e-01	5.088876e-11	
+4	6.500000e-01	5.294768e-11	
+5	7.000000e-01	5.530642e-11	
+6	7.500000e-01	5.835054e-11	
+Doing analysis at TEMP = 100.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 7
+* asap7 tt rvt off-state current against drain bias (vdd), nfin 3, gate and source at their rails
+DC transfer characteristic  Wed Dec  9 21:19:24  2026
+--------------------------------------------------------------------------------
+Index   v-sweep         -i(vdn)         
+--------------------------------------------------------------------------------
+0	4.500000e-01	5.561560e-10	
+1	5.000000e-01	5.760512e-10	
+2	5.500000e-01	5.970833e-10	
+3	6.000000e-01	6.187975e-10	
+4	6.500000e-01	6.411938e-10	
+5	7.000000e-01	6.647269e-10	
+6	7.500000e-01	6.886012e-10	
+Doing analysis at TEMP = 100.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 7
+* asap7 tt rvt off-state current against drain bias (vdd), nfin 3, gate and source at their rails
+DC transfer characteristic  Wed Dec  9 21:19:24  2026
+--------------------------------------------------------------------------------
+Index   v-sweep         i(vdp)          
+--------------------------------------------------------------------------------
+0	4.500000e-01	1.398448e-09	
+1	5.000000e-01	1.463638e-09	
+2	5.500000e-01	1.532988e-09	
+3	6.000000e-01	1.605353e-09	
+4	6.500000e-01	1.680872e-09	
+5	7.000000e-01	1.759687e-09	
+6	7.500000e-01	1.841944e-09	
+Note: Simulation executed from .control section 
