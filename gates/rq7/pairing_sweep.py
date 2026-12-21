@@ -9,6 +9,7 @@ import json
 import sys
 from itertools import product
 from multiprocessing import Pool
+from pathlib import Path
 
 import numpy as np
 from opentsense.thermal import electrothermal as et
@@ -19,7 +20,7 @@ from f2fet import _g4 as g4
 from f2fet import _g4b as dp
 from f2fet.margin import load_leak_curve, load_operator_verified
 
-G3 = "D:/Work/open3d-thermal/gates/g3/record"
+G3 = Path(__file__).resolve().parents[1] / "g3" / "record"
 G92E = "D:/Work/FYP-search/fyp/opentsense/gates/g92e/record/asap7/result.json"
 V5_MANIFEST_SHA = "08774ef6e293487be9f3b722891fcb22a53c9ae51c5e0e049a514b512713909a"
 SOURCES = {  # record -> (pinned manifest sha, programs)
@@ -37,12 +38,12 @@ IBEX_SIDE_UM = 52.352
 _W = {}
 
 
-def core_maps():
+def core_maps(window="w000"):
     """Per program: (dyn, leak anchor) of the whole folded core as one n x n map, with its source hashes."""
     maps = {}
     for rec, (sha, progs) in SOURCES.items():
         for p in progs:
-            dyn, anchor, meta = g4.load_g3_unit_power(f"{G3}/{rec}", f"{p}/w000", expected_manifest_sha=sha)
+            dyn, anchor, meta = g4.load_g3_unit_power(f"{G3}/{rec}", f"{p}/{window}", expected_manifest_sha=sha)
             m = len(dyn) // 2
             maps[p] = (dyn[:m] + dyn[m:], anchor[:m] + anchor[m:], meta["maps_sha256"])
     return maps

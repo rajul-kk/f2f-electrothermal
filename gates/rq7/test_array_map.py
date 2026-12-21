@@ -18,6 +18,7 @@ def _load(name, path):
 
 
 am = _load("am", HERE / "array_map.py")
+ev = _load("ev", HERE / "evaluate.py")
 gc = _load("gc", HERE.parent / "rq6" / "gradient_check.py")
 
 
@@ -44,3 +45,19 @@ def test_swap_gain_matches_first_order_prediction():
     new[0], new[20] = new[20], new[0]
     (d0, a0), (d1, a1) = am.assemble(order, cores), am.assemble(new, cores)
     assert gain[k] == pytest.approx(-gc.predict(z, L, c_T, s0, d1 - d0, a1 - a0))
+
+
+def _stack_doc(guided, best, checker, n=118, failed=0, checker_ok=True):
+    greedy = [{"s_last": guided, "certified": True}] * (4 - failed) + [{"s_last": None, "certified": False}] * failed
+    return {"greedy": greedy, "random": {"n": n, "max": best}, "rules": {"checkerboard": checker},
+            "rule_rows": {"checkerboard": {"certified": checker_ok}}}
+
+
+def test_gate_cell_needs_both_gains_and_valid_counts():
+    assert ev.cell(_stack_doc(37.7, 36.2, 34.4))["pass"] is True
+    assert ev.cell(_stack_doc(36.5, 36.2, 34.4))["pass"] is False  # +0.8% over the best random
+    assert ev.cell(_stack_doc(37.7, 36.2, 36.0))["pass"] is False  # +4.7% over the checkerboard
+    assert ev.cell(_stack_doc(37.7, 36.2, 34.4, failed=3))["valid"] is False
+    assert ev.cell(_stack_doc(37.7, 36.2, 34.4, n=99))["valid"] is False
+    assert ev.cell(_stack_doc(37.7, 36.2, 34.4, failed=2))["valid"] is True
+    assert ev.cell(_stack_doc(37.7, 36.2, 34.4, checker_ok=False))["valid"] is False

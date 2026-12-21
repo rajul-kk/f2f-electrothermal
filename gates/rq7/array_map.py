@@ -3,6 +3,7 @@ margin s*, and does a swap search guided by the margin's sensitivity (G4b's z) f
 Jobs: the 20 G3 programs plus 12 filler cores, on the a12 probe operators (n16, so each core is 4 x 4 tiles). The
 filler is 'gated' (clock-gated: idle's leakage, no dynamic power) or 'idle' (G3's busy-wait idle program).
 Usage: python -B gates/rq7/array_map.py <a12 probe run dir> <out.json> <die side um> [workers] [n random] [filler]
+       [window]
 """
 import json
 import sys
@@ -20,7 +21,7 @@ from f2fet.margin import load_leak_curve, load_operator_verified
 N, C = 16, 4  # tiles per die side; cores per die side
 K = N // C    # tiles per core side
 SLOTS = 2 * C * C
-SEED, GREEDY_STEPS = 7, 40
+SEED, GREEDY_STEPS, START_TRIES = 7, 200, 3
 
 
 def jobs(maps, filler):
@@ -84,10 +85,10 @@ def greedy(r_op, cores, curve, order):
     try:
         b, o, _, z, _, L = dp.boundary(r_op, dyn, _mk(an, curve), ps.T_AMB)
     except RuntimeError as e:  # the start itself sits on an unsettled probe: report it, keep the batch
-        return order, path, False, str(e)
+        return order, path, False, str(e), "start_error"
     c_T = _mk(np.ones(len(an)), curve)(1.0).tiles(o.T)
     path.append(b["s_star"])
-    tried = set()
+    tried, stop = set(), "cap"
     for _ in range(GREEDY_STEPS):
         i, j, gain = swap_gains(z, L, c_T, b["s_star"], order, cores)
         for k in np.argsort(-gain, kind="stable"):
@@ -95,6 +96,7 @@ def greedy(r_op, cores, curve, order):
                 continue
             break
         else:
+            stop = "no_gain"
             break
         tried.add((tuple(order), i[k], j[k]))
         new = list(order)
@@ -109,7 +111,7 @@ def greedy(r_op, cores, curve, order):
         order, b, z, L = new, nb, nz, nL
         c_T = _mk(np.ones(len(an)), curve)(1.0).tiles(no.T)
         path.append(b["s_star"])
-    return order, path, dp.certified(b), None
+    return order, path, dp.certified(b), None, stop
 
 
 def rules(js, cores):
@@ -140,8 +142,13 @@ def _bracket_job(args):
 
 
 def _greedy_job(args):
-    cores, order = args
-    return greedy(_W["r"], cores, _W["curve"], order)
+    """Greedy search from `order`; a start on an unsettled probe is replaced by the next spare, START_TRIES in all."""
+    cores, order, spares = args
+    for k, start in enumerate([order] + spares[: START_TRIES - 1]):
+        res = greedy(_W["r"], cores, _W["curve"], start)
+        if res[4] != "start_error":
+            break
+    return (*res, k + 1)
 
 
 def main(argv):
@@ -149,8 +156,9 @@ def main(argv):
     workers = int(argv[3]) if len(argv) > 3 else 6
     n_rand = int(argv[4]) if len(argv) > 4 else 120
     filler = argv[5] if len(argv) > 5 else "gated"
+    window = argv[6] if len(argv) > 6 else "w000"
     _, curve, curve_sha = load_leak_curve(ps.G92E)
-    maps = ps.core_maps()
+    maps = ps.core_maps(window)
     scale = (float(side) / C / ps.IBEX_SIDE_UM) ** 2
     cores = {p: (core_map(v[0], scale), core_map(v[1], scale)) for p, v in maps.items()}
     cores["gated"] = (np.zeros_like(cores["idle"][0]), cores["idle"][1])
@@ -159,20 +167,22 @@ def main(argv):
     rand = [list(rng.permutation(js)) for _ in range(n_rand)]
     hand = rules(js, cores)
     starts = rand[:3] + [hand["stack_hot"]]
+    spare_rng = np.random.default_rng(SEED + 1)  # replacement starts; the 120 random mappings stay as seeded
+    spares = [[list(spare_rng.permutation(js)) for _ in range(START_TRIES - 1)] for _ in starts]
     doc = {"die_side_um": float(side), "core_side_um": float(side) / C, "power_scale": scale,
-           "filler": filler, "jobs": js,
+           "filler": filler, "window": window, "greedy_steps": GREEDY_STEPS, "start_tries": START_TRIES, "jobs": js,
            "total_W": float(sum(cores[j][0].sum() + cores[j][1].sum() for j in js)), "t_amb_K": ps.T_AMB,
            "rtol": ps.RTOL, "seed": SEED, "leak_curve_sha256": curve_sha,
            "maps_sha256": {p: v[2] for p, v in maps.items()}, "stacks": {}}
     for stack, op_dir in ps.op_dirs(run, side).items():
         with Pool(workers, initializer=_init, initargs=(op_dir, curve)) as pool:
             rb = pool.map(_bracket_job, [(cores, o) for o in rand + list(hand.values())], chunksize=2)
-            gr = pool.map(_greedy_job, [(cores, o) for o in starts])
+            gr = pool.map(_greedy_job, [(cores, o, sp) for o, sp in zip(starts, spares)])
         r_rows = [{"order": o, "s_star": s, "certified": ok, "error": e} for o, (s, ok, e) in zip(rand, rb)]
         h_rows = {k: {"order": o, "s_star": s, "certified": ok, "error": e}
                   for (k, o), (s, ok, e) in zip(hand.items(), rb[n_rand:])}
-        g_rows = [{"start": k, "order": o, "path": p, "certified": ok, "error": e}
-                  for k, (o, p, ok, e) in zip(["random0", "random1", "random2", "stack_hot"], gr)]
+        g_rows = [{"start": k, "order": o, "path": p, "certified": ok, "error": e, "stop": st, "tries": n}
+                  for k, (o, p, ok, e, st, n) in zip(["random0", "random1", "random2", "stack_hot"], gr)]
         good = np.array([r["s_star"] for r in r_rows if r["certified"]])
         doc["stacks"][stack] = {
             "operator_sha256": load_operator_verified(op_dir)[2]["R_sha256"],
@@ -181,7 +191,8 @@ def main(argv):
             "rules": {k: v["s_star"] for k, v in h_rows.items()},
             "greedy": [{"start": g["start"], "s_first": (g["path"] or [None])[0],
                         "s_last": (g["path"] or [None])[-1], "steps": max(len(g["path"]) - 1, 0),
-                        "certified": g["certified"], "error": g["error"]} for g in g_rows],
+                        "certified": g["certified"], "error": g["error"], "stop": g["stop"], "tries": g["tries"]}
+                       for g in g_rows],
             "random_rows": r_rows, "rule_rows": h_rows, "greedy_rows": g_rows}
         print(stack, json.dumps({k: doc["stacks"][stack][k] for k in ("random", "rules", "greedy")}), flush=True)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
