@@ -1,0 +1,32 @@
+{
+ "f2f": {
+  "stack_sha256": "9dd5b6a708cfc7697f9cc127d486031d744fecf1d2dec4bed1c89c58035ab291",
+  "pact_R_sha256": "648baa23bd95f568cf1c7c94e482ab9af72d216d0c15c7bcc930bbecdfdfa882",
+  "nodes": 77440,
+  "edges": 224032,
+  "wall_s": 113.0,
+  "max_abs_diff_K_per_W": 0.00010695699984353269,
+  "max_rel_diff": 1.898534858865316e-08,
+  "pact_R_max_K_per_W": 5633.660048120313
+ },
+ "m3d_f0": {
+  "stack_sha256": "21dbc420e7dc31736f3c8517c2e6f72702f11ee5a708023732963afce8e4eaae",
+  "pact_R_sha256": "8e9010cd63a80e554dda95dc2f16e601fe0d92049ff9b6deb734e5258083bf2b",
+  "nodes": 77440,
+  "edges": 224032,
+  "wall_s": 94.9,
+  "max_abs_diff_K_per_W": 0.0010954560402751667,
+  "max_rel_diff": 6.95669471578324e-08,
+  "pact_R_max_K_per_W": 21062.42956164631
+ },
+ "m3d_f1.9e-3": {
+  "stack_sha256": "227436158623159357e82d9710f7ce0a1b1369ec17844d2c4390ae755d50f01f",
+  "pact_R_sha256": "3cf54430c9cd80e6bac2244c58c6b4e30189d0c6c087fdb65dd4a3fa1a85e0ce",
+  "nodes": 77440,
+  "edges": 224032,
+  "wall_s": 86.9,
+  "max_abs_diff_K_per_W": 0.0010838400594366249,
+  "max_rel_diff": 7.012529888413152e-08,
+  "pact_R_max_K_per_W": 20549.030232994934
+ }
+}
