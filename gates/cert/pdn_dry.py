@@ -1,7 +1,7 @@
 """cert-pdn dry (gates/cert/pdn_draft.md): coupled supply-thermal margin on f2fet's F2F stack with G4c's as-built
 per-tier grids (PDNSim's own network) and the same grids weakened to a 10% IR budget at the uncoupled s*.
 
-Usage: python -B gates/cert/pdn_dry.py <dry_v2 run dir> <pdn export dir> <out dir> [kappa ...]
+Usage: python -B gates/cert/pdn_dry.py <dry_v2 run dir> <pdn export dir> <out dir> [kappa,kappa,...] [unit ...]
 """
 import json
 import re
@@ -49,7 +49,8 @@ def tier_transfer(export, nets, die, dbu):
 
 def main(argv):
     run, export, out = Path(argv[0]), Path(argv[1]), Path(argv[2])
-    kappas = [float(k) for k in argv[3:]] or [0.0]
+    kappas = [float(k) for k in argv[3].split(",")] if len(argv) > 3 else [0.0]
+    units = argv[4:] or UNITS
     out.mkdir(parents=True, exist_ok=False)
     m = re.search(r"^DIE (-?\d+) (-?\d+) (-?\d+) (-?\d+) DBU (\d+)", (export / "export.log").read_text(), re.M)
     die, dbu = [int(v) for v in m.groups()[:4]], int(m[5])
@@ -65,7 +66,7 @@ def main(argv):
     r_mat, _, _ = load_operator_verified(run / "op_f2f")
     r_op = runaway.operator(r_mat)
     _, curve, doc["leak_curve_sha256"] = load_leak_curve(G92E)
-    for u in UNITS:
+    for u in units:
         dyn, anchor, _, meta = load_power_verified(run / "power" / u)
         mk = lambda s, an=anchor: et.LeakModel(g4.TEMPS_C, an[:, None] * curve[None, :], np.arange(len(an)), len(an), s)
         row = doc["units"][u] = {"power_sha256": meta["power_sha256"], "dyn_W": float(dyn.sum())}
