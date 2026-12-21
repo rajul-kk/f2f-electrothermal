@@ -1,0 +1,37 @@
+{
+ "flow_period_ps": 1232.82,
+ "estimate": {
+  "wns_ps": -3.1051,
+  "tns_ps": -19.8298,
+  "period_min_ps": 1203.11,
+  "fmax_MHz": 831.18,
+  "wall_s": 44.4,
+  "peak_bytes": 727486464
+ },
+ "stage": {
+  "wns_ps": -3.1051,
+  "tns_ps": -19.8298,
+  "period_min_ps": 1203.11,
+  "fmax_MHz": 831.18,
+  "wall_s": 61.9,
+  "peak_bytes": 451883008
+ },
+ "stage_sha256": {
+  "5_route.odb": "fbe6bab3ac314e91f0e43b7dc1a0b4a65429be0070ee72ea226a1a6319977cb4",
+  "6_final.odb": "fbe6bab3ac314e91f0e43b7dc1a0b4a65429be0070ee72ea226a1a6319977cb4",
+  "6_final.sdc": "a21be177af9998c523b35419d9f85c07e7513e295872207e245df48928c5573f",
+  "6_final.spef": "1819604c1a4d26dfff543ec044fd4a1e2e31a509d81821b970cb71e501109eb9",
+  "libs/asap7sc7p5t_AO_RVT_FF_nldm_211120.bottom.lib": "b65b988020859408c5d8333ff42ffc713edb831cccf461afd07d30a4c477f3ae",
+  "libs/asap7sc7p5t_AO_RVT_FF_nldm_211120.upper.lib": "869908629332611f99f38548ae931f9ebc774a3557c56260031e39202cdb746d",
+  "libs/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.bottom.lib": "6f7be2d7861954eeeea68d5bd99fa798ba96b94550f0188616bd0fd5a4c6a569",
+  "libs/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.upper.lib": "2176b1233cab3547e56a5e2d55237a01fe6fa065fab40542729470c77c2c0afe",
+  "libs/asap7sc7p5t_OA_RVT_FF_nldm_211120.bottom.lib": "0368bb74f49de2893de0d453c34b88fd0c94a09daec5937e99de7854f4e9fc7f",
+  "libs/asap7sc7p5t_OA_RVT_FF_nldm_211120.upper.lib": "99cb20b0e6fd9e45a7e4a424e0c6077e48872db29e077d2a8bea5b85d63a5cd2",
+  "libs/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.bottom.lib": "82955ffc2d92c8a7e3f9a6df9242eac1fecd738f4ef1b2cc4d238de097ef5413",
+  "libs/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.upper.lib": "a44833d5b839c0b455f43bb42b0a41f80610bb9106e944e94f176c4d20dfab14",
+  "libs/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.bottom.lib": "47c233f7552c99aabffa00f757eab216f90284aac04e15b0fdfe2bb065683968",
+  "libs/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.upper.lib": "303c4d3c114989b2d7414d7e90c0f8df6379087ca2eae7d603f1ed709d945d64",
+  "setRC.tcl": "8f02846173061c02d1f5b1615dd02af35d24eeda12b041cd532f0faa1edb5e6e"
+ },
+ "parity": false
+}
