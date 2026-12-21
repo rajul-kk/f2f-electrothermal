@@ -1,7 +1,74 @@
 # cert: a realistic certified runaway margin (a16 strand 2)
 
-Own sparse thermal network (`tools/f2fet/network.py`), silicon k(T) certificate (`tools/f2fet/kt.py`), mesh band.
-The k(T) dry (`kt_dry.py`) and the network parity record (`parity.py`) are written up here once they finish.
+Own sparse thermal network (`tools/f2fet/network.py`), silicon k(T) certificate (`tools/f2fet/kt.py`), mesh band,
+supply-network coupling (`tools/f2fet/pdn.py`). The k(T) dry (`kt_dry.py`) is written up here once it finishes.
+
+## Network parity (record, 10 Dec 2026)
+
+**The own network's tile operator equals f2fet's PACT operator R on all three dry_v2 stacks to a relative 7.0e-8 at
+most.** Source: `record/2026-12-10_parity_v1/parity.json` (`parity.py`, run by `run_parity.sh`).
+
+| Stack | Nodes | Max abs diff (K/W) | Max rel diff | Largest R entry (K/W) | Wall (s) |
+|---|---|---|---|---|---|
+| f2f | 77,440 | 1.07e-4 | 1.9e-8 | 5,633.7 | 113.0 |
+| m3d_f0 | 77,440 | 1.10e-3 | 7.0e-8 | 21,062.4 | 94.9 |
+| m3d_f1.9e-3 | 77,440 | 1.08e-3 | 7.0e-8 | 20,549.0 | 86.9 |
+
+## Supply-network coupling, cert-pdn (dry, no bar; 10 Dec 2026)
+
+**Result: on F2F Ibex, coupling each tier's supply grid into the certificate lowers s* by 5.8% (300 K) and 6.6%
+(358.15 K) for the vectorless default unit with leakage held at nominal voltage; for the crc32 and idle windows the
+change is about 0.3%. With the measured drain-bias dependence of leakage (DIBL), the default unit's losses shrink to
+4.7-6.1%, and the two windows move by -0.1% to +0.5%.** The cause is the upper tier's as-built grid: PDNSim's
+own solve at nominal power gives a 34.7 mV VDD drop plus a 40.6 mV VSS rise there, against 6.2 plus 5.4 mV on the
+bottom tier (`record/2026-12-10_pdn_v1/export.log`, "Worstcase IR drop"). Its supply enters at 81 nodes against 612 on
+the bottom tier (`pdn_dry_v1.json`, `nets.*.sources`). Design: `pdn_draft.md`; owner decision 32 (goals.md) chose both
+grids.
+
+Ratio = coupled s_lo / uncoupled s_lo; v1 rows from `record/2026-12-10_pdn_v1/pdn_dry_v1.json` (kappa 0), v2 rows
+from `pdn_dry_v2.json` (`units.<unit>.<ambient>.<grid>|kappa<k>.ratio_to_uncoupled`).
+
+| Unit | Ambient | Uncoupled s_lo | As-built, kappa 0 | 0.4 | 1.0 | Sized 10%, kappa 0 | 0.4 | 1.0 |
+|---|---|---|---|---|---|---|---|---|
+| default | 300 K | 244.45 | 0.9418 | 0.9444 | 0.9527 | 0.9222 | 0.9279 | 0.9367 |
+| default | 358.15 K | 32.49 | 0.9342 | 0.9393 | 0.9476 | 0.9105 | 0.9173 | 0.9273 |
+| crc32 w000 | 300 K | 557.93 | 0.9969 | 0.9989 | 1.0030 | 0.9657 | 0.9915 | 1.0284 |
+| crc32 w000 | 358.15 K | 64.39 | 0.9969 | 0.9996 | 1.0044 | 0.9657 | 0.9976 | 1.0424 |
+| idle w000 | 300 K | 536.40 | 0.9969 | 0.9996 | 1.0030 | 0.9657 | 0.9908 | 1.0284 |
+| idle w000 | 358.15 K | 62.15 | 0.9969 | 1.0003 | 1.0050 | 0.9657 | 0.9969 | 1.0417 |
+
+Largest tile-mean deficit (VDD drop plus VSS rise) at the coupled boundary, kappa 0 (`max_d_V`): default 77.4 /
+93.8 mV as built, 103.2 / 126.0 mV sized; crc32 and idle 7.4-10.2 mV as built, 85.0-105.8 mV sized.
+
+What ran:
+- `pdn_export.py`: G4c's preamble (tier nets, supply at the top PDN metal's 9 strap boxes per net) on G3 v3's stage,
+  vectorless default activity, then `analyze_power_grid` and `write_pg_spice` per net (35 s, 0.63 GB).
+- `pdn_dry.py`: c4's `pgspice` reads each net. Our solve matches PDNSim's voltage file at every one of 10,910-11,316
+  terminals per net to 2.9 uV at most (`nets.*.parity_vs_pdnsim.max_abs_diff_v`). `pdn.transfer` reduces
+  each tier's VDD plus VSS network to a 256 x 256 tile transfer resistance A. The coupled map and its certificate
+  (`pdn.Coupled`, `pdn.critical_scale`) run on dry_v2's f2f operator and units (rtol 1e-3). The `none` grid
+  (A = 0) reproduces G4b's bracket: ratio 0.9996 (default, crc32) and 1.0003 (idle), inside rtol.
+- The sized grid is A times 1.28 (default) and 9.8-11.1 (crc32, idle): A scaled per unit and ambient so the largest tile
+  deficit at the uncoupled s* is 70 mV at 25 C metal resistance (`sized_factor`); with the Cu TCR at that state's
+  temperatures it is larger (default: 88.9 mV at 300 K, 105.4 mV at 358.15 K, recomputed by the second review).
+- kappa (decades of leakage current per volt of supply): ASAP7 TT RVT BSIM-CMG in ngspice 45.2 (OSDI), nfin 3:
+  NMOS 0.97 and PMOS 0.36 at 25 C, 0.31 and 0.40 at 100 C, between 0.6 and 0.7 V
+  (`record/2026-12-10_kappa_v1/ioff.txt`, `kappa/run_ioff.sh`). 0.4 and 1.0 are chosen sensitivity cases: 0.4 is
+  near the hot PMOS, 1.0 near the cold NMOS; the hot NMOS (0.31) lies below both, so kappa 0.4 can overstate its
+  DIBL relief slightly.
+
+Caveats:
+- Ratios move on the bisection's grid (rtol 1e-3), so changes under about 0.1% are at its resolution; the
+  identical 0.9969 and 0.9657 of crc32 and idle are the same grid point.
+- With kappa > 0 the runaway side is loose (leakage taken at the 0.5 V floor), so s_hi stays at the search's upper
+  end; the claim is the safe end, s_lo.
+- Model choices: Cu TCR at each tier's hottest tile (per-edge TCR makes node drops non-monotone in conductances); the
+  grid's Joule loss is attributed to the tiles whose current causes it (i_t d_t, exact in total); supply at the top
+  PDN straps, as in G4c (an IR lower bound); no power switches (Ibex has none).
+- Three powered tiles (global 112, 256, 287) hold no PDNSim sink node, so their current loads no grid: 0.7 uW of
+  dynamic power for default and 1.1 uW for crc32, about 1e-5 of the total, below the bisection's resolution.
+- The as-built grid's current pattern is the default unit's; for crc32 and idle the tile weights inside A are the
+  default activity's, their tile totals their own.
 
 ## Mesh band (dry, no bar; 10 Dec 2026)
 
