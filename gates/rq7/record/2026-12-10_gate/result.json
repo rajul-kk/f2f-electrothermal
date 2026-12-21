@@ -1,0 +1,77 @@
+{
+ "verdict": "PASS",
+ "bars": {
+  "best_random_gain": 0.01,
+  "checkerboard_gain": 0.05,
+  "max_failed_starts": 2,
+  "min_random_certified": 100
+ },
+ "cells": {
+  "w001/f2f": {
+   "valid": true,
+   "failed_starts": 1,
+   "random_certified": 113,
+   "guided": 37.512073120757734,
+   "best_random": 36.14595406793726,
+   "checkerboard": 34.61229102598772,
+   "gain_vs_best_random": 0.03779452190562793,
+   "gain_vs_checkerboard": 0.08377897009454771,
+   "pass": true
+  },
+  "w001/m3d_f0": {
+   "valid": true,
+   "failed_starts": 0,
+   "random_certified": 113,
+   "guided": 39.2169156829878,
+   "best_random": 38.15559475302115,
+   "checkerboard": 36.77879822041621,
+   "gain_vs_best_random": 0.02781560441755704,
+   "gain_vs_checkerboard": 0.06629138472551199,
+   "pass": true
+  },
+  "w002/f2f": {
+   "valid": true,
+   "failed_starts": 0,
+   "random_certified": 117,
+   "guided": 38.85961735922677,
+   "best_random": 37.006931910583596,
+   "checkerboard": 35.18365410092217,
+   "gain_vs_best_random": 0.05006320040579548,
+   "gain_vs_checkerboard": 0.10447929165516245,
+   "pass": true
+  },
+  "w002/m3d_f0": {
+   "valid": true,
+   "failed_starts": 0,
+   "random_certified": 115,
+   "guided": 40.24673054336392,
+   "best_random": 39.02054536554842,
+   "checkerboard": 37.43850356428637,
+   "gain_vs_best_random": 0.03142409124035739,
+   "gain_vs_checkerboard": 0.07500906050519585,
+   "pass": true
+  },
+  "w003/f2f": {
+   "valid": true,
+   "failed_starts": 0,
+   "random_certified": 113,
+   "guided": 38.24434391523686,
+   "best_random": 36.82275963256004,
+   "checkerboard": 35.32982445108591,
+   "gain_vs_best_random": 0.038606131014140566,
+   "gain_vs_checkerboard": 0.08249459230079381,
+   "pass": true
+  },
+  "w003/m3d_f0": {
+   "valid": true,
+   "failed_starts": 0,
+   "random_certified": 116,
+   "guided": 39.92491247909998,
+   "best_random": 38.78272365253697,
+   "checkerboard": 37.528056959203084,
+   "gain_vs_best_random": 0.029450969890514322,
+   "gain_vs_checkerboard": 0.06386836181000599,
+   "pass": true
+  }
+ }
+}

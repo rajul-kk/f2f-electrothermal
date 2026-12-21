@@ -98,6 +98,33 @@ filler level only; the programs differ by 5.1 to 6.5 mW per core on the unscaled
 mostly from where the 12 gated cores go. Run: `run_array.sh 3200 800`, 6 workers, 2 h 33 min for both sizes
 (v1 stopped on an unsettled probe at a search start, `runs/array_gated_v1_failed.log`).
 
+## Registered gate on held-out windows (rq7-array-gate): PASS (10 Dec 2026)
+
+Registration: `registration.md` (owner bars 7 Dec, "go with you bars": the guided mapping at least 1% above the best
+of 120 certified random mappings and at least 5% above the checkerboard, F2F and M3D at 3.2 mm, in each held-out
+window w001-w003). **All six cells are valid and pass; verdict PASS** (`record/2026-12-10_gate/result.json`).
+
+| Cell | Guided s* | Best random | Checkerboard | Gain vs best random | Gain vs checkerboard | Random certified | Failed starts |
+|---|---|---|---|---|---|---|---|
+| w001 F2F | 37.51 | 36.15 | 34.61 | +3.8% | +8.4% | 113 | 1 |
+| w001 M3D | 39.22 | 38.16 | 36.78 | +2.8% | +6.6% | 113 | 0 |
+| w002 F2F | 38.86 | 37.01 | 35.18 | +5.0% | +10.4% | 117 | 0 |
+| w002 M3D | 40.25 | 39.02 | 37.44 | +3.1% | +7.5% | 115 | 0 |
+| w003 F2F | 38.24 | 36.82 | 35.33 | +3.9% | +8.2% | 113 | 0 |
+| w003 M3D | 39.92 | 38.78 | 37.53 | +2.9% | +6.4% | 116 | 0 |
+
+The smallest margins over the bars are M3D's: +2.8% against the 1% bar (w001) and +6.4% against the 5% bar (w003).
+The prediction (PASS, about 0.7; M3D the risk) held. The code that ran matches the registration's pins
+(`record/2026-12-10_gate/inputs.sha256`). Run: `run_gate.sh` under a medium slot, 6 workers, 19:48 to 02:49
+(w001 to 00:30, w002 to 01:33, w003 to 02:49).
+
+Caveats:
+- Every search start that began stopped at the 200-attempt cap (`stop: cap` in `array_w00*.json`), none at a local
+  optimum, so "guided" is what the capped search reached, not the best mapping it could find.
+- One w001 F2F start failed all three tries on an unsettled probe (`start_error`, tries 3); the bar allows two.
+- Dense PACT operators (a12 probe stacks), fixed k and the G92e leakage curve, as in the dry; the k(T) and mesh
+  checks of strand 2 (`gates/cert/`) are not applied here.
+
 ## Method
 
 `pairing_sweep.py`: 20 programs from G3's TT power records (v3: crc32, idle; v4: matmult-int, md5sum, nsichneu,
