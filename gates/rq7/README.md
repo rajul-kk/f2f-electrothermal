@@ -1,4 +1,4 @@
-# rq7-pairing-sweep: which program pair across two tiers has the lowest runaway margin? (dry, no bar; 6 Dec 2026)
+# rq7: which program placement across two tiers has the lowest runaway margin? (dry, no bar; 6-7 Dec 2026)
 
 **Question** (`ambitions.md` 16). One core per tier on the same footprint, each running a program. Which pair gives
 the lowest certified runaway margin s*, and can per-tier power alone rank the pairs as s* does?
@@ -61,6 +61,43 @@ the hottest pair is near a12's 5.5 W/mm² upper bound. Uncertified: 3 M3D aligne
 pair per stack at 3.2 mm (`summary.json`, `uncertified`). Run: `run_die_size.sh 800 3200` under a 1.5 GB slot,
 6 workers, 1 h 53 min for both sizes.
 
+## Core array: with total power fixed, placement is the lever (rq7-array-map)
+
+`array_map.py`: each tier a 4 x 4 array of cores (16 per tier) on the a12 probe operators; 32 jobs, the 20 programs
+plus 12 clock-gated cores (idle's leakage, no dynamic power), so every mapping has the same total power (26.7 W at
+3.2 mm, 1.67 W at 800 um; each core is a whole Ibex map at its own density). Compared: 120 random mappings (seed 7),
+three hand rules (the hottest jobs stacked in vertical pairs; the 16 hottest staggered in a checkerboard across the
+tiers, the other slots filled with the four lowest-power programs and the 12 gated cores; the 16 hottest on the
+bottom tier), and a greedy swap search from four starts (three random, the stacked rule): it tries the core swap the
+margin sensitivity z predicts raises s* most, keeps it only if the recomputed certified bracket confirms it, and
+stops when no swap is predicted to help or after 40 attempts.
+
+| Die | Stack | Random: min / median / max (certified n) | Stacked | Checkerboard | Hot on bottom | Guided search, ends | Guided vs best random / median / stacked |
+|---|---|---|---|---|---|---|---|
+| 3.2 mm | F2F | 30.3 / 34.4 / 36.2 (118) | 27.2 | 34.4 | 33.0 | 37.7, 37.2, 37.7 | +4.3% / +9.8% / +39% |
+| 3.2 mm | M3D | 31.4 / 36.0 / 38.2 (113) | 28.4 | 36.6 | 35.4 | 39.2, 39.3 | +2.9% / +9.2% / +38% |
+| 800 um | F2F | 188.8 / 193.4 / 198.2 (117) | 188.7 | 190.9 | 186.1 | 201.1, 201.2, 201.2 | +1.5% / +4.0% / +6.6% |
+| 800 um | M3D | 211.9 / 215.6 / 217.1 (114) | 205.0 | 214.6 | 212.5 | 218.4, 218.2, 218.3 | +0.6% / +1.3% / +6.5% |
+
+Source: `record/2026-12-06_array_gated/array_gated_{3200,800}.json`, `stacks.<stack>` keys `random`, `rules`,
+`greedy` (orders in `greedy_rows`).
+
+With total power fixed, the mapping moves s* by 20-22% across random mappings at 3.2 mm (2.5-5% at 800 um).
+Stacking hot cores on hot cores is the worst rule tried in three of the four cells (at 800 um F2F, hot-on-bottom
+is lower). The guided search beats every certified random mapping and every hand rule at both sizes and on both
+stacks. Its mappings put 75-81% of the power on the upper tier, with the gated cores mostly on the bottom tier; at
+3.2 mm the checkerboard, the usual peak-temperature heuristic, ends 7.0-8.9% below it. A likely reason: in the a12
+probe (uniform power, even split) the upper tier rises less per W/mm² than the bottom at these sizes (F2F 7.60
+against 8.53 K at 800 um, 16.63 against 17.56 K at 3.2 mm; `../a12/heat/README.md`).
+
+Caveats: the search is greedy and capped at 40 attempts, and at least one end (800 um F2F) stopped at the cap with
+predicted improvements untried, so each end is the best certified mapping found within that budget, not a proven
+optimum; ends differ by up to 1.5% (3.2 mm F2F). Five of the 16 search starts stopped at their first boundary on an
+unsettled probe (`greedy[].error`), and uncertified random mappings are excluded (2-7 per cell). One clock-gated
+filler level only; the programs differ by 5.1 to 6.5 mW per core on the unscaled Ibex die, so the spread comes
+mostly from where the 12 gated cores go. Run: `run_array.sh 3200 800`, 6 workers, 2 h 33 min for both sizes
+(v1 stopped on an unsettled probe at a search start, `runs/array_gated_v1_failed.log`).
+
 ## Method
 
 `pairing_sweep.py`: 20 programs from G3's TT power records (v3: crc32, idle; v4: matmult-int, md5sum, nsichneu,
@@ -85,6 +122,6 @@ script and output hashes: `inputs.sha256`.
   unless the layout did.
 - Window w000 only; one ambient; leakage from G92e's ASAP7 curve as in the a9 dry.
 
-**For RQ7:** no gate. Total power is the predictor, as the plain model expects, so there is nothing new to register on
-Ibex. Alignment moves s* by about 2% only at a 3.2 mm die; the test where it could lead is a tiled array with total
-power fixed.
+**For RQ7:** one core per tier is a total-power question (nothing to register). On a core array with total power
+fixed, the margin-guided mapping beats every certified random mapping and hand rule at both die sizes: a candidate gate (bar: owner),
+guided search against the best of N random mappings and the checkerboard rule, on a held-out job set.
