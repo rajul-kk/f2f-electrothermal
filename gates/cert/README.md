@@ -14,6 +14,25 @@ most.** Source: `record/2026-12-10_parity_v1/parity.json` (`parity.py`, run by `
 | m3d_f0 | 77,440 | 1.10e-3 | 7.0e-8 | 21,062.4 | 94.9 |
 | m3d_f1.9e-3 | 77,440 | 1.08e-3 | 7.0e-8 | 20,549.0 | 86.9 |
 
+## Supply-coupling gate (registered, owner bar; 10 Dec 2026): PASS
+
+**On held-out windows crc32 and idle w001-w003, at 300 K and 358.15 K, with G4c's as-built grids and kappa 0.4,
+coupling the supply network moves s* by at most 0.16% (bar: under 0.5%, owner decision 34) on all 12 cases.** Source:
+`record/2026-12-10_pdn_gate/result.json` (`pdn_evaluate.py`; per-case ratios in `rows`, run output
+`pdn_gate.json`). Registration: `pdn_registration.md`, prediction PASS. Controls (A = 0): ratios 0.9996-1.0003, all
+inside 1.5e-3. Pins checked after the run: `record/2026-12-10_pdn_gate/pins.sha256` equals the registration.
+
+| Unit | 300 K | 358.15 K |
+|---|---|---|
+| crc32 w001 | 0.9989 | 1.0003 |
+| crc32 w002, w003 | 0.9996 | 1.0003, 0.9996 |
+| idle w001, w003 | 1.0010 | 1.0016 |
+| idle w002 | 0.9989 | 0.9996 |
+
+Caveats: the changes sit within a few bisection steps (rtol 1e-3) of the controls' own offsets (0.9996-1.0003), so
+the gate shows the effect is below 0.5%, not its sign. The default unit, with vectorless activity 0.2, is not a
+held-out window; it loses 5.6-6.1% (dry below), so at that activity coupling would fail this bar.
+
 ## Supply-network coupling, cert-pdn (dry, no bar; 10 Dec 2026)
 
 **Result: on F2F Ibex, coupling each tier's supply grid into the certificate lowers s* by 5.8% (300 K) and 6.6%
