@@ -1,0 +1,93 @@
+{
+ "verdict": "PASS",
+ "bar": 0.005,
+ "control_tol": 0.0015,
+ "rows": [
+  {
+   "unit": "crc32__w001",
+   "ambient": "300K",
+   "ratio": 0.998927849359472,
+   "control": 0.9996042540664322,
+   "pass": true
+  },
+  {
+   "unit": "crc32__w001",
+   "ambient": "358.15K",
+   "ratio": 1.0002811167877803,
+   "control": 1.0002811167877803,
+   "pass": true
+  },
+  {
+   "unit": "crc32__w002",
+   "ambient": "300K",
+   "ratio": 0.9996042540664319,
+   "control": 1.00028111678778,
+   "pass": true
+  },
+  {
+   "unit": "crc32__w002",
+   "ambient": "358.15K",
+   "ratio": 1.00028111678778,
+   "control": 1.00028111678778,
+   "pass": true
+  },
+  {
+   "unit": "crc32__w003",
+   "ambient": "300K",
+   "ratio": 0.9996042540664319,
+   "control": 1.0002811167877799,
+   "pass": true
+  },
+  {
+   "unit": "crc32__w003",
+   "ambient": "358.15K",
+   "ratio": 0.9996042540664322,
+   "control": 0.9996042540664322,
+   "pass": true
+  },
+  {
+   "unit": "idle__w001",
+   "ambient": "300K",
+   "ratio": 1.000958437833652,
+   "control": 1.0002811167877803,
+   "pass": true
+  },
+  {
+   "unit": "idle__w001",
+   "ambient": "358.15K",
+   "ratio": 1.0016362175143927,
+   "control": 0.999604254066432,
+   "pass": true
+  },
+  {
+   "unit": "idle__w002",
+   "ambient": "300K",
+   "ratio": 0.998927849359472,
+   "control": 0.999604254066432,
+   "pass": true
+  },
+  {
+   "unit": "idle__w002",
+   "ambient": "358.15K",
+   "ratio": 0.9996042540664322,
+   "control": 1.00028111678778,
+   "pass": true
+  },
+  {
+   "unit": "idle__w003",
+   "ambient": "300K",
+   "ratio": 1.000958437833652,
+   "control": 1.0002811167877803,
+   "pass": true
+  },
+  {
+   "unit": "idle__w003",
+   "ambient": "358.15K",
+   "ratio": 1.0016362175143927,
+   "control": 0.999604254066432,
+   "pass": true
+  }
+ ],
+ "invalid": [],
+ "worst_abs_change": 0.0016362175143926905
+}
