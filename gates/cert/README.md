@@ -1,7 +1,33 @@
 # cert: a realistic certified runaway margin (a16 strand 2)
 
 Own sparse thermal network (`tools/f2fet/network.py`), silicon k(T) certificate (`tools/f2fet/kt.py`), mesh band,
-supply-network coupling (`tools/f2fet/pdn.py`). The k(T) dry (`kt_dry.py`) is written up here once it finishes.
+supply-network coupling (`tools/f2fet/pdn.py`).
+
+## Silicon k(T), cert-kt (dry, no bar; 10 Dec 2026)
+
+**Result: with silicon conductivity k(T) = k0 (T / 300)^-a, the certified margin s* on f2fet's F2F stack falls by
+4.0% (a = 1.3) and 4.7% (a = 1.5) for the default unit, and by 1.4-1.6% for the crc32 and idle w000 windows; at the
+358.15 K ambient (a = 1.3) by 7.3% and 3.6%. On the M3D stack (f0) it falls by at most 0.6% at 300 K and 0.9% at
+358.15 K.** Every bracket is certified on both sides with relative width at most 8.6e-4. Fixed-k rows on the own
+network match PACT's certificate within 0.065%, the parity control. Source: `record/2026-12-10_kt_dry_v1/kt_dry_v1.json`
+(`stacks.<stack>.units.<unit>.<variant>.s_star`; ratios to `pact`, or to `pact@358.15K` for the corner).
+
+| Stack | Unit | PACT s* (300 K) | fixed | a 1.3 | a 1.5 | a 1.3, film fixed | PACT s* (358.15 K) | a 1.3 at 358.15 K |
+|---|---|---|---|---|---|---|---|---|
+| f2f | default | 244.52 | 0.9998 | 0.9596 | 0.9531 | - | 32.50 | 0.9265 |
+| f2f | crc32 w000 | 558.09 | 0.9998 | 0.9862 | 0.9837 | - | 64.41 | 0.9637 |
+| f2f | idle w000 | 536.56 | 1.0006 | 0.9862 | 0.9837 | - | 62.17 | 0.9637 |
+| m3d_f0 | default | 278.42 | 0.9998 | 0.9947 | 0.9938 | 0.9964 | 36.71 | 0.9913 |
+| m3d_f0 | crc32 w000 | 628.02 | 0.9998 | 0.9989 | 0.9989 | 0.9989 | 71.67 | 0.9981 |
+| m3d_f0 | idle w000 | 604.47 | 0.9998 | 0.9998 | 0.9989 | 0.9998 | 69.26 | 0.9981 |
+
+What ran (`kt_dry.py`, `run_kt_dry.sh`): `kt.Conduction` on the own network (77,440 nodes), Kirchhoff transform in
+silicon (and the M3D silicon film unless "film fixed"), certified by `kt.critical_scale` at rtol 1e-3; PACT's bracket
+by G4b's `_certified_bracket`. Cost: 8.2 h of wall time over all rows on one medium slot, up to 37 min per row.
+
+Caveats: ratios are midpoints over brackets 8.6e-4 wide, so changes under about 0.1% (most M3D window rows) are at
+the resolution; identical ratios across units are the same bisection grid point. Why M3D moves less is not tested
+here (a guess: its upper tier is a 0.1 um film, so little heat crosses hot bulk silicon).
 
 ## Network parity (record, 10 Dec 2026)
 
@@ -17,7 +43,7 @@ most.** Source: `record/2026-12-10_parity_v1/parity.json` (`parity.py`, run by `
 ## Supply-coupling gate (registered, owner bar; 10 Dec 2026): PASS
 
 **On held-out windows crc32 and idle w001-w003, at 300 K and 358.15 K, with G4c's as-built grids and kappa 0.4,
-coupling the supply network moves s* by at most 0.16% (bar: under 0.5%, owner decision 34) on all 12 cases.** Source:
+coupling the supply network moves s* by at most 0.164% (bar: under 0.5%, owner decision 34) on all 12 cases.** Source:
 `record/2026-12-10_pdn_gate/result.json` (`pdn_evaluate.py`; per-case ratios in `rows`, run output
 `pdn_gate.json`). Registration: `pdn_registration.md`, prediction PASS. Controls (A = 0): ratios 0.9996-1.0003, all
 inside 1.5e-3. Pins checked after the run: `record/2026-12-10_pdn_gate/pins.sha256` equals the registration.
