@@ -29,6 +29,30 @@ Caveats: ratios are midpoints over brackets 8.6e-4 wide, so changes under about 
 the resolution; identical ratios across units are the same bisection grid point. Why M3D moves less is not tested
 here (a guess: its upper tier is a 0.1 um film, so little heat crosses hot bulk silicon).
 
+## Silicon k(T) gate (registered, owner bar; 10 Dec 2026): FAIL
+
+**On held-out windows crc32 and idle w001-w003, silicon k(T) (a = 1.3) lowers F2F s* by at least 1% in 10 of 12
+cases, not all 12 (bar: ratio at most 0.99 on every case, owner decision 35).** idle w001 and w003 at 300 K lose
+0.70% (ratio 0.9930). The run is valid: no INVALID rows, fixed-k controls within 2.1e-4 of PACT (limit 2e-3). Source:
+`record/2026-12-10_kt_gate/result.json` (`kt_evaluate.py`; `rows`, `largest_ratio`), run output
+`runs/kt_gate.json` (`stacks.f2f.units.<unit>.<variant>.s_star`). Registration: `kt_registration.md`, prediction
+PASS (wrong). Pins checked after the run: the five pinned files' LF bytes equal the registration.
+
+| Unit | PACT s* (300 K) | a 1.3 / PACT, 300 K | a 1.3 / PACT, 358.15 K |
+|---|---|---|---|
+| crc32 w001-w003 | 557.8-558.7 | 0.9862 | 0.9637 |
+| idle w001, w003 | 737.98 | **0.9930** | 0.9753 |
+| idle w002 | 535.65 | 0.9854 | 0.9629 |
+
+What it shows: the k(T) drop shrinks as the window's power falls. The failing windows are the coolest, with the
+highest s* (738 against 536-559), so they heat the silicon least at the boundary. At 358.15 K every case drops by
+2.5-3.7%. A guess, not tested: the drop follows the temperature rise at the boundary, as RQ7's power ranking would
+suggest.
+
+Caveats: identical ratios across units are the same bisection grid point (rtol 1e-3), so differences under about
+0.1% are not resolved. The result is about the size of the k(T) effect on low-power windows, not its sign: every
+case lowers s*.
+
 ## Network parity (record, 10 Dec 2026)
 
 **The own network's tile operator equals f2fet's PACT operator R on all three dry_v2 stacks to a relative 7.0e-8 at

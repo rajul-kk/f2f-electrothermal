@@ -1,0 +1,81 @@
+{
+ "verdict": "FAIL",
+ "bar": 0.99,
+ "control_tol": 0.002,
+ "rows": [
+  {
+   "unit": "crc32__w001",
+   "case": "a1.3",
+   "ratio": 0.9862065592640269,
+   "pass": true
+  },
+  {
+   "unit": "crc32__w001",
+   "case": "a1.3@358.15K",
+   "ratio": 0.9637020561630795,
+   "pass": true
+  },
+  {
+   "unit": "crc32__w002",
+   "case": "a1.3",
+   "ratio": 0.9862065592640269,
+   "pass": true
+  },
+  {
+   "unit": "crc32__w002",
+   "case": "a1.3@358.15K",
+   "ratio": 0.9637020561630795,
+   "pass": true
+  },
+  {
+   "unit": "crc32__w003",
+   "case": "a1.3",
+   "ratio": 0.9862065592640271,
+   "pass": true
+  },
+  {
+   "unit": "crc32__w003",
+   "case": "a1.3@358.15K",
+   "ratio": 0.9637020561630795,
+   "pass": true
+  },
+  {
+   "unit": "idle__w001",
+   "case": "a1.3",
+   "ratio": 0.9929749372761255,
+   "pass": false
+  },
+  {
+   "unit": "idle__w001",
+   "case": "a1.3@358.15K",
+   "ratio": 0.9753062025705161,
+   "pass": true
+  },
+  {
+   "unit": "idle__w002",
+   "case": "a1.3",
+   "ratio": 0.9853637623524386,
+   "pass": true
+  },
+  {
+   "unit": "idle__w002",
+   "case": "a1.3@358.15K",
+   "ratio": 0.9628784912526694,
+   "pass": true
+  },
+  {
+   "unit": "idle__w003",
+   "case": "a1.3",
+   "ratio": 0.9929749372761255,
+   "pass": false
+  },
+  {
+   "unit": "idle__w003",
+   "case": "a1.3@358.15K",
+   "ratio": 0.9753062025705161,
+   "pass": true
+  }
+ ],
+ "invalid": [],
+ "largest_ratio": 0.9929749372761255
+}
