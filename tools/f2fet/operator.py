@@ -61,14 +61,16 @@ def container_mem_cap_bytes(default: int, path: Path = Path("/sys/fs/cgroup/memo
     return int(value) if value.isdigit() else default
 
 
-def operator_cache_key(stack_sha256: str, solver: str, image: str = IMAGE) -> str:
-    """Content-addressed cache key from (stack_sha256, solver, image_digest)."""
+def operator_cache_key(stack_sha256: str, solver: str, image: str = IMAGE, use_d4: bool = True) -> str:
+    """Content-addressed cache key from (stack_sha256, solver, image_digest), plus 3D-ICE's no-D4 mode when set."""
     check_sha256_format(stack_sha256, "stack_sha256")
     if solver not in SOLVERS:
         raise ValueError(f"unsupported solver {solver!r}; expected one of {SOLVERS}")
     if not isinstance(image, str) or not image.strip():
         raise ValueError(f"invalid image digest {image!r}")
-    payload = f"{stack_sha256}\n{solver}\n{image}\n".encode("utf-8")
+    # the default (D4) payload is unchanged, so existing cache entries keep their keys
+    mode = "no-d4\n" if solver == "ice" and not use_d4 else ""
+    payload = f"{stack_sha256}\n{solver}\n{image}\n{mode}".encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
 
 
@@ -383,7 +385,7 @@ def build_or_load_operator(
     if img != IMAGE:
         raise ValueError(f"unpinned image {img!r}; expected {IMAGE!r}")
 
-    cache_key = operator_cache_key(stack_sha, solver, img)
+    cache_key = operator_cache_key(stack_sha, solver, img, use_d4)
     target_dir = (Path(cache_dir) / cache_key) if cache_dir is not None else Path(out_dir)
 
     cached = verify_cached_entry(
@@ -446,6 +448,8 @@ def build_or_load_operator(
             )
 
         rec["solver"] = solver
+        if solver == "ice":
+            rec["use_d4"] = use_d4
         rec["cache_key"] = cache_key
         rec["cache_hit"] = False
         if not ok:

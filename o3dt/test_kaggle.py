@@ -1,6 +1,9 @@
 """o3dt.kaggle builds the same kernel folders as the frozen builders, and its checks refuse what would fail on Kaggle."""
+import hashlib
 import importlib.util
+import json
 import os
+import shutil
 from pathlib import Path
 
 import pytest
@@ -69,24 +72,71 @@ def test_a_sidecar_the_runner_does_not_read_and_an_existing_kernel_are_refused(t
                  *[f"--sidecar={p}" for p in M2G_SIDECARS]]) == 2
 
 
-def _download(d, code="0", marker=True, bound=("record/a.txt",), present=("record/a.txt",)):
+X_SHA = hashlib.sha256(b"x").hexdigest()
+SCRIPT = {"run.sh": "1" * 64}
+
+
+def _download(d, code="0", marker=True, bound=("record/a.txt",), present=("record/a.txt",), digest=X_SHA, run_id="r1"):
     (d / "notebook").mkdir(parents=True)
     (d / "record").mkdir()
-    (d / "notebook" / "script.sha256").write_text("x")
+    (d / "notebook" / "script.sha256").write_text(f"{'1' * 64}  run.sh\n")
     (d / "notebook" / "notebook_exit_code.txt").write_text(code + "\n")
+    (d / "record" / "run_id.txt").write_text(run_id + "\n")
     if marker:
-        (d / "record" / "complete.txt").write_text("done\n" + "".join(f"{'0' * 64}  {b}\n" for b in bound))
+        (d / "record" / "complete.txt").write_text("done\n" + "".join(f"{digest}  {b}\n" for b in bound))
     for f in present:
-        (d / f).write_text("x")
+        (d / f).write_bytes(b"x")
     return d
 
 
 def test_missing_lists_what_a_download_lacks(tmp_path):
-    assert kaggle.missing(_download(tmp_path / "ok")) == []
+    assert kaggle.missing(_download(tmp_path / "ok"), "r1", SCRIPT) == []
     assert kaggle.missing(_download(tmp_path / "gap", present=())) == ["record/a.txt"]
     assert kaggle.missing(_download(tmp_path / "nomark", marker=False)) == ["record/complete.txt"]
     assert kaggle.missing(_download(tmp_path / "failed", code="1", marker=False)) == []
     assert kaggle.missing(tmp_path / "empty") == ["notebook/notebook_exit_code.txt", "notebook/script.sha256"]
+
+
+def test_missing_refuses_wrong_bytes_a_bad_manifest_and_another_run(tmp_path):
+    assert kaggle.missing(_download(tmp_path / "hash", digest="0" * 64)) == ["record/a.txt (sha256 differs)"]
+    bad = _download(tmp_path / "bad")
+    (bad / "record" / "complete.txt").write_text("done\nnot a sum line\n")
+    assert kaggle.missing(bad) == ["record/complete.txt (malformed)"]
+    assert kaggle.missing(_download(tmp_path / "other", run_id="r0"), "r1") == [
+        "record/run_id.txt (names 'r0', not 'r1')"]
+    assert kaggle.missing(_download(tmp_path / "script"), "r1", {"run.sh": "2" * 64}) == [
+        "notebook/script.sha256 (differs from launch.json)"]
+
+
+def _fake_cli(monkeypatch, results):
+    """kaggle.kaggle replaced: each call takes the next result (a download folder to copy in, or an error)."""
+    def fake(*args, check=False, **_):
+        r = results.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        stage = Path(args[args.index("-p") + 1])
+        shutil.copytree(r, stage, dirs_exist_ok=True)
+        return ""
+    monkeypatch.setattr(kaggle, "kaggle", fake)
+    monkeypatch.setattr(kaggle, "cli_path", str)
+
+
+def test_pull_promotes_only_a_complete_download_of_this_run(tmp_path, monkeypatch):
+    good = _download(tmp_path / "src" / "good", run_id="x-r1")
+    kdir = tmp_path / "kernel"
+    kdir.mkdir()
+    (kdir / "launch.json").write_text(json.dumps({"env": {"G1_RUN_ID": "x-r1"}, "sha256": SCRIPT}))
+    _fake_cli(monkeypatch, [ValueError("kaggle kernels exited 1: 403"), good])
+    assert kaggle.pull("o/open3d-x-r1", tmp_path / "out", kdir) == []
+    assert (tmp_path / "out" / "launch.json").is_file() and (tmp_path / "out" / "record" / "a.txt").is_file()
+    with pytest.raises(ValueError, match="not empty"):
+        kaggle.pull("o/open3d-x-r1", tmp_path / "out", kdir)
+    stale = _download(tmp_path / "src" / "stale", run_id="x-r0")
+    _fake_cli(monkeypatch, [ValueError("exited 1"), stale, stale])
+    gaps = kaggle.pull("o/open3d-x-r1", tmp_path / "out2", kdir)
+    assert gaps[0] == "record/run_id.txt (names 'x-r0', not 'x-r1')" and not (tmp_path / "out2").exists()
+    _fake_cli(monkeypatch, [ValueError("exited 1")] * 3)
+    assert main(["pull", "o/open3d-x-r1", str(tmp_path / "out3")]) == 2
 
 
 def test_cli_path(tmp_path):

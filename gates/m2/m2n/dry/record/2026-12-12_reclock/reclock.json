@@ -1,0 +1,72 @@
+{
+ "tt-v2": {
+  "stage_1p00_df_up_1.1": {
+   "reclocked": 13,
+   "period_min_ps": 1152.76,
+   "wns_ps": -372.7627,
+   "tns_ps": -209868.2656,
+   "recorded": {
+    "period_min_ps": 1152.76,
+    "wns_ps": -372.7627,
+    "tns_ps": -208347.8594
+   }
+  },
+  "stage_1p00_df_up_1": {
+   "reclocked": 13,
+   "period_min_ps": 1049.24,
+   "wns_ps": -269.2395,
+   "tns_ps": -149249.4062,
+   "recorded": {
+    "period_min_ps": 1049.24,
+    "wns_ps": -269.2395,
+    "tns_ps": -148179.7656
+   }
+  },
+  "stage_1p10_df_up_1.1": {
+   "reclocked": 27,
+   "period_min_ps": 1142.58,
+   "wns_ps": -362.5831,
+   "tns_ps": -203466.9531,
+   "recorded": {
+    "period_min_ps": 1142.58,
+    "wns_ps": -362.5831,
+    "tns_ps": -200689.2812
+   }
+  },
+  "stage_1p10_df_up_1": {
+   "reclocked": 27,
+   "period_min_ps": 1040.5,
+   "wns_ps": -260.4987,
+   "tns_ps": -144521.3594,
+   "recorded": {
+    "period_min_ps": 1040.5,
+    "wns_ps": -260.4987,
+    "tns_ps": -142636.75
+   }
+  }
+ },
+ "gated eval-v1": {
+  "stage_1p10s_df_up_1.1": {
+   "reclocked": 25,
+   "period_min_ps": 1133.79,
+   "wns_ps": -353.7885,
+   "tns_ps": -185749.4062,
+   "recorded": {
+    "period_min_ps": 1133.79,
+    "wns_ps": -353.7885,
+    "tns_ps": -183909.5938
+   }
+  },
+  "stage_1p10s_df_up_1": {
+   "reclocked": 25,
+   "period_min_ps": 1032.53,
+   "wns_ps": -252.5253,
+   "tns_ps": -145592.7656,
+   "recorded": {
+    "period_min_ps": 1032.53,
+    "wns_ps": -252.5253,
+    "tns_ps": -144061.9062
+   }
+  }
+ }
+}

@@ -9,13 +9,16 @@ import json
 import os
 import re
 import shlex
+import shutil
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
 OWNER = "rajulkabir"
 S1_BUILD = "open3d-rs-s1-build"          # the S1 toolchain build every flow runner restores
 PINNED = re.compile(r"'([0-9a-f]{64})  ([\w.]+)'")   # sidecar hashes a runner checks on Kaggle
+SUM_LINE = re.compile(r"([0-9a-f]{64}) [ *](.+)")    # one sha256sum output line
 TOKEN = Path.home() / ".kaggle" / "access_token"
 DONE = ("COMPLETE", "ERROR", "CANCEL")
 
@@ -138,7 +141,7 @@ def kaggle(*args, timeout=900, check=False):
         cmd = ["wsl", "-e", "bash", "-lc", "~/kgl/bin/kaggle " + " ".join(map(shlex.quote, args))]
     else:
         cmd = ["kaggle", *args]
-    r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout,
+    r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout, check=False,
                        encoding="utf-8", errors="replace")      # the CLI prints non-UTF-8 bytes (progress bars)
     out = (r.stdout + r.stderr).strip()
     if check and r.returncode:
@@ -164,35 +167,73 @@ def text(path):
         return None
 
 
-def missing(d):
-    """Files a download lacks: the notebook's exit code, the end marker when the exit code is 0 (a runner exits 0
-    only after writing it), and every file the end marker binds by sha256. Empty: the transfer is complete."""
+def sha256sums(body):
+    """{path: sha256} from sha256sum output, or None if any non-empty line is not one."""
+    lines = [SUM_LINE.fullmatch(s.strip()) for s in body.splitlines() if s.strip()]
+    return None if not all(lines) else {m[2].lstrip("*"): m[1] for m in lines}
+
+
+def missing(d, run_id=None, script_sha=None):
+    """What keeps a download from being complete and this run's: the notebook's exit code, the end marker when the
+    exit code is 0 (a runner exits 0 only after writing it), every file the end marker binds with its sha256, the
+    run id in record/run_id.txt, and the notebook's script hashes against launch.json's. Empty: complete."""
     d = Path(d)
-    gaps = [] if (d / "notebook" / "script.sha256").is_file() else ["notebook/script.sha256"]
+    gaps = []
+    script = text(d / "notebook" / "script.sha256")
+    if script is None:
+        gaps.append("notebook/script.sha256")
+    elif script_sha is not None and sha256sums(script) != script_sha:
+        gaps.append("notebook/script.sha256 (differs from launch.json)")
     code = text(d / "notebook" / "notebook_exit_code.txt")
     if code is None:
         return ["notebook/notebook_exit_code.txt"] + gaps
+    seen = text(d / "record" / "run_id.txt")
+    if run_id and seen is not None and seen.strip() != run_id:
+        gaps.append(f"record/run_id.txt (names {seen.strip()!r}, not {run_id!r})")
     marker = text(d / "record" / "complete.txt")
     if marker is None:
         return (["record/complete.txt"] if code.strip() == "0" else []) + gaps
-    bound = [line.split(maxsplit=1)[1].strip().lstrip("*") for line in marker.splitlines()[1:] if line.strip()]
-    return [n for n in bound if not (d / n).is_file()] + gaps
+    bound = sha256sums("\n".join(marker.splitlines()[1:]))
+    if bound is None:
+        return ["record/complete.txt (malformed)"] + gaps
+    for name, digest in bound.items():
+        f = d / name
+        if not f.is_file():
+            gaps.append(name)
+        elif hashlib.sha256(f.read_bytes()).hexdigest() != digest:
+            gaps.append(f"{name} (sha256 differs)")
+    return gaps
 
 
 def pull(kernel, dest, kernel_dir=None, tries=3):
-    """Download a finished kernel's output into dest (with launch.json from its kernel folder); retries while files
-    are missing. Returns the files still missing."""
+    """Download a finished kernel's output into a fresh folder beside dest and move it to dest (with launch.json
+    from its kernel folder) only when `missing` finds nothing; retries a failed or incomplete download. dest must be
+    absent or empty. Returns what is still missing; the last attempt's folder is kept for inspection."""
     dest = Path(dest)
-    dest.mkdir(parents=True, exist_ok=True)
-    gaps = []
+    if dest.exists() and any(dest.iterdir()):
+        raise ValueError(f"{dest} is not empty: pull into a new folder")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    launch = json.loads((Path(kernel_dir) / "launch.json").read_text(encoding="utf-8")) if kernel_dir else {}
+    run_id = launch.get("env", {}).get("G1_RUN_ID") or kernel.rsplit("/", 1)[-1].removeprefix("open3d-")
+    gaps, stage = [], None
     for _ in range(tries):
-        kaggle("kernels", "output", kernel, "-p", cli_path(dest), "--page-size", "200", timeout=3600)
-        if kernel_dir:
-            (dest / "launch.json").write_bytes((Path(kernel_dir) / "launch.json").read_bytes())
-        gaps = missing(dest)
+        if stage:
+            shutil.rmtree(stage)
+        stage = Path(tempfile.mkdtemp(prefix=f".{dest.name}.", dir=dest.parent))
+        try:
+            kaggle("kernels", "output", kernel, "-p", cli_path(stage), "--page-size", "200", timeout=3600, check=True)
+        except (ValueError, subprocess.TimeoutExpired) as e:
+            gaps = [f"download failed: {e}"[:500]]
+            continue
+        gaps = missing(stage, run_id, launch.get("sha256"))
         if not gaps:
-            break
-    return gaps
+            if kernel_dir:
+                (stage / "launch.json").write_bytes((Path(kernel_dir) / "launch.json").read_bytes())
+            if dest.exists():
+                dest.rmdir()
+            stage.rename(dest)
+            return []
+    return gaps + [f"(last attempt kept in {stage})"]
 
 
 def watch(kernel, every_s=300, max_h=12.0, log=print):

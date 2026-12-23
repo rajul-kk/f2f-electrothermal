@@ -283,6 +283,20 @@ def test_operator_cache_hit_miss_corruption_and_hash_refusal(tmp_path):
     assert ok_ice is True and rec_ice["cache_hit"] is False and calls[0] == 2
     assert rec_ice["cache_key"] != rec1["cache_key"]
 
+    # 3D-ICE without D4 is its own entry, so --no-d4 on a warm cache still builds and checks symmetry.
+    ok_nod4, rec_nod4 = operator.build_or_load_operator(
+        st_path, solver="ice", cache_dir=cache_dir, out_dir=tmp_path / "out_nod4", use_d4=False,
+        build_fn=fake_build, memory_peak=lambda: 1024, image=f2fet.IMAGE,
+    )
+    assert ok_nod4 and rec_nod4["cache_hit"] is False and calls[0] == 3
+    assert rec_nod4["use_d4"] is False and rec_nod4["cache_key"] != rec_ice["cache_key"]
+    # An out_dir written in the other mode is refused, not reused.
+    with pytest.raises(ValueError, match="cache_key mismatch"):
+        operator.build_or_load_operator(
+            st_path, solver="ice", out_dir=tmp_path / "out_nod4", use_d4=True,
+            build_fn=fake_build, memory_peak=lambda: 1024, image=f2fet.IMAGE,
+        )
+
     # Corrupt cached R.npz -> REFUSES on hash mismatch, does NOT rebuild.
     entry_dir = cache_dir / rec1["cache_key"]
     r_cached = entry_dir / "R.npz"
@@ -297,7 +311,7 @@ def test_operator_cache_hit_miss_corruption_and_hash_refusal(tmp_path):
             memory_peak=lambda: 1024,
             image=f2fet.IMAGE,
         )
-    assert calls[0] == 2
+    assert calls[0] == 3
 
     # Restore R.npz, corrupt receipt.json -> refuses.
     r_cached.write_bytes(orig_bytes)
@@ -311,7 +325,7 @@ def test_operator_cache_hit_miss_corruption_and_hash_refusal(tmp_path):
             memory_peak=lambda: 1024,
             image=f2fet.IMAGE,
         )
-    assert calls[0] == 2
+    assert calls[0] == 3
 
     # L88 budget refusal writes receipt to out_dir and leaves cache unpolluted.
     st2_path, _ = _write_synth_stack(tmp_path / "stack2" / "stack.yaml", lid_widths=2, die_n=4)

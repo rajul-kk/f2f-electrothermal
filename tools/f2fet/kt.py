@@ -175,6 +175,13 @@ def classify(cond, dyn, leak, *, tol_K=1e-9, max_links=5000, eta_rel=1e-5):
             eta = eta_rel * max(float(b.sum()), 1e-30) / n
             target = b - eta
             Ln, ok = cond.newton(lambda T, t=target: t - cond.outflow(T)[0], L, eta / 4)
+            # Deep in runaway the target can lie far past t_cap, where Newton from L overshoots to non-physical T. Any
+            # lower target still gives a lower solution, so step part of the way from N(L) instead.
+            N_L, w = cond.outflow(L)[0], 1.0
+            while not ok and w > 1e-3:
+                w /= 4
+                cond._lu = None
+                Ln, ok = cond.newton(lambda T, t=N_L + w * (target - N_L): t - cond.outflow(T)[0], L, eta / 4)
             N, err = cond.outflow(Ln)
             if not (ok and np.all(N + err <= b - e)):  # the link is not a proven lower bound
                 return "not_converged", Ln, it

@@ -80,3 +80,5 @@ pin3d_51a19d6/
 *.bak-*
 # G2's per-unit solver outputs stay local (no tracked file sits this deep; summaries are two levels up)
 gates/g2/record/*/results/*/*/*
+# OS lock files beside shared ledgers (taskgraph.locked) persist after release
+*.lock

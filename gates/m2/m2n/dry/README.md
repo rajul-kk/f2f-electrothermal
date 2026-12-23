@@ -148,3 +148,22 @@ From Probe 2 on the slower Kaggle CPU (`Intel Xeon @ 2.20 GHz`, `gates/m2/record
     python -B gates/m2/m2n/dry/summarize.py gates/m2/m2n/dry/runs/m2n-dry-v1-r1 --measure-tt gates/m2/m2n/dry/runs/tt-v1
 
     python -B -m pytest gates/m2/m2n/dry
+
+## Unclocked flops (tpu-unclocked-flops, 12 Dec 2026)
+
+Pin-3D's tpu layouts leave flops with no clock net: 13 in `stage_1p00`, 27 in `stage_1p10`, 25 in the gated
+`stage_1p10s` (Ibex's G3, M2g and M2j layouts: none). The CTS step drops them: in the 1.00x arm's archived layouts
+(`flow_results_1p00.tgz`) `2_2_floorplan_io.odb` has none, CTS reports all 3,895 flops as sinks (`4_0_cts.log`,
+`clock_tree_synthesis -sink_clustering_enable -repair_clock_nets`), and its output `4_0_cts.odb` has the 13, which
+every later layout keeps.
+`reclock.py` reruns each TT state with every such flop joined to its nearest same-tier flop's clock net:
+
+| State | Flops joined | Min period (ps), recorded = joined | WNS (ps), recorded = joined | TNS change |
+|---|---|---|---|---|
+| `stage_1p00`, df 1.00 / 1.10 | 13 | 1049.24 / 1152.76 | -269.24 / -372.76 | +0.72% / +0.73% |
+| `stage_1p10`, df 1.00 / 1.10 | 27 | 1040.50 / 1142.58 | -260.50 / -362.58 | +1.32% / +1.38% |
+| gated `stage_1p10s`, df 1.00 / 1.10 | 25 | 1032.53 / 1133.79 | -252.53 / -353.79 | +1.06% / +1.00% |
+
+Source: `record/2026-12-12_reclock/reclock.json`. The periods behind M2n's verdict and a12's and rq6's tpu periods
+do not move; the bound omits the joined pins' wire parasitics. Run: `python -B gates/m2/m2n/dry/reclock.py
+gates/m2/m2n/dry/runs/tt-v2 <out>` (and `gates/m2/m2n/gated/runs/eval-v1`), about 1 min per state.
