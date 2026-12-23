@@ -2,7 +2,7 @@
 
 Registered 23 Nov 2026 ([registration.md](registration.md)) and run the same day on G3's 16 gated TT test-window maps
 ([G3 README](../g3/README.md)). The verdict and every number below come from
-[record/2026-11-23_dry_v6/result.json](record/2026-11-23_dry_v6/result.json) (`verdict: PASS`, `scored_windows: 16`
+[record/2026-11-23_dry_v6/result.json](record/2026-11-23_dry_v6/result.json.gz) (`verdict: PASS`, `scored_windows: 16`
 of `expected_windows: 16`).
 
 ## Verdict

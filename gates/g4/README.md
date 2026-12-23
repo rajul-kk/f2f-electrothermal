@@ -2,7 +2,7 @@
 
 Registered 23 Nov 2026 ([registration.md](registration.md)), run the same day on G3's 16 gated TT test-window maps
 ([G3 README](../g3/README.md)). Verdict and every number below: [record/2026-11-23_dry_v4/result.json](record/2026-11-23_dry_v4/result.json)
-(`verdict: PASS`) and [results/margin_g3_summary.json](record/2026-11-23_dry_v4/results/margin_g3_summary.json)
+(`verdict: PASS`) and [results/margin_g3_summary.json](record/2026-11-23_dry_v4/results/margin_g3_summary.json.gz)
 (`status=COMPLETE rc=0`).
 
 ## Verdict

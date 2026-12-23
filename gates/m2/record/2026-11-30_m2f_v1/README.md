@@ -2,7 +2,7 @@
 
 Runs `m2f-v1-r1` and `m2f-v1-ctl-r1`, Kaggle CPU, pushed 29 Nov 2026 about 18:05 local under
 [the registration](../../m2f/registration.md) (bar 0.50 and the two runs, the owner's). Evaluated with the
-registered `evaluate.py` on 30 Nov: [result.json](result.json), verdict **FAIL**, no control failed (`problems`
+registered `evaluate.py` on 30 Nov: [result.json](result.json.gz), verdict **FAIL**, no control failed (`problems`
 empty).
 
 ## Verdict
@@ -109,5 +109,5 @@ The registration estimated about 13,500 s of flow each from M2e's 13,443 s; the 
 | `record/complete.txt` | `afb9798a178784b0f6d0c58727c8553aa403fce1e4e82577f228da6e0750c9c5` | `5194cb12db349dd6c2cfb825d05b9c9b11720af67b3900d92564d48d872c302e` |
 | `launch.json` | `d8471b82db21bfd142eaa5fc4c5b95acc3b55ea5d1fb6d77a69ee5605c715d5a` | `64d2e2d4fe66fcf4ce7616dfa141ec6030f744f1a9292b9c83953b7503f682d5` |
 
-[result.json](result.json) is the evaluator's `gates/m2/m2f/runs/eval-v1/result.json`, byte-identical (sha256
+[result.json](result.json.gz) is the evaluator's `gates/m2/m2f/runs/eval-v1/result.json`, byte-identical (sha256
 `3d846f7a...`).

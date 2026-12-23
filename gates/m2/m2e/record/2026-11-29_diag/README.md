@@ -2,7 +2,7 @@
 
 Dry study, 29 Nov 2026, no bars. Question: why is the M2e layout 151.04 ps slower than G1b with every cell at
 nominal speed (`../../../record/2026-11-29_m2e_v1/README.md`)? Script [diag.py](../../diag.py) (test
-[test_diag.py](../../test_diag.py)); output [diag.json](diag.json).
+[test_diag.py](../../test_diag.py)); output [diag.json](diag.json.gz).
 
 ## Method
 
