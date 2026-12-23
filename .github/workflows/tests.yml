@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rajul-kk/OpenTSense
-          ref: f615161570981521fa9e8b2168e2a894a49b291f
+          ref: b10d48b9b591988e37436932bf90039e912465eb
           path: _deps/opentsense  # not ./opentsense: from the repo root that folder imports as an empty namespace package
       - run: echo _deps/ >> .git/info/exclude  # o3dt kaggle finds sidecars among untracked files
       - uses: actions/setup-python@v5
