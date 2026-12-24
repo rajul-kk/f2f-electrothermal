@@ -1,0 +1,39 @@
+{
+ "gate": "hvt-gate",
+ "verdict": "PASS",
+ "bars": {
+  "max_period_delta_ps": 1.0,
+  "min_hold_wns_ps": 0.0,
+  "ibex_all_g100": 1.4,
+  "tpu_all_g100": 1.15,
+  "min_rank_gap": 0.02
+ },
+ "checks": {
+  "B1_signoff": true,
+  "B2_all_g100": true,
+  "B3_rank_gap": true
+ },
+ "invalid_reasons": [],
+ "designs": {
+  "ibex": {
+   "control_erc": 0,
+   "b1_ok": true,
+   "b2_min_s_ratio": 1.5075,
+   "b2_bar": 1.4,
+   "b2_ok": true,
+   "b3_min_gap": 0.0448,
+   "b3_bar": 0.02,
+   "b3_ok": true
+  },
+  "tpu": {
+   "control_erc": 109,
+   "b1_ok": true,
+   "b2_min_s_ratio": 1.1757,
+   "b2_bar": 1.15,
+   "b2_ok": true,
+   "b3_min_gap": 0.0299,
+   "b3_bar": 0.02,
+   "b3_ok": true
+  }
+ }
+}

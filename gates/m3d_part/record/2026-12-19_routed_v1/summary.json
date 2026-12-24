@@ -1,0 +1,124 @@
+{
+ "run_id": "m3d-part-v1-r1",
+ "kernel": "rajulkabir/open3d-m3d-part-v1-r1",
+ "operator_sha256": "8e9010cd63a80e554dda95dc2f16e601fe0d92049ff9b6deb734e5258083bf2b",
+ "curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+ "complete_entries": 402,
+ "arms": {
+  "control": {
+   "exit_status": 0,
+   "flow_results_sha256": "a2aea655324aba50e4b852a7329e4af7fa8e19673ebd80409b39ba28b36c4ef9",
+   "partition_matched": 17399,
+   "partition_mismatched": 0,
+   "flow_eval": {
+    "wns_ps": -32.82,
+    "tns_ps": -4840.37,
+    "period_min_ps": 1232.82,
+    "drc_errors": 1,
+    "erc_violations": 0,
+    "cross_tier_nets": 631,
+    "split_nets": 178,
+    "hb_vias": 2077,
+    "stdcell_area_um2": 2543.94756,
+    "core_area_um2": 2317.54932,
+    "flow_power_W": 0.0219
+   },
+   "stage_timing": {
+    "wns_ps": -3.1051,
+    "tns_ps": -19.8298,
+    "period_min_ps": 1203.11,
+    "fmax_MHz": 831.18
+   },
+   "power_sha256": "beb54e625da5578d69ed194357bc78f2cff2c8ee4ff2509606a60ee0e4ca0d02",
+   "tier_totals_W": {
+    "bottom": {
+     "internal": 0.007154019060909018,
+     "switching": 0.005744016802741195,
+     "leakage": 9.794763052650299e-07,
+     "total": 0.012899015276997211
+    },
+    "upper": {
+     "internal": 0.0021833580843914004,
+     "switching": 0.002027234595199935,
+     "leakage": 1.155650027614852e-06,
+     "total": 0.004211748340535634
+    }
+   },
+   "total_W": 0.017110763669574456,
+   "margins": {
+    "300K": {
+     "certified": true,
+     "s_lo": 259.58520585243065,
+     "s_hi": 259.5874859719468,
+     "s_star": 259.58634590968524
+    },
+    "358.15K": {
+     "certified": true,
+     "s_lo": 34.38441931285277,
+     "s_hi": 34.38472133540166,
+     "s_star": 34.38457032379561
+    }
+   }
+  },
+  "k0.05": {
+   "exit_status": 0,
+   "flow_results_sha256": "25d53fdaa1c9eed2da9c2094dfff456941de699b05bdb7a4bf08297cb1e3f8d7",
+   "partition_matched": 17446,
+   "partition_mismatched": 0,
+   "flow_eval": {
+    "wns_ps": -44.99,
+    "tns_ps": -6636.37,
+    "period_min_ps": 1244.99,
+    "drc_errors": 1,
+    "erc_violations": 0,
+    "cross_tier_nets": 1205,
+    "split_nets": 425,
+    "hb_vias": 2542,
+    "stdcell_area_um2": 2585.45682,
+    "core_area_um2": 2245.32,
+    "flow_power_W": 0.0233
+   },
+   "stage_timing": {
+    "wns_ps": -19.2419,
+    "tns_ps": -1079.3774,
+    "period_min_ps": 1219.24,
+    "fmax_MHz": 820.18
+   },
+   "power_sha256": "46089671220d193656d8bfac63bad492d0b7d44cc7f8408134f0a8bf6382725b",
+   "tier_totals_W": {
+    "bottom": {
+     "internal": 0.006326127293229471,
+     "switching": 0.005267685822261283,
+     "leakage": 1.0284965377825403e-06,
+     "total": 0.01159484161527531
+    },
+    "upper": {
+     "internal": 0.003522190622944756,
+     "switching": 0.0028901813681155688,
+     "leakage": 1.1520951954889546e-06,
+     "total": 0.006413524088787073
+    }
+   },
+   "total_W": 0.018008365698284373,
+   "margins": {
+    "300K": {
+     "certified": true,
+     "s_lo": 234.11158895062013,
+     "s_hi": 234.1136453174349,
+     "s_star": 234.1126171317697
+    },
+    "358.15K": {
+     "certified": true,
+     "s_lo": 31.261265959873807,
+     "s_hi": 31.26154054956924,
+     "s_star": 31.261403254420035
+    }
+   }
+  }
+ },
+ "moves": {
+  "intended": 806,
+  "observable": 806,
+  "changed": 806
+ }
+}
