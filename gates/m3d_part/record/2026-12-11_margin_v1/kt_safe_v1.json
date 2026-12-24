@@ -1,0 +1,83 @@
+{
+ "t_amb_K": 300.0,
+ "corner_t_amb_K": 358.15,
+ "rtol": 0.001,
+ "variants": {
+  "fixed": {},
+  "a1.3": {
+   "silicon": 1.3,
+   "silicon_film": 1.3
+  },
+  "a1.5": {
+   "silicon": 1.5,
+   "silicon_film": 1.5
+  },
+  "a1.3_film_fixed": {
+   "silicon": 1.3
+  }
+ },
+ "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+ "stacks": {
+  "m3d_f0": {
+   "operator_sha256": "8e9010cd63a80e554dda95dc2f16e601fe0d92049ff9b6deb734e5258083bf2b",
+   "stack_sha256": "21dbc420e7dc31736f3c8517c2e6f72702f11ee5a708023732963afce8e4eaae",
+   "nodes": 77440,
+   "units": {
+    "d1_default": {
+     "power_sha256": "beb54e625da5578d69ed194357bc78f2cff2c8ee4ff2509606a60ee0e4ca0d02",
+     "pact": {
+      "s_lo": 259.4552721404015,
+      "s_hi": 259.6011671096355,
+      "s_star": 259.52820937307825,
+      "probes": 17,
+      "bracket_rel_width": 0.0005623126022085145,
+      "rho_at_s_lo": 0.9689235531900093,
+      "s_lo_status": "converged",
+      "s_hi_status": "runaway",
+      "s_lo_upper_solution_certified": true,
+      "s_hi_tarski_runaway_certified": true,
+      "not_converged_probes": 0,
+      "certified": true
+     },
+     "pact@358.15K": {
+      "s_lo": 34.36630281380217,
+      "s_hi": 34.38562741896569,
+      "s_star": 34.37596375845707,
+      "probes": 17,
+      "bracket_rel_width": 0.0005623126022085145,
+      "rho_at_s_lo": 0.9678943342980264,
+      "s_lo_status": "converged",
+      "s_hi_status": "runaway",
+      "s_lo_upper_solution_certified": true,
+      "s_hi_tarski_runaway_certified": true,
+      "not_converged_probes": 0,
+      "certified": true
+     },
+     "a1.3": {
+      "s_lo": 258.4772994027326,
+      "s_hi": 258.69837904659164,
+      "s_star": 258.587815598159,
+      "probes": 12,
+      "bracket_rel_width": 0.000855315512696242,
+      "s_hi_runaway_certified": false,
+      "undecided_probes": 1,
+      "wall_s": 2996.7,
+      "setup_s": 86.0
+     },
+     "a1.3@358.15K": {
+      "s_lo": 34.1490652077978,
+      "s_hi": 34.1782734330141,
+      "s_star": 34.1636661989597,
+      "probes": 12,
+      "bracket_rel_width": 0.000855315512696242,
+      "s_hi_runaway_certified": true,
+      "undecided_probes": 0,
+      "wall_s": 1040.3,
+      "setup_s": 0.0
+     }
+    }
+   }
+  }
+ },
+ "complete": true
+}
