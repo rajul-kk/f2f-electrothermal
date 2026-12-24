@@ -1,0 +1,41 @@
+{
+ "t_amb_K": 300.0,
+ "die_um": 64.8,
+ "s_star": 109.11530373094867,
+ "dyn_scale": 0.2082,
+ "operator_sha256": "88ac0244cbceef8c3475708fa70b0d9271141d65d7706b68a6d130cdba36f7ad",
+ "power_sha256": "9a495198ef8ca5fd55def5651447af3910c49a88f8ccb1853e4521db2f5d9d1c",
+ "arms": {
+  "tritonpart": {
+   "moved": 0,
+   "s_star": 109.11530373094867,
+   "s_ratio": 1.0,
+   "certified": true
+  },
+  "m2g_swap": {
+   "moved": 40259,
+   "s_star": 109.2188635297643,
+   "s_ratio": 1.0009490859235566,
+   "certified": true
+  },
+  "lam0": {
+   "moved": 1996,
+   "s_star": 108.89604332928492,
+   "s_ratio": 0.9979905623302449,
+   "certified": true
+  },
+  "lam10": {
+   "moved": 3464,
+   "s_star": 110.2773168559737,
+   "s_ratio": 1.0106494055855837,
+   "certified": true
+  },
+  "lam100": {
+   "moved": 3469,
+   "s_star": 110.2947537366407,
+   "s_ratio": 1.0108092079237598,
+   "certified": true
+  }
+ },
+ "complete": true
+}

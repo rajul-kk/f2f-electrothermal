@@ -49,10 +49,11 @@ def layout_tiers(out_dir):
 
 
 def solve(paths, labels, masters, nets, area, tiers, cap, crossing_ps, time_limit_s, neighbours=False,
-          free_buffers=False, start=None):
-    """{partition cell: label} minimising the known paths' worst delay, or None if the MILP finds nothing."""
+          free_buffers=False, start=None, gain=None, lam=0.0, extra_free=()):
+    """{partition cell: label} minimising the known paths' worst delay minus lam x the gain of cells moved upper
+    (gain: {cell: s* change in % if it sits on the upper tier rather than the bottom}), or None if the MILP finds nothing."""
     on_path = {i for _, dl, _ in paths for i in dl}
-    free = {i for i in on_path if i in masters}
+    free = {i for i in on_path if i in masters} | (set(extra_free) & set(masters))
     if neighbours:
         free |= {v for vs in nets if vs & free for v in vs if v in masters}
     fixed = {i: int(labels[i]) for i in masters if i not in free}
@@ -110,6 +111,8 @@ def solve(paths, labels, masters, nets, area, tiers, cap, crossing_ps, time_limi
     a = sparse.csr_matrix((vals, (rows, cols)), shape=(len(ub), nv))
     cost = np.zeros(nv)
     cost[t_col] = 1.0
+    for c, k in var.items():
+        cost[k] = -lam * (gain or {}).get(c, 0.0)
     integ = np.zeros(nv)
     integ[:nz] = 1
     # the start: TritonPart's labels, with each net's hi/lo, each crossing and T at their values under them
@@ -178,7 +181,12 @@ def main(argv=None):
     ap.add_argument("--neighbours", action="store_true", help="free the net neighbours of path cells too")
     ap.add_argument("--free-buffers", action="store_true",
                     help="let layout-only cells (buffers added after partitioning) take either tier, as re-inserted buffers would")
+    ap.add_argument("--gain", type=Path, help="JSON {cell: s* change in %% if upper rather than bottom} for a margin term")
+    ap.add_argument("--lam", type=float, default=0.0, help="ps of period traded per %% of s* (with --gain)")
+    ap.add_argument("--extra-free", type=Path, help="file of further cells to free, one name per line")
     a = ap.parse_args(argv)
+    gain = json.loads(a.gain.read_text(encoding="utf-8")) if a.gain else None
+    extra = a.extra_free.read_text(encoding="utf-8").split() if a.extra_free else ()
     parsed, labels = P.read_partition(a.partition.read_text(encoding="utf-8"))
     masters, nets, _ = P.read_netlist(a.netlist.read_text(encoding="utf-8"), labels)
     area = P.lef_areas(a.lef_dir)
@@ -192,7 +200,7 @@ def main(argv=None):
         pool, rows, best = list(census), [], (np.inf, None)
         for rnd in range(a.rounds):
             sol = solve(pool, labels, masters, nets, area, tiers, cap, a.crossing_ps, a.time_limit, a.neighbours,
-                        a.free_buffers, start=best[1])
+                        a.free_buffers, start=best[1], gain=gain, lam=a.lam, extra_free=extra)
             if sol is None:
                 rows.append({"round": rnd, "paths": len(pool), "feasible": False})
                 break
