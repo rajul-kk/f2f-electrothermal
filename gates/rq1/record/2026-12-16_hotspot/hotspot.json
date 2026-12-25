@@ -1,0 +1,130 @@
+{
+ "n16/f2f/pact/default": {
+  "wall_s": 39.5,
+  "power_W": 0.016841449280553502,
+  "bottom_peak_rise_K": 44.69999999999999,
+  "bottom_mean_rise_K": 44.241328124999995,
+  "upper_peak_rise_K": 43.89999999999998,
+  "upper_mean_rise_K": 40.7796484375
+ },
+ "n16/f2f/pact/crc32/w000": {
+  "wall_s": 38.9,
+  "power_W": 0.006079925561139483,
+  "bottom_peak_rise_K": 17.379999999999995,
+  "bottom_mean_rise_K": 17.272890625,
+  "upper_peak_rise_K": 14.759999999999991,
+  "upper_mean_rise_K": 14.715742187500005
+ },
+ "n16/f2f/ice/default": {
+  "wall_s": 18.5,
+  "power_W": 0.016841449280553502,
+  "bottom_peak_rise_K": 44.93700000000001,
+  "bottom_mean_rise_K": 44.52665234375,
+  "upper_peak_rise_K": 45.047000000000025,
+  "upper_mean_rise_K": 41.070375
+ },
+ "n16/f2f/ice/crc32/w000": {
+  "wall_s": 18.6,
+  "power_W": 0.006079925561139483,
+  "bottom_peak_rise_K": 17.464999999999975,
+  "bottom_mean_rise_K": 17.375582031249998,
+  "upper_peak_rise_K": 14.874000000000024,
+  "upper_mean_rise_K": 14.8196953125
+ },
+ "n16/m3d/pact/default": {
+  "wall_s": 38.6,
+  "power_W": 0.016841449280553502,
+  "bottom_peak_rise_K": 44.339999999999975,
+  "bottom_mean_rise_K": 41.0633203125,
+  "upper_peak_rise_K": 77.51999999999998,
+  "upper_mean_rise_K": 40.27410156249999
+ },
+ "n16/m3d/pact/crc32/w000": {
+  "wall_s": 39.1,
+  "power_W": 0.006079925561139483,
+  "bottom_peak_rise_K": 15.269999999999982,
+  "bottom_mean_rise_K": 15.1294140625,
+  "upper_peak_rise_K": 15.009999999999991,
+  "upper_mean_rise_K": 14.5356640625
+ },
+ "n16/m3d/ice/default": {
+  "wall_s": 18.5,
+  "power_W": 0.016841449280553502,
+  "bottom_peak_rise_K": 44.440999999999974,
+  "bottom_mean_rise_K": 41.36513671875,
+  "upper_peak_rise_K": 86.73500000000001,
+  "upper_mean_rise_K": 40.595292968749995
+ },
+ "n16/m3d/ice/crc32/w000": {
+  "wall_s": 18.5,
+  "power_W": 0.006079925561139483,
+  "bottom_peak_rise_K": 15.346000000000004,
+  "bottom_mean_rise_K": 15.232496093750003,
+  "upper_peak_rise_K": 15.189000000000021,
+  "upper_mean_rise_K": 14.650695312500002
+ },
+ "n32/f2f/pact/default": {
+  "wall_s": 330.7,
+  "power_W": 0.016841449280553502,
+  "bottom_peak_rise_K": 44.70999999999998,
+  "bottom_mean_rise_K": 44.236826171875,
+  "upper_peak_rise_K": 43.81999999999999,
+  "upper_mean_rise_K": 40.776650390624994
+ },
+ "n32/f2f/pact/crc32/w000": {
+  "wall_s": 329.4,
+  "power_W": 0.006079925561139483,
+  "bottom_peak_rise_K": 17.379999999999995,
+  "bottom_mean_rise_K": 17.2708984375,
+  "upper_peak_rise_K": 14.759999999999991,
+  "upper_mean_rise_K": 14.714355468750004
+ },
+ "n32/f2f/ice/default": {
+  "wall_s": 307.1,
+  "power_W": 0.016841449280553502,
+  "bottom_peak_rise_K": 44.947,
+  "bottom_mean_rise_K": 44.52278125,
+  "upper_peak_rise_K": 44.88099999999997,
+  "upper_mean_rise_K": 41.0675302734375
+ },
+ "n32/f2f/ice/crc32/w000": {
+  "wall_s": 309.4,
+  "power_W": 0.006079925561139483,
+  "bottom_peak_rise_K": 17.46199999999999,
+  "bottom_mean_rise_K": 17.373751953125,
+  "upper_peak_rise_K": 14.874000000000024,
+  "upper_mean_rise_K": 14.81870703125
+ },
+ "n32/m3d/pact/default": {
+  "wall_s": 333.2,
+  "power_W": 0.016841449280553502,
+  "bottom_peak_rise_K": 44.24000000000001,
+  "bottom_mean_rise_K": 41.059873046875,
+  "upper_peak_rise_K": 78.81,
+  "upper_mean_rise_K": 40.270712890625
+ },
+ "n32/m3d/pact/crc32/w000": {
+  "wall_s": 328.8,
+  "power_W": 0.006079925561139483,
+  "bottom_peak_rise_K": 15.269999999999982,
+  "bottom_mean_rise_K": 15.1283203125,
+  "upper_peak_rise_K": 15.04000000000002,
+  "upper_mean_rise_K": 14.534609374999999
+ },
+ "n32/m3d/ice/default": {
+  "wall_s": 303.1,
+  "power_W": 0.016841449280553502,
+  "bottom_peak_rise_K": 44.297000000000025,
+  "bottom_mean_rise_K": 41.361614257812505,
+  "upper_peak_rise_K": 87.56799999999998,
+  "upper_mean_rise_K": 40.591984374999996
+ },
+ "n32/m3d/ice/crc32/w000": {
+  "wall_s": 303.6,
+  "power_W": 0.006079925561139483,
+  "bottom_peak_rise_K": 15.353999999999985,
+  "bottom_mean_rise_K": 15.231103515625001,
+  "upper_peak_rise_K": 15.23399999999998,
+  "upper_mean_rise_K": 14.649390624999999
+ }
+}

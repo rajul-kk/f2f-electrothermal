@@ -1,0 +1,24 @@
+{
+ "compile_s": 4.6,
+ "clock": {
+  "tpu": "+half_ps=390"
+ },
+ "tpu_W1": {
+  "rc": 0,
+  "wall_s": 91.9,
+  "rows": 616,
+  "rows_match": 616
+ },
+ "tpu_W2": {
+  "rc": 0,
+  "wall_s": 91.9,
+  "rows": 616,
+  "rows_match": 616
+ },
+ "tpu_W3": {
+  "rc": 0,
+  "wall_s": 91.9,
+  "rows": 0,
+  "rows_match": 0
+ }
+}

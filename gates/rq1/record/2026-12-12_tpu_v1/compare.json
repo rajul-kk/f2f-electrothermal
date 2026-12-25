@@ -1,0 +1,37 @@
+{
+ "units": [
+  "W1",
+  "W2",
+  "W3"
+ ],
+ "summary": {
+  "f2f/nominal": {
+   "max_peak_rise_K": 33.657660635725904,
+   "min_s_star": 234.95621560714315,
+   "s_star_vs_f2f_min": 1.0,
+   "s_star_vs_f2f_max": 1.0,
+   "certificates_ok": true
+  },
+  "f2f/hot": {
+   "max_peak_rise_K": 34.001121355894895,
+   "min_s_star": 29.7610377881232,
+   "s_star_vs_f2f_min": 1.0,
+   "s_star_vs_f2f_max": 1.0,
+   "certificates_ok": true
+  },
+  "m3d/nominal": {
+   "max_peak_rise_K": 29.44219317868965,
+   "min_s_star": 277.4348478558236,
+   "s_star_vs_f2f_min": 1.1517834917887249,
+   "s_star_vs_f2f_max": 1.1807938221123995,
+   "certificates_ok": true
+  },
+  "m3d/hot": {
+   "max_peak_rise_K": 29.725095232226522,
+   "min_s_star": 34.741437019262555,
+   "s_star_vs_f2f_min": 1.133318052469542,
+   "s_star_vs_f2f_max": 1.167346289017075,
+   "certificates_ok": true
+  }
+ }
+}
