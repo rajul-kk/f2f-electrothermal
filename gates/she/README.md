@@ -72,9 +72,50 @@ tier would see the larger dT_she.
 | BSIM-CMG self-heating model | BSIM-CMG 110.0.0 Verilog-A (UC Berkeley, BSIM group; header "released by Sourabh Khandelwal on 01/01/2016"), `bsimcmg_body.include` lines 2150-2161: compiled in only when `__SHMOD__` is defined (`bsimcmg.va` line 78 defines it), then with SHMOD != 0 and RTH0 > 0, `gth = (WTH0*NF^BSHEXP + FPITCH*NFINtotal^ASHEXP) / RTH0`, `cth = CTH0*(same)`; the device's channel power (plus source/drain resistor power when RDSMOD != 2) flows into a thermal node, lines 3893-3899. Defaults: SHMOD 0, RTH0 1e-2 ohm*m*K/W, CTH0 1e-5 W*s/m/K, WTH0 0, ASHEXP 1, BSHEXP 1 (lines 173, 715-719) | read (5 Dec) in the 110.0.0 source on disk; the OSDI build used here is 111.2.1 (`dry/c1/bsimcmg_111_2_1.osdi`), whose manual (bsim.gitbooks.io, section 3.21.1) refused automated reads |
 | BSIM-CMG self-heating in the open model cards | MATRIX-A5 `dry/c1/GT_A5_TTG.inc` (version 111.2.1): `shmod = 0`, `rth0 = 0.01`, `cth0 = 1e-5`, `wth0 = 0`, `fpitch = 22 nm`, `nfin = 1` (lines 18, 43, 63, 129) | the self-heating values equal the model defaults, so they are placeholders, not calibrated. 6 Dec: the ASAP7 card is on disk after all (`D:/Work/FYP-search/fyp/opentsense/docker/models/7nm_TT.pm`, "ASAP TT models v1.0 8/3/16", BSD 3-clause, Clark and Vashishtha, ASU; version 107): `shmod = 0` but non-default `rth0` 0.225 (nmos) and 0.15 (pmos), `cth0` 1.243e-6, `wth0` 260 nm, `fpitch` 27 nm (lines 18, 41). Through the formula above: nmos 784 K/mW at 1 fin, 660 at 3; pmos 523 and 440. Their source is not stated in the card; the ASAP7 paper was not read for it |
 
-Why no SPICE run: BSIM-CMG's self-heating network (SHMOD=1) needs a calibrated RTH0; the only open cards on disk
-carry placeholders, so a SPICE run would return the assumed number with extra steps. It becomes useful once a
-calibrated 7 nm card or a measured Rth is found.
+A calibrated RTH0 is still missing: the MATRIX-A5 card carries the model defaults, and the ASAP7 card's non-default
+values have no stated source. The SPICE run below therefore gives the ASAP7 card's own answer, not a calibrated one.
+
+## BSIM-CMG self-heating per cell type (12 Dec 2026, she-bsimcmg)
+
+`cell_spice.py`: the 10 cell types that carry 85% of Ibex's program power over G3 v5's 56 windows, in ngspice 45.2 with
+the BSIM-CMG OSDI model and the ASAP7 TT card (`/opt/spice/asap7/asap7_tt_osdi.lib` in `opentsense:g103`, its 8 models
+switched to SHMOD=1, rth0/cth0/wth0 unchanged). Each transistor's thermal node is a fifth terminal, so its rise above
+the ambient is read directly. Inputs toggle alpha = 0.1, 0.5 or 1 times per 1200 ps clock (flip-flops: clock every
+cycle, D at alpha), each output drives 2.4 fF per unit of drive (assumed), at 0.7 V and ngspice's default 27 C (the card's tnom is 25 C;
+no `.temp` is set). The thermal nodes
+settle with a time constant of a few hundred ns, so each run lasts 4.8 us and is averaged over its last input period;
+the average over the period ending halfway equals it to 3 digits in every run (`settled` = 1.000).
+
+| Cell type | Share of program power | Hottest device rise per cell power (K/uW), max over alpha | Rise at G3 median / p99 / max instance power (K) |
+|---|---|---|---|
+| DFFASRHQNx1 | 30.8% | 0.189 | 0.20 / 0.22 / 0.92 |
+| BUFx24 | 24.8% | 0.046 | 0.65 / 0.69 / 0.69 |
+| BUFx3 | 6.6% | 0.203 | 0.00 / 0.39 / 1.63 |
+| DFFHQNx1 | 5.3% | 0.188 | 0.20 / 0.36 / 0.61 |
+| BUFx16f | 5.1% | 0.066 | 0.42 / 1.80 / 1.80 |
+| AO21x1 | 4.1% | 0.266 | 0.00 / 0.10 / 0.54 |
+| BUFx6f | 3.3% | 0.137 | 0.03 / 0.44 / 0.99 |
+| OA21x2 | 2.3% | 0.232 | 0.02 / 0.11 / 0.30 |
+| INVx1 | 2.0% | 0.344 | 0.00 / 0.21 / 1.04 |
+| NOR2x1 | 1.2% | 0.350 | 0.00 / 0.13 / 0.74 |
+
+Source: `record/2026-12-12_cell_v1/` (`stats.json` G3 per-type power, `spice.json` per alpha, `table.json`). With
+SHMOD=0 the thermal-ported cells draw exactly the stock cells' supply current (relative difference 0 on all 10).
+
+What it shows: on the card's own values, no instance of these 10 types (85.5% of program power; the other types are
+not simulated) runs more than 1.8 K above its tile (BUFx16f at its largest G3 power), given the power-split
+assumption below; the flip-flops that carry 36% of the power sit about 0.2 K above. The 1.8 K maximum is about 22x
+below the tile-level ~40 K rise and 2.8x below Chhabria and Sapatnekar's 5 K bulk average; the flip-flops' 0.2 K is
+200x and 25x below them. Per cell power, the hottest
+device sees 0.05-0.35 K/uW (46-350 K/mW), inside the five-decade range of the sources above. The rise is linear in
+power over alpha 0.1-1 for every combinational type; the flip-flops' ratio varies because their clock power is fixed.
+
+Caveats: the card's rth0 has no stated source, so this is the PDK's number, not a calibrated one; a time average
+(peaks within a period are at most 0.003 K above it, `dT_max_K`); the G3 rises scale the SPICE ratio to G3's
+instance power, which assumes G3's power splits over the cell's devices as in SPICE (the largest ratio over alpha is
+used); bulk only (no SOI-like factor for the M3D top tier). Run: `python -B gates/she/cell_spice.py stats <out>`
+(host), `docker run --rm -m 2g -v <repo>:/repo -w /repo opentsense:g103 python3 -B gates/she/cell_spice.py spice <out>`
+(about 2.5 h, under 0.4 GB), `python -B gates/she/cell_spice.py table <out>`.
 
 What the placeholder would mean (5 Dec, arithmetic only, not a result): the card's RTH0 through the model's own
 formula gives Rth = 0.01 / (22 nm x NFIN) = 455 K/mW for one fin, about 430 times Yoo et al.'s whole-device 1.05 K/mW and
