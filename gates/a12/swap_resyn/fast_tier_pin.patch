@@ -1,0 +1,21 @@
+diff --git a/resynp3d/itl/itl_def_rewrite.py b/resynp3d/itl/itl_def_rewrite.py
+index ecf6c82..bbcd4f2 100755
+--- a/resynp3d/itl/itl_def_rewrite.py
++++ b/resynp3d/itl/itl_def_rewrite.py
+@@ -531,6 +531,16 @@ def main():
+             partitioner=a.retier_partitioner, ub=a.retier_ub, seed=a.retier_seed,
+             threads=a.threads, block_assign=block_assign,
+             balance=_bal_mode, balance_target=_bal_target, balance_tol=_bal_tol)
++        fast_crit = float(os.environ.get("ITL_FAST_CRIT") or 0)
++        if fast_crit and net_weight:
++            # upper (1) is the slow tier: new cells on nets at or above this criticality go to bottom (0)
++            w_min = round(a.retier_wbase * (1 + a.retier_alpha * fast_crit ** a.retier_gamma))
++            hot = [c for c in hg.movable if any(net_weight.get(n, 0) >= w_min for n in hg.movable_nets[c])]
++            retier_info["fast_tier_pin"] = {"crit": fast_crit, "w_min": w_min, "n_cells": len(hot),
++                                            "n_moved": sum(cell_tier[c] == 1 for c in hot)}
++            for c in hot:
++                cell_tier[c] = 0
++            retier_info["cut_after_pin"] = hg.cut(cell_tier)
+         hcount = collections.Counter(cell_tier.values())
+         majority = 1 if hcount.get(1, 0) >= hcount.get(0, 0) else 0
+     # ---- evaluate an external tier assignment on the same hypergraph (--retier-score-tsv) ---

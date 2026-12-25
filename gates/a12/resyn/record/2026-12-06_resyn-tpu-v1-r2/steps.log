@@ -1,0 +1,33 @@
+[2026-12-06T05:30:13Z] start clone (at most 40184s)
+[2026-12-06T05:31:34Z] end clone rc=0 after 81s
+[2026-12-06T05:31:34Z] start checkout (at most 40103s)
+[2026-12-06T05:35:35Z] end checkout rc=0 after 241s
+[2026-12-06T05:35:50Z] start setup (at most 39847s)
+[2026-12-06T05:45:21Z] end setup rc=0 after 571s
+[2026-12-06T05:45:35Z] start versions (at most 39262s)
+[2026-12-06T05:45:36Z] end versions rc=0 after 1s
+[2026-12-06T05:45:36Z] start clone_resyn (at most 39261s)
+[2026-12-06T05:45:38Z] end clone_resyn rc=0 after 2s
+[2026-12-06T05:45:38Z] start fetch_and_patch (at most 39259s)
+[2026-12-06T05:46:07Z] end fetch_and_patch rc=0 after 29s
+[2026-12-06T05:46:07Z] start restore_cache (at most 39230s)
+[2026-12-06T05:46:14Z] end restore_cache rc=0 after 7s
+[2026-12-06T05:46:14Z] start apt_tools (at most 39223s)
+[2026-12-06T05:46:20Z] end apt_tools rc=0 after 6s
+[2026-12-06T05:46:20Z] start build_tools (at most 39217s)
+[2026-12-06T05:46:21Z] end build_tools rc=0 after 1s
+[2026-12-06T05:46:21Z] start port_tpu (at most 39216s)
+[2026-12-06T05:46:22Z] end port_tpu rc=0 after 1s
+[2026-12-06T05:46:22Z] start seed (at most 39215s)
+[2026-12-06T06:00:31Z] end seed rc=0 after 849s
+[2026-12-06T06:00:31Z] start scale_libs (at most 38366s)
+[2026-12-06T06:00:34Z] end scale_libs rc=0 after 3s
+[2026-12-06T06:00:34Z] start arm_pin3d (at most 38363s)
+[2026-12-06T08:56:57Z] end arm_pin3d rc=0 after 10583s
+[2026-12-06T08:56:57Z] start arm_resynp3d (at most 27780s)
+[2026-12-06T10:56:44Z] end arm_resynp3d rc=0 after 7187s
+[2026-12-06T10:56:45Z] start arm_pin3d_100 (at most 20592s)
+[2026-12-06T13:19:37Z] end arm_pin3d_100 rc=0 after 8572s
+[2026-12-06T13:19:37Z] resyn tpu: pin3d rc 0, resynp3d rc 0, pin3d at 1.00 rc 0
+[2026-12-06T13:19:37Z] exit status 0
+peak machine memory in use MiB 20739

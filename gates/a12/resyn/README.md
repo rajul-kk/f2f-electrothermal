@@ -70,8 +70,46 @@ instead of 54 and 36% more area. Cross-tier nets rose from 279 to 298.
 - **ReSynP3D does not see the slowdown.** Its resynthesis maps with the 2D libraries (`draft.md`), so it shortened
   the worst paths without knowing which tier is slow. That is the gap a12-swap-resyn targets.
 
+# a12-resyn-baseline on tpu: ReSynP3D unchanged with a 1.10x slower upper tier (dry, no bar; 6 Dec 2026)
+
+**On tpu ReSynP3D more than recovers the slow tier's loss: worst register-to-register slack goes from -871.41 ps
+(Pin-3D, upper tier 1.10x slower) to -585.73 ps, better than Pin-3D with no slowdown (-762.15 ps), a recovery of
+2.61. Unlike Ibex, total negative slack also improves (-497,834 to -262,089 ps) and failing endpoints fall from
+1,486 to 1,197.** One Kaggle CPU session (`resyn-tpu-v1-r2`, runner `run_tpu.sh`; r1 stopped, `draft.md` "tpu").
+
+| Arm | Upper tier | Sign-off WNS (ps) | TNS (ps) | Failing endpoints | Min period (ps) | Cross-tier nets (final DEF) | Wall time |
+|---|---|---:|---:|---:|---:|---:|---|
+| pin3d | 1.00 (no slowdown) | -762.15 | -514,581 | 1,381 / 3,881 | 1,542.15 | 291 | 2 h 23 min |
+| pin3d | 1.10 | -871.41 | -497,834 | 1,486 / 3,877 | 1,651.41 | 295 | 2 h 56 min |
+| resynp3d | 1.10 | -585.73 | -262,089 | 1,197 / 3,883 | 1,365.73 | 323 | 2 h 00 min |
+
+Sources: `record/2026-12-06_resyn-tpu-v1-r2/<arm>/signoff.txt` (WNS, TNS, endpoints), `<arm>/hbt.json`
+(`6_final_def_scan.cross_tier_nets`), `steps.log` (wall time). Minimum period is tpu's 780 ps clock (M2n's SDC, see
+`draft.md`) minus WNS. Recovery = (1651.41 - 1365.73) / (1651.41 - 1542.15) = 2.61.
+
+What ReSynP3D did (`resynp3d_110/hook_summary_iter1.json`): its 5% cone budget cut the 500 requested worst paths to
+320, holding 1,928 cells (4.4% of the design, 1,318 of them on the upper tier). It resynthesised them into 2,617
+cells with 28 logic levels instead of 30 and 26% more area, all checked equivalent. Its own timing check picked the
+placement-aware mapping (WNS -284.34 ps at the hook) over the plain one (-483.59 ps). Cross-tier nets in the final
+DEF rose from 295 to 323.
+
+## Caveats (tpu)
+
+- **One run per arm is below the flow's sensitivity.** The flow repeats exactly on identical inputs, but in
+  a12-swap-resyn (`../swap_resyn/draft.md`, s4) moving 3 cells to the bottom tier changed tpu's WNS by +373 ps and
+  moving 14 by -320 ps. Gains of the size reported here (Ibex 50.56 ps, tpu 285.68 ps) are within that range.
+- **Recovery above 1 does not mean the slow tier was handled.** ReSynP3D was not run at 1.00, so its gain at 1.10
+  (286 ps) mixes its general improvement with any recovery of the slowdown's 109 ps. Like on Ibex it maps with the
+  2D libraries and does not see which tier is slow.
+- **One run per arm.** Pin-3D at 1.00 has slightly worse TNS than at 1.10 (-514,581 against -497,834 ps). These
+  runs do not separate variation between runs from the flow's response to the derate; a12-swap-resyn's dry run
+  repeats two arms to measure it.
+- **Not comparable with M2n's numbers.** Same inputs as M2n's tpu (config, SDC, RTL from Pin-3D 51a19d6), but run in
+  ReSynP3D's base flow (TaiWei 9e8b632e) with `SKIP_INCREMENTAL_REPAIR = 1` and its route budget, so M2n's swap
+  recovery of 0.094 belongs to another flow.
+- Arms ran one after another, so wall times are a fair cost comparison; peak machine memory was 20,739 MiB (`steps.log`).
+
 ## Next
 
-tpu from the cached build (`resyn_openroad.tgz`, sha in `record/2026-12-05_resyn-ibex-v1-r1/resyn_openroad.sha256`):
-r1 stopped in every arm on a config setting the base flow cannot run, r2 is running (`draft.md`, "tpu"). Then
-a12-swap-resyn: the M2g swap first, then ReSynP3D, then ReSynP3D with the slow tier in its delay model.
+a12-swap-resyn closed on 13 Dec without a gated run: few-cell tier moves shift WNS by more than any gain seen
+(`../swap_resyn/draft.md`). A claim about ReSynP3D under a slow tier would need several runs per arm.
