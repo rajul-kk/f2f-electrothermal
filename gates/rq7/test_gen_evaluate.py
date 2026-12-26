@@ -1,5 +1,6 @@
 """gen_evaluate.py on the w000 dry record relabelled as the three held-out windows."""
 import copy
+import gzip
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,7 @@ REC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "record", "2026-1
 def write_windows(tmp_path, spoil=None):
     paths = []
     for c in ("busy32", "half16", "hot358", "adverse"):
-        base = json.loads(Path(REC, f"{c}.json").read_text(encoding="utf-8"))
+        base = json.loads(gzip.decompress(Path(REC, f"{c}.json.gz").read_bytes()))
         for w in sorted(gen_evaluate.WINDOWS):
             doc = copy.deepcopy(base)
             doc["window"] = w
