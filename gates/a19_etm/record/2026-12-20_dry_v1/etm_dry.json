@@ -1,0 +1,92 @@
+{
+ "jax_version": "0.6.2",
+ "t_amb_K": 318.15,
+ "operator_sha256": "8e9010cd63a80e554dda95dc2f16e601fe0d92049ff9b6deb734e5258083bf2b",
+ "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d",
+ "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+ "validations": {
+  "f2fet_jax_rel_err": 7.33e-16,
+  "timoshenko_rel_err": 1.14e-16,
+  "suhir_max_shear_MPa": 6.638
+ },
+ "benchmarks": {
+  "interposer_4ch": [
+   {
+    "mode": "wirelength_only",
+    "wirelength": 12.784,
+    "peak_rise_K": 71.28,
+    "warpage_proxy": 57.83,
+    "s_star": 66.284,
+    "certified": true,
+    "grad_rel_err": 8.45e-10
+   },
+   {
+    "mode": "peakT_only",
+    "wirelength": 17.986,
+    "peak_rise_K": 69.45,
+    "warpage_proxy": 652.375,
+    "s_star": 72.116,
+    "certified": true,
+    "grad_rel_err": 4.83e-08
+   },
+   {
+    "mode": "warpage_only",
+    "wirelength": 18.0,
+    "peak_rise_K": 69.82,
+    "warpage_proxy": 788.309,
+    "s_star": 70.95,
+    "certified": true,
+    "grad_rel_err": 5.11e-10
+   },
+   {
+    "mode": "joint_warpage_sstar",
+    "wirelength": 30.72,
+    "peak_rise_K": 68.91,
+    "warpage_proxy": 117.888,
+    "s_star": 73.673,
+    "certified": true,
+    "grad_rel_err": 6.35e-10
+   }
+  ],
+  "interposer_8ch": [
+   {
+    "mode": "wirelength_only",
+    "wirelength": 43.207,
+    "peak_rise_K": 71.74,
+    "warpage_proxy": 218.794,
+    "s_star": 65.654,
+    "certified": true,
+    "grad_rel_err": 8.1e-10
+   },
+   {
+    "mode": "peakT_only",
+    "wirelength": 44.59,
+    "peak_rise_K": 72.28,
+    "warpage_proxy": 583.312,
+    "s_star": 64.23,
+    "certified": true,
+    "grad_rel_err": 5.25e-08
+   },
+   {
+    "mode": "warpage_only",
+    "wirelength": 43.66,
+    "peak_rise_K": 71.38,
+    "warpage_proxy": 4841.416,
+    "s_star": 67.109,
+    "certified": true,
+    "grad_rel_err": 1.53e-09
+   },
+   {
+    "mode": "joint_warpage_sstar",
+    "wirelength": 47.202,
+    "peak_rise_K": 73.08,
+    "warpage_proxy": 114.636,
+    "s_star": 62.17,
+    "certified": true,
+    "grad_rel_err": 6.58e-10
+   }
+  ]
+ },
+ "wall_s": 83.97,
+ "complete": true
+}
