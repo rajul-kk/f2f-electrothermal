@@ -1,0 +1,466 @@
+{
+ "source": "Kaggle stdout of cooling_bs.py --tiers 5 / 6 (rajulkabir/open3d-rq9-wall-t5-r1, -t6-r1); both sessions hit the 12 h cap before cooling_bs.json was written, so rows come from the per-case lines it prints",
+ "tiers": {
+  "5": {
+   "stack_sha256": "e50ef33b676d17520590f31a6e84bf29382a073dfe4cc2a1e378014e3cf858e0",
+   "die_side_um": 33.104,
+   "cases": {
+    "fs/uniform": {
+     "default@300K": {
+      "s_star": 12.203996521828753,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 1.6406335813732662,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 101.08447229857413,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 13.1246511428623,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "fs/g6": {
+     "default@300K": {
+      "s_star": 12.196280862986479,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 1.6395963335359358,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 101.02056427458278,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 13.1246511428623,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "bs_tc50_kbs71/uniform": {
+     "default@300K": {
+      "s_star": 5.459298497382188,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.7343803038127659,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 66.71661582858546,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 8.906812091701283,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "bs_tc50_kbs71/g6": {
+     "default@300K": {
+      "s_star": 5.45584699814187,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.7339160109989674,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 66.71661582858546,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 8.901180991811268,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "bs_tc50_kbs10/uniform": {
+     "default@300K": {
+      "s_star": 5.209693025291921,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.7003605180198154,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 66.54805639521021,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 8.884309043836652,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "bs_tc50_kbs10/g6": {
+     "default@300K": {
+      "s_star": 5.206399332608198,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.7003605180198154,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 66.54805639521021,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 8.884309043836652,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "bs_tc200_kbs71/uniform": {
+     "default@300K": {
+      "s_star": 2.690260353902082,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.361662793934285,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 47.205866263941296,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 6.350093959009815,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "bs_tc200_kbs71/g6": {
+     "default@300K": {
+      "s_star": 2.688559506884429,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.361662793934285,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 47.205866263941296,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 6.3460792775473545,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "bs_tc200_kbs10/uniform": {
+     "default@300K": {
+      "s_star": 2.5705077695865977,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.3457825721907813,
+      "certified": true,
+      "power_W": 0.01683940850356935,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 47.116388820393674,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 6.334050455808748,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    }
+   },
+   "missing": [
+    "bs_tc200_kbs10/g6"
+   ]
+  },
+  "6": {
+   "stack_sha256": "de3625dcb44deddd64ac2176b3e368c2cd551bde28ee151fe52896ad8f8535e7",
+   "die_side_um": 30.224,
+   "cases": {
+    "fs/uniform": {
+     "default@300K": {
+      "s_star": 4.579118266526292,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.6159791895201704,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 61.179487553233876,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 8.193461308841208,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "fs/g6": {
+     "default@300K": {
+      "s_star": 4.579118266526292,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.6155897527261024,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 61.179487553233876,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 8.188281206398266,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "bs_tc50_kbs71/uniform": {
+     "default@300K": {
+      "s_star": 1.8016109415671264,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.24219798866852,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 39.44509823656861,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 5.302767226435132,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "bs_tc50_kbs71/g6": {
+     "default@300K": {
+      "s_star": 1.8004719199878612,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.24219798866852,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 39.42016010089731,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 5.302767226435132,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "bs_tc50_kbs10/uniform": {
+     "default@300K": {
+      "s_star": 1.7214151471821015,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.23141693730410495,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 39.37033111904641,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 5.296064273143992,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "bs_tc50_kbs10/g6": {
+     "default@300K": {
+      "s_star": 1.720326827304443,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.23141693730410495,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 39.37033111904641,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 5.292715974489101,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "bs_tc200_kbs71/uniform": {
+     "default@300K": {
+      "s_star": 0.7862924515672328,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.10570453691248738,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 26.921514459224476,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 3.619170212333938,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    },
+    "bs_tc200_kbs71/g6": {
+     "default@300K": {
+      "s_star": 0.7857953386505176,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "default@358.15K": {
+      "s_star": 0.10563770797301344,
+      "certified": true,
+      "power_W": 0.016839408503569346,
+      "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+     },
+     "crc32__w000@300K": {
+      "s_star": 26.90449403311134,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     },
+     "crc32__w000@358.15K": {
+      "s_star": 3.619170212333938,
+      "certified": true,
+      "power_W": 0.006077311861305157,
+      "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+     }
+    }
+   },
+   "missing": [
+    "bs_tc200_kbs10/uniform",
+    "bs_tc200_kbs10/g6"
+   ]
+  }
+ }
+}

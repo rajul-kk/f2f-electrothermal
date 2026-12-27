@@ -1,0 +1,65 @@
+{
+ "t_ambs_K": [
+  300.0,
+  358.15
+ ],
+ "rtol": 0.001,
+ "kt_exp": 1.3,
+ "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+ "tiers": {
+  "4": {
+   "die_side_um": 37.024,
+   "lid_um": 148.096,
+   "stack_sha256": "26147066c52d583221200279f0a4e95975228a652e993e8108fe79b5330165a1",
+   "nodes": 211456,
+   "operator_build_s": 661.1,
+   "units": {
+    "default@300K": {
+     "s_star": 31.632777682434604,
+     "certified": true,
+     "power_W": 0.01683940850356935,
+     "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d",
+     "kt": {
+      "s_lo": 31.183119985368467,
+      "s_hi": 31.20979139162622,
+      "wall_s": 8648.5
+     }
+    },
+    "default@358.15K": {
+     "s_star": 4.255215005372457,
+     "certified": true,
+     "power_W": 0.01683940850356935,
+     "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d",
+     "kt": {
+      "s_lo": 4.162574746308617,
+      "s_hi": 4.166135061061891,
+      "wall_s": 10309.8
+     }
+    },
+    "crc32__w000@300K": {
+     "s_star": 168.50324792067258,
+     "certified": true,
+     "power_W": 0.006077311861305158,
+     "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e",
+     "kt": {
+      "s_lo": 168.25191411081602,
+      "s_hi": 168.3958225829958,
+      "wall_s": 8384.9
+     }
+    },
+    "crc32__w000@358.15K": {
+     "s_star": 21.22403743232469,
+     "certified": true,
+     "power_W": 0.006077311861305158,
+     "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e",
+     "kt": {
+      "s_lo": 21.174269686488735,
+      "s_hi": 21.1923803678216,
+      "wall_s": 10266.3
+     }
+    }
+   }
+  }
+ },
+ "complete": true
+}

@@ -1,0 +1,323 @@
+{
+ "t_ambs_K": [
+  300.0,
+  358.15
+ ],
+ "rtol": 0.001,
+ "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+ "h_eff": "gates/g6/runs/coarse_v3/h_eff_n16.npy",
+ "h_eff_sha256": "7552e899da73c7290c34a1118eca3d05d7d9f3954638d4aca56c49ad88055c19",
+ "tiers": {
+  "2": {
+   "die_side_um": 52.352,
+   "stack_sha256": "21dbc420e7dc31736f3c8517c2e6f72702f11ee5a708023732963afce8e4eaae",
+   "factor_min_max": [
+    0.15694759274314066,
+    7.340831460058153
+   ],
+   "cases": {
+    "fs/uniform": {
+     "nodes": 77440,
+     "operator_build_s": 58.4,
+     "units": {
+      "default@300K": {
+       "s_star": 279.8234812373164,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "default@358.15K": {
+       "s_star": 36.93419083974887,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "crc32__w000@300K": {
+       "s_star": 629.1023586763845,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      },
+      "crc32__w000@358.15K": {
+       "s_star": 71.79502653468205,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      }
+     }
+    },
+    "fs/g6": {
+     "nodes": 77440,
+     "operator_build_s": 66.8,
+     "units": {
+      "default@300K": {
+       "s_star": 279.4697708735751,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "default@358.15K": {
+       "s_star": 36.887504242831945,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "crc32__w000@300K": {
+       "s_star": 629.1023586763845,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      },
+      "crc32__w000@358.15K": {
+       "s_star": 71.74963599967798,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      }
+     }
+    },
+    "bs_tc50_kbs71/uniform": {
+     "nodes": 75072,
+     "operator_build_s": 111.8,
+     "units": {
+      "default@300K": {
+       "s_star": 181.78885772110283,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "default@358.15K": {
+       "s_star": 24.438625835664844,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "crc32__w000@300K": {
+       "s_star": 483.5746219639786,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      },
+      "crc32__w000@358.15K": {
+       "s_star": 56.35082368566312,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      }
+     }
+    },
+    "bs_tc50_kbs71/g6": {
+     "nodes": 75072,
+     "operator_build_s": 100.2,
+     "units": {
+      "default@300K": {
+       "s_star": 181.6739264520719,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "default@358.15K": {
+       "s_star": 24.423175151195647,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "crc32__w000@300K": {
+       "s_star": 483.2688945081257,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      },
+      "crc32__w000@358.15K": {
+       "s_star": 56.31519734553249,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      }
+     }
+    },
+    "bs_tc50_kbs10/uniform": {
+     "nodes": 75072,
+     "operator_build_s": 109.2,
+     "units": {
+      "default@300K": {
+       "s_star": 176.9118638454611,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "default@358.15K": {
+       "s_star": 23.737911418951686,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "crc32__w000@300K": {
+       "s_star": 480.526030727328,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      },
+      "crc32__w000@358.15K": {
+       "s_star": 56.030996287165166,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      }
+     }
+    },
+    "bs_tc50_kbs10/g6": {
+     "nodes": 75072,
+     "operator_build_s": 86.4,
+     "units": {
+      "default@300K": {
+       "s_star": 176.80001592874456,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "default@358.15K": {
+       "s_star": 23.722903742916284,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "crc32__w000@300K": {
+       "s_star": 480.2222306638576,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      },
+      "crc32__w000@358.15K": {
+       "s_star": 55.995572149574556,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      }
+     }
+    },
+    "bs_tc200_kbs71/uniform": {
+     "nodes": 103488,
+     "operator_build_s": 153.1,
+     "units": {
+      "default@300K": {
+       "s_star": 124.62245818219901,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "default@358.15K": {
+       "s_star": 16.753510993000777,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "crc32__w000@300K": {
+       "s_star": 378.8309338544177,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      },
+      "crc32__w000@358.15K": {
+       "s_star": 45.076057358623764,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      }
+     }
+    },
+    "bs_tc200_kbs71/g6": {
+     "nodes": 103488,
+     "operator_build_s": 143.2,
+     "units": {
+      "default@300K": {
+       "s_star": 124.5436688798832,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "default@358.15K": {
+       "s_star": 16.74291902216556,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "crc32__w000@300K": {
+       "s_star": 378.59142786641667,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      },
+      "crc32__w000@358.15K": {
+       "s_star": 45.04755919575458,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      }
+     }
+    },
+    "bs_tc200_kbs10/uniform": {
+     "nodes": 103488,
+     "operator_build_s": 138.8,
+     "units": {
+      "default@300K": {
+       "s_star": 121.20243709047946,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "default@358.15K": {
+       "s_star": 16.304051265200993,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "crc32__w000@300K": {
+       "s_star": 376.44267646317945,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      },
+      "crc32__w000@358.15K": {
+       "s_star": 44.820221556826574,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      }
+     }
+    },
+    "bs_tc200_kbs10/g6": {
+     "nodes": 103488,
+     "operator_build_s": 118.1,
+     "units": {
+      "default@300K": {
+       "s_star": 121.12581000739486,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "default@358.15K": {
+       "s_star": 16.293743453568613,
+       "certified": true,
+       "power_W": 0.01683940850356935,
+       "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d"
+      },
+      "crc32__w000@300K": {
+       "s_star": 376.44267646317945,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      },
+      "crc32__w000@358.15K": {
+       "s_star": 44.820221556826574,
+       "certified": true,
+       "power_W": 0.006077311861305158,
+       "power_sha256": "42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e"
+      }
+     }
+    }
+   }
+  }
+ },
+ "complete": true
+}

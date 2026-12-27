@@ -1,0 +1,121 @@
+{
+ "t_amb_K": 358.15,
+ "unit": "default",
+ "rtol": 0.001,
+ "kt_exp": 1.3,
+ "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+ "power_sha256": "ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d",
+ "source": "Kaggle CPU sessions rajulkabir/open3d-<dir>; one row per case as wall_kt.py wrote it",
+ "cases": {
+  "4:fs": {
+   "tiers": 4,
+   "variant": "fs",
+   "die_side_um": 37.024,
+   "stack_sha256": "26147066c52d583221200279f0a4e95975228a652e993e8108fe79b5330165a1",
+   "nodes": 211456,
+   "operator_build_s": 618.3,
+   "fixed": {
+    "s_star": 4.255215005372457,
+    "s_lo": 4.253869668288624,
+    "s_hi": 4.256560767935208,
+    "certified": true
+   },
+   "kt": {
+    "s_lo": 4.162574746308617,
+    "s_hi": 4.166135061061891,
+    "s_star": 4.164354903685254,
+    "certified": true,
+    "wall_s": 15745.1
+   },
+   "kernel": "rq9-wall-kt-fs-r1",
+   "kt_low_vs_fixed_pct": -2.18
+  },
+  "4:bs50_71": {
+   "tiers": 4,
+   "variant": "bs50_71",
+   "die_side_um": 37.024,
+   "stack_sha256": "26147066c52d583221200279f0a4e95975228a652e993e8108fe79b5330165a1",
+   "nodes": 207296,
+   "operator_build_s": 676.0,
+   "fixed": {
+    "s_star": 2.195983275980131,
+    "s_lo": 2.195288989620236,
+    "s_hi": 2.196677781916379,
+    "certified": true
+   },
+   "kt": {
+    "error": "scale 1.83862: neither certificate holds",
+    "certified": false,
+    "wall_s": 16328.3
+   },
+   "kernel": "rq9-wall-kt-bs-r1"
+  },
+  "5:fs": {
+   "tiers": 5,
+   "variant": "fs",
+   "die_side_um": 33.104,
+   "stack_sha256": "e50ef33b676d17520590f31a6e84bf29382a073dfe4cc2a1e378014e3cf858e0",
+   "nodes": 387136,
+   "operator_build_s": 3559.1,
+   "fixed": {
+    "s_star": 1.6406335813732662,
+    "s_lo": 1.6401148754570634,
+    "s_hi": 1.6411524513364095,
+    "certified": true
+   },
+   "kt": {
+    "s_lo": 1.585820152080025,
+    "s_hi": 1.5871765286564452,
+    "s_star": 1.5864983403682351,
+    "certified": true,
+    "wall_s": 23464.0
+   },
+   "kernel": "rq9-wall-kt-5fs-r2",
+   "kt_low_vs_fixed_pct": -3.34
+  },
+  "6:fs@1": {
+   "tiers": 6,
+   "variant": "fs",
+   "stack_sha256": "de3625dcb44deddd64ac2176b3e368c2cd551bde28ee151fe52896ad8f8535e7",
+   "nodes": 445312,
+   "scale": 1.0,
+   "status": "runaway",
+   "links": 6,
+   "wall_s": 10261.3,
+   "kernel": "rq9-wall-kt-6fs-at1-r1"
+  },
+  "5:bs50_71@1": {
+   "tiers": 5,
+   "variant": "bs50_71",
+   "stack_sha256": "e50ef33b676d17520590f31a6e84bf29382a073dfe4cc2a1e378014e3cf858e0",
+   "nodes": 380672,
+   "scale": 1.0,
+   "status": "runaway",
+   "links": 6,
+   "wall_s": 6940.0,
+   "kernel": "rq9-wall-kt-5bs-at1-r1"
+  },
+  "4:bs50_71@1.8401967411318172": {
+   "tiers": 4,
+   "variant": "bs50_71",
+   "stack_sha256": "26147066c52d583221200279f0a4e95975228a652e993e8108fe79b5330165a1",
+   "nodes": 207296,
+   "scale": 1.8401967411318172,
+   "status": "runaway",
+   "links": 152,
+   "wall_s": 4163.7,
+   "kernel": "rq9-wall-kt-5bs-at1-r1"
+  },
+  "4:bs50_71@1.837052877561273": {
+   "tiers": 4,
+   "variant": "bs50_71",
+   "stack_sha256": "26147066c52d583221200279f0a4e95975228a652e993e8108fe79b5330165a1",
+   "nodes": 207296,
+   "scale": 1.837052877561273,
+   "status": "converged",
+   "links": 0,
+   "wall_s": 1762.9,
+   "kernel": "rq9-wall-kt-5bs-at1-r1"
+  }
+ }
+}

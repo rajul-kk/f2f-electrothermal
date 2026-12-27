@@ -1,0 +1,27 @@
+rq9-wall-kt (dry, no bar). Silicon k(T) = k0 (T / 300)^-1.3 on the RQ9 tier-wall boundary cases, default unit, 358.15 K.
+Kaggle CPU sessions on dataset rajulkabir/open3d-rq9-cbs-bundle-v1; every session: sha256sum -c bundle.sha256 rc=0; Python 3.13.18, numpy 2.1.3, scipy 1.16.3, 4 CPUs.
+Rows of wall_kt.json are the sessions' out/wall_kt.json rows, unchanged, plus "kernel" and kt_low_vs_fixed_pct = 100 (kt.s_lo / fixed.s_star - 1).
+stack_sha256 is the 16-die base stack before folding and before the variant, so fs and bs50_71 share it at one tier count; the variant field names the case.
+
+Sessions (notebook sha256, wall_kt.py sha256 the notebook checks before running):
+rq9-wall-kt-fs-r1       6381dcf44c614661d78b15a76ec8e0ac76fad256c2032d3162114c54968e5987  wall_kt 1512178d  cases 4:fs 5:fs 6:fs
+rq9-wall-kt-bs-r1       ac04fcf6da86b3153f16e54d56cb77fe15c2da5cfe6b7f8a94393d987549b854  wall_kt 1512178d  cases 4:bs50_71 5:bs50_71
+rq9-wall-kt-5fs-r2      989895a5ed967534ae3d16422e6f87b79b3278781679d9dc1f26a1067c29fa30  wall_kt 1512178d  cases 5:fs
+rq9-wall-kt-6fs-at1-r1  825cfbcfe5362c5dc692bbe670f4acb3a8d948cb959e2d3522f223b8d0b63b38  wall_kt 58a24b83  cases 6:fs@1, 5:fs@1
+rq9-wall-kt-5bs-at1-r1  9f682969ff4a1f650c1c07115b62408f5f3285467e390d5307081fa052a766b1  wall_kt 58a24b83  cases 5:bs50_71@1, 4:bs50_71@1.8401967411318172, 4:bs50_71@1.837052877561273
+58a24b83 adds only the tier:variant@scale mode (kt.classify at one scale, no operator, no bracket); the bracket path is unchanged.
+fs-r1 and bs-r1 hit the 11 h subprocess timeout after their first row; their later cases were rerun in 5fs-r2, 6fs-r2 and 5bs-r2.
+rq9-wall-kt-6fs-r2 and -5bs-r2 (full brackets at 6:fs and 5:bs50_71) hit the 11 h subprocess timeout with no row and were replaced by the single-scale sessions.
+
+Controls:
+- 4:fs fixed s* 4.255215005372457 and k(T) bracket 4.162574746308617-4.166135061061891 equal record/2026-12-15_split/split_t4.json.
+- 5:fs fixed s* 1.6406335813732662 equals record/2026-12-17_tier_wall/wall.json tiers.5 fs/uniform default@358.15K.
+- 4:bs50_71 fixed s* 2.195983275980131 equals record/2026-12-15_cooling_bs/cooling_bs.json tiers.4.cases.bs_tc50_kbs71/uniform.units.default@358.15K.s_star.
+- power_sha256 and leak_curve_sha256 are equal in all five sessions.
+- 5:fs@1 in rq9-wall-kt-6fs-at1-r1 was killed (SIGKILL) after 6:fs@1 was written, at 12369 s; no row. 5:fs is already certified safe at 1 by its bracket (s_lo 1.5858).
+
+Recovered 4:bs50_71 k(T) bracket:
+- The k(T) bisection hit a not_converged probe at scale 1.83862 and raised, losing the bounds it held.
+- kt_replay.py replays kt.critical_scale's start, widenings and midpoints from the fixed s* 2.195983275980131; exactly one path's next midpoint prints as 1.83862,
+  giving certified safe 1.837052877561273 and certified runaway 1.8401967411318172 (width 0.171%).
+- Checked by direct classify in rq9-wall-kt-5bs-at1-r1: 1.8401967411318172 runaway, 1.837052877561273 converged.

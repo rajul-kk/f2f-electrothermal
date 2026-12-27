@@ -1,0 +1,12 @@
+4fe0cbc121fa11eda21c6f8d099b6e3824bd30c437116c7d011c746016d0f895 *gates/rq9/split.py
+dc41d3e1808b66ac3917e5654d80f47f469b4b71848704a20e73c86bf34a0687 *gates/rq9/ntier.py
+f5b22fca44b001f26e35e40bc53a9eadd9db76de97eab742287081f31c023a8e *gates/rq9/rq9_kaggle.py
+21dbc420e7dc31736f3c8517c2e6f72702f11ee5a708023732963afce8e4eaae *gates/m3d/runs/dry_v2/stack_m3d_f0/stack.yaml
+ccce2f76c1c89f5b8f9cf2ec79596d0795a7a13e1d47bd1e98da62f666df7b6d *gates/m3d/runs/dry_v2/power/default/power.npz
+42254b13f6b5f2281773ececa69ec3ae543e334ff9d47de66a566b7e3ebc401e *gates/m3d/runs/dry_v2/power/crc32__w000/power.npz
+383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919 *opentsense:gates/g92e/record/asap7/result.json
+09fe3b88aa232b8827192aea1e6e5e7a0b80743ae4de326fe3c048ce4b05fd9b *kaggle:rajulkabir/open3d-rq9-bundle-v1 (version 2) bundle.sha256
+9ae8ee8190aef329d1e5dd3f1765341c71fbb5b35b7f374ae4f204d0268cfb4a *kaggle:rajulkabir/open3d-rq9-split-t23-r2 notebook
+fd3d87762f5fb0694326b193a51db6aa14091a0093a4d417b8bc2621109caeec *kaggle:rajulkabir/open3d-rq9-split-t4-r1 notebook
+380aa59adc9fae2547545b02024ecb11d13a819d21b366470e2e67da09fd0f1a *gates/rq9/record/2026-12-15_split/split_t23.json
+a3c209cc2a706d82a81ae04d39b6e9b9ec4d16203b2e25b7927d5e7f9e521e4b *gates/rq9/record/2026-12-15_split/split_t4.json
