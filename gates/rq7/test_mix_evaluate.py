@@ -1,14 +1,15 @@
+import gzip
 import json
 import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-DRY = HERE / "record/2026-12-14_tpu_mix/tpu6.json"
+DRY = HERE / "record/2026-12-14_tpu_mix/tpu6.json.gz"
 
 
 def run(tmp_path, scale_best=1.0, scale_checker=1.0):
-    doc = json.loads(DRY.read_text(encoding="utf-8"))
+    doc = json.loads(gzip.decompress(DRY.read_bytes()))
     for st in doc["stacks"].values():
         st["random"]["max"] *= scale_best
         st["rules"]["checkerboard"] *= scale_checker

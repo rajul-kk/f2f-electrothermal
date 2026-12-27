@@ -1,0 +1,77 @@
+{
+ "verdict": "FAIL",
+ "bars": {
+  "best_random_gain": 0.05,
+  "checkerboard_gain": 0.1,
+  "max_failed_starts": 2,
+  "min_random_certified": 100
+ },
+ "cells": {
+  "w001/f2f": {
+   "valid": true,
+   "failed_starts": 0,
+   "random_certified": 120,
+   "guided": 23.905618513530513,
+   "best_random": 22.54143538252779,
+   "checkerboard": 20.135867136097552,
+   "gain_vs_best_random": 0.060518911411476584,
+   "gain_vs_checkerboard": 0.18721574551288778,
+   "pass": true
+  },
+  "w001/m3d_f0": {
+   "valid": true,
+   "failed_starts": 0,
+   "random_certified": 118,
+   "guided": 24.969037965106597,
+   "best_random": 23.714570245347694,
+   "checkerboard": 21.99226183402786,
+   "gain_vs_best_random": 0.052898606501418755,
+   "gain_vs_checkerboard": 0.13535561524066964,
+   "pass": true
+  },
+  "w002/f2f": {
+   "valid": true,
+   "failed_starts": 0,
+   "random_certified": 118,
+   "guided": 26.011587299205104,
+   "best_random": 24.206187422612842,
+   "checkerboard": 21.597145906217715,
+   "gain_vs_best_random": 0.07458423109232393,
+   "gain_vs_checkerboard": 0.20439929480295316,
+   "pass": true
+  },
+  "w002/m3d_f0": {
+   "valid": true,
+   "failed_starts": 0,
+   "random_certified": 113,
+   "guided": 27.0722110727284,
+   "best_random": 25.453438533342357,
+   "checkerboard": 23.711237666058743,
+   "gain_vs_best_random": 0.06359740108455503,
+   "gain_vs_checkerboard": 0.14174601317757007,
+   "pass": true
+  },
+  "w003/f2f": {
+   "valid": true,
+   "failed_starts": 0,
+   "random_certified": 119,
+   "guided": 24.304083298301215,
+   "best_random": 22.881358812592225,
+   "checkerboard": 20.456757266507438,
+   "gain_vs_best_random": 0.06217832154819525,
+   "gain_vs_checkerboard": 0.18807115818364628,
+   "pass": true
+  },
+  "w003/m3d_f0": {
+   "valid": true,
+   "failed_starts": 0,
+   "random_certified": 117,
+   "guided": 25.243367684364905,
+   "best_random": 24.14503052510752,
+   "checkerboard": 22.338026396668806,
+   "gain_vs_best_random": 0.045489160103370674,
+   "gain_vs_checkerboard": 0.130062577423105,
+   "pass": false
+  }
+ }
+}

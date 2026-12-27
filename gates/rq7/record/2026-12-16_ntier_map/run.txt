@@ -1,0 +1,24 @@
+== ntier-n23-r1 (cancelled at the 12 h cap while n3 ran, so no exit_code.txt; the n2 case logged {"case": "n2", "rc": 0, "wall_s": 2045})
+93ff7811a209e2a8479230bbb9b6bc19f7f311d3af383ec350c1db2a7e7d5494 *bundle_check.txt
+5b2b14bd053e90e532f6210e0681d86cba23cfde400320c1d8ab9e1e6b23bab2 *env.txt
+== ntier-n3-r2
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa *exit_code.txt
+93ff7811a209e2a8479230bbb9b6bc19f7f311d3af383ec350c1db2a7e7d5494 *bundle_check.txt
+5b2b14bd053e90e532f6210e0681d86cba23cfde400320c1d8ab9e1e6b23bab2 *env.txt
+{'python': '3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]', 'numpy': '2.1.3', 'scipy': '1.16.3', 'cpus': 4, 'cpu': 'Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz'}
+== ntier-n4-r2
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa *exit_code.txt
+93ff7811a209e2a8479230bbb9b6bc19f7f311d3af383ec350c1db2a7e7d5494 *bundle_check.txt
+5b2b14bd053e90e532f6210e0681d86cba23cfde400320c1d8ab9e1e6b23bab2 *env.txt
+{'python': '3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]', 'numpy': '2.1.3', 'scipy': '1.16.3', 'cpus': 4, 'cpu': 'Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz'}
+== notebooks
+57f38585926e6f15b674f1e293e5b688284b2349d21a1e9a1194152b36c5825d *open3d-rq7-ntier-n23-r1/open3d-rq7-ntier-n23-r1.ipynb
+649a009c0b1d9ea3a52df01171598c3d2c5f58a36c8eaa2581377f03d9580116 *open3d-rq7-ntier-n3-r2/open3d-rq7-ntier-n3-r2.ipynb
+57e3c728dec03a0c036e0064eeaf096ce7a5096d9db2a550a93d30aafeeabf4d *open3d-rq7-ntier-n4-r2/open3d-rq7-ntier-n4-r2.ipynb
+== bundle (dataset rajulkabir/open3d-rq7-bundle-v2): n2 ran on the version with kaggle_rq7.py bd1010c4, n3 and n4 on the version with 09fa26c1 (one BLAS thread per worker); bundle.sha256 of the latter:
+4d32ab075e7a1116af7172f23b3be0df402d00fe7ab5ffea715a8f39552b1a58
+== code
+907d680522738cb1caf9128eb6f6028e6b43fd331d8daada92ac21c84cececbe *gates/rq7/ntier_map.py
+a4f4865e74478ed638fcf002ae6e0d6ab28e31af0d09f21fc39c018945f91288 *gates/rq7/array_map.py
+dc41d3e1808b66ac3917e5654d80f47f469b4b71848704a20e73c86bf34a0687 *gates/rq9/ntier.py
+09fa26c1ec1b16cf1051dedd9e5b47ff76c90bce9e2a50cb7fc606901f3b8d53 *gates/rq7/kaggle_rq7.py

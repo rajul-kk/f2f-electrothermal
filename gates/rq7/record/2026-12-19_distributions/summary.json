@@ -1,0 +1,372 @@
+{
+ "crc32": {
+  "die_side_um": 3200.0,
+  "core_side_um": 800.0,
+  "power_scale": 233.514266413998,
+  "filler": "crc32",
+  "window": "w001",
+  "greedy_steps": 200,
+  "start_tries": 3,
+  "jobs": [
+   "aha-mont64",
+   "crc32",
+   "depthconv",
+   "edn",
+   "huffbench",
+   "idle",
+   "matmult-int",
+   "md5sum",
+   "nettle-aes",
+   "nettle-sha256",
+   "nsichneu",
+   "picojpeg",
+   "qrduino",
+   "sglib-combined",
+   "slre",
+   "statemate",
+   "tarfind",
+   "ud",
+   "wikisort",
+   "xgboost",
+   "crc32",
+   "crc32",
+   "crc32",
+   "crc32",
+   "crc32",
+   "crc32",
+   "crc32",
+   "crc32",
+   "crc32",
+   "crc32",
+   "crc32",
+   "crc32"
+  ],
+  "total_W": 42.78931755526488,
+  "t_amb_K": 300.0,
+  "rtol": 0.0001,
+  "seed": 7,
+  "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+  "maps_sha256": {
+   "crc32": "f47f6aef4234381bc132e762cffbb152b3afb23ca364980f7ed159af06e836aa",
+   "idle": "6acfe112a22314932adef3c821ebe46ad0174818242766b6a86ce6c24738e45e",
+   "matmult-int": "2a9fae2897d9b424e5ee5df39290f9bbe93748e1e0077e9ce6a8669fc1117827",
+   "md5sum": "e7e1d87d20e07b2d21630857d530e787c4c22022117b2c2ee58cecfa2af1e7e9",
+   "nsichneu": "33c622e73b0d0b8aea354f39276d8c1ea6e87ef65f8fc5ff081f2dffb54e9936",
+   "qrduino": "285ca53a094afa4f8b0bf013ddb46d3ce3b25c4d9dade514a4abbc0ad2b5772f",
+   "aha-mont64": "66509895040962b85bbbb839e75ffd8afc88acfc3ec69feda4eccc3eaeffa5fc",
+   "depthconv": "0fa966ce9ca64927b9cea3048b9d5ab0b890e6eeddc4232d449780262d8651d0",
+   "edn": "c64e991ae7ff96fde1f289e0fed23d338ee937d0a847541d30468fe7434a7970",
+   "huffbench": "85856dd29f0ff1320a7d38a7536fab78e713d01d607cf0effaba399210f46624",
+   "nettle-aes": "eb0b1b53d360451f59b757408bba45b0f8c8acc6036fa8dee0addf20ce9369cd",
+   "nettle-sha256": "5e1f8f620bbcac2a90f73edd618e6e8297969261676f4af19847a389e6c10cc1",
+   "picojpeg": "9f6cc5b2b098c0762f226705305ec09063ac9dcde458258fcfeefd785642882a",
+   "sglib-combined": "e186ae00d0aa95bcae8adfe5cec145cec0fd6b0ae855f990e7b0e66c720471f1",
+   "slre": "92a66d197f0e3805c8f0d4507f3c5d5bc04dbea58374337baffc18f752a3531b",
+   "statemate": "e24f0d1fb20cf7562c2a4cf3e11256f1025a81c7338475c77c3875af6d996cce",
+   "tarfind": "c1ba6e9fae90166217930aeffaaa8c310ba6538ee5a70d3b37adadb3f4909d71",
+   "ud": "3c52e43be7ff7b51982d3aa699cf29888186e7912d0cdbc43c3352a382d5fdbc",
+   "wikisort": "3325523f565217cf275bbce29de60c922fe9c6f25c9ce5969101b9478b893552",
+   "xgboost": "5918ad7c2e5a5ada8c2e6d1ab6237f037502fd308e6cb52a8714b41f368bc709"
+  },
+  "stacks": {
+   "f2f": {
+    "operator_sha256": "f9b86137f804ad30fb05597899257e75c460779df862bcf491b68ae5a784491c",
+    "random": {
+     "n": 120,
+     "min": 13.791219195462325,
+     "median": 13.969709626870607,
+     "max": 14.134609462100647
+    },
+    "rules": {
+     "stack_hot": 13.805763353195099,
+     "checkerboard": 13.89920986160883,
+     "hot_bottom": 13.865067782661566
+    },
+    "greedy": [
+     {
+      "start": "random0",
+      "s_first": 13.986714611033667,
+      "s_last": 14.250357507277203,
+      "steps": 22,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     },
+     {
+      "start": "random1",
+      "s_first": 13.888409448673015,
+      "s_last": 14.250107168741495,
+      "steps": 23,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     },
+     {
+      "start": "random2",
+      "s_first": 13.816135422136629,
+      "s_last": 14.25148408511201,
+      "steps": 20,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     },
+     {
+      "start": "stack_hot",
+      "s_first": 13.805702720727659,
+      "s_last": 14.251734447836673,
+      "steps": 18,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     }
+    ]
+   },
+   "m3d_f0": {
+    "operator_sha256": "3a57a9221d1ac9dd868b9431b7a7d4c935e0f87e4a465bb9a005083c4a9c669b",
+    "random": {
+     "n": 120,
+     "min": 14.775439408306367,
+     "median": 15.018817658078422,
+     "max": 15.255480928774015
+    },
+    "rules": {
+     "stack_hot": 14.836823912199574,
+     "checkerboard": 14.950900747265916,
+     "hot_bottom": 14.937249318247371
+    },
+    "greedy": [
+     {
+      "start": "random0",
+      "s_first": 15.04330873061966,
+      "s_last": 15.400009219500207,
+      "steps": 23,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     },
+     {
+      "start": "random1",
+      "s_first": 14.922234035654304,
+      "s_last": 15.392841656290303,
+      "steps": 26,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     },
+     {
+      "start": "random2",
+      "s_first": 14.794204887549526,
+      "s_last": 15.401497245137438,
+      "steps": 25,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     },
+     {
+      "start": "stack_hot",
+      "s_first": 14.837019396025026,
+      "s_last": 15.401497245137438,
+      "steps": 20,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     }
+    ]
+   }
+  },
+  "output_sha256": "6ba297f82371aa336cf66b74e298a11316099ece36d0f34b8328cd66851095fc"
+ },
+ "nsichneu": {
+  "die_side_um": 3200.0,
+  "core_side_um": 800.0,
+  "power_scale": 233.514266413998,
+  "filler": "nsichneu",
+  "window": "w001",
+  "greedy_steps": 200,
+  "start_tries": 3,
+  "jobs": [
+   "aha-mont64",
+   "crc32",
+   "depthconv",
+   "edn",
+   "huffbench",
+   "idle",
+   "matmult-int",
+   "md5sum",
+   "nettle-aes",
+   "nettle-sha256",
+   "nsichneu",
+   "picojpeg",
+   "qrduino",
+   "sglib-combined",
+   "slre",
+   "statemate",
+   "tarfind",
+   "ud",
+   "wikisort",
+   "xgboost",
+   "nsichneu",
+   "nsichneu",
+   "nsichneu",
+   "nsichneu",
+   "nsichneu",
+   "nsichneu",
+   "nsichneu",
+   "nsichneu",
+   "nsichneu",
+   "nsichneu",
+   "nsichneu",
+   "nsichneu"
+  ],
+  "total_W": 40.48256493240144,
+  "t_amb_K": 300.0,
+  "rtol": 0.0001,
+  "seed": 7,
+  "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+  "maps_sha256": {
+   "crc32": "f47f6aef4234381bc132e762cffbb152b3afb23ca364980f7ed159af06e836aa",
+   "idle": "6acfe112a22314932adef3c821ebe46ad0174818242766b6a86ce6c24738e45e",
+   "matmult-int": "2a9fae2897d9b424e5ee5df39290f9bbe93748e1e0077e9ce6a8669fc1117827",
+   "md5sum": "e7e1d87d20e07b2d21630857d530e787c4c22022117b2c2ee58cecfa2af1e7e9",
+   "nsichneu": "33c622e73b0d0b8aea354f39276d8c1ea6e87ef65f8fc5ff081f2dffb54e9936",
+   "qrduino": "285ca53a094afa4f8b0bf013ddb46d3ce3b25c4d9dade514a4abbc0ad2b5772f",
+   "aha-mont64": "66509895040962b85bbbb839e75ffd8afc88acfc3ec69feda4eccc3eaeffa5fc",
+   "depthconv": "0fa966ce9ca64927b9cea3048b9d5ab0b890e6eeddc4232d449780262d8651d0",
+   "edn": "c64e991ae7ff96fde1f289e0fed23d338ee937d0a847541d30468fe7434a7970",
+   "huffbench": "85856dd29f0ff1320a7d38a7536fab78e713d01d607cf0effaba399210f46624",
+   "nettle-aes": "eb0b1b53d360451f59b757408bba45b0f8c8acc6036fa8dee0addf20ce9369cd",
+   "nettle-sha256": "5e1f8f620bbcac2a90f73edd618e6e8297969261676f4af19847a389e6c10cc1",
+   "picojpeg": "9f6cc5b2b098c0762f226705305ec09063ac9dcde458258fcfeefd785642882a",
+   "sglib-combined": "e186ae00d0aa95bcae8adfe5cec145cec0fd6b0ae855f990e7b0e66c720471f1",
+   "slre": "92a66d197f0e3805c8f0d4507f3c5d5bc04dbea58374337baffc18f752a3531b",
+   "statemate": "e24f0d1fb20cf7562c2a4cf3e11256f1025a81c7338475c77c3875af6d996cce",
+   "tarfind": "c1ba6e9fae90166217930aeffaaa8c310ba6538ee5a70d3b37adadb3f4909d71",
+   "ud": "3c52e43be7ff7b51982d3aa699cf29888186e7912d0cdbc43c3352a382d5fdbc",
+   "wikisort": "3325523f565217cf275bbce29de60c922fe9c6f25c9ce5969101b9478b893552",
+   "xgboost": "5918ad7c2e5a5ada8c2e6d1ab6237f037502fd308e6cb52a8714b41f368bc709"
+  },
+  "stacks": {
+   "f2f": {
+    "operator_sha256": "f9b86137f804ad30fb05597899257e75c460779df862bcf491b68ae5a784491c",
+    "random": {
+     "n": 120,
+     "min": 15.528028983641713,
+     "median": 15.722367533657527,
+     "max": 15.902367731065853
+    },
+    "rules": {
+     "stack_hot": 15.629837679781927,
+     "checkerboard": 15.618858556983838,
+     "hot_bottom": 15.615566324278753
+    },
+    "greedy": [
+     {
+      "start": "random0",
+      "s_first": 15.74800596714822,
+      "s_last": 16.00782587741548,
+      "steps": 19,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     },
+     {
+      "start": "random1",
+      "s_first": 15.679683625794333,
+      "s_last": 16.00782587741548,
+      "steps": 23,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     },
+     {
+      "start": "random2",
+      "s_first": 15.547204030505593,
+      "s_last": 16.00726345777249,
+      "steps": 23,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     },
+     {
+      "start": "stack_hot",
+      "s_first": 15.629769036303117,
+      "s_last": 16.010075753602102,
+      "steps": 20,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     }
+    ]
+   },
+   "m3d_f0": {
+    "operator_sha256": "3a57a9221d1ac9dd868b9431b7a7d4c935e0f87e4a465bb9a005083c4a9c669b",
+    "random": {
+     "n": 120,
+     "min": 16.59533264004198,
+     "median": 16.858023039320695,
+     "max": 17.111639650877684
+    },
+    "rules": {
+     "stack_hot": 16.78768627970324,
+     "checkerboard": 16.762931703363385,
+     "hot_bottom": 16.77235771111015
+    },
+    "greedy": [
+     {
+      "start": "random0",
+      "s_first": 16.913419863612543,
+      "s_last": 17.25419124924468,
+      "steps": 19,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     },
+     {
+      "start": "random1",
+      "s_first": 16.83797068773435,
+      "s_last": 17.255252167117437,
+      "steps": 22,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     },
+     {
+      "start": "random2",
+      "s_first": 16.6061958983565,
+      "s_last": 17.2504027892974,
+      "steps": 20,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     },
+     {
+      "start": "stack_hot",
+      "s_first": 16.788202388583358,
+      "s_last": 17.25419124924468,
+      "steps": 20,
+      "certified": true,
+      "error": null,
+      "stop": "no_gain",
+      "tries": 1
+     }
+    ]
+   }
+  },
+  "output_sha256": "5c5787367cabcb35e7899463c10fb88fe89da41adce0a1247391261abccc71dd"
+ }
+}

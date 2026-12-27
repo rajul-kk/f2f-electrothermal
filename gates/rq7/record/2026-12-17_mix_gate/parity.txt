@@ -1,0 +1,5 @@
+# w000 parity (registration "Parity first"): python gates/rq7/runs/kaggle/mix_parity.py record/2026-12-14_tpu_mix/tpu6.json runs/mix_gate/tpu6_w000.json (Kaggle session mix-a-r1)
+maps+curve hashes True
+f2f {'operator': True, 'orders': True, 'certified set': True, 'greedy certified': True, 's* within 1e-4': True} max rel 0.0 n 127
+m3d_f0 {'operator': True, 'orders': True, 'certified set': True, 'greedy certified': True, 's* within 1e-4': True} max rel 0.0 n 125
+PARITY PASS

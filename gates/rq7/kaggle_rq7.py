@@ -1,7 +1,8 @@
-"""Run RQ7's array cases (gen_dry.py, tpu_mix.py) on a Kaggle CPU session from a bundle of the inputs they read.
+"""Run RQ7's array cases (gen_dry, tpu_mix, ntier_map) on a Kaggle CPU session from a bundle of the inputs they read.
 Usage: python -B gates/rq7/kaggle_rq7.py bundle <out dir>      (local: copy code and inputs, repo layout kept)
        python -B kaggle_rq7.py run <bundle dir> <out dir> <hard stop h> <name=script:arg,arg,...> ...
-         (Kaggle: each case writes <out>/<name>.json; finished cases are kept; script is gen_dry or tpu_mix)
+         (Kaggle: each case writes <out>/<name>.json, for ntier_map a folder of n<tiers>.json and work/;
+          finished cases are kept; script is gen_dry, tpu_mix or ntier_map)
 """
 import hashlib
 import json
@@ -18,7 +19,9 @@ G3_RECORDS = ("2026-11-23_power_v3", "2026-11-23_power_v4", "2026-11-26_power_v5
 COPY = ["tools/f2fet", "gates/rq7/array_map.py", "gates/rq7/pairing_sweep.py", "gates/rq7/gen_dry.py",
         "gates/rq7/tpu_mix.py", "gates/rq7/kaggle_rq7.py", "gates/a12/heat/runs/probe_v1/op_f2f_3200",
         "gates/a12/heat/runs/probe_v1/op_m3d_3200", "gates/rq7/runs/gen_dry/op_f2f_adverse",
-        "gates/rq1/runs/tpu_prog_v2/power"]
+        "gates/rq1/runs/tpu_prog_v2/power", "gates/rq7/ntier_map.py", "gates/rq9/ntier.py",
+        "gates/a12/heat/runs/probe_v1/stack_m3d_3200"]
+OTS_COPY = ["configs", "gates/g93/stacks.py"]  # f2fet's stack builder reads these from the opentsense root
 G92E = "gates/g92e/record/asap7/result.json"  # in opentsense; pairing_sweep.G92E names it by absolute path
 
 
@@ -40,6 +43,10 @@ def bundle(out):
                 for f in ("receipt.json", "maps_32x32.npz"):
                     shutil.copy2(unit / f, dst / f)
     shutil.copytree(OTS / "opentsense", out / "opentsense" / "opentsense", ignore=shutil.ignore_patterns("__pycache__"))
+    for rel in OTS_COPY:
+        src, dst = OTS / rel, out / "opentsense" / rel
+        (shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__"))
+         if src.is_dir() else dst.parent.mkdir(parents=True, exist_ok=True) or shutil.copy2(src, dst))
     (out / "opentsense" / G92E).parent.mkdir(parents=True)
     shutil.copy2(OTS / G92E, out / "opentsense" / G92E)
     files = sorted(p for p in out.rglob("*") if p.is_file())
@@ -53,8 +60,9 @@ def run(bundle_dir, out, hard_h, cases):
     import subprocess
     b, out, stop = Path(bundle_dir), Path(out), time.monotonic() + float(hard_h) * 3600
     out.mkdir(parents=True, exist_ok=True)
-    env = dict(os.environ, PYTHONPATH=os.pathsep.join(
-        [str(b / "repo/tools"), str(b / "opentsense"), str(b / "repo/gates/rq7")]))
+    # one BLAS thread per pool worker: threaded workers oversubscribe the 2 physical cores of a Kaggle CPU session
+    env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
+               PYTHONPATH=os.pathsep.join([str(b / "repo/tools"), str(b / "opentsense"), str(b / "repo/gates/rq7")]))
     for case in cases:
         name, spec = case.split("=", 1)
         script, args = spec.split(":", 1)
