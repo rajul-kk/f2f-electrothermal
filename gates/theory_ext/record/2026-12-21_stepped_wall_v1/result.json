@@ -1,0 +1,152 @@
+{
+ "t_amb_K": 358.15,
+ "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+ "cases": [
+  {
+   "mode": "equal_density",
+   "tiers": 2,
+   "geometry": "rect_stack",
+   "active_tiles": 288,
+   "s_star": 1.1463,
+   "certified": true,
+   "nom_peak_rise_K": 50.14
+  },
+  {
+   "mode": "equal_density",
+   "tiers": 2,
+   "geometry": "stepped_pyramid",
+   "active_tiles": 244,
+   "s_star": 1.547,
+   "certified": true,
+   "nom_peak_rise_K": 41.76
+  },
+  {
+   "mode": "equal_density",
+   "tiers": 3,
+   "geometry": "rect_stack",
+   "active_tiles": 432,
+   "s_star": 0.422,
+   "certified": true,
+   "nom_peak_rise_K": null
+  },
+  {
+   "mode": "equal_density",
+   "tiers": 3,
+   "geometry": "stepped_pyramid",
+   "active_tiles": 308,
+   "s_star": 0.8695,
+   "certified": true,
+   "nom_peak_rise_K": null
+  },
+  {
+   "mode": "equal_density",
+   "tiers": 4,
+   "geometry": "rect_stack",
+   "active_tiles": 576,
+   "s_star": 0.1733,
+   "certified": true,
+   "nom_peak_rise_K": null
+  },
+  {
+   "mode": "equal_density",
+   "tiers": 4,
+   "geometry": "stepped_pyramid",
+   "active_tiles": 344,
+   "s_star": 0.6262,
+   "certified": true,
+   "nom_peak_rise_K": null
+  },
+  {
+   "mode": "equal_density",
+   "tiers": 5,
+   "geometry": "rect_stack",
+   "active_tiles": 720,
+   "s_star": 0.0753,
+   "certified": true,
+   "nom_peak_rise_K": null
+  },
+  {
+   "mode": "equal_density",
+   "tiers": 5,
+   "geometry": "stepped_pyramid",
+   "active_tiles": 360,
+   "s_star": 0.5425,
+   "certified": true,
+   "nom_peak_rise_K": null
+  },
+  {
+   "mode": "equal_tier_power",
+   "tiers": 2,
+   "geometry": "rect_stack",
+   "active_tiles": 288,
+   "s_star": 2.3588,
+   "certified": true,
+   "nom_peak_rise_K": 26.55
+  },
+  {
+   "mode": "equal_tier_power",
+   "tiers": 2,
+   "geometry": "stepped_pyramid",
+   "active_tiles": 244,
+   "s_star": 2.2439,
+   "certified": true,
+   "nom_peak_rise_K": 29.78
+  },
+  {
+   "mode": "equal_tier_power",
+   "tiers": 3,
+   "geometry": "rect_stack",
+   "active_tiles": 432,
+   "s_star": 1.0822,
+   "certified": true,
+   "nom_peak_rise_K": 50.97
+  },
+  {
+   "mode": "equal_tier_power",
+   "tiers": 3,
+   "geometry": "stepped_pyramid",
+   "active_tiles": 308,
+   "s_star": 0.9037,
+   "certified": true,
+   "nom_peak_rise_K": null
+  },
+  {
+   "mode": "equal_tier_power",
+   "tiers": 4,
+   "geometry": "rect_stack",
+   "active_tiles": 576,
+   "s_star": 0.556,
+   "certified": true,
+   "nom_peak_rise_K": null
+  },
+  {
+   "mode": "equal_tier_power",
+   "tiers": 4,
+   "geometry": "stepped_pyramid",
+   "active_tiles": 344,
+   "s_star": 0.3705,
+   "certified": true,
+   "nom_peak_rise_K": null
+  },
+  {
+   "mode": "equal_tier_power",
+   "tiers": 5,
+   "geometry": "rect_stack",
+   "active_tiles": 720,
+   "s_star": 0.3032,
+   "certified": true,
+   "nom_peak_rise_K": null
+  },
+  {
+   "mode": "equal_tier_power",
+   "tiers": 5,
+   "geometry": "stepped_pyramid",
+   "active_tiles": 360,
+   "s_star": 0.1364,
+   "certified": true,
+   "nom_peak_rise_K": null
+  }
+ ],
+ "wall_s": 16.19,
+ "complete": true
+}
