@@ -1,0 +1,39 @@
+{
+ "f46_npz_sha256": "d0b0f4300f289490770f568c0ede45fd7e0df2326a17870f6fe3ae984a2d3f4b",
+ "f46_programs": [
+  "cubic",
+  "minver",
+  "nbody",
+  "primecount",
+  "st"
+ ],
+ "n_windows": 100,
+ "n_sensors": 16,
+ "operator_design_match_rel_err": 0.0132,
+ "f46_quantiles_K": {
+  "pooled": 1.0215,
+  "dwr_pool": 1.3542
+ },
+ "regime_window0": {
+  "s_star_TT": 1.9595,
+  "cert_TT": true,
+  "s_star_FF_4p5x": 0.4354,
+  "cert_FF": true
+ },
+ "g_superharmonic_envelope": {
+  "q_K": 1.0215,
+  "min_dT_sup_K": 1.0215,
+  "max_dT_sup_K": 1.0215,
+  "min_G_dT_sup_W": -0.0
+ },
+ "cubic_replay_TT": {
+  "mean_f_uniform": 0.8446,
+  "mean_f_g_superharmonic": 0.8446,
+  "mean_f_oracle": 1.0,
+  "median_decision_ms": 0.2061
+ },
+ "ff_escape_time_ms": 4.679,
+ "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+ "wall_s": 5.59,
+ "complete": true
+}
