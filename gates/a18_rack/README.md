@@ -37,3 +37,44 @@ the uniform-load left-Perron eigenvector `z_unif` concentrates nearly all weight
 evacuating it (crushing `upstream_heavy` by `314–1696%`) while collapsing to near-zero resolution across the remaining
 healthy branches. Static `coolest_first` retains smooth temperature ranking across healthy branches. An iterative
 `z`-guided swap search (as in RQ7) is needed to combine global runaway targeting with healthy-branch ranking.
+
+## `rack-sched-gate` v2 (pre-registered; verdict: **FAIL** — B1/B3 **PASS**, B2 `0` swaps over `coolest_first`, 20 Dec 2026)
+
+Upgraded to iterative `z`-guided pairwise swap search (`z_swap`, initialized from `coolest_first`) on a non-degenerate
+heterogeneous mix (`37.5%` 1200 W / `37.5%` 600 W / `25%` 150 W; `registration_v2.md`; source:
+`record/2026-12-20_gate_v2/result.json`, 100% certified).
+
+- **B1 PASS:** Min gain vs `round_robin` **`+10.59%`** (up to `+5410.75%`), min vs `random_30` median **`+17.64%`**.
+- **B3 PASS:** 100% certified, hydraulic/3N Schur parity `< 4e-16`, `z_swap > upstream_heavy` across `gamma = 0.8, 1.0, 1.2`.
+- **B2 FAIL (informative null):** Beats `upstream_heavy` by **`+539.96%` to `+2522.41%`** on all 8 asymmetric fault
+  cells and ties `coolest_first` (`0.00%`) everywhere, with **`0` improving `z`-swaps accepted in 12/12 cells**—showing
+  that when all jobs share a uniform leakage-to-dynamic ratio, static `coolest_first` on the hydraulic-thermal network
+  is already locally `z`-optimal (separation requires jobs with heterogeneous leakage fractions).
+
+## `rack-sched-gate` v3: OCP/NVL72 2-in-series trays + heterogeneous leakage-fraction workloads (20 Dec 2026)
+
+Switched from 4-in-series to realistic OCP/NVL72 **2-in-series parallel trays** (`8x2` 16-GPU, `36x2` 72-GPU) with
+`8x` leakage-to-dynamic contrast (`1200 W / 4.5 W leak` compute-heavy GEMM vs `600 W / 18 W leak` leaky-HBM decode;
+source: `record/2026-12-20_gate_v3/result.json`, `rack_gate_v3.py`, 100% certified, parity `< 4e-16`):
+
+- **Confirmed v2 hypothesis:** `z_swap` strictly beat static `coolest_first` on all 4 symmetric cells—by **`+19.24%`**
+  (100% flow) and **`+29.00%`** (60% flow) on 16-GPU (`8` swaps, moving leaky decode upstream), and `+0.96% / +0.79%`
+  on 72-GPU (capped by `max_swaps = 10` on 36 trays, where `round_robin` led by `5–10%` because it started half-flipped).
+- **2-in-series vs 4-in-series:** Halving series depth reduced asymmetric-fault gains over `upstream_heavy` from
+  `+540%–2522%` (v2) to **`+13.67%` to `+115.40%`** (v3), still substantial at 60% flow (`+115%`).
+
+## `rack-sched-gate` v4 (INVALID — superseded by v5) & v5 (**FAIL**, 22 Dec 2026)
+
+- **v4 invalidation (`L4`, `L200`):** `fault_params_v4` returned `0.028 K/W` instead of dimensionless scale `1.0`,
+  causing `build_multinode_rack_R` to multiply by `0.028` twice (36x too low cold-plate resistance on 8/12 cells), and
+  `round_robin` used inverted `argsort` (`HHHHLLLL...`) instead of cyclic dealing. Do not cite v4 numbers.
+- **v5 corrected run (`rack_gate_v5.py`, `record/2026-12-22_gate_v5/result.json`, `402.5 s`, 100% certified, verdict
+  `FAIL`):**
+  - `z_swap` beats cyclic `round_robin` on **12/12 cells** by **`+13.74%` to `+42.98%`**.
+  - `z_swap` beats `coolest_first` by **`+18.44%` to `+28.57%`** on nominal 24/48-GPU cells and **`+12.40%` to
+    `+14.12%`** on `multi_branch_fouled @ 100%` (ties `0.00%` on `valve_fault` and `60%` fouled).
+  - Plain `alt_leaky_upstream` ties `z_swap` (`0.00%`) on nominal cells, while `z_swap` beats `alt_leaky_upstream` by
+    **`+3.78%` to `+83.31%`** on fouled and valve-fault cells.
+  - Real B3 `beta_sensitivity` (`gamma in {0.7, 1.0, 1.3}`) passes; overall verdict stays **FAIL** because B2 requires
+    `>= +100%` over `upstream_heavy` (valve-fault cells reach `+13.7%–43.0%`). Note: fault cells at 60% flow sit at
+    `s* < 1` (non-operating).

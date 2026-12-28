@@ -1,0 +1,560 @@
+{
+ "t_in_K": 318.15,
+ "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+ "hydraulic_parity_err": 1.1102230246251565e-16,
+ "schur_3n_parity_err": 3.9926280602741327e-16,
+ "cells": [
+  {
+   "id": "rack_16gpu/nominal_sym/flow_100pct",
+   "rack": "rack_16gpu",
+   "fault": "nominal_sym",
+   "flow_pct": 100,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.9339785754638797,
+     "s_lo": 0.9337160921953431,
+     "s_hi": 0.9342411325208696,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.9339785754638797,
+     "s_lo": 0.9337160921953431,
+     "s_hi": 0.9342411325208696,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.9339785754638797,
+     "s_lo": 0.9337160921953431,
+     "s_hi": 0.9342411325208696,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.8445701777720166,
+     "s_lo": 0.8443328216413795,
+     "s_hi": 0.8448076006274468,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.6502949052965956,
+     "median_s_star": 0.7939264546529601,
+     "max_s_star": 0.9334536826945226
+    }
+   },
+   "gain_vs_rr_pct": 10.59,
+   "gain_vs_upstream_pct": 0.0,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 17.64
+  },
+  {
+   "id": "rack_16gpu/nominal_sym/flow_60pct",
+   "rack": "rack_16gpu",
+   "fault": "nominal_sym",
+   "flow_pct": 60,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.32845773383967947,
+     "s_lo": 0.32836542480623987,
+     "s_hi": 0.328550068822738,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.32845773383967947,
+     "s_lo": 0.32836542480623987,
+     "s_hi": 0.328550068822738,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.32845773383967947,
+     "s_lo": 0.32836542480623987,
+     "s_hi": 0.328550068822738,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.27826463051456296,
+     "s_lo": 0.27818642763962087,
+     "s_hi": 0.27834285537364606,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.18606013010726175,
+     "median_s_star": 0.2781082467426414,
+     "max_s_star": 0.32845773383967947
+    }
+   },
+   "gain_vs_rr_pct": 18.04,
+   "gain_vs_upstream_pct": 0.0,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 18.1
+  },
+  {
+   "id": "rack_16gpu/fouled_25pct/flow_100pct",
+   "rack": "rack_16gpu",
+   "fault": "fouled_25pct",
+   "flow_pct": 100,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 1.0749099186221387,
+     "s_lo": 1.0746078283213176,
+     "s_hi": 1.075212093845615,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 1.0749099186221387,
+     "s_lo": 1.0746078283213176,
+     "s_hi": 1.075212093845615,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.103867455403075,
+     "s_lo": 0.10383826472364723,
+     "s_hi": 0.1038966542884928,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.103867455403075,
+     "s_lo": 0.10383826472364723,
+     "s_hi": 0.1038966542884928,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.07388057612544853,
+     "median_s_star": 0.10522792989570498,
+     "max_s_star": 0.9297876836941572
+    }
+   },
+   "gain_vs_rr_pct": 934.89,
+   "gain_vs_upstream_pct": 934.89,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 921.51
+  },
+  {
+   "id": "rack_16gpu/fouled_25pct/flow_60pct",
+   "rack": "rack_16gpu",
+   "fault": "fouled_25pct",
+   "flow_pct": 60,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.40032894512495465,
+     "s_lo": 0.4002164375656094,
+     "s_hi": 0.40044148431206356,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.40032894512495465,
+     "s_lo": 0.4002164375656094,
+     "s_hi": 0.40044148431206356,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.015265668255357337,
+     "s_lo": 0.01526137802578963,
+     "s_hi": 0.0152699596909806,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.015265668255357337,
+     "s_lo": 0.01526137802578963,
+     "s_hi": 0.0152699596909806,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.008809399169038112,
+     "median_s_star": 0.014968245529464337,
+     "max_s_star": 0.3066862716921236
+    }
+   },
+   "gain_vs_rr_pct": 2522.41,
+   "gain_vs_upstream_pct": 2522.41,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 2574.52
+  },
+  {
+   "id": "rack_16gpu/valve_fault_asymm/flow_100pct",
+   "rack": "rack_16gpu",
+   "fault": "valve_fault_asymm",
+   "flow_pct": 100,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 1.1622715764490954,
+     "s_lo": 1.1619449342216095,
+     "s_hi": 1.162598310501195,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 1.1622715764490954,
+     "s_lo": 1.1619449342216095,
+     "s_hi": 1.162598310501195,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.17888069623610908,
+     "s_lo": 0.17883042400175636,
+     "s_hi": 0.17893098260283086,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.17878016589580092,
+     "s_lo": 0.17872992191427217,
+     "s_hi": 0.17883042400175636,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.12809847080304557,
+     "median_s_star": 0.20177878985970493,
+     "max_s_star": 1.0858419138786193
+    }
+   },
+   "gain_vs_rr_pct": 550.11,
+   "gain_vs_upstream_pct": 549.75,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 476.01
+  },
+  {
+   "id": "rack_16gpu/valve_fault_asymm/flow_60pct",
+   "rack": "rack_16gpu",
+   "fault": "valve_fault_asymm",
+   "flow_pct": 60,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.4464576546132211,
+     "s_lo": 0.4463321831436129,
+     "s_hi": 0.44658316135496584,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.4464576546132211,
+     "s_lo": 0.4463321831436129,
+     "s_hi": 0.44658316135496584,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.03204330508166342,
+     "s_lo": 0.032034299702232344,
+     "s_hi": 0.03205231299265784,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.03204330508166342,
+     "s_lo": 0.032034299702232344,
+     "s_hi": 0.03205231299265784,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.015816000851514134,
+     "median_s_star": 0.0371489282689003,
+     "max_s_star": 0.35355901398993694
+    }
+   },
+   "gain_vs_rr_pct": 1293.29,
+   "gain_vs_upstream_pct": 1293.29,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 1101.8
+  },
+  {
+   "id": "rack_72gpu_nvl72/nominal_sym/flow_100pct",
+   "rack": "rack_72gpu_nvl72",
+   "fault": "nominal_sym",
+   "flow_pct": 100,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.7846090629369935,
+     "s_lo": 0.7843885581451563,
+     "s_hi": 0.7848296297164296,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.7846090629369935,
+     "s_lo": 0.7843885581451563,
+     "s_hi": 0.7848296297164296,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.7846090629369935,
+     "s_lo": 0.7843885581451563,
+     "s_hi": 0.7848296297164296,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.5527817684517916,
+     "s_lo": 0.5526264158889145,
+     "s_hi": 0.5529371646868823,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.5552733572354298,
+     "median_s_star": 0.6100991329370684,
+     "max_s_star": 0.6729811961024135
+    }
+   },
+   "gain_vs_rr_pct": 41.94,
+   "gain_vs_upstream_pct": 0.0,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 28.6
+  },
+  {
+   "id": "rack_72gpu_nvl72/nominal_sym/flow_60pct",
+   "rack": "rack_72gpu_nvl72",
+   "fault": "nominal_sym",
+   "flow_pct": 60,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.27936178191288047,
+     "s_lo": 0.2792832706969414,
+     "s_hi": 0.27944031519964035,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.27936178191288047,
+     "s_lo": 0.2792832706969414,
+     "s_hi": 0.27944031519964035,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.27936178191288047,
+     "s_lo": 0.2792832706969414,
+     "s_hi": 0.27944031519964035,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.15976851954746002,
+     "s_lo": 0.1597236185568787,
+     "s_hi": 0.1598134331604636,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.16039846038580682,
+     "median_s_star": 0.18595559433227046,
+     "max_s_star": 0.2051794158623143
+    }
+   },
+   "gain_vs_rr_pct": 74.85,
+   "gain_vs_upstream_pct": 0.0,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 50.23
+  },
+  {
+   "id": "rack_72gpu_nvl72/fouled_25pct/flow_100pct",
+   "rack": "rack_72gpu_nvl72",
+   "fault": "fouled_25pct",
+   "flow_pct": 100,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.8834195220479324,
+     "s_lo": 0.8831712477836957,
+     "s_hi": 0.8836678661062328,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.8834195220479324,
+     "s_lo": 0.8831712477836957,
+     "s_hi": 0.8836678661062328,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.08715807248508814,
+     "s_lo": 0.08713357777359663,
+     "s_hi": 0.08718257408245425,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.054937407864386965,
+     "s_lo": 0.05492196837705825,
+     "s_hi": 0.05495285169201477,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.0549992092288957,
+     "median_s_star": 0.0703146739152698,
+     "max_s_star": 0.09741985098616533
+    }
+   },
+   "gain_vs_rr_pct": 1508.05,
+   "gain_vs_upstream_pct": 913.58,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 1156.38
+  },
+  {
+   "id": "rack_72gpu_nvl72/fouled_25pct/flow_60pct",
+   "rack": "rack_72gpu_nvl72",
+   "fault": "fouled_25pct",
+   "flow_pct": 60,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.3312391042707654,
+     "s_lo": 0.33114601356714524,
+     "s_hi": 0.3313322211437452,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.3312391042707654,
+     "s_lo": 0.33114601356714524,
+     "s_hi": 0.3313322211437452,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.012680880620520444,
+     "s_lo": 0.01267731681394004,
+     "s_hi": 0.012684445428946709,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.006010777666173748,
+     "s_lo": 0.0060090884105422895,
+     "s_hi": 0.006012467396683324,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.006014157602204512,
+     "median_s_star": 0.008849106339955925,
+     "max_s_star": 0.012709427163281961
+    }
+   },
+   "gain_vs_rr_pct": 5410.75,
+   "gain_vs_upstream_pct": 2512.11,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 3643.19
+  },
+  {
+   "id": "rack_72gpu_nvl72/valve_fault_asymm/flow_100pct",
+   "rack": "rack_72gpu_nvl72",
+   "fault": "valve_fault_asymm",
+   "flow_pct": 100,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.9456011850647115,
+     "s_lo": 0.9453354354037361,
+     "s_hi": 0.945867009432378,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.9456011850647115,
+     "s_lo": 0.9453354354037361,
+     "s_hi": 0.945867009432378,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.14775958547469606,
+     "s_lo": 0.14771805944832683,
+     "s_hi": 0.14780112317472843,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.0814724435818243,
+     "s_lo": 0.08144954674687667,
+     "s_hi": 0.08149534685345662,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.0816099598252375,
+     "median_s_star": 0.10590156080618877,
+     "max_s_star": 0.1478426725517056
+    }
+   },
+   "gain_vs_rr_pct": 1060.64,
+   "gain_vs_upstream_pct": 539.96,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 792.91
+  },
+  {
+   "id": "rack_72gpu_nvl72/valve_fault_asymm/flow_60pct",
+   "rack": "rack_72gpu_nvl72",
+   "fault": "valve_fault_asymm",
+   "flow_pct": 60,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.36445633856806325,
+     "s_lo": 0.3643539125665474,
+     "s_hi": 0.3645587933632476,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.36445633856806325,
+     "s_lo": 0.3643539125665474,
+     "s_hi": 0.3645587933632476,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.02608445913164224,
+     "s_lo": 0.026077128413068227,
+     "s_hi": 0.02609179191100431,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.00996912924745762,
+     "s_lo": 0.009966327545472073,
+     "s_hi": 0.00997193173704863,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.00998034393366884,
+     "median_s_star": 0.01608951621956428,
+     "max_s_star": 0.03035986280632363
+    }
+   },
+   "gain_vs_rr_pct": 3555.85,
+   "gain_vs_upstream_pct": 1297.22,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 2165.18
+  }
+ ],
+ "beta_sensitivity": [
+  {
+   "gamma": 0.8,
+   "z_s_star": 1.0719,
+   "upstream_s_star": 0.0683,
+   "gain_pct": 1469.64,
+   "certified": true
+  },
+  {
+   "gamma": 1.0,
+   "z_s_star": 0.4003,
+   "upstream_s_star": 0.0153,
+   "gain_pct": 2522.41,
+   "certified": true
+  },
+  {
+   "gamma": 1.2,
+   "z_s_star": 0.1557,
+   "upstream_s_star": 0.0036,
+   "gain_pct": 4283.75,
+   "certified": true
+  }
+ ],
+ "evaluation": {
+  "verdict": "FAIL",
+  "b1_pass": true,
+  "b1_min_vs_rr_pct": 10.59,
+  "b1_min_vs_rand_med_pct": 17.64,
+  "b2_pass": false,
+  "b2_min_vs_upstream_pct": 539.96,
+  "b2_min_vs_coolest_pct": 0.0,
+  "b2_strict_over_coolest_cells": 0,
+  "b3_pass": true
+ },
+ "wall_s": 544.29,
+ "complete": true
+}

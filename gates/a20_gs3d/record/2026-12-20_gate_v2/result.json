@@ -1,0 +1,456 @@
+{
+ "asap7_synth": {
+  "area_um2": 353.4192,
+  "seq_area_pct": 3.54,
+  "crit_path_ps": 2037.355,
+  "p_dyn_1ghz_W": 0.0290793,
+  "p_leak_25c_W": 1.837482e-07
+ },
+ "pe": {
+  "e_blend_pj": 29.0793,
+  "f_max_MHz": 490.83,
+  "n_pe": {
+   "planar_2d": 500,
+   "f2f_lol": 1000,
+   "f2f_sram_on_logic": 750,
+   "f2f_logic_on_sram": 750,
+   "m3d_sram_on_logic": 750
+  }
+ },
+ "htc_info": {
+  "f2f": {
+   "htc_nom": 52922149.4,
+   "htc_passive_ar": 2646107.5
+  },
+  "m3d": {
+   "htc_nom": 52922149.4,
+   "htc_passive_ar": 2646107.5
+  }
+ },
+ "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+ "rtl_verification": {
+  "rtl_structure_ok": true,
+  "n_seqs": 100,
+  "max_abs_err": 0.00097,
+  "early_stop_matches": 98
+ },
+ "regimes": {
+  "active_edge_358K": {
+   "truck_1080p_1.0M": {
+    "planar_2d": {
+     "fps_ideal": 274.1,
+     "p_logic_W": 2.449,
+     "p_sram_W": 0.032,
+     "p_dram_W": 1.031,
+     "p_total_sys_W": 3.512,
+     "s_star": 74.74,
+     "certified": true,
+     "nom_peak_rise_K": 5.48,
+     "throttle": 1.0,
+     "fps_sustained": 274.1,
+     "fps_per_W": 78.06
+    },
+    "f2f_lol": {
+     "fps_ideal": 488.3,
+     "p_logic_W": 4.362,
+     "p_sram_W": 0.086,
+     "p_dram_W": 1.404,
+     "p_total_sys_W": 5.852,
+     "s_star": 80.75,
+     "certified": true,
+     "nom_peak_rise_K": 8.63,
+     "throttle": 1.0,
+     "fps_sustained": 488.3,
+     "fps_per_W": 83.43
+    },
+    "f2f_sram_on_logic": {
+     "fps_ideal": 1198.3,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.206,
+     "p_dram_W": 0.928,
+     "p_total_sys_W": 11.838,
+     "s_star": 51.39,
+     "certified": true,
+     "nom_peak_rise_K": 23.63,
+     "throttle": 1.0,
+     "fps_sustained": 1198.3,
+     "fps_per_W": 101.22
+    },
+    "f2f_logic_on_sram": {
+     "fps_ideal": 1198.3,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.206,
+     "p_dram_W": 0.928,
+     "p_total_sys_W": 11.838,
+     "s_star": 56.75,
+     "certified": true,
+     "nom_peak_rise_K": 18.57,
+     "throttle": 1.0,
+     "fps_sustained": 1198.3,
+     "fps_per_W": 101.22
+    },
+    "m3d_sram_on_logic": {
+     "fps_ideal": 1198.3,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.211,
+     "p_dram_W": 0.795,
+     "p_total_sys_W": 11.711,
+     "s_star": 60.07,
+     "certified": true,
+     "nom_peak_rise_K": 19.61,
+     "throttle": 1.0,
+     "fps_sustained": 1198.3,
+     "fps_per_W": 102.33
+    }
+   },
+   "train_1440p_1.8M": {
+    "planar_2d": {
+     "fps_ideal": 126.0,
+     "p_logic_W": 2.204,
+     "p_sram_W": 0.032,
+     "p_dram_W": 1.031,
+     "p_total_sys_W": 3.267,
+     "s_star": 76.07,
+     "certified": true,
+     "nom_peak_rise_K": 4.95,
+     "throttle": 1.0,
+     "fps_sustained": 126.0,
+     "fps_per_W": 38.58
+    },
+    "f2f_lol": {
+     "fps_ideal": 224.5,
+     "p_logic_W": 3.926,
+     "p_sram_W": 0.086,
+     "p_dram_W": 1.404,
+     "p_total_sys_W": 5.416,
+     "s_star": 82.93,
+     "certified": true,
+     "nom_peak_rise_K": 7.79,
+     "throttle": 1.0,
+     "fps_sustained": 224.5,
+     "fps_per_W": 41.45
+    },
+    "f2f_sram_on_logic": {
+     "fps_ideal": 612.2,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.229,
+     "p_dram_W": 1.031,
+     "p_total_sys_W": 11.964,
+     "s_star": 51.32,
+     "certified": true,
+     "nom_peak_rise_K": 23.67,
+     "throttle": 1.0,
+     "fps_sustained": 612.2,
+     "fps_per_W": 51.17
+    },
+    "f2f_logic_on_sram": {
+     "fps_ideal": 612.2,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.229,
+     "p_dram_W": 1.031,
+     "p_total_sys_W": 11.964,
+     "s_star": 56.67,
+     "certified": true,
+     "nom_peak_rise_K": 18.6,
+     "throttle": 1.0,
+     "fps_sustained": 612.2,
+     "fps_per_W": 51.17
+    },
+    "m3d_sram_on_logic": {
+     "fps_ideal": 612.2,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.234,
+     "p_dram_W": 0.883,
+     "p_total_sys_W": 11.822,
+     "s_star": 59.99,
+     "certified": true,
+     "nom_peak_rise_K": 19.65,
+     "throttle": 1.0,
+     "fps_sustained": 612.2,
+     "fps_per_W": 51.78
+    }
+   },
+   "drjohnson_4k_3.0M": {
+    "planar_2d": {
+     "fps_ideal": 60.9,
+     "p_logic_W": 1.861,
+     "p_sram_W": 0.032,
+     "p_dram_W": 1.031,
+     "p_total_sys_W": 2.924,
+     "s_star": 78.02,
+     "certified": true,
+     "nom_peak_rise_K": 4.21,
+     "throttle": 1.0,
+     "fps_sustained": 60.9,
+     "fps_per_W": 20.83
+    },
+    "f2f_lol": {
+     "fps_ideal": 108.5,
+     "p_logic_W": 3.315,
+     "p_sram_W": 0.086,
+     "p_dram_W": 1.404,
+     "p_total_sys_W": 4.805,
+     "s_star": 86.14,
+     "certified": true,
+     "nom_peak_rise_K": 6.62,
+     "throttle": 1.0,
+     "fps_sustained": 108.5,
+     "fps_per_W": 22.58
+    },
+    "f2f_sram_on_logic": {
+     "fps_ideal": 350.4,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.271,
+     "p_dram_W": 1.221,
+     "p_total_sys_W": 12.196,
+     "s_star": 51.21,
+     "certified": true,
+     "nom_peak_rise_K": 23.74,
+     "throttle": 1.0,
+     "fps_sustained": 350.4,
+     "fps_per_W": 28.73
+    },
+    "f2f_logic_on_sram": {
+     "fps_ideal": 350.4,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.271,
+     "p_dram_W": 1.221,
+     "p_total_sys_W": 12.196,
+     "s_star": 56.51,
+     "certified": true,
+     "nom_peak_rise_K": 18.67,
+     "throttle": 1.0,
+     "fps_sustained": 350.4,
+     "fps_per_W": 28.73
+    },
+    "m3d_sram_on_logic": {
+     "fps_ideal": 350.4,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.277,
+     "p_dram_W": 1.046,
+     "p_total_sys_W": 12.028,
+     "s_star": 59.86,
+     "certified": true,
+     "nom_peak_rise_K": 19.72,
+     "throttle": 1.0,
+     "fps_sustained": 350.4,
+     "fps_per_W": 29.13
+    }
+   }
+  },
+  "passive_ar_leaky_358K": {
+   "truck_1080p_1.0M": {
+    "planar_2d": {
+     "fps_ideal": 274.1,
+     "p_logic_W": 2.449,
+     "p_sram_W": 0.032,
+     "p_dram_W": 1.031,
+     "p_total_sys_W": 3.512,
+     "s_star": 74.32,
+     "certified": true,
+     "nom_peak_rise_K": 5.51,
+     "throttle": 1.0,
+     "fps_sustained": 274.1,
+     "fps_per_W": 78.06
+    },
+    "f2f_lol": {
+     "fps_ideal": 488.3,
+     "p_logic_W": 4.362,
+     "p_sram_W": 0.086,
+     "p_dram_W": 1.404,
+     "p_total_sys_W": 5.852,
+     "s_star": 80.18,
+     "certified": true,
+     "nom_peak_rise_K": 8.68,
+     "throttle": 1.0,
+     "fps_sustained": 488.3,
+     "fps_per_W": 83.43
+    },
+    "f2f_sram_on_logic": {
+     "fps_ideal": 1198.3,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.206,
+     "p_dram_W": 0.928,
+     "p_total_sys_W": 11.838,
+     "s_star": 36.53,
+     "certified": true,
+     "nom_peak_rise_K": 23.83,
+     "throttle": 1.0,
+     "fps_sustained": 1198.3,
+     "fps_per_W": 101.22
+    },
+    "f2f_logic_on_sram": {
+     "fps_ideal": 1198.3,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.206,
+     "p_dram_W": 0.928,
+     "p_total_sys_W": 11.838,
+     "s_star": 35.59,
+     "certified": true,
+     "nom_peak_rise_K": 18.77,
+     "throttle": 1.0,
+     "fps_sustained": 1198.3,
+     "fps_per_W": 101.22
+    },
+    "m3d_sram_on_logic": {
+     "fps_ideal": 1198.3,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.211,
+     "p_dram_W": 0.795,
+     "p_total_sys_W": 11.711,
+     "s_star": 40.3,
+     "certified": true,
+     "nom_peak_rise_K": 19.81,
+     "throttle": 1.0,
+     "fps_sustained": 1198.3,
+     "fps_per_W": 102.33
+    }
+   },
+   "train_1440p_1.8M": {
+    "planar_2d": {
+     "fps_ideal": 126.0,
+     "p_logic_W": 2.204,
+     "p_sram_W": 0.032,
+     "p_dram_W": 1.031,
+     "p_total_sys_W": 3.267,
+     "s_star": 75.69,
+     "certified": true,
+     "nom_peak_rise_K": 4.98,
+     "throttle": 1.0,
+     "fps_sustained": 126.0,
+     "fps_per_W": 38.58
+    },
+    "f2f_lol": {
+     "fps_ideal": 224.5,
+     "p_logic_W": 3.926,
+     "p_sram_W": 0.086,
+     "p_dram_W": 1.404,
+     "p_total_sys_W": 5.416,
+     "s_star": 82.35,
+     "certified": true,
+     "nom_peak_rise_K": 7.83,
+     "throttle": 1.0,
+     "fps_sustained": 224.5,
+     "fps_per_W": 41.45
+    },
+    "f2f_sram_on_logic": {
+     "fps_ideal": 612.2,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.229,
+     "p_dram_W": 1.031,
+     "p_total_sys_W": 11.964,
+     "s_star": 36.47,
+     "certified": true,
+     "nom_peak_rise_K": 23.87,
+     "throttle": 1.0,
+     "fps_sustained": 612.2,
+     "fps_per_W": 51.17
+    },
+    "f2f_logic_on_sram": {
+     "fps_ideal": 612.2,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.229,
+     "p_dram_W": 1.031,
+     "p_total_sys_W": 11.964,
+     "s_star": 35.54,
+     "certified": true,
+     "nom_peak_rise_K": 18.8,
+     "throttle": 1.0,
+     "fps_sustained": 612.2,
+     "fps_per_W": 51.17
+    },
+    "m3d_sram_on_logic": {
+     "fps_ideal": 612.2,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.234,
+     "p_dram_W": 0.883,
+     "p_total_sys_W": 11.822,
+     "s_star": 40.27,
+     "certified": true,
+     "nom_peak_rise_K": 19.85,
+     "throttle": 1.0,
+     "fps_sustained": 612.2,
+     "fps_per_W": 51.78
+    }
+   },
+   "drjohnson_4k_3.0M": {
+    "planar_2d": {
+     "fps_ideal": 60.9,
+     "p_logic_W": 1.861,
+     "p_sram_W": 0.032,
+     "p_dram_W": 1.031,
+     "p_total_sys_W": 2.924,
+     "s_star": 77.63,
+     "certified": true,
+     "nom_peak_rise_K": 4.23,
+     "throttle": 1.0,
+     "fps_sustained": 60.9,
+     "fps_per_W": 20.83
+    },
+    "f2f_lol": {
+     "fps_ideal": 108.5,
+     "p_logic_W": 3.315,
+     "p_sram_W": 0.086,
+     "p_dram_W": 1.404,
+     "p_total_sys_W": 4.805,
+     "s_star": 85.54,
+     "certified": true,
+     "nom_peak_rise_K": 6.66,
+     "throttle": 1.0,
+     "fps_sustained": 108.5,
+     "fps_per_W": 22.58
+    },
+    "f2f_sram_on_logic": {
+     "fps_ideal": 350.4,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.271,
+     "p_dram_W": 1.221,
+     "p_total_sys_W": 12.196,
+     "s_star": 36.37,
+     "certified": true,
+     "nom_peak_rise_K": 23.94,
+     "throttle": 1.0,
+     "fps_sustained": 350.4,
+     "fps_per_W": 28.73
+    },
+    "f2f_logic_on_sram": {
+     "fps_ideal": 350.4,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.271,
+     "p_dram_W": 1.221,
+     "p_total_sys_W": 12.196,
+     "s_star": 35.44,
+     "certified": true,
+     "nom_peak_rise_K": 18.88,
+     "throttle": 1.0,
+     "fps_sustained": 350.4,
+     "fps_per_W": 28.73
+    },
+    "m3d_sram_on_logic": {
+     "fps_ideal": 350.4,
+     "p_logic_W": 10.705,
+     "p_sram_W": 0.277,
+     "p_dram_W": 1.046,
+     "p_total_sys_W": 12.028,
+     "s_star": 40.16,
+     "certified": true,
+     "nom_peak_rise_K": 19.92,
+     "throttle": 1.0,
+     "fps_sustained": 350.4,
+     "fps_per_W": 29.13
+    }
+   }
+  }
+ },
+ "evaluation": {
+  "verdict": "FAIL",
+  "b1_pass": false,
+  "b1_min_vs_2d": 1.3,
+  "b1_min_vs_lol": 1.21,
+  "b2_pass": true,
+  "b3_pass": true,
+  "b3_max_abs_err": 0.00097
+ },
+ "wall_s": 149.54,
+ "complete": true
+}

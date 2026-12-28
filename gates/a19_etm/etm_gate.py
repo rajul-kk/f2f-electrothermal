@@ -18,29 +18,31 @@ import scipy.sparse as sp
 import scipy.sparse.linalg as sla
 from f2fet import _g4 as g4
 from f2fet import _g4b as dp
+from f2fet import default_opentsense_root
 from f2fet.margin import load_leak_curve
 from opentsense.thermal import electrothermal as et
 from opentsense.thermal import runaway
 
 jax.config.update("jax_enable_x64", True)
 
-G92E = "D:/Work/FYP-search/fyp/opentsense/gates/g92e/record/asap7/result.json"
+G92E = str(default_opentsense_root() / "gates/g92e/record/asap7/result.json")
 T_AMB_K = 318.15
 DIE_MM = 20.0
 NX = 16
-# 5 physical layers: (name, thickness_m, k0_W_mK, is_silicon)
+# 5 physical layers (bottom PCB side -> top flip-chip heatsink side): (name, thickness_m, k0_W_mK, is_silicon)
 LAYERS = (
-    ("si_chiplet", 100e-6, 130.0, True),
-    ("ubump_uf", 25e-6, 3.5, False),
-    ("si_interp", 100e-6, 130.0, True),
     ("substrate", 500e-6, 1.5, False),
+    ("si_interp", 100e-6, 130.0, True),
+    ("ubump_uf", 25e-6, 3.5, False),
+    ("si_chiplet", 100e-6, 130.0, True),
     ("tim_spreader", 150e-6, 6.0, False),
 )
-HTC_SINK = 12000.0  # W/m^2-K liquid/vapor-chamber sink
+ACTIVE_PLANE = 3
+HTC_SINK = 12000.0  # W/m^2-K liquid/vapor-chamber sink on top of TIM/spreader
 
 
 def build_interposer_fv(nx=NX, die_mm=DIE_MM, htc=HTC_SINK, k_scale_si=1.0):
-    """Build 5-layer 3D finite-volume conductance matrix (f2fet/PACT topology) and return top-layer R (nx^2, nx^2)."""
+    """Build 5-layer 3D flip-chip finite-volume conductance matrix and return active-chiplet R (nx^2, nx^2)."""
     L = die_mm * 1e-3
     dx = L / nx
     area = dx * dx
@@ -67,7 +69,7 @@ def build_interposer_fv(nx=NX, die_mm=DIE_MM, htc=HTC_SINK, k_scale_si=1.0):
             kp2 = k2 * (k_scale_si if is_si2 else 1.0)
             r_z = (0.5 * th / kp + 0.5 * th2 / kp2) / area
             add_edge(idx[p], idx[p + 1], 1.0 / r_z)
-    # Bottom plane convective sink to ambient
+    # Top plane (TIM/spreader) convective sink to ambient
     _, th_b, k_b, _ = LAYERS[-1]
     g_sink = 1.0 / ((0.5 * th_b / k_b + 1.0 / htc) / area)
     sink_nodes = idx[-1].ravel()
@@ -77,19 +79,18 @@ def build_interposer_fv(nx=NX, die_mm=DIE_MM, htc=HTC_SINK, k_scale_si=1.0):
 
     A = sp.coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(n_tot, n_tot)).tocsc()
     lu = sla.splu(A, permc_spec="MMD_AT_PLUS_A")
+    s0, s1 = ACTIVE_PLANE * n_xy, (ACTIVE_PLANE + 1) * n_xy
     B = np.zeros((n_tot, n_xy), dtype=float)
-    B[:n_xy, :] = np.eye(n_xy)
-    R_top = lu.solve(B)[:n_xy, :]
-    return R_top
+    B[s0:s1, :] = np.eye(n_xy)
+    return lu.solve(B)[s0:s1, :]
 
 
 def analytical_1d_stack_R(die_mm=DIE_MM, htc=HTC_SINK):
-    """Exact 1-D series thermal resistance (K/W) of the 5-layer interposer stack under uniform flux."""
+    """Exact 1-D series thermal resistance (K/W) from active chiplet plane to top heatsink under uniform flux."""
     area = (die_mm * 1e-3) ** 2
-    r_cond = sum(th / (k0 * area) for _, th, k0, _ in LAYERS)
-    # Note: top active node sits at midpoint of layer 0, so subtract half of layer 0 conduction
-    r_cond -= 0.5 * LAYERS[0][1] / (LAYERS[0][2] * area)
-    return r_cond + 1.0 / (htc * area)
+    _, th_c, k_c, _ = LAYERS[ACTIVE_PLANE]
+    _, th_t, k_t, _ = LAYERS[ACTIVE_PLANE + 1]
+    return (0.5 * th_c / k_c + th_t / k_t + 1.0 / htc) / area
 
 
 def build_kirchhoff_plate_operator(nx=NX, die_mm=DIE_MM):
@@ -155,9 +156,9 @@ def eval_certified_sstar(R_np, dyn_np, an_np, curve, t_amb=T_AMB_K):
     r_op = runaway.operator(R_np)
     n = len(dyn_np)
     mk = lambda s: et.LeakModel(g4.TEMPS_C, an_np[:, None] * curve[None, :], np.arange(n), n, s)
-    for lo in (1e-3, 1.3e-3, 7e-4, 1e-4, 5e-3):
+    for lo in (1e-6, 1.3e-6, 7e-7, 1e-4, 1e-3):
         try:
-            b = g4._certified_bracket(r_op, dyn_np, mk, t_amb, lo=lo, hi=1e5, rtol=1e-3, max_it=800, t_cap=dp.T_CAP)
+            b = g4._certified_bracket(r_op, dyn_np, mk, t_amb, lo=lo, hi=1e7, rtol=1e-3, max_it=800, t_cap=dp.T_CAP)
             return float(b["s_star"]), bool(dp.certified(b))
         except RuntimeError as e:
             if "not converged" not in str(e):
@@ -284,9 +285,9 @@ def optimize_interposer(n_logic, n_hbm, mode, R_fv, W_op, curve, steps=220, lr=0
         "peak_rise_K": round(pk_rise, 2),
         "warpage_max_um": round(float(np.max(w_um)), 2),
         "suhir_shear_MPa": round(suhir_shear_mpa(pk_rise), 3),
-        "s_star_fixed": round(s_fix, 3),
+        "s_star_fixed": round(s_fix, 6),
         "certified_fixed": cert_fix,
-        "s_star_kt": round(s_kt, 3),
+        "s_star_kt": round(s_kt, 6),
         "certified_kt": cert_kt,
         "grad_rel_err": float(f"{grad_err:.2e}"),
     }

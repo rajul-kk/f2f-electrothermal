@@ -14,11 +14,12 @@ from pathlib import Path
 import numpy as np
 from f2fet import _g4 as g4
 from f2fet import _g4b as dp
+from f2fet import default_opentsense_root
 from f2fet.margin import load_leak_curve
 from opentsense.thermal import electrothermal as et
 from opentsense.thermal import runaway
 
-G92E = "D:/Work/FYP-search/fyp/opentsense/gates/g92e/record/asap7/result.json"
+G92E = str(default_opentsense_root() / "gates/g92e/record/asap7/result.json")
 T_IN_K = 318.15            # 45 C facility liquid inlet (Blackwell/Rubin warm-water loop)
 R_CP_NOM = 0.028           # K/W cold-plate junction-to-coolant resistance at nominal flow
 MCP_BRANCH_NOM = 260.0     # W/K branch heat capacity rate (~0.068 kg/s PG25 water-glycol, cp=3850 J/kg-K)

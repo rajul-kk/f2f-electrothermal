@@ -19,6 +19,7 @@ import jax.numpy as jnp
 import numpy as np
 from f2fet import _g4 as g4
 from f2fet import _g4b as dp
+from f2fet import default_opentsense_root
 from f2fet.margin import load_leak_curve, load_operator_verified, load_power_verified
 from opentsense.thermal import electrothermal as et
 from opentsense.thermal import runaway
@@ -26,7 +27,7 @@ from opentsense.thermal import runaway
 jax.config.update("jax_enable_x64", True)
 
 REPO = Path(__file__).resolve().parents[2]
-G92E = "D:/Work/FYP-search/fyp/opentsense/gates/g92e/record/asap7/result.json"
+G92E = str(default_opentsense_root() / "gates/g92e/record/asap7/result.json")
 T_AMB_K = 318.15
 
 

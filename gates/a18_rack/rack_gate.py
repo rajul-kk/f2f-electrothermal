@@ -14,11 +14,12 @@ from pathlib import Path
 import numpy as np
 from f2fet import _g4 as g4
 from f2fet import _g4b as dp
+from f2fet import default_opentsense_root
 from f2fet.margin import load_leak_curve
 from opentsense.thermal import electrothermal as et
 from opentsense.thermal import runaway
 
-G92E = "D:/Work/FYP-search/fyp/opentsense/gates/g92e/record/asap7/result.json"
+G92E = str(default_opentsense_root() / "gates/g92e/record/asap7/result.json")
 T_IN_K = 318.15
 R_JC_LOGIC = 0.018
 R_JC_HBM = 0.035

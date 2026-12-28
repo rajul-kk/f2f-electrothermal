@@ -1,0 +1,94 @@
+{
+ "boundary_condition": "free_edge_unconstrained_bga",
+ "kt_solver": "tools/f2fet/kt.py exact per-edge Kirchhoff Newton",
+ "free_edge_dome_rel_err": 4.98e-16,
+ "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+ "benchmarks": {
+  "interposer_6ch": [
+   {
+    "mode": "wirelength_only",
+    "wirelength_mm": 29.526,
+    "peak_rise_K": 271.1,
+    "free_edge_warpage_ptp_um": 257.98,
+    "s_star_fixed": 0.004488,
+    "certified_fixed": true,
+    "s_star_kt_exact": 0.000412,
+    "certified_kt_exact": true
+   },
+   {
+    "mode": "peakT_only",
+    "wirelength_mm": 55.924,
+    "peak_rise_K": 166.03,
+    "free_edge_warpage_ptp_um": 195.66,
+    "s_star_fixed": 0.177709,
+    "certified_fixed": true,
+    "s_star_kt_exact": 0.046609,
+    "certified_kt_exact": true
+   },
+   {
+    "mode": "warpage_only",
+    "wirelength_mm": 85.456,
+    "peak_rise_K": 244.92,
+    "free_edge_warpage_ptp_um": 107.66,
+    "s_star_fixed": 0.009855,
+    "certified_fixed": true,
+    "s_star_kt_exact": 0.001474,
+    "certified_kt_exact": true
+   },
+   {
+    "mode": "joint_warpage_sstar",
+    "wirelength_mm": 66.909,
+    "peak_rise_K": 169.19,
+    "free_edge_warpage_ptp_um": 158.96,
+    "s_star_fixed": 0.184491,
+    "certified_fixed": true,
+    "s_star_kt_exact": 0.040994,
+    "certified_kt_exact": true
+   }
+  ],
+  "interposer_10ch": [
+   {
+    "mode": "wirelength_only",
+    "wirelength_mm": 78.513,
+    "peak_rise_K": 282.8,
+    "free_edge_warpage_ptp_um": 355.58,
+    "s_star_fixed": 0.002456,
+    "certified_fixed": true,
+    "s_star_kt_exact": 0.000271,
+    "certified_kt_exact": true
+   },
+   {
+    "mode": "peakT_only",
+    "wirelength_mm": 109.458,
+    "peak_rise_K": 180.0,
+    "free_edge_warpage_ptp_um": 296.77,
+    "s_star_fixed": 0.104332,
+    "certified_fixed": true,
+    "s_star_kt_exact": 0.028654,
+    "certified_kt_exact": true
+   },
+   {
+    "mode": "warpage_only",
+    "wirelength_mm": 137.615,
+    "peak_rise_K": 265.76,
+    "free_edge_warpage_ptp_um": 182.51,
+    "s_star_fixed": 0.003722,
+    "certified_fixed": true,
+    "s_star_kt_exact": 0.000476,
+    "certified_kt_exact": true
+   },
+   {
+    "mode": "joint_warpage_sstar",
+    "wirelength_mm": 126.143,
+    "peak_rise_K": 183.48,
+    "free_edge_warpage_ptp_um": 213.86,
+    "s_star_fixed": 0.110917,
+    "certified_fixed": true,
+    "s_star_kt_exact": 0.024874,
+    "certified_kt_exact": true
+   }
+  ]
+ },
+ "wall_s": 996.55,
+ "complete": true
+}

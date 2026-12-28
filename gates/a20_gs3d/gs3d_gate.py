@@ -10,12 +10,13 @@ from pathlib import Path
 import numpy as np
 from f2fet import _g4 as g4
 from f2fet import _g4b as dp
+from f2fet import default_opentsense_root
 from f2fet.margin import load_leak_curve, load_operator_verified, load_power_verified
 from opentsense.thermal import electrothermal as et
 from opentsense.thermal import runaway
 
 REPO = Path(__file__).resolve().parents[2]
-G92E = "D:/Work/FYP-search/fyp/opentsense/gates/g92e/record/asap7/result.json"
+G92E = str(default_opentsense_root() / "gates/g92e/record/asap7/result.json")
 RTL_PATH = REPO / "gates/a20_gs3d/rtl/tile_blend.v"
 S_MIN = 2.0
 

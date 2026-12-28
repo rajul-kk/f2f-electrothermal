@@ -1,0 +1,548 @@
+{
+ "topology": "unseen_24gpu_48gpu_2ser_trays",
+ "workload": "hetero_leakage_8x_contrast",
+ "max_swaps_rule": "n // 2 (pre-registered)",
+ "t_in_K": 318.15,
+ "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+ "hydraulic_parity_err": 6.024469295169465e-16,
+ "schur_3n_parity_err": 2.005397656794196e-16,
+ "cells": [
+  {
+   "id": "rack_24gpu_2ser/nominal_sym/flow_100pct",
+   "rack": "rack_24gpu_2ser",
+   "fault": "nominal_sym",
+   "flow_pct": 100,
+   "swaps_accepted": 3,
+   "schedules": {
+    "z_swap": {
+     "s_star": 5.62815709283613,
+     "s_lo": 5.626575368042463,
+     "s_hi": 5.62973926227919,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 5.596606914356316,
+     "s_lo": 5.595034056354874,
+     "s_hi": 5.5981802145145485,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 5.596606914356316,
+     "s_lo": 5.595034056354874,
+     "s_hi": 5.5981802145145485,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 5.72066200559609,
+     "s_lo": 5.719054283426792,
+     "s_hi": 5.722270179723079,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 5.640826909067914,
+     "median_s_star": 5.685396295466692,
+     "max_s_star": 5.765862186260089
+    }
+   },
+   "gain_vs_rr_pct": -1.62,
+   "gain_vs_upstream_pct": 0.56,
+   "gain_vs_coolest_pct": 0.56,
+   "gain_vs_rand_med_pct": -1.01
+  },
+  {
+   "id": "rack_24gpu_2ser/nominal_sym/flow_60pct",
+   "rack": "rack_24gpu_2ser",
+   "fault": "nominal_sym",
+   "flow_pct": 60,
+   "swaps_accepted": 3,
+   "schedules": {
+    "z_swap": {
+     "s_star": 4.372673699134769,
+     "s_lo": 4.37144481261109,
+     "s_hi": 4.373902931119081,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 4.338395106480127,
+     "s_lo": 4.337175853536143,
+     "s_hi": 4.339614702176582,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 4.338395106480127,
+     "s_lo": 4.337175853536143,
+     "s_hi": 4.339614702176582,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 4.609950786033539,
+     "s_lo": 4.60865521568332,
+     "s_hi": 4.611246720590334,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 4.392382932262677,
+     "median_s_star": 4.427088793857479,
+     "max_s_star": 4.457053545307686
+    }
+   },
+   "gain_vs_rr_pct": -5.15,
+   "gain_vs_upstream_pct": 0.79,
+   "gain_vs_coolest_pct": 0.79,
+   "gain_vs_rand_med_pct": -1.23
+  },
+  {
+   "id": "rack_24gpu_2ser/multi_branch_fouled/flow_100pct",
+   "rack": "rack_24gpu_2ser",
+   "fault": "multi_branch_fouled",
+   "flow_pct": 100,
+   "swaps_accepted": 2,
+   "schedules": {
+    "z_swap": {
+     "s_star": 5.401867723219265,
+     "s_lo": 5.400349594288429,
+     "s_hi": 5.40338627892163,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 5.063697732632822,
+     "s_lo": 5.062274642246533,
+     "s_hi": 5.065121223073709,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 5.063697732632822,
+     "s_lo": 5.062274642246533,
+     "s_hi": 5.065121223073709,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 5.503013597735661,
+     "s_lo": 5.501467042992457,
+     "s_hi": 5.504560587241367,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 5.0750968671394645,
+     "median_s_star": 5.2639716928865,
+     "max_s_star": 5.831054093653098
+    }
+   },
+   "gain_vs_rr_pct": -1.84,
+   "gain_vs_upstream_pct": 6.68,
+   "gain_vs_coolest_pct": 6.68,
+   "gain_vs_rand_med_pct": 2.62
+  },
+  {
+   "id": "rack_24gpu_2ser/multi_branch_fouled/flow_60pct",
+   "rack": "rack_24gpu_2ser",
+   "fault": "multi_branch_fouled",
+   "flow_pct": 60,
+   "swaps_accepted": 2,
+   "schedules": {
+    "z_swap": {
+     "s_star": 4.078248008777421,
+     "s_lo": 4.077101866997118,
+     "s_hi": 4.079394472757419,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 3.685770759539381,
+     "s_lo": 3.684734918695216,
+     "s_hi": 3.6868068915757966,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 3.685770759539381,
+     "s_lo": 3.684734918695216,
+     "s_hi": 3.6868068915757966,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 4.338395106480127,
+     "s_lo": 4.337175853536143,
+     "s_hi": 4.339614702176582,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 3.704465768019899,
+     "median_s_star": 3.9120761075308543,
+     "max_s_star": 4.746698001740388
+    }
+   },
+   "gain_vs_rr_pct": -6.0,
+   "gain_vs_upstream_pct": 10.65,
+   "gain_vs_coolest_pct": 10.65,
+   "gain_vs_rand_med_pct": 4.25
+  },
+  {
+   "id": "rack_24gpu_2ser/valve_fault_asymm/flow_100pct",
+   "rack": "rack_24gpu_2ser",
+   "fault": "valve_fault_asymm",
+   "flow_pct": 100,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.45074473654485464,
+     "s_lo": 0.45061806024324336,
+     "s_hi": 0.4508714484573009,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.45074473654485464,
+     "s_lo": 0.45061806024324336,
+     "s_hi": 0.4508714484573009,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.39607581115988266,
+     "s_lo": 0.39596449889187924,
+     "s_hi": 0.39618715471963334,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.3814353140569037,
+     "s_lo": 0.38132811632175306,
+     "s_hi": 0.38154254192713727,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.3814353140569037,
+     "median_s_star": 0.38186440643306246,
+     "max_s_star": 0.43432755467444434
+    }
+   },
+   "gain_vs_rr_pct": 18.17,
+   "gain_vs_upstream_pct": 13.8,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 18.04
+  },
+  {
+   "id": "rack_24gpu_2ser/valve_fault_asymm/flow_60pct",
+   "rack": "rack_24gpu_2ser",
+   "fault": "valve_fault_asymm",
+   "flow_pct": 60,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.16039846038580682,
+     "s_lo": 0.16035338235804866,
+     "s_hi": 0.16044355108575536,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.16039846038580682,
+     "s_lo": 0.16035338235804866,
+     "s_hi": 0.16044355108575536,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.11218292459186666,
+     "s_lo": 0.11215139695141062,
+     "s_hi": 0.1122144610952717,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.06859677699269419,
+     "s_lo": 0.06857749870654381,
+     "s_hi": 0.06861606069829444,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.06859677699269419,
+     "median_s_star": 0.08750172234430612,
+     "max_s_star": 0.11249868886995527
+    }
+   },
+   "gain_vs_rr_pct": 133.83,
+   "gain_vs_upstream_pct": 42.98,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 83.31
+  },
+  {
+   "id": "rack_48gpu_2ser/nominal_sym/flow_100pct",
+   "rack": "rack_48gpu_2ser",
+   "fault": "nominal_sym",
+   "flow_pct": 100,
+   "swaps_accepted": 2,
+   "schedules": {
+    "z_swap": {
+     "s_star": 4.811173033594571,
+     "s_lo": 4.809820912189938,
+     "s_hi": 4.812525535103229,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 4.789584631034921,
+     "s_lo": 4.78823857678709,
+     "s_hi": 4.790931063681199,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 4.789584631034921,
+     "s_lo": 4.78823857678709,
+     "s_hi": 4.790931063681199,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 4.939984496369904,
+     "s_lo": 4.938596174077304,
+     "s_hi": 4.941373208943207,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 4.8985041076384,
+     "median_s_star": 4.926118817987923,
+     "max_s_star": 4.963780153773349
+    }
+   },
+   "gain_vs_rr_pct": -2.61,
+   "gain_vs_upstream_pct": 0.45,
+   "gain_vs_coolest_pct": 0.45,
+   "gain_vs_rand_med_pct": -2.33
+  },
+  {
+   "id": "rack_48gpu_2ser/nominal_sym/flow_60pct",
+   "rack": "rack_48gpu_2ser",
+   "fault": "nominal_sym",
+   "flow_pct": 60,
+   "swaps_accepted": 3,
+   "schedules": {
+    "z_swap": {
+     "s_star": 3.765352711479441,
+     "s_lo": 3.764294505099909,
+     "s_hi": 3.7664112153385516,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 3.740037670744227,
+     "s_lo": 3.738986578847628,
+     "s_hi": 3.7410890581204033,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 3.740037670744227,
+     "s_lo": 3.738986578847628,
+     "s_hi": 3.7410890581204033,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 4.010046549753392,
+     "s_lo": 4.008919575159955,
+     "s_hi": 4.011173841158308,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 3.829392503904985,
+     "median_s_star": 3.88468334080057,
+     "max_s_star": 3.9275001557770413
+    }
+   },
+   "gain_vs_rr_pct": -6.1,
+   "gain_vs_upstream_pct": 0.68,
+   "gain_vs_coolest_pct": 0.68,
+   "gain_vs_rand_med_pct": -3.07
+  },
+  {
+   "id": "rack_48gpu_2ser/multi_branch_fouled/flow_100pct",
+   "rack": "rack_48gpu_2ser",
+   "fault": "multi_branch_fouled",
+   "flow_pct": 100,
+   "swaps_accepted": 2,
+   "schedules": {
+    "z_swap": {
+     "s_star": 4.654217552469979,
+     "s_lo": 4.652909541485845,
+     "s_hi": 4.655525931157959,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 4.392382932262677,
+     "s_lo": 4.391148506699809,
+     "s_hi": 4.393617704843296,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 4.392382932262677,
+     "s_lo": 4.391148506699809,
+     "s_hi": 4.393617704843296,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 4.979016376158441,
+     "s_lo": 4.9776170844328655,
+     "s_hi": 4.980416061248411,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 4.429577501764778,
+     "median_s_star": 4.642458861944114,
+     "max_s_star": 4.981816139813357
+    }
+   },
+   "gain_vs_rr_pct": -6.52,
+   "gain_vs_upstream_pct": 5.96,
+   "gain_vs_coolest_pct": 5.96,
+   "gain_vs_rand_med_pct": 0.25
+  },
+  {
+   "id": "rack_48gpu_2ser/multi_branch_fouled/flow_60pct",
+   "rack": "rack_48gpu_2ser",
+   "fault": "multi_branch_fouled",
+   "flow_pct": 60,
+   "swaps_accepted": 2,
+   "schedules": {
+    "z_swap": {
+     "s_star": 3.5336031503167415,
+     "s_lo": 3.5326100743201687,
+     "s_hi": 3.5345965054836483,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 3.2296486125631065,
+     "s_lo": 3.2287409592760605,
+     "s_hi": 3.230556521006729,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 3.2296486125631065,
+     "s_lo": 3.2287409592760605,
+     "s_hi": 3.230556521006729,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 4.057666665640728,
+     "s_lo": 4.056526307995479,
+     "s_hi": 4.058807343859655,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 3.260661113008282,
+     "median_s_star": 3.490179615221894,
+     "max_s_star": 3.9629852957992786
+    }
+   },
+   "gain_vs_rr_pct": -12.92,
+   "gain_vs_upstream_pct": 9.41,
+   "gain_vs_coolest_pct": 9.41,
+   "gain_vs_rand_med_pct": 1.24
+  },
+  {
+   "id": "rack_48gpu_2ser/valve_fault_asymm/flow_100pct",
+   "rack": "rack_48gpu_2ser",
+   "fault": "valve_fault_asymm",
+   "flow_pct": 100,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.4140620516425411,
+     "s_lo": 0.41394568456138175,
+     "s_hi": 0.4141784514364405,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.4140620516425411,
+     "s_lo": 0.41394568456138175,
+     "s_hi": 0.4141784514364405,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.3640468072431014,
+     "s_lo": 0.36394449633536136,
+     "s_hi": 0.3641491469121552,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.3511819827986303,
+     "s_lo": 0.35108328739263517,
+     "s_hi": 0.3512807059495609,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.3509846197237782,
+     "median_s_star": 0.35157704194997236,
+     "max_s_star": 0.365276783832472
+    }
+   },
+   "gain_vs_rr_pct": 17.91,
+   "gain_vs_upstream_pct": 13.74,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 17.77
+  },
+  {
+   "id": "rack_48gpu_2ser/valve_fault_asymm/flow_60pct",
+   "rack": "rack_48gpu_2ser",
+   "fault": "valve_fault_asymm",
+   "flow_pct": 60,
+   "swaps_accepted": 0,
+   "schedules": {
+    "z_swap": {
+     "s_star": 0.14792580634962563,
+     "s_lo": 0.14788423360891015,
+     "s_hi": 0.14796739077713641,
+     "certified": true
+    },
+    "coolest_first": {
+     "s_star": 0.14792580634962563,
+     "s_lo": 0.14788423360891015,
+     "s_hi": 0.14796739077713641,
+     "certified": true
+    },
+    "upstream_heavy": {
+     "s_star": 0.10345953158774543,
+     "s_lo": 0.10343045555032249,
+     "s_hi": 0.10348861579893061,
+     "certified": true
+    },
+    "round_robin": {
+     "s_star": 0.06344072888733103,
+     "s_lo": 0.06342289964551098,
+     "s_hi": 0.06345856314125027,
+     "certified": true
+    },
+    "random_30": {
+     "certified_count": 30,
+     "min_s_star": 0.06344072888733103,
+     "median_s_star": 0.06354780964166264,
+     "max_s_star": 0.08106128361461941
+    }
+   },
+   "gain_vs_rr_pct": 133.17,
+   "gain_vs_upstream_pct": 42.98,
+   "gain_vs_coolest_pct": 0.0,
+   "gain_vs_rand_med_pct": 132.78
+  }
+ ],
+ "beta_sensitivity": [
+  {
+   "gamma": 1.0,
+   "z_s_star": 4.078248008777421,
+   "upstream_s_star": 3.685770759539381,
+   "certified": true
+  }
+ ],
+ "evaluation": {
+  "verdict": "FAIL",
+  "b1_pass": false,
+  "b1_min_vs_rr_pct": -12.92,
+  "b1_min_vs_rand_med_pct": -3.07,
+  "b2_pass": false,
+  "b2_min_vs_upstream_pct": 5.96,
+  "b2_min_vs_coolest_pct": 0.0,
+  "b2_strict_over_coolest_cells": 8,
+  "b3_pass": true
+ },
+ "wall_s": 189.19,
+ "complete": true
+}
