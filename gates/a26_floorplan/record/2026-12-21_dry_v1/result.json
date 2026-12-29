@@ -1,0 +1,118 @@
+{
+ "asap7_m8_m9_sheet_ohm": 0.0434,
+ "orfs_asap7_macro_designs": [
+  "riscv32i-mock-sram",
+  "swerv_wrapper",
+  "cva6",
+  "coralnpu",
+  "tinyRocket"
+ ],
+ "native_regime_rows": [
+  {
+   "design": "ibex",
+   "tiers": 2,
+   "die_side_um": 52.352,
+   "s_star_fixed": 36.9342,
+   "s_lo": 36.9225,
+   "s_hi": 36.9459,
+   "certified": true,
+   "in_operating_band_0p5_to_5": false,
+   "stack_sha256": "21dbc420e7dc31736f3c8517c2e6f72702f11ee5a708023732963afce8e4eaae"
+  },
+  {
+   "design": "tpu",
+   "tiers": 2,
+   "die_side_um": 64.8,
+   "s_star_fixed": 34.8466,
+   "s_lo": 34.8356,
+   "s_hi": 34.8576,
+   "certified": true,
+   "in_operating_band_0p5_to_5": false,
+   "stack_sha256": "625d56d7615973a10fb6e42a44da4e1a471b719790a01abcb72cf4e6135bd79b"
+  },
+  {
+   "design": "ibex",
+   "tiers": 4,
+   "die_side_um": 37.024,
+   "s_star_fixed": 4.2552,
+   "s_lo": 4.2539,
+   "s_hi": 4.2566,
+   "certified": true,
+   "in_operating_band_0p5_to_5": true,
+   "stack_sha256": "26147066c52d583221200279f0a4e95975228a652e993e8108fe79b5330165a1"
+  },
+  {
+   "design": "tpu",
+   "tiers": 4,
+   "die_side_um": 45.824,
+   "s_star_fixed": 6.3702,
+   "s_lo": 6.3682,
+   "s_hi": 6.3722,
+   "certified": true,
+   "in_operating_band_0p5_to_5": false,
+   "stack_sha256": "5a5394ff2c314d1985e778610b2934d5a59c36e91fe8bf72a3c4e50a3d1c7c9d"
+  },
+  {
+   "design": "ibex",
+   "tiers": 5,
+   "die_side_um": 33.104,
+   "s_star_fixed": 1.6406,
+   "s_lo": 1.6401,
+   "s_hi": 1.6412,
+   "certified": true,
+   "in_operating_band_0p5_to_5": true,
+   "stack_sha256": "e50ef33b676d17520590f31a6e84bf29382a073dfe4cc2a1e378014e3cf858e0"
+  },
+  {
+   "design": "tpu",
+   "tiers": 5,
+   "die_side_um": 40.976,
+   "s_star_fixed": 3.0724,
+   "s_lo": 3.0714,
+   "s_hi": 3.0733,
+   "certified": true,
+   "in_operating_band_0p5_to_5": true,
+   "stack_sha256": "edc9c61a1ecf93a908c158978f1dd17d11d0e91e4225a56edb8d82e4c936413a"
+  },
+  {
+   "design": "ibex",
+   "tiers": 6,
+   "die_side_um": 30.224,
+   "s_star_fixed": 0.616,
+   "s_lo": 0.6158,
+   "s_hi": 0.6162,
+   "certified": true,
+   "in_operating_band_0p5_to_5": true,
+   "stack_sha256": "de3625dcb44deddd64ac2176b3e368c2cd551bde28ee151fe52896ad8f8535e7"
+  },
+  {
+   "design": "tpu",
+   "tiers": 6,
+   "die_side_um": 37.408,
+   "s_star_fixed": 1.4771,
+   "s_lo": 1.4767,
+   "s_hi": 1.4776,
+   "certified": true,
+   "in_operating_band_0p5_to_5": true,
+   "stack_sha256": "5729e3fdcec17449c5d85cc098a1cce43f6fbae055ac4b1e34cd46239540fa34"
+  }
+ ],
+ "pdn_mesh_consistency": {
+  "grid_16": {
+   "s_no_pdn": 1.9394,
+   "s_with_pdn": 1.7307,
+   "pdn_drop_pct": -10.76,
+   "certified": true
+  },
+  "grid_32": {
+   "s_no_pdn": 1.9591,
+   "s_with_pdn": 1.7572,
+   "pdn_drop_pct": -10.31,
+   "certified": true
+  },
+  "drift_16_vs_32_pp": 0.45,
+  "within_1pp": true
+ },
+ "wall_s": 38.94,
+ "complete": true
+}
