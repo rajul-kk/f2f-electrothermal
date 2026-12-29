@@ -1,0 +1,138 @@
+{
+ "alpha": 0.1,
+ "f46_npz_sha256": "0e5e3462c932fc92eb98eefef4599a36a6ff1ee672ce43eee096006d95860981",
+ "leak_curve_sha256": "383d07de2689dbbaa07bfe167102f50204ce3570469be54ac9ffade6a6b15919",
+ "per_program": {
+  "cubic": {
+   "q_uniform_K": 1.356,
+   "dT_sup_min_K": 0.7457,
+   "dT_sup_max_K": 3.4133,
+   "regimes": {
+    "TT": {
+     "mean_f_uniform": 0.7654,
+     "mean_f_g_superharmonic": 0.7429,
+     "mean_f_oracle": 1.0,
+     "viol_rate_uniform": 0.0,
+     "viol_rate_g_superharmonic": 0.0
+    },
+    "FF": {
+     "mean_f_uniform": 0.0747,
+     "mean_f_g_superharmonic": 0.0715,
+     "mean_f_oracle": 0.2941,
+     "viol_rate_uniform": 0.0,
+     "viol_rate_g_superharmonic": 0.0
+    }
+   }
+  },
+  "minver": {
+   "q_uniform_K": 1.4428,
+   "dT_sup_min_K": 0.731,
+   "dT_sup_max_K": 3.5681,
+   "regimes": {
+    "TT": {
+     "mean_f_uniform": 0.314,
+     "mean_f_g_superharmonic": 0.2843,
+     "mean_f_oracle": 1.0,
+     "viol_rate_uniform": 0.0,
+     "viol_rate_g_superharmonic": 0.0
+    },
+    "FF": {
+     "mean_f_uniform": 0.0,
+     "mean_f_g_superharmonic": 0.0,
+     "mean_f_oracle": 0.3033,
+     "viol_rate_uniform": 0.0,
+     "viol_rate_g_superharmonic": 0.0
+    }
+   }
+  },
+  "nbody": {
+   "q_uniform_K": 1.1543,
+   "dT_sup_min_K": 0.6597,
+   "dT_sup_max_K": 2.5742,
+   "regimes": {
+    "TT": {
+     "mean_f_uniform": 0.4496,
+     "mean_f_g_superharmonic": 0.4416,
+     "mean_f_oracle": 1.0,
+     "viol_rate_uniform": 0.0,
+     "viol_rate_g_superharmonic": 0.0
+    },
+    "FF": {
+     "mean_f_uniform": 0.0164,
+     "mean_f_g_superharmonic": 0.0104,
+     "mean_f_oracle": 0.304,
+     "viol_rate_uniform": 0.0,
+     "viol_rate_g_superharmonic": 0.0
+    }
+   }
+  },
+  "primecount": {
+   "q_uniform_K": 1.4642,
+   "dT_sup_min_K": 0.8215,
+   "dT_sup_max_K": 3.9411,
+   "regimes": {
+    "TT": {
+     "mean_f_uniform": 0.6686,
+     "mean_f_g_superharmonic": 0.6207,
+     "mean_f_oracle": 1.0,
+     "viol_rate_uniform": 0.0,
+     "viol_rate_g_superharmonic": 0.0
+    },
+    "FF": {
+     "mean_f_uniform": 0.005,
+     "mean_f_g_superharmonic": 0.0347,
+     "mean_f_oracle": 0.29,
+     "viol_rate_uniform": 0.0,
+     "viol_rate_g_superharmonic": 0.0
+    }
+   }
+  },
+  "st": {
+   "q_uniform_K": 1.0089,
+   "dT_sup_min_K": 0.5269,
+   "dT_sup_max_K": 2.5281,
+   "regimes": {
+    "TT": {
+     "mean_f_uniform": 0.3888,
+     "mean_f_g_superharmonic": 0.3873,
+     "mean_f_oracle": 1.0,
+     "viol_rate_uniform": 0.0,
+     "viol_rate_g_superharmonic": 0.0
+    },
+    "FF": {
+     "mean_f_uniform": 0.0172,
+     "mean_f_g_superharmonic": 0.0159,
+     "mean_f_oracle": 0.2935,
+     "viol_rate_uniform": 0.0,
+     "viol_rate_g_superharmonic": 0.0
+    }
+   }
+  }
+ },
+ "summary": {
+  "TT_mean_f": {
+   "uniform": 0.5173,
+   "g_superharmonic": 0.4954,
+   "oracle": 1.0
+  },
+  "FF_mean_f": {
+   "uniform": 0.0227,
+   "g_superharmonic": 0.0265,
+   "oracle": 0.297
+  },
+  "ratio_g_sup_vs_uniform_FF": 1.169,
+  "ratio_g_sup_vs_oracle_TT": 0.495,
+  "worst_group_viol_rate": 0.0,
+  "t_cap_exceeded_steps": 0,
+  "median_decision_ms": 0.1199,
+  "ff_escape_time_ms": 4.679
+ },
+ "evaluation": {
+  "verdict": "FAIL",
+  "b1_pass": true,
+  "b2_pass": false,
+  "b3_pass": true
+ },
+ "wall_s": 43.07,
+ "complete": true
+}
