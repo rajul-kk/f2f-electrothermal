@@ -1,10 +1,11 @@
 """o3dt: the command line for this repository's flows. `o3dt <command> --help` for each command."""
 import argparse
 import json
+import subprocess
 import sys
 from pathlib import Path
 
-from o3dt import kaggle, smoke
+from o3dt import kaggle, pathfind, smoke, view
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,6 +38,58 @@ def _smoke(a):
     r = smoke.run(a.out)
     print(json.dumps(r, indent=1))
     return 0 if r["ok"] else 1
+
+
+def _run_gate(script_rel, out_path, extra=()):
+    """Run an extension gate script under the active Python interpreter with repo/tools on PYTHONPATH."""
+    script = ROOT / script_rel
+    if not script.exists():
+        raise ValueError(f"missing runner: {script}")
+    return subprocess.run([sys.executable, "-B", str(script), str(out_path), *extra], check=False).returncode
+
+
+def _rack(a):
+    scripts = {"dry": "gates/a18_rack/rack_model.py", "v1": "gates/a18_rack/rack_gate.py",
+               "v2": "gates/a18_rack/rack_gate_v2.py", "v3": "gates/a18_rack/rack_gate_v3.py",
+               "v5": "gates/a18_rack/rack_gate_v5.py"}
+    return _run_gate(scripts[a.version], a.out)
+
+
+def _etm(a):
+    scripts = {"dry": "gates/a19_etm/etm_engine.py", "v1": "gates/a19_etm/etm_gate.py",
+               "v2": "gates/a19_etm/etm_gate_v2.py", "v3": "gates/a19_etm/etm_gate_v3.py"}
+    return _run_gate(scripts[a.version], a.out)
+
+
+def _gs3d(a):
+    scripts = {"dry": "gates/a20_gs3d/gs3d_arch.py", "v1": "gates/a20_gs3d/gs3d_gate.py",
+               "v2": "gates/a20_gs3d/gs3d_gate_v2.py"}
+    extra = [str(a.synth_json)] if (a.version == "v2" and a.synth_json) else []
+    return _run_gate(scripts[a.version], a.out, extra)
+
+
+def _geom(a):
+    return subprocess.run([sys.executable, "-B", "-m", "f2fet.geom", str(a.out)], check=False).returncode
+
+
+def _eco(a):
+    return _run_gate("gates/a21_eco/eco_gate.py", a.out)
+
+
+def _pathfind(a):
+    return _run_gate("gates/a22_pathfind/pathfind_gate.py", a.out)
+
+
+def _view(a):
+    if a.demo:
+        res = pathfind.pathfind({"tiers": a.tiers, "shape": a.shape, "grid_n": a.grid_n, "pdn_enabled": a.pdn})
+    else:
+        if not a.result_json:
+            raise ValueError("provide a pathfind result JSON path or pass --demo")
+        res = json.loads(Path(a.result_json).read_text(encoding="utf-8"))
+    out = view.export_view(res, a.out)
+    print(out)
+    return 0
 
 
 def parser():
@@ -73,6 +126,37 @@ def parser():
                                      "(PACT container, about 2 GB; exit 1 on a mismatch)")
     p.add_argument("out", type=Path, help="scratch folder for the chain's outputs")
     p.set_defaults(fn=_smoke)
+    p = sub.add_parser("rack", help="run A18 liquid-cooled AI rack hydraulic-thermal scheduling gate (dry/v1/v2/v3/v5)")
+    p.add_argument("out", type=Path, help="output JSON path")
+    p.add_argument("--version", choices=("dry", "v1", "v2", "v3", "v5"), default="v5")
+    p.set_defaults(fn=_rack)
+    p = sub.add_parser("etm", help="run A19 JAX electro-thermo-mechanical warpage + s* optimizer (dry/v1/v2/v3)")
+    p.add_argument("out", type=Path, help="output JSON path")
+    p.add_argument("--version", choices=("dry", "v1", "v2", "v3"), default="v3")
+    p.set_defaults(fn=_etm)
+    p = sub.add_parser("gs3d", help="run A20 3D-stacked edge 3DGS hardware co-design gate (dry/v1/v2)")
+    p.add_argument("out", type=Path, help="output JSON path")
+    p.add_argument("--version", choices=("dry", "v1", "v2"), default="v2")
+    p.add_argument("--synth-json", type=Path, help="optional ASAP7 synth_report.json from synth_asap7.sh (v2 only)")
+    p.set_defaults(fn=_gs3d)
+    p = sub.add_parser("geom", help="run Stage-1 non-rectangular/stepped/EMIB 3D FV geometry sweep (f2fet.geom)")
+    p.add_argument("out", type=Path, help="output JSON path")
+    p.set_defaults(fn=_geom)
+    p = sub.add_parser("eco", help="run routed-slack thermal-runaway HVT ECO gate across Ibex and TPU (o3dt.eco)")
+    p.add_argument("out", type=Path, help="output JSON path")
+    p.set_defaults(fn=_eco)
+    p = sub.add_parser("pathfind", help="run macro-scale 3D SoC + PDN/IR-drop stack pathfinder gate (o3dt.pathfind)")
+    p.add_argument("out", type=Path, help="output JSON path")
+    p.set_defaults(fn=_pathfind)
+    p = sub.add_parser("view", help="export interactive 3D exploded-tier HTML explorer from a pathfind JSON or --demo")
+    p.add_argument("out", type=Path, help="output HTML file path")
+    p.add_argument("result_json", nargs="?", type=Path, help="pathfind JSON result (omit with --demo)")
+    p.add_argument("--demo", action="store_true", help="run pathfind on the fly and render the result")
+    p.add_argument("--tiers", type=int, default=3)
+    p.add_argument("--shape", default="l_shaped")
+    p.add_argument("--grid-n", type=int, default=16)
+    p.add_argument("--pdn", action="store_true")
+    p.set_defaults(fn=_view)
     return ap
 
 

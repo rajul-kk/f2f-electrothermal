@@ -12,6 +12,7 @@ dependencies = ["numpy", "scipy", "pyyaml"]
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
+etm = ["jax>=0.4", "jaxlib>=0.4"]
 
 [project.scripts]
 o3dt = "o3dt.cli:main"
@@ -23,6 +24,11 @@ package-dir = {"f2fet" = "tools/f2fet"}
 
 [tool.pytest.ini_options]
 pythonpath = ["tools"]
-# c7 and dry/c7 read G3 power maps kept outside git; run them by name on a machine that has them
-testpaths = ["o3dt", "tools/f2fet", "gates/a12/diffpart", "gates/a12/vt", "gates/m3d", "gates/m2/miv",
-             "gates/m2/miv/dry", "dry/rs"]
+# Need untracked run data (G3 maps, gates/m3d/runs); run on a machine that has it:
+#   python -B -m pytest gates/c7 gates/cert gates/rq9
+#   PYTHONPATH="gates/c7;dry/c6;dry/c7" python -B -m pytest dry/c7   (":" on Linux)
+testpaths = ["o3dt", "tools/f2fet", "gates/a12/diffpart", "gates/a12/vt", "gates/a12/swap_resyn", "gates/a18_rack",
+             "gates/a19_etm", "gates/a20_gs3d", "gates/a21_eco", "gates/a22_pathfind", "gates/a24_shield",
+             "gates/a25_node_wall", "gates/a26_floorplan", "gates/a27_margin_audit",
+             "gates/m3d", "gates/m3d_part", "gates/m2/miv", "gates/m2/miv/dry", "gates/rq1", "gates/rq6", "gates/rq7",
+             "gates/she", "dry/rs"]
