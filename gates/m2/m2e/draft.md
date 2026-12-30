@@ -9,7 +9,7 @@ Draft, 27 Nov 2026. No bars, no verdict. Follows M2b, which could not answer its
 With the upper tier 1.10 slower, how much of M2a's period loss (1574.83 to 1725.61 ps at TT,
 `gates/m2/record/2026-11-27_derate_v1/probe.json`) is won back by moving timing-critical cells to the bottom tier,
 within the flow's area-balance and inter-tier cut budgets? This is the idea behind Samal et al.'s TA-M3D (ISLPED 2016,
-commercial tools), which no open flow implements (`ambitions.md` 9, novelty checks).
+commercial tools), which no open flow implements.
 
 ## Why the existing partition step cannot do it (read 27 Nov in the pinned clone)
 

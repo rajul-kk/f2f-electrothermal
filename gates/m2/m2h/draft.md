@@ -1,6 +1,6 @@
 # M2h draft: repeat M2g's orientation inversion under a new placement seed
 
-Status: draft, 30 Nov 2026. Owner's decisions (decision 15 in `goals.md`, 30 Nov): bar `recovery >= 0.50`
+Status: draft, 30 Nov 2026. Owner's decisions (decision 15, 30 Nov): bar `recovery >= 0.50`
 ("Recovery >= 0.50 (Recommended)"); one Kaggle CPU run reusing M2f's control ("One run, reuse M2f control
 (Recommended)"). Registration and SHA-256 pins follow after review.
 
@@ -113,7 +113,7 @@ own partition equal to G1b's and final, orientation patch line 897, `2_3d_views.
      components).
 
 If M2b's shared download controls (`m2b.controls`, which include the seal) fail, they are reported alone, as in M2g;
-otherwise every check runs and every failure is collected into `problems` (L127).
+otherwise every check runs and every failure is collected into `problems`.
 
 ## Prediction
 

@@ -1,7 +1,7 @@
 # M2n Probe 2: placement, CTS, GRT and bounded DRT lower bound for `tpu`
 
-Feasibility and routing lower bound only, no bar ([draft.md](../draft.md) section 3 item 2; owner decisions 19 and 22
-in `goals.md`: session 2 of at most 3 Kaggle CPU sessions, `tpu` only).
+Feasibility and routing lower bound only, no bar ([draft.md](../draft.md) section 3 item 2; owner decisions 19 and 22:
+session 2 of at most 3 Kaggle CPU sessions, `tpu` only).
 
 ## What it runs
 

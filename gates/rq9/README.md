@@ -1,6 +1,6 @@
 # rq9-ntier-stack: certified margin against tier count (dry, no bar; 11 Dec 2026)
 
-**Question** (`ambitions.md` 17). On f2fet's M3D stack, how fast does the certified runaway margin s* fall as tiers
+**Question.** On f2fet's M3D stack, how fast does the certified runaway margin s* fall as tiers
 are added, and how close does it come to 1 (runaway at nominal leakage)?
 
 **Answer: it falls much faster than power rises.** From 2 to 4 tiers, s* drops 22x on the default unit (power

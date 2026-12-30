@@ -1,6 +1,6 @@
 # rq9-cooling-bs: G6 cooling map and backside power on the folded n-tier M3D stacks (dry, no bar; 15 Dec 2026)
 
-**Question** (`ambitions.md` a17). On rq9 split's folded 2-4 tier M3D stacks (total power held; per-tier density held within 0.032%, grid rounding), does
+**Question.** On rq9 split's folded 2-4 tier M3D stacks (total power held; per-tier density held within 0.032%, grid rounding), does
 G6's uneven cooling map or backside power delivery move the tier count at which the certified margin s* reaches 1?
 
 **Answer: the backside build moves the margin a lot, mostly through its carrier (Caveats). The G6 map hardly

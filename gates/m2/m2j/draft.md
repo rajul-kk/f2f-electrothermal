@@ -6,7 +6,7 @@ PASS at each iff the final layout has **0 hb_layer DRC markers** (decision 18; n
 ## Why
 
 M2c reached 0 markers only at a 0.064 um pitch, finer than any fabricated bond. The pitch search (1 Dec, second
-reviewer; ambitions.md 11):
+reviewer):
 
 | Pitch | Evidence | Use here |
 |---|---|---|

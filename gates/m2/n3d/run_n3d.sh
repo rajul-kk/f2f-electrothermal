@@ -1,5 +1,5 @@
 #!/bin/bash
-# n3d probe (decision 25, goals.md; no bar): one Kaggle CPU session. Restores S1 (OpenROAD-Research 305d3ba2) as G1
+# n3d probe (decision 25; no bar): one Kaggle CPU session. Restores S1 (OpenROAD-Research 305d3ba2) as G1
 # does, builds S2 (OpenROAD-Research c3dc7342, which adds src/3dcts) from the same ORFS checkout, then runs G1b's
 # ibex placement (G1 r1's archive, attached) from clock-tree synthesis to final in three arms:
 #   b: S2, Pin-3D's default clock tree (ord-cts + ord-cts-post)

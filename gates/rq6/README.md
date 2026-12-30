@@ -1,6 +1,6 @@
 # rq6-gradient-check: does the margin's sensitivity predict s* after tier swaps? (dry, no bar; 6 Dec 2026)
 
-**Question** (`ambitions.md` 15). G4b's boundary gives, per tile, how much the certified runaway margin s* moves when
+**Question.** G4b's boundary gives, per tile, how much the certified runaway margin s* moves when
 power moves there (the left-Perron vector z at the boundary). Moving cell content between the tiers at fixed (x, y)
 is what a tier assignment does. Does the first-order prediction from z rank and size the real change in s*?
 
@@ -50,7 +50,7 @@ output); operator, power and leakage-curve hashes are in `gradient.json`.
 
 # rq6-margin-assign: a margin term in a12's cut-capped tier assignment (dry, no bar; 11 Dec 2026)
 
-**Question** (`ambitions.md` 15). Does adding the certified margin's first-order sensitivity to a12's cut-capped tier
+**Question.** Does adding the certified margin's first-order sensitivity to a12's cut-capped tier
 assignment (`../a12/diffpart/lp_cut.py`) raise s* on tpu, and at what timing and cut cost, against timing-only
 assignment, M2g's whole-partition swap and TritonPart's own split?
 

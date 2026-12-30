@@ -1,6 +1,6 @@
 # rq7: which program placement across two tiers has the lowest runaway margin? (dry, no bar; 6-7 Dec 2026)
 
-**Question** (`ambitions.md` 16). One core per tier on the same footprint, each running a program. Which pair gives
+**Question.** One core per tier on the same footprint, each running a program. Which pair gives
 the lowest certified runaway margin s*, and can per-tier power alone rank the pairs as s* does?
 
 **Answer: on Ibex it is a total-power question.** The worst pair is the highest-power program on both tiers

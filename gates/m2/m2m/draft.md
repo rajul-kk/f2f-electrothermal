@@ -19,7 +19,7 @@ tier-assignment drop-in** that replaces only Pin-3D's partition step (handed to 
 `-fixed_file` and `-group_file`, with Pin-3D keeping placement, CTS, routing, and signoff) improve timing at
 temperature and peak temperature over both G1b's default orientation and M2g's blind orientation swap?
 
-**Prior art:** Samal, Nayak, Ichihashi, Banna, and Lim (ISLPED 2016; notes in `ambitions.md:165-172`) partitioned
+**Prior art:** Samal, Nayak, Ichihashi, Banna, and Lim (ISLPED 2016) partitioned
 monolithic 3D critical paths off a slower top tier in a commercial flow (Innovus/PrimeTime) and explicitly omitted
 thermal and PDN analysis. Pin-3D itself (Pentapati et al., TCAD 43(4), 2024; commercial tools) already
 showed heterogeneous tiers need tier-aware placement of critical logic, and timing-aware 3D partitioners exist (TA3D,
@@ -30,7 +30,7 @@ per-cell thermal resistance together inside a single pre-placement partition han
 
 ## Trigger: what M2i must show before M2m runs
 
-M2m does **not** run until M2i (`m2i-ppa-at-temperature` in `tasks.json:361-368`, `ambitions.md:275-278,290-292`)
+M2m does **not** run until M2i
 completes its G3 → G2 → G4c electrothermal-and-SS evaluation of M2g's layout against G1b:
 
 1. **Homogeneous (`asap7_3D`) trigger:** M2i measures M2g's per-tier peak temperature, IR drop, and derated period
@@ -59,7 +59,7 @@ All inputs reuse existing pinned Pin-3D / G2 / G3 / G4 artifacts:
 | Per-instance power / activity | G3 workload per-instance switching + internal + leakage power (`gates/g3/record/2026-11-23_power_v4` / `2026-11-26_power_v5`) + G92e leakage(T) (`383d07de...`) | Matched G3 workload power on the heterogeneous netlist | `gates/g4c/registration.md:52,60` |
 | Thermal stack model | G2 F2F stack (`gates/g2/record/2026-11-22_dry_v2/bundle/n16/stack.yaml`) & linear response operator `R` (`gates/g4/record/2026-11-22_dry_v1/operators/n16`, `R_sha256` `e96fa5bc...`) | Matched 2-tier stack YAML with NanGate45/ASAP7 layer thicknesses & `R` | `gates/g4c/registration.md:59`; `upper` tier is sink-adjacent, `bottom` tier is buried |
 
-## Cost terms (ponytail: reuse TritonPart, no new placer)
+## Cost terms (reuse TritonPart, no new placer)
 
 Instead of writing a new 3D placer or custom hypergraph partitioner, M2m computes a lightweight pre-partition
 assignment score `J(i, t)` for each cell `i` and tier `t in {bottom, upper}` on the pre-partition design
@@ -177,7 +177,7 @@ plus M2m-specific provenance and coverage checks:
 4. **Constraint files actually read:** TritonPart only warns (PAR-21, PAR-23) when it cannot open either
    file and then partitions unconstrained (`TritonPart.cpp:1326-1329,1380-1382`), so any PAR-21 or PAR-23 line is
    INVALID; check 3 catches the same case from the netlist.
-5. **No early return after seal verification (L127):** if base download/seal controls fail, stop before reading
+5. **No early return after seal verification:** if base download/seal controls fail, stop before reading
    unsealed files; once sealed, run every M2m check independently and report all failures in `problems`.
 
 ## Bars, runs, and prediction

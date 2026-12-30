@@ -1,7 +1,7 @@
 # M2i draft: does M2g's timing gain survive power, temperature and IR drop, and the slow corner?
 
 Status: draft, 30 Nov 2026. Measurement, not a pass/fail gate: the task (`m2i-ppa-at-temperature`) asks for the
-numbers on both layouts. If the owner wants a bar, it is set before the run (`gate` skill).
+numbers on both layouts. If the owner wants a bar, it is set before the run.
 
 ## Question
 
@@ -59,7 +59,7 @@ About 2-3 h of local work under a heavy slot at <= 2 GB; no Kaggle, no GPU.
 
 ## Code needed (smallest change)
 
-G3 and G4c's runners pin their output directories and stages (L107), so M2i gets thin runners under
+G3 and G4c's runners pin their output directories and stages, so M2i gets thin runners under
 `gates/m2/m2i/` that call the same modules with M2g's archive, the composed derate and the SS libraries, and write
 their own manifests. No edits to G3 or G4c files.
 

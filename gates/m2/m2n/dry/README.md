@@ -1,6 +1,6 @@
 # M2n Dry Run: `tpu` unswapped full-route slowdown at `1.00x` and `1.10x` upper-tier derate
 
-Dry run only, no bar ([draft.md](../draft.md) section 4 Q4; owner decision 23 in `goals.md`: decision 19 session 3 of 3
+Dry run only, no bar ([draft.md](../draft.md) section 4 Q4; owner decision 23: decision 19 session 3 of 3
 on Kaggle CPU). Measures whether `(P_derate - P_base) > 0` on `tpu` and how large the slowdown is so the owner can
 choose the M2n recovery bar (`>= 0.50`, `> 0`, or report-only).
 

@@ -1,7 +1,6 @@
 # M2n draft: second design through the Pin-3D and electrothermal chain
 
 Status: gated run done 4 Dec 2026: **FAIL**, recovery 0.094 against 0.50 (`gated/record/2026-12-04_gated-v1-r1/README.md`). Bars set under decision 29's delegation (section 7).
-Task: `m2n-second-design` (`goals.md:234-235`).
 
 ## Goal and gap closed
 
@@ -12,7 +11,7 @@ Every gated F2F implementation-chain result in this repository (G1–G5, M2a–M
 `pin3d/README.md:30-31`) through Pin-3D `asap7_3D` (direct view, M2g orientation swap, M2j `0.200 um` bond pitch) and
 the G3 -> G2 -> G4/G4c electrothermal chain.
 
-Split prior-art gaps (`ambitions.md:215-233`, all commercial EDA):
+Split prior-art gaps (all commercial EDA):
 - **RTL-3D** (DAC 2026): timing-driven tier assignment (timing only).
 - **Zhu** (GT PhD 2023): thermal-aware memory-macro tier placement and IR/thermal analysis (macro, not stdcell, assignment).
 - **Naeim et al.** (imec, JETCAS 2025): coupled electrothermal + IR analysis (with convergence/runaway) on a many-core 3D SoC.
@@ -55,7 +54,7 @@ Existing Ibex scripts hardcode design paths, die dimensions, clock names, and si
 | **G4 / G4c** (loop, STA, IR) | `dry_loop.py:30-93` & `tierlib.py:39` (Ibex manifest/inventory pins); `sta_ir.py:20,82-84` (`VCD_SCOPE`, `CLOCK_STRETCH` hardcoded to `core_clock`); `m2i/run_m2i_g4c.py:44-84` (`ANCHORS_25C_PS`, `NODE_COUNTS`, Embench list) | Parameterize clock name (`[all_clocks]` or `--clock`), `VCD_SCOPE`, and design pins. For `swerv_wrapper`, enable `pin3d_add_macro_grids` (M4/M4_m <-> M6/M6_m), **verify physical VDD/VSS connectivity of every macro pin on both tiers**, and fix macro SS-timing + leakage(T) policy (Q2) |
 | **M2g / M2j** (flow & eval) | `run_m2g.sh:12,17,97,193-194` & `run_m2j.sh:98,209-210` (`ibex`, 5 SC `UPPER_LIBS`); `m2g/evaluate.py:40-46,125` (Ibex counts `10336`/`8734`, `246`/`264`, anchors `1574.83`/`1725.61`) | Parameterize `CASE_NAME`. Recovery needs **three measured periods** on the new design with **matched pitch, seed, and routing settings** (`-allow_congestion`, `PIN3D_SPLIT_NET_FLOW=off`; `gates/m2/m2g/registration.md:34-42`): unswapped `1.00x` (`P_base`), unswapped `1.10x` (`P_derate`), and swapped `1.10x` (`P_new`), with `(P_derate - P_base) > 0` above a dry-run noise floor; report absolute period change (`P_derate - P_new`) too. Decide `0.200 um` pitch coupling (Q4) and whether upper `fakeram7` `.lib`s scale `1.10x` (Q2) |
 
-### `convert.py` module and CLI plan (`goals.md:127-129`, `ambitions.md:342-343`)
+### `convert.py` module and CLI plan
 
 Place reusable logic in one package module (`open3d_thermal/convert.py`, A6/A7/A8) with a thin CLI
 (`python -m open3d_thermal.convert`), leaving existing `gates/g2/*` scripts intact as frozen gate records (A14/A24):
@@ -155,7 +154,7 @@ Lints checked: A2, A3, A5, A6, A7, A8, A9, A10, A11, A14, A15, A16, A17, A18, A1
 
 ## 7. Bars and choices set under decision 29's delegation (4 Dec 2026), not by the owner
 
-The owner, asleep for 8 h, delegated the pending bars and choices, each to be recorded (`goals.md` decision 29).
+The owner, asleep for 8 h, delegated the pending bars and choices, each to be recorded (decision 29).
 Fixed before any swapped tpu run exists; the dry run's TT periods (`dry/runs/tt-v2`) are the noise check below, not
 an input to the bar.
 

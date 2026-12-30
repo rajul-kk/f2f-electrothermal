@@ -13,7 +13,7 @@ the four run summaries (sha256 in result.json; runs stay local). The `tt` entry 
 M2i v1 found no thermal give-back at Ibex's own power (about 6 mW of G3 tier power over the 52.352 um map,
 0.00274 mm^2: about 1.9-2.3 W/mm^2 by window, as C7d computed, `dry/c7/record/2026-12-02_c7d_v1`): both tiers sat 15-18 K above
 ambient. M2m's heat term (task `m2m-cones`) is worth building only if heat can eat M2g's gain somewhere realistic, so
-this run raises power 2.5x (about 5.5 W/mm^2, taken as a realistic hotspot upper bound in task `m2i-density`, `tasks.json`) and asks whether
+this run raises power 2.5x (about 5.5 W/mm^2, taken as a realistic hotspot upper bound) and asks whether
 the M2g - G1b gap shrinks.
 
 ## Result

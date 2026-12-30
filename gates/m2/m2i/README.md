@@ -13,13 +13,11 @@ G4 (`gates/g4/{dry_loop.py,tierlib.py}`), G4c (`gates/g4c/{coupled.py,sta_ir.py,
 
 2. **Step 1 + 2: G3 Verilator simulation + OpenSTA TT power on M2g (16 sealed test windows + `default`):**
    ```bash
-   C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal m2i-g3 heavy 6 120 0 \
-     gates/m2/m2i/m2i-g3.log bash gates/m2/m2i/run_m2i_g3.sh
+   bash gates/m2/m2i/run_m2i_g3.sh
    ```
    Refuses to overwrite an existing output directory unless `--resume <OUT_DIR>` is passed (pass a new path as `$1` for a fresh rerun). To resume an interrupted run after re-verifying staged/plan/manifest hashes and skipping verified build, simulation, and power receipts:
    ```bash
-   C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal m2i-g3 heavy 6 120 0 \
-     gates/m2/m2i/m2i-g3.log bash gates/m2/m2i/run_m2i_g3.sh --resume gates/m2/m2i/runs/g3_m2g_b
+   bash gates/m2/m2i/run_m2i_g3.sh --resume gates/m2/m2i/runs/g3_m2g_b
    ```
    Deadlines are per unit (`BUILD_TIMEOUT_S=2400`, `SIM_UNIT_TIMEOUT_S=3600`, `PWR_UNIT_TIMEOUT_S=600`), bounded by an overall cap `OVERALL_CAP_S` (default `21600`, 6 h).
 
@@ -29,26 +27,22 @@ G4 (`gates/g4/{dry_loop.py,tierlib.py}`), G4c (`gates/g4c/{coupled.py,sta_ir.py,
    PYTHONPATH=D:/Work/FYP-search/fyp/opentsense python -B gates/m2/m2i/run_m2i_g4c.py --layout g1b --out gates/m2/m2i/runs/g4c_g1b_tt --check-inputs
    PYTHONPATH=D:/Work/FYP-search/fyp/opentsense python -B gates/m2/m2i/run_m2i_g4c.py --layout m2g --out gates/m2/m2i/runs/g4c_m2g_tt --check-inputs
    ```
-   Run both layouts under a heavy slot:
+   Run both layouts (about 4 GB of RAM each):
    ```bash
-   C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal m2i-g4c-g1b heavy 4 90 0 \
-     gates/m2/m2i/m2i-g4c-g1b.log env PYTHONPATH=D:/Work/FYP-search/fyp/opentsense \
+   env PYTHONPATH=D:/Work/FYP-search/fyp/opentsense \
      python -B gates/m2/m2i/run_m2i_g4c.py --layout g1b --out gates/m2/m2i/runs/g4c_g1b_tt
 
-   C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal m2i-g4c-m2g heavy 4 90 0 \
-     gates/m2/m2i/m2i-g4c-m2g.log env PYTHONPATH=D:/Work/FYP-search/fyp/opentsense \
+   env PYTHONPATH=D:/Work/FYP-search/fyp/opentsense \
      python -B gates/m2/m2i/run_m2i_g4c.py --layout m2g --out gates/m2/m2i/runs/g4c_m2g_tt
    ```
 
 4. **Step 4: SS corner timing-only pass (SS tier libs, upper scaled 1.10 by `scale_lib.py`):**
    ```bash
-   C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal m2i-ss-g1b heavy 4 30 0 \
-     gates/m2/m2i/m2i-ss-g1b.log python -B gates/m2/m2i/run_m2i_g4c.py \
+   python -B gates/m2/m2i/run_m2i_g4c.py \
      --layout g1b --corner ss --temps-json gates/m2/m2i/runs/g4c_g1b_tt/summary.json \
      --out gates/m2/m2i/runs/g4c_g1b_ss
 
-   C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal m2i-ss-m2g heavy 4 30 0 \
-     gates/m2/m2i/m2i-ss-m2g.log python -B gates/m2/m2i/run_m2i_g4c.py \
+   python -B gates/m2/m2i/run_m2i_g4c.py \
      --layout m2g --corner ss --temps-json gates/m2/m2i/runs/g4c_m2g_tt/summary.json \
      --out gates/m2/m2i/runs/g4c_m2g_ss
    ```

@@ -1,6 +1,6 @@
 # M2 draft: a monolithic-3D (MIV) variant of the two-tier Ibex, emulated on the F2F flow
 
-Draft, 26 Nov 2026. No bars, no verdict. Task `m2-miv` (`ambitions.md` 9). Builds on G1b (the flow), G2 (the stack),
+Draft, 26 Nov 2026. No bars, no verdict. Builds on G1b (the flow), G2 (the stack),
 G4/G4c (the loop, per-tier timing and IR).
 
 ## Question
@@ -9,7 +9,7 @@ How much do the two changes that separate monolithic 3D (M3D) from face-to-face 
 project has gated on the F2F Ibex: per-tier timing, static IR, peak temperature and the runaway margin?
 
 1. **A slower top tier.** M3D builds the upper tier at low temperature, so its transistors are slower. Samal et al.
-   (ISLPED 2016, read 21 Nov, `ambitions.md` 9) used 5 / 10 / 15% slower top-tier devices; a timing-closed M3D
+   (ISLPED 2016, read 21 Nov) used 5 / 10 / 15% slower top-tier devices; a timing-closed M3D
    design then showed 7 / 12 / 18% timing violation, on commercial tools at 14 nm.
 2. **Monolithic inter-tier vias (MIVs) in place of bond vias.** They are much finer and the upper tier is not a
    flipped, thinned die but a thin device layer on the bottom tier's BEOL. This changes routing (pitch), via RC and
@@ -85,7 +85,7 @@ both the setRC file (estimates and extraction) and the LEF (which other readers,
 ## Open
 
 - MIV dimensions: sourced 28 Nov (below). ILD and thin-silicon thicknesses: M2d used Samal et al. (DAC 2014) Table 1.
-- Whether M2 is in scope at all after G5 is the owner's call (`goals.md` lists it as an agent task).
+- Whether M2 is in scope at all after G5 is the owner's call.
 
 ## M2c sourcing (28 Nov): MIV values at 7 nm
 

@@ -1,6 +1,6 @@
 # M2n Probe 1: can tpu, jpeg and swerv_wrapper reach the 3D power grid, and at what cost?
 
-Feasibility only, no bar ([draft.md](../draft.md) section 3; owner decision 19 in `goals.md`: one Probe-1 session,
+Feasibility only, no bar ([draft.md](../draft.md) section 3; owner decision 19: one Probe-1 session,
 then at most one Probe-2 session per finalist, 3 Kaggle sessions in all).
 
 ## What it runs
