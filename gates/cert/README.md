@@ -91,7 +91,7 @@ change is about 0.3%. With the measured drain-bias dependence of leakage (DIBL),
 4.7-6.1%, and the two windows move by -0.1% to +0.5%.** The cause is the upper tier's as-built grid: PDNSim's
 own solve at nominal power gives a 34.7 mV VDD drop plus a 40.6 mV VSS rise there, against 6.2 plus 5.4 mV on the
 bottom tier (`record/2026-12-10_pdn_v1/export.log`, "Worstcase IR drop"). Its supply enters at 81 nodes against 612 on
-the bottom tier (`pdn_dry_v1.json`, `nets.*.sources`). Design: `pdn_draft.md`; owner decision 32 (goals.md) chose both
+the bottom tier (`pdn_dry_v1.json`, `nets.*.sources`). Design: `pdn_draft.md`; owner decision 32 chose both
 grids.
 
 Ratio = coupled s_lo / uncoupled s_lo; v1 rows from `record/2026-12-10_pdn_v1/pdn_dry_v1.json` (kappa 0), v2 rows

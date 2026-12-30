@@ -1,6 +1,6 @@
 # C7 draft: does the backside heat path lower the runaway margin under real program power patterns?
 
-Status: draft, 1 Dec 2026. Claim and bar are the owner's (goals.md decision 16). Dry results (C7a-C7c, no bars):
+Status: draft, 1 Dec 2026. Claim and bar are the owner's (decision 16). Dry results (C7a-C7c, no bars):
 `dry/c7/record/2026-11-30_c7c_v3/README.md`.
 
 ## Question

@@ -1,6 +1,6 @@
 # G5 draft: sensors on the folded Ibex stack, and the right-Perron peak as a runaway early warning
 
-Draft, 26 Nov 2026. Task `g5-sensors` (`goals.md` row D). Proposed bars below; the dry run on cal sets them.
+Draft, 26 Nov 2026. Proposed bars below; the dry run on cal sets them.
 
 ## Questions
 

@@ -2,7 +2,7 @@
 
 Drafted 18 Nov 2026, revised after review the same day. A dry run, not a gate: no bars. It needs c4 (the solver,
 checked against PDNSim on a frontside grid, `dry/c4/README.md`) and c1 (the kit runs). OpenROAD has no MATRIX-A5
-P&R port, so there is no placed design and no PDNSim reference here (`ambitions.md` 7); c5 builds the grid the kit's
+P&R port, so there is no placed design and no PDNSim reference here; c5 builds the grid the kit's
 own Innovus variables describe and reports drop per unit load. That is what the kit fixes; a placed design would add
 only the load map.
 
@@ -58,7 +58,7 @@ Quirks the converter owns (A19):
 | a. generated geometry | hand counts in the tests: rails = floor(L / 0.072) + 1 split by polarity, stripes, vias and cuts per via type |
 | b. the whole pipeline on one layer | with all backside metal and vias ~1e-6 of BPR's, every pin voltage equals an independent dense 1-D solve of its rail held at the TSV columns (test) |
 | c. ring-fed square, uniform load | a hand estimate as straps in series: BPR between TSV columns, TSV, BSM1 between BSM2 stripes, BSV1, BSM2 between the ring sides, BSV2 at each BSM2 stripe end (half the stripe's load), each strap uniformly loaded and held at both ends (i L^2 R / 8), each via carrying its share; vias from the same choice the grid makes; it ignores 2-D spreading, so it should read somewhat high |
-| d. c4's solver on this mesh | irmesh's conservation check and refinement step (L66) run in every solve |
+| d. c4's solver on this mesh | irmesh's conservation check and refinement step run in every solve |
 
 ## Architecture lints that apply
 

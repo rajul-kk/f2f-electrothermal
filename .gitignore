@@ -3,11 +3,6 @@ __pycache__/
 runs/
 *.npz
 .venv/
-# local planning notes, kept out of the repository
-goals.md
-ambitions.md
-tasks.json
-context.md
 dry/c1/*.inc
 dry/c1/*.lib
 dry/c1/*.cdl
@@ -80,5 +75,5 @@ pin3d_51a19d6/
 *.bak-*
 # G2's per-unit solver outputs stay local (no tracked file sits this deep; summaries are two levels up)
 gates/g2/record/*/results/*/*/*
-# OS lock files beside shared ledgers (taskgraph.locked) persist after release
+# OS lock files persist after release
 *.lock

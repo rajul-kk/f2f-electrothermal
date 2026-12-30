@@ -8,7 +8,7 @@ never the sealed v4 test windows.
 
 At the runaway boundary of the two-tier Ibex stack (G4), which tiles set the margin? On single dies the FYP's G101
 found the left-Perron ranking only tied the top-leakage ranking (12 of 12 windows), under a perturbation that scales
-leakage. [goals.md C](../../goals.md) asks whether two tiers, where `R^T y` can differ between tiers, separate the
+leakage. This gate asks whether two tiers, where `R^T y` can differ between tiers, separate the
 rankings under a perturbation of equal power per tile.
 
 ## Theory (why the perturbation decides the ranking)

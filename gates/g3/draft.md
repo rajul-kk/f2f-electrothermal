@@ -1,6 +1,6 @@
 # G3 draft: Workload power on the folded Ibex
 
-On the fixed G1 r1 `ibex/asap7_3D` layout, how far do activity from executed programs and the flow's vectorless OpenSTA activity differ in each tier's power total, spatial map, and peak tile? G3 tests the activity and mapping pipeline before handing power to G4. Its proposed bars remain open until the dry run and owner review. [Project goals B–C](../../goals.md) · [G2 draft](../g2/draft.md)
+On the fixed G1 r1 `ibex/asap7_3D` layout, how far do activity from executed programs and the flow's vectorless OpenSTA activity differ in each tier's power total, spatial map, and peak tile? G3 tests the activity and mapping pipeline before handing power to G4. Its proposed bars remain open until the dry run and owner review. [G2 draft](../g2/draft.md)
 
 ## Routed input and simulation check
 
@@ -39,7 +39,7 @@ Propose Verilator with G81b's harness and its functional ASAP7 models. Generate 
 
 ## Record and handoff to G4
 
-Keep a versioned manifest, exact program/window list, reference and VCD power reports, annotation log for every window, name/tier mapping, category maps, peak and spread tables, resource receipts and positive completion markers. Checkpoint windows independently. G4 receives the hashed instance/tier map with master and threshold flavour, ordered window bounds, the internal-plus-switching W/cell maps, and separate reference leakage by instance and tile at the stated library corner. G4 can join leakage-vs-temperature tables and substitute temperature-dependent leakage while carrying dynamic power once. Its thermal and runaway results require their own validity checks. G3 covers estimated power for these simulated programs on one layout. It makes no measured-silicon, timing or IR sign-off claim. [G2 stack interface](../g2/draft.md) · [Project goals C](../../goals.md)
+Keep a versioned manifest, exact program/window list, reference and VCD power reports, annotation log for every window, name/tier mapping, category maps, peak and spread tables, resource receipts and positive completion markers. Checkpoint windows independently. G4 receives the hashed instance/tier map with master and threshold flavour, ordered window bounds, the internal-plus-switching W/cell maps, and separate reference leakage by instance and tile at the stated library corner. G4 can join leakage-vs-temperature tables and substitute temperature-dependent leakage while carrying dynamic power once. Its thermal and runaway results require their own validity checks. G3 covers estimated power for these simulated programs on one layout. It makes no measured-silicon, timing or IR sign-off claim. [G2 stack interface](../g2/draft.md)
 
 **Open owner decisions**
 

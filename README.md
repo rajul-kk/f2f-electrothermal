@@ -1,6 +1,6 @@
 # f2f-electrothermal
 
-**Live question** (`ambitions.md`, from 6 Dec 2026): can tier assignment in a 3D IC be designed for its certified
+**Live question** (from 6 Dec 2026): can tier assignment in a 3D IC be designed for its certified
 runaway margin s* (RQ6), with where the margin is lost by stack type (RQ1) and the slow, hot M3D upper tier (RQ2)
 folded in; which program pair across tiers minimises s* (RQ7); and, as a stretch, at how many monolithic tiers s*
 reaches 1 (RQ9).

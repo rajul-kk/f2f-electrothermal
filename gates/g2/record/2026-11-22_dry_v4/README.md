@@ -42,7 +42,7 @@ The largest pairwise gap is always 3D-ICE–PACT or HotSpot–PACT on the upper 
 | Summed unit wall | 1,947 s | `results/*/*/*/receipt.json` `wall_s` |
 | Largest unit | HotSpot at lid 4 widths: 115 s, 4.14 GiB | `results/lid_w_4/{control,nominal}/hotspot/receipt.json` |
 | Its projection (L88, 1.5× node-linear) | 4.44 GiB | run.log `EXPECTED_COST lid_w_4/hotspot` |
-| Slot | 4.8 GB claim; waited for RAM from 09:28, acquired at 09:52 | `slots.py`; context.md |
+| Slot | 4.8 GB claim; waited for RAM from 09:28, acquired at 09:52 | run log |
 
 The 1.5× projection covered the largest unit: the measured 4.14 GiB is 1.40× the node-linear estimate.
 

@@ -18,7 +18,7 @@ in step 5 of the migration order.
 | `tools/f2fet/` | The F2F electrothermal command line (stack, power, operator, margin, sweep) | Yes |
 | `gates/<id>/` | One experiment: `draft.md`, `registration.md`, runner, `evaluate.py`, tests, `record/` | Frozen once registered and run |
 | `dry/` | The early studies and the Kaggle build sessions (`dry/rs/`) | Frozen |
-| `docs/` | This file, the untangle log, cited parameter tables | Yes |
+| `docs/` | This file, cited parameter tables | Yes |
 
 ## Shared code before the package (found 5 Dec 2026)
 
@@ -37,7 +37,7 @@ The hubs and their path callers:
 | `gates/m2/m2n/probe2/drt_watchdog.py`, `gates/m2/m2n/dry/dry_control.py` | Detailed-route watchdog; dry control | m2n, miv |
 | `gates/m2/n3d/summarize.py` | Stage logs and final reports of a run | miv |
 
-What was wrong with this, in the untangle skill's terms:
+What was wrong with this:
 
 - **Hidden links.** A gate folder that another gate imports by path cannot be moved or renamed, and nothing but a
   failing import says so. The 8 notebook builders differ only in the run-id rule, the script and the sidecars.

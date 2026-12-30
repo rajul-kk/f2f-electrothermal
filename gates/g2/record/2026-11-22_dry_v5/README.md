@@ -34,4 +34,4 @@ peak rises are the n16 values (3D-ICE 59.189 K bottom, 52.065 K upper; PACT 58.8
 | n16v3 | 87.7-88.6 | 113.4-116.1 |
 
 The launcher's node-linear projection (`EXPECTED_COST`, [run.log](run.log)) predicted 25.3 s (3D-ICE) and 56.1 s
-(PACT) for n16v3; measured times were 3.5× and 2.0× that, so wall time grows faster than node count (code lint L88).
+(PACT) for n16v3; measured times were 3.5× and 2.0× that, so wall time grows faster than node count.

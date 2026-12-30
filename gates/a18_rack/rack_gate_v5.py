@@ -1,4 +1,4 @@
-"""a18 rack-sched-gate v5: Corrected cold-plate scale (L4), cyclic round_robin + alt_leaky_upstream (L200), real beta sweep.
+"""a18 rack-sched-gate v5: Corrected cold-plate scale, cyclic round_robin + alt_leaky_upstream, real beta sweep.
 
 Fixes the 0.028^2 unit bug in v4 fault_params_v4, replaces inverted argsort round_robin with true cyclic dealing plus an
 explicit alternating leaky-upstream baseline, and sweeps gamma in (0.7, 1.0, 1.3) for B3 beta_sensitivity.
@@ -36,7 +36,7 @@ def fault_params_v5(nb, fault):
 
 
 def cyclic_round_robin(jobs_dyn, jobs_an):
-    """Deal heavy (first half) and leaky (second half) jobs cyclically: [H0, L0, H1, L1, ...] (L200)."""
+    """Deal heavy (first half) and leaky (second half) jobs cyclically: [H0, L0, H1, L1, ...]."""
     n = len(jobs_dyn)
     half = n // 2
     idx = np.empty(n, dtype=int)

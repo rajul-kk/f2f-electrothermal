@@ -35,7 +35,7 @@ solvers (PACT, 3D-ICE), 204 rows, two ambients (300 K, 358.15 K).
   about that much; not computed.
 - Synthetic placement and power (no P&R on MATRIX-A5); the frontside PDN rows are MATRIX-A5's backside PDN under a
   frontside heat path, and ASAP7's frontside PDN is a separate cross-PDK reference table, not in the ratios.
-- MATRIX-A5 is academic-use only (ambitions.md 7).
+- MATRIX-A5 is academic-use only.
 
 ## Validity (all pass)
 
@@ -47,4 +47,4 @@ off-wedge tile and the hotspot map; direct SPICE re-solve 2.7e-11 V; one-tile ha
 
 v1 failed at import in the container (`HERE.parents[1]` under `/stage`; log `dry/c7/c7c-v1.log`). v2 stopped by hand
 after one stack took ~48 min (unpinned BLAS threads on a shared machine plus repeated bisections); fixed in v3
-(single-thread BLAS, the thermal bracket reused), along with six review findings (record of them in `context.md`).
+(single-thread BLAS, the thermal bracket reused), along with six review findings.

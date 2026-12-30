@@ -1,6 +1,6 @@
 # G6 draft: package and forced-air cooling with OpenFOAM, coefficient map back into the solvers
 
-Draft, 26 Nov 2026. No bars. Task `g6-openfoam` (`goals.md` "Later: OpenFOAM cooling").
+Draft, 26 Nov 2026. No bars.
 
 ## Question
 

@@ -1,6 +1,6 @@
 # G1 draft — Repeatability of the open ibex flow
 
-**Status.** Draft for the student’s bars. The student selected option A on November 20, 2026 ([goals, decision 5](../../goals.md), [g1-baseline](../../tasks.json)).
+**Status.** Draft for the student’s bars. The student selected option A on November 20, 2026 (decision 5).
 
 ## Question and why
 
@@ -65,7 +65,7 @@ Save launch metadata with each downloaded record under a separate dated/versione
 
 **Student decisions.** Fix two versus three independent runs, the final spread bars, whether to add a same-closure-class check, and whether matching observed environment is enough when Kaggle supplies no immutable image ID.
 
-**Decided 20 Nov 2026 (by the agent for the student, at the student's request; `goals.md` decision 6):** three independent runs; the proposed bars above; the DRC marker count gated exact, with the rule and layer histogram reported, not gated; a matched observed environment accepted when Kaggle exposes no immutable image ID. Before registration, the evaluator is exercised on synthetic replicates that change one count and push one metric out of range, since S8 is a single run and gives no spread (L76).
+**Decided 20 Nov 2026 (set for the student, at the student's request; decision 6):** three independent runs; the proposed bars above; the DRC marker count gated exact, with the rule and layer histogram reported, not gated; a matched observed environment accepted when Kaggle exposes no immutable image ID. Before registration, the evaluator is exercised on synthetic replicates that change one count and push one metric out of range, since S8 is a single run and gives no spread.
 
 **Lints checked: A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25.**
 

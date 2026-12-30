@@ -1,7 +1,7 @@
 # c4-dry: an own resistive-mesh IR solver, checked against PDNSim on G97's frontside Ibex grid (design)
 
 Drafted 18 Nov 2026. A dry run, not a gate: no bars. Why own: the CFET side track needs static IR drop on a backside
-power grid, which OpenROAD's PDNSim does not represent (`ambitions.md` 7). An own solver is only credible once it
+power grid, which OpenROAD's PDNSim does not represent. An own solver is only credible once it
 matches PDNSim where PDNSim works, on a frontside grid with a published result: the FYP's G97 (OpenTSense
 `gates/g97`, valid 16 Nov: Ibex ASAP7 at 1,400 ps, TT, windows k0-k4, worst VDD drop 1.01-1.44 mV, FULL sources).
 

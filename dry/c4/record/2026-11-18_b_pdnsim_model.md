@@ -21,7 +21,7 @@ version "unknown", so this commit is the nearest by date, not a proven match. Fi
   has VDD/VSS BTerms, both runs used the BTerms as sources. Confirmed by the export (step c, `export.log`:
   `NET VDD bterms 1`, `NET VSS bterms 1`; 14 M6 block-pin shapes per net in `geom_*.tsv`). So G97's FULL is really
   "the block pins as sources", and its README's source note should say so (an FYP note, not changed here).
-- **Row 8 weakens c4's reason.** `ambitions.md` 7 (15 Nov) read OpenROAD's docs, which never mention backside, and
+- **Row 8 weakens c4's reason.** The 15 Nov survey read OpenROAD's docs, which never mention backside, and
   concluded PDNSim likely cannot represent a backside grid. Its source at this commit can. The blocker for MATRIX-A5
   is still the P&R port (no OpenROAD platform for it), not PDNSim. c4 stays useful as an independent check of
   PDNSim (A21: a second solver that agrees on a frontside grid makes a backside result from either more credible),

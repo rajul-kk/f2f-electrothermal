@@ -54,19 +54,17 @@ bash gates/c7/run_c7.sh slice_v1 gates/g3/record/2026-11-26_power_v5 \
   --stacks fs_kbeol1.2,bs_kbeol1.2_tc50_kbs71 --solvers pact --max-windows 3
 ```
 
-Full dry run (all 8 stacks, PACT + 3D-ICE, 56 `power_v5` windows; run under a medium slot):
+Full dry run (all 8 stacks, PACT + 3D-ICE, 56 `power_v5` windows; needs about 2 GB of RAM):
 
 ```bash
-C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal c7-dry medium 2 45 600 gates/c7/c7-dry.log \
-  bash gates/c7/run_c7.sh dry_v1 gates/g3/record/2026-11-26_power_v5
+bash gates/c7/run_c7.sh dry_v1 gates/g3/record/2026-11-26_power_v5
 ```
 
 Gated run (only after registration is queued; pass the gated G3 record dir and `--include-default` for the 16 test
 windows + `default`):
 
 ```bash
-C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal c7-gated medium 2 30 600 gates/c7/c7-gated.log \
-  bash gates/c7/run_c7.sh gated_v1 <gated_g3_record_dir> --include-default
+bash gates/c7/run_c7.sh gated_v1 <gated_g3_record_dir> --include-default
 ```
 
 Re-evaluate an existing `c7.json` on host:

@@ -70,7 +70,7 @@ C7's 5% rule; PACT vs 3D-ICE gap on s_crit 0.90% (stretch@own) and 0.12% (tile@o
 
 ## Run notes
 
-The launcher was edited (review fixes) while the sweep ran; bash then failed after the container finished (rc 127,
-lint L20), so the six configs were evaluated by hand with the fixed launcher's command, after re-checking the stage
+The launcher was edited (review fixes) while the sweep ran; bash then failed after the container finished (rc 127),
+so the six configs were evaluated by hand with the fixed launcher's command, after re-checking the stage
 against `stage.sha256` (match). The run used `c7d.py` sha256 adabeca0... ([inputs.sha256](inputs.sha256)); the later
 finite-density check rejects only invalid configs and changes no number here.

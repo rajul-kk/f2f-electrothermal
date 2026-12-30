@@ -74,10 +74,9 @@ All coordinates are SI metres (`x` flow, `z` up; `dx = dy = 0.5 mm`):
    ```bash
    python -m pytest gates/g6/coarse
    ```
-2. Coarse OpenFOAM run (heavy slot, detached):
+2. Coarse OpenFOAM run (about 3 GB of RAM):
    ```bash
-   C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal g6-coarse heavy 3 90 240 \
-     gates/g6/coarse/coarse-v1.log bash gates/g6/coarse/run_coarse.sh v1
+   bash gates/g6/coarse/run_coarse.sh v1
    ```
    Outputs: `gates/g6/runs/coarse_v1/h_eff_n16.npy` and `gates/g6/runs/coarse_v1/post.json`.
 3. Solver comparison screen in the v6 patched solver image (`sha256:a3df16665555139fa329b17bb733f800cf809f55d2f22619e165c84b6f1c39c3`), then host summary:

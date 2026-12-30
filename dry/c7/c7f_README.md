@@ -63,7 +63,7 @@ Unit tests (host):
 PYTHONPATH=gates/c7:dry/c6:dry/c7 python -B -m pytest dry/c7/test_c7f.py dry/c7/test_c7d.py
 ```
 
-Smoke test (1 stack pair, 1 window, 1 Vt, 1 ambient, both solvers, all 4 arms; run under a medium slot):
+Smoke test (1 stack pair, 1 window, 1 Vt, 1 ambient, both solvers, all 4 arms; needs about 2 GB of RAM):
 
 ```bash
 bash dry/c7/run_c7f.sh smoke_v1 \
@@ -71,11 +71,10 @@ bash dry/c7/run_c7f.sh smoke_v1 \
   --windows md5sum/w000 --vts ulvt --ambients 300.0
 ```
 
-Full run (all 8 C7 stacks, 16 program windows, 3 Vts, 2 ambients, both solvers, all 4 arms; run under a medium slot):
+Full run (all 8 C7 stacks, 16 program windows, 3 Vts, 2 ambients, both solvers, all 4 arms; needs about 2 GB of RAM):
 
 ```bash
-C:/Users/rajul/.looptools/with_slot.sh D:/Work/open3d-thermal c7f-v1 medium 2 60 600 dry/c7/c7f-v1.log \
-  bash dry/c7/run_c7f.sh v1
+bash dry/c7/run_c7f.sh v1
 ```
 
 Re-summarize an existing run:

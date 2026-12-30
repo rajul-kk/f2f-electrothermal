@@ -1,6 +1,6 @@
 # G2 draft: Three thermal solvers on the folded Ibex stack
 
-Can one conversion of TaiWei-Pin-3D's routed `ibex/asap7_3D` into an OpenTSense YAML stack give steady source-layer temperatures that agree across 3D-ICE, PACT and HotSpot? The dry run will size the mesh and the numerical floor before the owner fixes the bars. G2 establishes the thermal interface for G3's per-tier workload maps and G4's loop. G1b can test repeatability separately. [Project goals A–C](../../goals.md)
+Can one conversion of TaiWei-Pin-3D's routed `ibex/asap7_3D` into an OpenTSense YAML stack give steady source-layer temperatures that agree across 3D-ICE, PACT and HotSpot? The dry run will size the mesh and the numerical floor before the owner fixes the bars. G2 establishes the thermal interface for G3's per-tier workload maps and G4's loop. G1b can test repeatability separately.
 
 ## Fixed candidate and tier inventory
 

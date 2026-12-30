@@ -1,6 +1,6 @@
 # a18 `rack-model-dry`: certified runaway stability and z-guided scheduling for liquid-cooled AI racks (dry, no bar; 20 Dec 2026)
 
-**Question** (`ambitions.md` 18). Does the certified runaway margin `s*` and its left-Perron sensitivity `z` scale to
+**Question.** Does the certified runaway margin `s*` and its left-Perron sensitivity `z` scale to
 16-GPU and 72-GPU (NVL72-class) direct-to-chip liquid-cooled manifolds, and how much margin does `z`-guided job
 placement recover under CDU pump-flow degradation?
 
