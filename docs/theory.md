@@ -301,48 +301,49 @@ exploratory audit on real routed 2T–6T Ibex and TPU stacks in `gates/a27_margi
 
 ## 11. Core Analytical Margin Laws (`Theorems 8–11`, `tools/f2fet/theory_laws.py`)
 
-Four exact analytical results deepen the core $N(T) = P_{\text{dyn}} + s L(T)$ framework across nonlinear conductivity,
-reliability limits, optimization geometry, and discontinuous power physics (`tools/f2fet/test_theory_laws.py`):
+Four analytical results deepen the core $N(T) = P_{\text{dyn}} + s L(T)$ framework across nonlinear conductivity,
+spec-crossing cliffs, ideal-exponential convexity, and discontinuous monotone maps (`tools/f2fet/test_theory_laws.py`):
 
-### Theorem 8 (Tellegen–Kirchhoff Resistance-Perturbation Law for Nonlinear $k(T)$)
+### Theorem 8 (Tellegen–Kirchhoff Resistance-Perturbation Estimate for Nonlinear $k(T)$)
 For silicon conductivity $k_{\text{Si}}(T) = k_0 (T / T_{\text{ref}})^{-\alpha}$ ($\alpha = 1.3$, $T_{\text{ref}} = 300\,\text{K}$),
 each silicon edge $(i, j) \in E_{\text{Si}}$ experiences an exact resistance-growth factor
-$r_{ij} = (\bar{T}_{ij} / T_{\text{ref}})^{\alpha} - 1$. Applying Tellegen's adjoint resistance-perturbation theorem
-with the linear fold temperature $T_{\text{lin}}^*$ and full-network adjoint potential $w_{\text{full}}$ solving
-$A w_{\text{full}} = \operatorname{scatter}(D z)$ (so $w_{\text{full}}|_{\text{act}} = z$) predicts the nonlinear
-$k(T)$ runaway-margin shift from a **single linear solve**:
+$r_{ij} = (\bar{T}_{ij} / T_{\text{ref}})^{\alpha} - 1$. Given the linear fold solution $(s^*_{\text{lin}}, T_{\text{lin}}^*)$,
+**one extra linear solve** for the full-network adjoint potential $w_{\text{full}}$ ($A w_{\text{full}} = \operatorname{scatter}(D z)$,
+so $w_{\text{full}}|_{\text{act}} = z$) estimates the nonlinear $k(T)$ margin shift:
 
 $$\Delta \ln s^*_{k(T)} \;\approx\; -\,\frac{\sum_{(i,j)\in E_{\text{Si}}} G_{ij} \Bigl[\bigl(\bar{T}_{ij}/T_{\text{ref}}\bigr)^{\alpha} - 1\Bigr] (w_i - w_j)(T_i^* - T_j^*)}{\langle z, \, s^*_{\text{lin}} L(T_{\text{lin}}^*) \rangle}.$$
 
-- **Empirical verification against exact multi-hour `rq9-wall-kt` runs (`387k` and `207k` nodes):**
-  - `Ibex 5T frontside` (`6.5 h` Kaggle exact `s_kt = 1.5865`, `-3.315%`): predicts **`s_kt = 1.5826` (`-3.553%`, `0.24 pp` error)**.
-  - `Ibex 4T bs50_71` (`2 h` Kaggle exact `s_kt = 1.8386`, `-16.290%`): predicts **`s_kt = 1.8277` (`-16.785%`, `0.50 pp` error)**.
+- **Spot-check against two exact `rq9-wall-kt` runs (`387k` and `207k` nodes):**
+  - `Ibex 5T frontside` (`6.5 h` exact `s_kt = 1.5865`, `-3.315%`): predicts `s_kt = 1.5826` (`-3.553%`, `0.24 pp` / `~7%` relative shift error).
+  - `Ibex 4T bs50_71` (`2 h` exact `s_kt = 1.8386`, `-16.290%`): predicts `s_kt = 1.8277` (`-16.785%`, `0.50 pp` / `~3%` relative shift error).
+  *(Needs a broader 10–20 stack validation before claiming worst-case accuracy.)*
 
-### Theorem 9 (Universal Zero-Parameter Thermal-Cliff Law)
-For CMOS leakage with characteristic $e$-folding temperature $T_{\text{char}} = (\partial \ln \phi / \partial T)^{-1}$
-(`27.66 K` at `105 C` from SPICE G92e) and dynamic-only peak temperature $T_{\text{dyn}}$, the saddle-node fold occurs
-at $T^* = T_{\text{dyn}} + T_{\text{char}}$. Defining the dimensionless headroom $x = (T_{\text{spec}} - T_{\text{dyn}}) / T_{\text{char}}$:
+### Theorem 9 (Single-Node Thermal-Cliff Approximation)
+For a single-node model with constant $e$-folding temperature $T_{\text{char}} = (\partial \ln \phi / \partial T)^{-1}$
+(`27.66 K` at `105 C` from SPICE G92e) and dynamic-only temperature $T_{\text{dyn}}$, the fold occurs at
+$T^* = T_{\text{dyn}} + T_{\text{char}}$. With $x = (T_{\text{spec}} - T_{\text{dyn}}) / T_{\text{char}}$:
 
-$$\frac{s^*_{\text{run}}}{s^*_{\text{rel}}(T_{\text{spec}})} \;=\; \begin{cases} 1, & x \ge 1, \\[4pt] \dfrac{e^{x - 1}}{x}, & 0 < x < 1. \end{cases}$$
+$$\frac{s^*_{\text{run}}}{s^*_{\text{rel}}(T_{\text{spec}})} \;\approx\; \begin{cases} 1, & x \ge 1, \\[4pt] \dfrac{e^{x - 1}}{x}, & 0 < x < 1. \end{cases}$$
 
-Whenever $T_{\text{dyn}} \le T_{\text{spec}} - T_{\text{char}}$ (e.g., $\le 77\,^\circ\text{C}$ for a `105 C` spec),
-runaway and spec crossing coincide (`ratio = 1.00`). Verified with **zero fitted parameters** on `audit_v2`:
-**`1.38%` median error** across `28` `105 C` rows and **`0.14%` median error** across `46` `125 C` rows.
+- **Empirical check on `audit_v2` (using `T_nom` as a proxy for `T_dyn`):**
+  - `105 C`: median error **`1.60%`** on the `17` interior rows (`0 < x < 1`; `1.13%` over `26` rows), worst error **`25.8%`**.
+  - `125 C`: median error **`1.78%`** on the `25` interior rows (`0 < x < 1`; `0.14%` over `46` rows), worst error **`113.8%`** (near $x \to 0^+$ where `T_nom` deviates from `T_dyn`).
 
-### Theorem 10 (Global Joint Log-Concavity of $s^*(P_{\text{dyn}}, \ln L_0)$)
-When $N(T) = G(T - T_{\text{amb}})$ is linear and $\phi(T) = e^{(T - T_0)/T_{\text{char}}}$ is log-convex, the safe
-feasibility set $\{(P_{\text{dyn}}, u, \lambda, T) : G(T - T_{\text{amb}}) \ge P_{\text{dyn}} + e^{u + \lambda + (T - T_0)/T_{\text{char}}}\}$
-(where $u = \ln L_0$, $\lambda = \ln s$) is **convex** because the exponential term is jointly convex in $(u, \lambda, T)$.
-Projecting onto $(P_{\text{dyn}}, u)$ proves **$\ln s^*(P_{\text{dyn}}, \ln L_0)$ is globally jointly concave** (`0/50`
-midpoint violations across random $M$-matrices, vs `10/50` violations for raw $s^*$). Therefore, continuous Perron
-`z`-gradient ascent over convex power or log-leakage budgets has **no spurious local maxima**.
+### Theorem 10 (Joint Log-Concavity Under Constant-$T_{\text{char}}$ Exponential Leakage)
+When $N(T) = G(T - T_{\text{amb}})$ is linear and $\phi(T) = e^{(T - T_0)/T_{\text{char}}}$ has **constant** $T_{\text{char}}$
+(log-convex leakage), the safe feasibility set $\{(P_{\text{dyn}}, u, \lambda, T) : G(T - T_{\text{amb}}) \ge P_{\text{dyn}} + e^{u + \lambda + (T - T_0)/T_{\text{char}}}\}$
+($u = \ln L_0$, $\lambda = \ln s$) is convex, so **$\ln s^*(P_{\text{dyn}}, \ln L_0)$ is jointly concave** (`0/50` midpoint
+violations on constant-$T_{\text{char}}$ tests, vs `10/50` for raw $s^*$).
+- **Important limit on real silicon:** In the measured SPICE G92e curve, $T_{\text{char}}(T)$ *rises* with temperature
+  (`22.4 -> 29.0 K`), making $\phi(T)$ log-concave rather than log-convex; on G92e, $\ln s^*$ violates midpoint
+  concavity in `292/500` single-node tests (worst gap `0.068`). For general convex $L(T)$ at fixed leakage, only the
+  weaker property — **quasi-concavity of $s^*(P_{\text{dyn}})$** — survives.
 
-### Theorem 11 (Discontinuous Monotone Tarski Hysteresis Enclosure)
+### Theorem 11 (Discontinuous Monotone Tarski Fixed-Point Bounds)
 Tarski's fixed-point theorem requires only monotonicity, not continuity or convexity. For piecewise-monotone maps with
-step jumps (e.g., discrete DRAM refresh trips or thermal-throttling thresholds), any certified upper solution
-$U \ge F(U)$ yields both the **least fixed point** $T_{\text{lo}}$ (monotone iteration upward from $T_{\text{amb}}$) and
-the **greatest fixed point** $T_{\text{hi}} \le U$ (monotone iteration downward from $U$). Every equilibrium in
-$[T_{\text{amb}}, U]$ lies in $[T_{\text{lo}}, T_{\text{hi}}]$, certifying uniqueness iff $T_{\text{lo}} = T_{\text{hi}}$
-and bounding the exact bistable hysteresis width $\max_i (T_{\text{hi}, i} - T_{\text{lo}, i})$.
+step jumps (e.g., discrete DRAM refresh trips), any upper solution $U \ge F(U)$ yields monotone upward iterates from
+$T_{\text{amb}}$ toward $T_{\text{lo}}$ and downward iterates from $U$ toward $T_{\text{hi}} \le U$ (exact fixed
+points under one-sided continuity; note `tarski_hysteresis_bounds` is an unrounded numerical check, not an outward-rounded
+certificate). The gap $T_{\text{hi}} - T_{\text{lo}}$ measures coexisting equilibria at one fixed load.
 
 
