@@ -253,7 +253,7 @@ equal total power (`16 W` over `4×4 mm` at `358.15 K`, 100% certified):
 | `stepped_vcache_air` (air overhang) | `100` | `0.001` | `900.23` | `15.25%` |
 | `stepped_vcache_si_spacer` (Si spacer) | `100` | `0.032` (`32×` vs air) | `198.49` | `19.45%` |
 
-Structural silicon spacers around stepped/notched upper dies boost certified `s*` by **`15×–53×`** over air overhangs,
+Structural silicon spacers around stepped/notched upper dies boost certified `s*` by **`15×–32×`** over air overhangs,
 and non-rectangular notches concentrate `z` by **`2.5×–5.1×`** compared to rectangles. *(Caveat: all five `16 W` probe
 cases sit at `s* = 0.001–0.067 < 1.0`, i.e., relative comparisons inside a non-operating runaway regime. In
 `stepped_tier_wall.py`, the fair equal-tier-power comparison shows stepping is **worse** than a full rectangle at every
@@ -316,7 +316,9 @@ $$\Delta \ln s^*_{k(T)} \;\approx\; -\,\frac{\sum_{(i,j)\in E_{\text{Si}}} G_{ij
 - **Spot-check against two exact `rq9-wall-kt` runs (`387k` and `207k` nodes):**
   - `Ibex 5T frontside` (`6.5 h` exact `s_kt = 1.5865`, `-3.315%`): predicts `s_kt = 1.5826` (`-3.553%`, `0.24 pp` / `~7%` relative shift error).
   - `Ibex 4T bs50_71` (`2 h` exact `s_kt = 1.8386`, `-16.290%`): predicts `s_kt = 1.8277` (`-16.785%`, `0.50 pp` / `~3%` relative shift error).
-  *(Needs a broader 10–20 stack validation before claiming worst-case accuracy.)*
+- **16-stack unseen benchmark (`gates/a28_cert_core/record/2026-12-23_gate_v1/result.json`, `grid_n = 16`, `16/16` certified; gate verdict `FAIL` on pre-registered `<= 3.0%` worst-case bar):**
+  - Median relative error on $s_{k(T)}$: **`0.286%`**; median wall-time speedup vs exact `kt.py`: **`37,548×`** (`20,705×–110,232×`).
+  - **Domain of validity:** Across all `14` stacks with nonlinear shifts `< 20%` (`-2.58%` to `-18.87%`), worst-case error on $s_{k(T)}$ is **`2.45%`** (median **`0.09%`**). On the two extreme collapses, first-order perturbation still tracks the shift within `~3 pp`: `c06_4t_vcache_bs` (`-25.11%` vs `-27.98%`, `3.84%` rel error on $s_{k(T)}$) and `c15_ibex_2t_bs` (`-91.04%` collapse `0.150 -> 0.0134` vs `-88.05%`, `33.36%` rel error on the small residual).
 
 ### Theorem 9 (Single-Node Thermal-Cliff Approximation)
 For a single-node model with constant $e$-folding temperature $T_{\text{char}} = (\partial \ln \phi / \partial T)^{-1}$
