@@ -249,7 +249,7 @@ _PAGE = r"""<!DOCTYPE html>
     <div class="checks">
       <label><input type="checkbox" id="lid">Lid and TIM</label><label><input type="checkbox" id="via" checked>Bumps, TSVs</label>
       <label><input type="checkbox" id="spacer" checked>Spacers</label><label><input type="checkbox" id="sub" checked>Substrate</label>
-      <label><input type="checkbox" id="pdn" checked>Supply feeds</label><label><input type="checkbox" id="flow" checked>Heat flow</label>
+      <label><input type="checkbox" id="pdn" checked>Supply feeds</label>
     </div>
   </div>
   <div>
@@ -362,7 +362,7 @@ function prismMesh(n, size, inside) {
 let seed = 7;
 const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;     // fixed seed: the same page every time
 const START = { gap: 52, zoom: 100, yaw: 38, tilt: 37 }, view = { ...START };
-const PARTS = ['lid', 'via', 'spacer', 'sub', 'pdn', 'flow'], TOP = TIERS.length, live = {};
+const PARTS = ['lid', 'via', 'spacer', 'sub', 'pdn'], TOP = TIERS.length, live = {};
 let shown = TOP, open = true, lively = false, clock = 0, dirty = true;   // lively: the renderer is fast enough to animate
 const at = k => live[k].x;
 const spring = (k, x, stiff, damp) => { live[k] = { x, v: 0, to: x, next: x, wait: 0, stiff, damp }; };
@@ -644,19 +644,13 @@ void main() { vec4 c = vec4(0); ivec2 p = ivec2(gl_FragCoord.xy) * 2, m = textur
   i++) c += texelFetch(uA, min(p + ivec2(i & 1, i >> 1), m), 0) * .25;
   o = vec4(max(c.rgb - .75, 0.), c.a); }`;
 const POST = `#version 300 es
-precision highp float; in vec2 uv; out vec4 o; uniform sampler2D uA, uB; uniform vec2 uRes; uniform float uT, uWarm, uAir, uAlarm; ${NOISE}
+precision highp float; in vec2 uv; out vec4 o; uniform sampler2D uA, uB; uniform vec2 uRes; uniform float uT, uWarm, uAlarm; ${NOISE}
 vec3 neutral(vec3 c) { float x = min(c.r, min(c.g, c.b)), f = x < .08 ? x - 6.25 * x * x : .04; c -= f;
   float p = max(c.r, max(c.g, c.b)); if (p < .76) return c;
   float d = .24, q = 1. - d * d / (p + d - .76); c *= q / p; return mix(c, vec3(q), 1. - 1. / (.15 * (p - q) + 1.));
     }        // Khronos PBR Neutral: keeps map colours true
 void main() {
-  float own = texelFetch(uA, ivec2(gl_FragCoord.xy), 0).a;
-  float air = uAir * textureLod(uB, uv - vec2(0., .04), 5.).a * (own > .01 ? .2 : 1.);
-    // hot air bends the background, hardly the maps
-  float x = gl_FragCoord.x + air * 1.5 * (sin(uv.y * 96. + uT * 7.) + sin(uv.y * 61. - uT * 5.1 + uv.x * 30.)), x0 = floor(x - .5);
-    ivec2 last = ivec2(uRes) - 1;
-  vec4 s = mix(texelFetch(uA, clamp(ivec2(x0, gl_FragCoord.y), ivec2(0), last), 0), texelFetch(uA, clamp(ivec2(x0 + 1.,
-    gl_FragCoord.y), ivec2(0), last), 0), x - .5 - x0);
+  vec4 s = texelFetch(uA, ivec2(gl_FragCoord.xy), 0);
   vec3 c = s.rgb * (1. + uWarm * .22 * s.a * sin(uT * 2.4 - length(uv - .5) * 14.)), b = vec3(0);
   for (int l = 1; l < 6; l++) { vec2 e = exp2(float(l)) * 1.2 / uRes; for (int i = 0; i < 4;
     i++) b += textureLod(uB, uv + e * (vec2(i & 1, i >> 1) * 2. - 1.), float(l)).rgb * .25; }
@@ -665,20 +659,19 @@ void main() {
   o = vec4(mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c)) + (ign(gl_FragCoord.xy,
     3.) - .5) / 255., 1); }`;
 
-const FLOW = `#version 300 es
-layout(location=0) in vec4 iA; uniform mat4 uVP; uniform vec3 uSide; uniform vec2 uZ[10]; uniform float uT, uCut, uGain[10];
-  out vec2 q; flat out vec4 col;
-void main() { int k = int(iA.z); vec2 c = vec2(gl_VertexID & 1, gl_VertexID >> 1); q = c * 2. - 1.;
-  float z0 = uZ[k].x, z1 = uZ[k].y, len = min(.62, (z1 - z0) * .45);
-  float ph = fract(iA.w * 7.31 + uT * (.32 + .2 * iA.w)), z = mix(z0, z1 - len, ph);
+const PULSE = `#version 300 es
+layout(location=0) in vec3 iA; uniform mat4 uVP; uniform vec3 uSide; uniform vec2 uZ; uniform float uT, uCut, uGain; out vec2 q;
+  flat out float gain;
+void main() { vec2 c = vec2(gl_VertexID & 1, gl_VertexID >> 1); q = c * 2. - 1.; float len = min(.62, (uZ.y - uZ.x) * .45);
+  float ph = fract(iA.z * 7.31 + uT * (.32 + .2 * iA.z)), z = mix(uZ.x, uZ.y - len, ph);
     vec3 p = vec3(iA.xy, z + len * c.y) + uSide * q.x * .055;
-  float a = sin(3.1416 * ph) * uGain[k] * smoothstep(.04, .5, z1 - z0) * (iA.y > uCut ? 0. : 1.);
-  col = vec4(k == 0 ? vec3(.45, .75, 1.) : vec3(1., .62, .26), a); gl_Position = a < .003 ? vec4(2., 2., 2., 1.) : uVP * vec4(p, 1.); }`;
+  gain = sin(3.1416 * ph) * uGain * smoothstep(.04, .5, uZ.y - uZ.x) * (iA.y > uCut ? 0. : 1.);
+    gl_Position = gain < .003 ? vec4(2., 2., 2., 1.) : uVP * vec4(p, 1.); }`;
 const GLOW = `#version 300 es
-precision highp float; in vec2 q; flat in vec4 col; out vec4 o; uniform highp sampler2D uDepth;
+precision highp float; in vec2 q; flat in float gain; out vec4 o; uniform highp sampler2D uDepth;
 void main() { if (gl_FragCoord.z > texelFetch(uDepth, ivec2(gl_FragCoord.xy), 0).r + 1e-5) discard;
-  float a = col.a * exp(-q.x * q.x * 5.) * (.5 + .5 * q.y) * smoothstep(1., .8, q.y);
-    o = vec4(mix(col.rgb, vec3(1), smoothstep(.55, 1., a)) * a, 1.); }`;
+  float a = gain * exp(-q.x * q.x * 5.) * (.5 + .5 * q.y) * smoothstep(1., .8, q.y);
+    o = vec4(mix(vec3(.45, .75, 1.), vec3(1), smoothstep(.55, 1., a)) * a, 1.); }`;
 
 // ---------- renderer: one jittered light, lens and reflection sample per pass, averaged while the view rests ----------
 const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
@@ -686,8 +679,8 @@ const ready = !!(gl && gl.getExtension('EXT_color_buffer_float'));
 const info = ready && gl.getExtension('WEBGL_debug_renderer_info');
 const soft = !!info && /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
 const PASSES = soft ? 16 : 320, SM = 2048;
-let P, inst, heat, board, etch, plate, streaks, shadows, target, lidMesh, floorMesh, W = 0, H = 0, dpr = 1, scene, count = 0,
-  index = 0, queued = 0, cost = 1e3;
+let P, inst, heat, board, etch, plate, pulses, shadows, target, lidMesh, floorMesh, W = 0, H = 0, dpr = 1, scene, count = 0, index = 0,
+  queued = 0, cost = 1e3;
 
 function program(vs, fs) {
   const p = gl.createProgram();
@@ -782,26 +775,21 @@ function paintPlate(g) {
   for (const side of [1, -1]) { g.beginPath(); g.moveTo(-2 * mm, side * 8.1); g.lineTo(2 * mm, side * 8.1); g.stroke(); }
   g.font = '600 .8px Bahnschrift,"DIN Alternate","Segoe UI",sans-serif'; g.fillText(`${G.die_um / 1000} mm`, 0, 8.95);
 }
-/** Streak positions: tiles drawn in proportion to the solved heat crossing them, and the supply pads. */
-function flowPoints() {
-  const pts = [], total = solved ? sum(DY.flux_mW.at(-1).flat()) : 1;
-  if (solved) DY.flux_mW.forEach((grid, i) => {
-    const f = grid.flat().map(v => Math.max(0, v)), all = sum(f), want = Math.round(300 * all / total); let acc = 0, k = 0;
-    f.forEach((v, j) => { for (acc += v / all * want; k + rnd() < acc;
-      k++) pts.push((j % N + rnd()) / N * D - D / 2, ((j / N | 0) + rnd()) / N * D - D / 2, i + 1, rnd()); });
-  });
-  if (M.pdn) for (let r = 0; r < G.feeds; r++) for (let c = 0; c < G.feeds; c++) for (let i = 0; i < 12; i++)
-    pts.push(((c + .27 + .46 * rnd()) / G.feeds - .5) * D, ((r + .27 + .46 * rnd()) / G.feeds - .5) * D, 0, rnd());
+/** Current pulses: twelve per supply pad. */
+function pulsePoints() {
+  const pts = [];
+  for (let r = 0; r < G.feeds; r++) for (let c = 0; c < G.feeds; c++) for (let i = 0; i < 12; i++)
+    pts.push(((c + .27 + .46 * rnd()) / G.feeds - .5) * D, ((r + .27 + .46 * rnd()) / G.feeds - .5) * D, rnd());
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW); gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(0, 1);
-  return { vao, n: pts.length / 4 };
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(0, 1);
+  return { vao, n: pts.length / 3 };
 }
 
 function build() {
   gl.enable(gl.DEPTH_TEST);
   P = { scene: program(VERT, FRAG), shadow: program(VERT, SHADOW), mean: program(FULL, MEAN), bright: program(FULL, BRIGHT),
-    post: program(FULL, POST), flow: program(FLOW, GLOW) };
+    post: program(FULL, POST), pulse: program(PULSE, GLOW) };
   inst = { box: mesh(boxMesh(), 1), ball: mesh(roundMesh(24, SPHERE), 1), drum: mesh(roundMesh(18, DRUM), 1) };
   for (const t of TIERS) {
     t.mesh = mesh(prismMesh(N, D, (r, c) => active(t, r, c)));
@@ -812,7 +800,7 @@ function build() {
   floorMesh = mesh(boxMesh());
   heat = texture(gl.RGBA8, N, N * TIERS.length, gl.RGBA, gl.UNSIGNED_BYTE, gl.NEAREST);
   board = painted(2048, 2 * PKG, paintBoard); etch = painted(1024, 10.8, paintEtch); plate = painted(3072, 44, paintPlate);
-    streaks = flowPoints();
+    pulses = M.pdn && pulsePoints();
   shadows = [0, 1].map(() => {
     const tex = texture(gl.DEPTH_COMPONENT24, SM, SM, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, gl.LINEAR), fb = gl.createFramebuffer();
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
@@ -953,17 +941,15 @@ function present() {
   gl.useProgram(P.post.p); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height);
   bind(u.uB, 1, target.glow.tex); gl.generateMipmap(gl.TEXTURE_2D); bind(u.uA, 0, target.mean[0].tex);
   gl.uniform2f(u.uRes, cv.width, cv.height); gl.uniform1f(u.uT, clock % 600); gl.uniform1f(u.uWarm, lively && MODE === 'T' ? stress : 0);
-  gl.uniform1f(u.uAir, lively && MODE === 'T' ? stress * Math.cos(at('tilt') * rad) : 0);
   gl.uniform1f(u.uAlarm, run ? .5 + .5 * Math.sin(clock * 9) : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
-  if (at('flow') < .01 && !(M.pdn && at('pdn') > .01)) return;
-  const z = new Float32Array(20), gain = new Float32Array(10), T = scene.L.tiers, f = P.flow.u, s = run ? 1.6 : .35 + .65 * stress;
-  T.forEach(({ z1 }, i) => { z.set([z1, i + 1 < T.length ? T[i + 1].z0 : z1 + 2.2], (i + 1) * 2); gain[i + 1] = at('flow') * s; });
-  if (M.pdn && at('sub') > .5) { z.set([SUB + .08, T[0].z0], 0); gain[0] = at('pdn') * mix(.55, 1, at('low')); }
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(P.flow.p); gl.bindVertexArray(streaks.vao);
+  if (!M.pdn || at('pdn') < .01 || at('sub') < .5) return;
+  const f = P.pulse.u;
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(P.pulse.p); gl.bindVertexArray(pulses.vao);
     bind(f.uDepth, 0, target.depth);
   gl.uniformMatrix4fv(f.uVP, false, matrix(scene.C, 0, 0)); gl.uniform3fv(f.uSide, scene.C.R); gl.uniform1f(f.uT, clock % 600);
     gl.uniform1f(f.uCut, at('cut'));
-  gl.uniform2fv(f.uZ, z); gl.uniform1fv(f.uGain, gain); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, streaks.n); gl.disable(gl.BLEND);
+  gl.uniform2f(f.uZ, SUB + .08, scene.L.tiers[0].z0); gl.uniform1f(f.uGain, at('pdn') * mix(.55, 1, at('low')));
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, pulses.n); gl.disable(gl.BLEND);
 }
 /** Add passes until the time budget (ms) is spent, then show the average. */
 function refine(budget, limit = PASSES) {
@@ -1201,8 +1187,6 @@ const TIPS = {
     `Current enters through ${G.feeds} × ${G.feeds} pads. IR drop reaches ${M.pdn.max_drop_at_s_lo_mV.toFixed(1)} mV and pulls s* from ${M.ideal_s_star} (ideal supply, dashed on the curve) to ${M.s_star}.`,
     () => [D * 3 / 8, D * 3 / 8, SUB + .1]] : ['No supply network in this result',
       'Solve with pdn_enabled to see the feeds, the IR drop and what they cost in margin.'],
-  flow: () => solved ? [on('flow') ? 'Heat flow on' : 'Heat flow off',
-    `Streaks are placed by the solved flux at s_lo: ${kW(FLUX[0])} crosses from T0 to T1 and ${kW(FLUX.at(-1))} leaves the top. More streaks, more heat.`, hottest] : ['No heat flow for this result', DY.missing],
   'mode:T': () => ['Temperature', `Solved tile temperatures at the leakage scale on the curve. The hottest tile is now ${peak(T).toFixed(1)} K.`, hottest],
   'mode:z': () => ['Blame z', 'How much margin an extra watt costs at each tile: the Perron vector of the leakage-heat feedback at s_lo. All tiles sum to 100%.', tierAt(0)],
   'mode:top': () => ['Top 10% z', `${topZ.length} of ${zs.length} tiles carry ${(sum(topZ) / sum(zs) * 100).toFixed(1)}% of z. An even spread would give them ${(topZ.length / zs.length * 100).toFixed(1)}%.`, tierAt(0)],
@@ -1364,7 +1348,7 @@ function bindControls() {
   if (!M.pdn) { $('pdn').checked = false; $('pdn').disabled = true; }
   if (!holes) $('spacer').disabled = true;
   if (!DY.drop_mV) document.querySelector('[data-mode=drop]').disabled = true;
-  if (!solved) { $('stress').disabled = $('flow').disabled = true; $('flow').checked = false; }
+  if (!solved) $('stress').disabled = true;
 }
 
 let grab = null;

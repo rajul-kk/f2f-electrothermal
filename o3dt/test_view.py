@@ -122,7 +122,7 @@ def test_page_draws_and_picks_the_right_tile_in_a_browser(page):
 def test_every_control_changes_the_scene_and_explains_itself(page):
     got = page.evaluate("""() => {
       const look = () => { rebuild(); return JSON.stringify([scene.L.prisms.map(p => p.slice(1)), scene.L.box, scene.L.drum.length,
-        scene.C, at('cut'), at('flow'), MODE, peak(T)]); };
+        scene.C, at('cut'), MODE, peak(T)]); };
       const fire = (id, type, value) => { const e = $(id); if (value === undefined) e.checked = !e.checked; else e.value = value;
         e.dispatchEvent(new Event(type)); };
       const steps = { gap: () => fire('gap', 'input', 90), zoom: () => fire('zoom', 'input', 170), yaw: () => fire('yaw', 'input', -60),
@@ -136,7 +136,7 @@ def test_every_control_changes_the_scene_and_explains_itself(page):
         if (cardKey !== k || !$('card').textContent.includes(TIPS[k]()[1])) mute.push(k); }
       return { n: Object.keys(steps).length, dull, mute };
     }""")
-    assert got == {"n": 21, "dull": [], "mute": []}
+    assert got == {"n": 20, "dull": [], "mute": []}
 
 
 def test_pushing_past_the_wall_plays_the_runaway_and_returns_to_the_safe_edge(page):
