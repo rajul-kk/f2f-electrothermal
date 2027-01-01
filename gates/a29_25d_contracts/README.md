@@ -2,9 +2,9 @@
 
 **Record:** [record/2026-12-23_gate_v1/result.json](record/2026-12-23_gate_v1/result.json) (`complete: true`, strict JSON)  
 **Registration:** [registration.md](registration.md) (queued before run as `#782`)  
-**Verdict:** **PASS** (`B1: PASS`, `B2: PASS`, `B3: PASS`, `57 s`)
+**Verdict:** v1 was recorded as PASS, but its B2 fails (84.4% against 85%) once the denominator is corrected. v2: **FAIL** (B1, B3). See [Correction](#correction) and [v2](#v2).
 
-## Summary of Pre-Registered Bars
+## Summary of Pre-Registered Bars (v1, as recorded; kept margins overstated, see Correction)
 
 | Bar | Pre-Registered Target | Observed (`gate_v1`) | Status |
 |---|---|---|---|
@@ -32,3 +32,58 @@
 | `ibex_default` | `240 / 256` | **86.0%** (96.8%) | **87.8%** (98.0%) | 3.61 tiles |
 
 *(Scope note: linear package conduction; resistance is measured against this NNLS attack and not against arbitrary domain-specific priors.)*
+
+## Correction
+
+`full_certified_bracket` counted a scale still undecided after 400 iterations as runaway, so `s_hi` was too low and every
+kept margin too high. `fold_check.py` recomputes the limit: safe side by a checked upper solution, runaway side by the
+chain from ambient passing 1000 K. No contract endpoint was unsafe before or after.
+Record: [fold.json](record/2026-12-23_diagnose_v2/fold.json).
+
+| Kept margin (`4x4`), median / min | Recorded | Corrected | Corrected, up to 100 rounds (post hoc) |
+|---|---:|---:|---:|
+| v1 B1, 20 packages | 90.3% / 81.9% | 88.2% / 81.1% | 92.5% / 84.5% |
+| v1 B2, 4 packages (bar: median 85%) | 85.8% / 82.3% | **84.4%** / 80.7% | 90.8% / 85.1% |
+| v2 B1, 12 packages (bar: median 85%) | 86.2% / 79.4% | 85.0% / 79.2% | 91.1% / 84.5% |
+
+The 20-round cap also stopped the contract before it converged. More rounds recover margin but disclose more.
+
+## v2
+
+[registration_v2.md](registration_v2.md), [result.json](record/2026-12-23_gate_v2/result.json). **FAIL.** Two bars missed, unchanged below.
+The first run stopped in B4 (one undecided k(T) probe); the retry over smaller `eta_rel` was added after that, before the recorded run.
+
+| Bar | Result | Status |
+|---|---|---|
+| B1: median 85%, min 75%, beats every baseline | median 86.2%, min 79.4%, 0 unsafe, but the 125 C neighbour baseline has median 98.9% | **FAIL** |
+| B2: ngspice within 0.05 K, no tile above `U_contract` | 5.0e-7 K, 0 tiles, 4/4 | PASS |
+| B3: CalculiX peak rise within 5% | 14.8% and 17.8% | **FAIL** |
+| B4: k(T) contracts, median 80%, min 70% | median 88.6%, min 85.5%, 4/4 converged | PASS |
+
+ngspice solves our own network, so B2 checks the nonlinear solve, not the thermal model.
+
+### Why (post hoc, `diagnose_v2.py`, [result.json](record/2026-12-23_diagnose_v2/result.json))
+
+**B3 is mesh error.** One 0.5 mm cell per tile is too coarse in both codes. At fixed tile power, on a shared mesh:
+
+| Cells per tile (xy, z) | FVM / CalculiX peak rise, `g1_lid05` | FVM / CalculiX, `g2_lid20` |
+|---|---|---|
+| 1, 1 | 106.6 / 90.8 K (14.8%) | 100.6 / 82.7 K (17.8%) |
+| 2x2, 2 | 99.3 / 94.8 K (4.5%) | 92.0 / 86.9 K (5.6%) |
+| 4x4, 2 | 97.3 / 95.8 K (1.6%) | 90.0 / 87.8 K (2.4%) |
+
+The coarse FVM reads the peak about 10 K high. Every mesh stays below `U_contract` on every tile.
+
+**B1's winning baseline is unsafe.** It assumes neighbours stay at 125 C without checking, and sees their full power maps.
+Its scale runs away on 5 of 12 packages. Requiring each chiplet to stay under the assumed limit makes it sound:
+
+| Sound static baseline, best single limit | Mixed packages (8) | All-TPU packages (4) |
+|---|---|---|
+| `4x4` zones disclosed | 27-31% kept | 77-88% kept |
+| Full maps disclosed | 31-36% kept | 90-93% kept |
+
+(Shares of the recorded `s_hi`.) At 20 rounds the static `4x4` baseline beats the contract on both 2 mm-lid TPU packages.
+One limit is shared by all chiplets; per-chiplet limits were not tried and would help the mixed packages.
+
+**B4 limit.** Freezing silicon at its lowest conductivity is not a proven bound on tile temperatures, since less spreading
+can cool some tiles. Safety there rests on the full-package `kt.classify` check, so B4 is not yet a composable proof.
