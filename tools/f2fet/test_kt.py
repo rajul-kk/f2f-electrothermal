@@ -48,3 +48,15 @@ def test_falling_silicon_k_lowers_the_margin(tmp_path):
     assert var["s_hi"] < fixed["s_lo"]
     st, T, _ = kt.classify(kt.Conduction(net, {"silicon": 1.3}, 300.0, tiles), dyn, mk(var["s_lo"]))
     assert st == "converged" and T[tiles].max() <= 1000.0
+
+
+def test_sparse_and_dense_conduction_agree(tmp_path):
+    """Direct sparse LU path matches dense Schur complement on k(T) critical_scale."""
+    net, dyn, mk = _case(tmp_path)
+    tiles = net.tiles()
+    c_dense = kt.Conduction(net, {"silicon": 1.3}, 300.0, tiles, sparse=False)
+    c_sparse = kt.Conduction(net, {"silicon": 1.3}, 300.0, tiles, sparse=True)
+    r_d = kt.critical_scale(c_dense, dyn, mk, lo=1e-2, hi=1e6, rtol=1e-3)
+    r_s = kt.critical_scale(c_sparse, dyn, mk, lo=1e-2, hi=1e6, rtol=1e-3)
+    assert r_s["s_star"] == pytest.approx(r_d["s_star"], rel=2e-3)
+    assert r_s["s_lo"] <= r_d["s_hi"] and r_d["s_lo"] <= r_s["s_hi"]

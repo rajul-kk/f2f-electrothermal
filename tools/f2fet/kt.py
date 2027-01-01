@@ -18,19 +18,22 @@ import math
 
 import numpy as np
 import scipy.linalg as la
+import scipy.sparse as sp
 from opentsense.thermal.electrothermal import segment
 
 from .network import factor
 
 T_REF = 300.0
 EPS64 = 64 * np.finfo(float).eps
+SPARSE_K_THRESHOLD = 512
 
 
 class Conduction:
     """N(T) for a network with per-material exponents `k_T_exp` (absent: fixed k), sink to `t_amb`, sources on `tiles`."""
 
-    def __init__(self, net, k_T_exp, t_amb, tiles, t_cap=1000.0, like=None):
-        """`like`: a Conduction on the same network, tiles and k(T) edge set, whose condensation is reused."""
+    def __init__(self, net, k_T_exp, t_amb, tiles, t_cap=1000.0, like=None, sparse=None):
+        """`like`: a Conduction on the same network, tiles and k(T) edge set, whose condensation is reused.
+        `sparse`: True uses direct sparse LU on the full Jacobian (fast for large K); None auto-selects on K > 512."""
         self.net, self.t_amb, self.t_cap, self.tiles = net, float(t_amb), float(t_cap), np.asarray(tiles)
         self.a = np.array([float(k_T_exp.get(m, 0.0)) for m in net.mat])
         if (self.a < 0).any():
@@ -42,18 +45,27 @@ class Conduction:
         if like is not None:
             if like.net is not net or not np.array_equal(like.a > 0, nl) or not np.array_equal(like.tiles, self.tiles):
                 raise ValueError("`like` must share the network, the tiles and the k(T) edge set")
+            self.sparse = like.sparse
+            if self.sparse:
+                self.lin_A = like.lin_A
+                return
             self.K, self.E, self.li, self.lj = like.K, like.E, like.li, like.lj
             self.A_KE, self.A_EK, self.lu_E, self.C = like.A_KE, like.A_EK, like.lu_E, like.C
             return
         K = np.unique(np.r_[self.ni, self.nj, self.tiles])
+        self.sparse = (len(K) > SPARSE_K_THRESHOLD) if sparse is None else bool(sparse)
+        A = net.matrix(np.where(nl, 0.0, self.G0)).tocsc()
+        if self.sparse:
+            self.lin_A = A
+            return
         E = np.setdiff1d(np.arange(net.n), K)
         loc = np.full(net.n, -1)
         loc[K] = np.arange(len(K))
         self.K, self.E, self.li, self.lj = K, E, loc[self.ni], loc[self.nj]
-        A = net.matrix(np.where(nl, 0.0, self.G0)).tocsr()
-        self.A_KE, A_EK = A[K][:, E].tocsc(), A[E][:, K].tocsc()
-        self.lu_E = factor(A[E][:, E])
-        C = A[K][:, K].toarray()
+        A_csr = A.tocsr()
+        self.A_KE, A_EK = A_csr[K][:, E].tocsc(), A_csr[E][:, K].tocsc()
+        self.lu_E = factor(A_csr[E][:, E])
+        C = A_csr[K][:, K].toarray()
         cols = np.flatnonzero(np.diff(A_EK.indptr))  # only k(T) nodes that touch the linear part get a Schur term
         for s in range(0, len(cols), 256):
             c = cols[s:s + 256]
@@ -89,9 +101,17 @@ class Conduction:
         return N, EPS64 * err
 
     def _jacobian(self, T, dP):
-        """dN/dT - dP/dT condensed onto the k(T) nodes."""
-        J = self.C.copy()
+        """dN/dT - dP/dT: direct sparse LU when self.sparse, else dense Schur complement on k(T) nodes."""
         gi, gj = self.nG * self.k_ratio(T[self.ni], self.na), self.nG * self.k_ratio(T[self.nj], self.na)
+        if self.sparse:
+            rows = np.r_[self.ni, self.nj, self.ni, self.nj]
+            cols = np.r_[self.ni, self.nj, self.nj, self.ni]
+            vals = np.r_[gi, gj, -gj, -gi]
+            J = self.lin_A + sp.coo_matrix((vals, (rows, cols)), shape=(self.net.n, self.net.n)).tocsc()
+            if dP is not None:
+                J = J - sp.diags(np.bincount(self.tiles, dP, self.net.n), format="csc")
+            return factor(J)
+        J = self.C.copy()
         np.add.at(J, (self.li, self.li), gi)
         np.add.at(J, (self.li, self.lj), -gj)
         np.add.at(J, (self.lj, self.li), -gi)
@@ -113,11 +133,14 @@ class Conduction:
             if self._lu is None or now > 0.25 * last:  # reuse the factor while it still contracts
                 self._lu = self._jacobian(T, None if dP is None else dP(T))
             last = now
-            rK = r[self.K] - self.A_KE @ self.lu_E.solve(r[self.E])
-            dK = la.lu_solve(self._lu, rK)
-            T = T.copy()
-            T[self.K] += dK
-            T[self.E] += self.lu_E.solve(r[self.E] - self.A_EK @ dK)
+            if self.sparse:
+                T = T + self._lu.solve(r)
+            else:
+                rK = r[self.K] - self.A_KE @ self.lu_E.solve(r[self.E])
+                dK = la.lu_solve(self._lu, rK)
+                T = T.copy()
+                T[self.K] += dK
+                T[self.E] += self.lu_E.solve(r[self.E] - self.A_EK @ dK)
         return T, False
 
 
