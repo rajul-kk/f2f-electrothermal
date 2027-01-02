@@ -76,3 +76,12 @@ def test_v3_solves_match_plain_iteration():
     s = v3.bisect(lambda x: p.contract(x, C, zone) is not None, 1e-3, hi, v3.RTOL)
     assert s <= hi and p.audit(p.contract(s, C, zone)[0], s)
     assert v3.bisect(lambda x: p.static(x, C, zone, True), 1e-3, hi, v3.RTOL) <= s * (1 + v3.RTOL)
+
+
+def test_v3_record_replay():
+    """The recorded v3 verdict follows from its rows, and losing any bar flips it."""
+    doc = json.loads((RECORD.parents[1] / "2026-12-23_gate_v3" / "result.json").read_text(encoding="utf-8"))
+    assert v3.evaluate(doc) == doc["evaluation"]
+    assert doc["evaluation"]["verdict"] == "PASS"
+    doc["b3"][0]["rel_diff"] = 0.051
+    assert v3.evaluate(doc)["verdict"] == "FAIL"

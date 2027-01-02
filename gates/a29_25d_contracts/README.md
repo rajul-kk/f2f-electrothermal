@@ -1,8 +1,47 @@
 # `a29_25d_contracts` — Composable Runaway-Safe Thermal Contracts for 2.5D Multi-Vendor Chiplets
 
-**Record:** [record/2026-12-23_gate_v1/result.json](record/2026-12-23_gate_v1/result.json) (`complete: true`, strict JSON)  
-**Registration:** [registration.md](registration.md) (queued before run as `#782`)  
-**Verdict:** v1 was recorded as PASS, but its B2 fails (84.4% against 85%) once the denominator is corrected. v2: **FAIL** (B1, B3). See [Correction](#correction) and [v2](#v2).
+**v1 record:** [record/2026-12-23_gate_v1/result.json](record/2026-12-23_gate_v1/result.json) (`complete: true`, strict JSON)  
+**v1 registration:** [registration.md](registration.md) (queued before run as `#782`)  
+**Verdict:** v3 **PASS** (current result, [v3](#v3)). v2 **FAIL** (B1, B3, [v2](#v2)). v1 was recorded as PASS, but its B2 fails (84.4% against 85%) once the denominator is corrected ([Correction](#correction)).
+
+## v3
+
+[registration_v3.md](registration_v3.md), [result.json](record/2026-12-23_gate_v3/result.json). **PASS.** One run, 23 min.
+
+| Bar | Result | Status |
+|---|---|---|
+| B1: median 85%, min 75%, 0 unsafe, median above every registered baseline | median 91.9%, min 88.1%, 0 unsafe; best registered baseline 87.3% | PASS |
+| B2: ngspice within 0.05 K, no tile above the bound | 5.0e-7 K, 0 tiles, 4/4 | PASS |
+| B3: CalculiX peak rise within 5% | 0.4% and 3.4%, no tile above the bound | PASS |
+| B4: k(T) contracts, median 80%, min 70% | median 92.3%, min 87.6%, 4/4 converged | PASS |
+
+| Kept | `contract_4x4` | `contract_1x1` | `single_4x4` | `per_chiplet_4x4` | `single_full` | `per_chiplet_full` |
+|---|---:|---:|---:|---:|---:|---:|
+| `2x2_mix_g1.5_lid0.75` | 88.1% | 52.0% | 79.3% | 84.1% | 86.8% | 92.4% |
+| `2x2_mix_g1.5_lid1.5` | 92.2% | 65.2% | 83.0% | 87.7% | 88.2% | 93.1% |
+| `2x2_mix_g2.5_lid0.75` | 89.6% | 59.5% | 80.0% | 86.3% | 85.8% | 93.3% |
+| `2x2_mix_g2.5_lid1.5` | 93.0% | 71.2% | 83.8% | 88.9% | 87.7% | 93.5% |
+| `2x2_tpu_g1.5_lid0.75` | 88.2% | 47.0% | 79.5% | 81.0% | 89.7% | 91.1% |
+| `2x2_tpu_g1.5_lid1.5` | 92.5% | 61.7% | 83.7% | 85.2% | 90.2% | 91.6% |
+| `2x2_tpu_g2.5_lid0.75` | 89.9% | 54.7% | 81.7% | 83.3% | 90.1% | 91.7% |
+| `2x2_tpu_g2.5_lid1.5` | 93.5% | 68.0% | 85.1% | 86.3% | 90.8% | 92.1% |
+| `1x4_mix_g1.5_lid0.75` | 90.3% | 54.9% | 63.8% | 75.8% | 70.4% | 82.6% |
+| `1x4_mix_g1.5_lid1.5` | 93.0% | 66.6% | 55.1% | 76.3% | 59.3% | 81.0% |
+| `1x4_mix_g2.5_lid0.75` | 91.6% | 61.1% | 66.2% | 77.4% | 72.4% | 83.4% |
+| `1x4_mix_g2.5_lid1.5` | 93.9% | 71.4% | 56.7% | 77.4% | 60.7% | 81.6% |
+| **Median** | **91.9%** | **61.4%** | **79.8%** | **83.7%** | **87.3%** | **91.6%** |
+
+What this does and does not show:
+
+- With messages of the same detail (16 zone powers) the contract beats every static baseline on all 12 packages.
+- `per_chiplet_full`, left out of the bar before the run, nearly ties: median 91.6%, and it wins on 6 of 12
+  packages. `single_full` wins on 2. Both need every tile's power. So the gain is coarser disclosure, not more margin.
+- Finding the limit took 309-583 rounds of 16 numbers per chiplet over all scales tried (19-43 at the accepted one): more
+  numbers in total than a 256-tile map, though only ever zone sums. v1's disclosure test covered 28 rounds and was not
+  repeated, so no privacy claim follows from v3.
+- The packages are new, the chips are not: TPU maps correlate at 0.99 with v2's, and `default` was used before.
+- B2 checks the nonlinear solve only. B4's safety rests on a full-package check, not on the contract alone.
+- The mesh, contact and cooling models are ours. No measured package is involved.
 
 ## Summary of Pre-Registered Bars (v1, as recorded; kept margins overstated, see Correction)
 
