@@ -2,7 +2,7 @@
 
 **v1 record:** [record/2026-12-23_gate_v1/result.json](record/2026-12-23_gate_v1/result.json) (`complete: true`, strict JSON)  
 **v1 registration:** [registration.md](registration.md) (queued before run as `#782`)  
-**Verdict:** v3 **PASS** (current result, [v3](#v3)). v2 **FAIL** (B1, B3, [v2](#v2)). v1 was recorded as PASS, but its B2 fails (84.4% against 85%) once the denominator is corrected ([Correction](#correction)).
+**Verdict:** v3 **PASS** (current result, [v3](#v3)). v2 **FAIL** (B1, B3, [v2](#v2)). v1 was recorded as PASS, but its B2 fails (84.4% against 85%) once the denominator is corrected ([Correction](#correction)). The messages are **not private**; v1's B3 is withdrawn.
 
 ## v3
 
@@ -35,13 +35,41 @@ What this does and does not show:
 
 - With messages of the same detail (16 zone powers) the contract beats every static baseline on all 12 packages.
 - `per_chiplet_full`, left out of the bar before the run, nearly ties: median 91.6%, and it wins on 6 of 12
-  packages. `single_full` wins on 2. Both need every tile's power. So the gain is coarser disclosure, not more margin.
+  packages. `single_full` wins on 2. Both need every tile's power. So the gain is coarser messages, not more margin.
 - Finding the limit took 309-583 rounds of 16 numbers per chiplet over all scales tried (19-43 at the accepted one): more
-  numbers in total than a 256-tile map, though only ever zone sums. v1's disclosure test covered 28 rounds and was not
-  repeated, so no privacy claim follows from v3.
+  numbers in total than a 256-tile map, though only ever zone sums. They still reveal detail inside
+  the zones ([Disclosure](#disclosure-the-messages-are-not-private)).
 - The packages are new, the chips are not: TPU maps correlate at 0.99 with v2's, and `default` was used before.
 - B2 checks the nonlinear solve only. B4's safety rests on a full-package check, not on the contract alone.
 - The mesh, contact and cooling models are ours. No measured package is involved.
+
+## Disclosure: the messages are not private
+
+`disclosure_v3.py`, [result.json](record/2026-12-23_disclosure_v3/result.json), post hoc. **v1's B3 is withdrawn.** It stacked the
+same zone-sum equation 28 times, so it could not have learnt anything from more rounds, whatever they revealed.
+
+Each round changes the tile temperatures, and leakage follows temperature, so rounds differ in what they show inside a
+zone. This attack fits all 512 tile powers through the vendor's own thermal model. `Detail` is the share of within-zone
+variation recovered: 0% is no better than the zone means, 100% is the exact map, below 0% is worse than the means.
+
+| Chip map | Attacker | Dynamic detail, full / 3 digits | Leakage detail, full / 3 digits | Dynamic L2 error, full (zone means) | Peak tile, full / 3 |
+|---|---|---:|---:|---:|---|
+| `W2` | passive | 17% / 3% | 63% / 21% | 35.5% (39.0%) | yes / no |
+| `W2` | active | 3% / 3% | 100% / -43% | 38.4% (39.0%) | yes / no |
+| `crc32__w001` | passive | 53% / 1% | 82% / 25% | 41.1% (59.7%) | no / no |
+| `crc32__w001` | active | 7% / 4% | 100% / -47% | 57.6% (59.7%) | yes / no |
+| `idle__w003` | passive | 70% / 5% | 85% / 48% | 23.1% (42.0%) | no / no |
+| `idle__w003` | active | 16% / 2% | 100% / -55% | 38.4% (42.0%) | yes / no |
+| `default` | passive | 74% / 15% | 31% / 50% | 44.1% (85.7%) | yes / yes |
+| `default` | active | 23% / 12% | 95% / 66% | 75.2% (85.7%) | yes / yes |
+
+- Passive reads the 420-583 real messages (the attack fits 256). Active heats one tile by 20 K per message, 256 messages.
+- Full precision is what the gate exchanged. None of those passive fits had converged; a better one could recover more.
+- Rounding messages up to 3 digits keeps the contract safe and does not cost margin on these two packages (90.9% and
+  91.7% kept, against 88.1% and 90.3%). It reduces the passive leak but does not close it.
+- The record's `bound` is a linearised estimate, not a limit: the 3-digit passive attack beats it on leakage on all four maps.
+  By that estimate an active attacker still gets 74-91% of the leakage detail at 3 digits, though this attack got less.
+- The attacker is told R, the leakage curve and each map's overall within-zone spread.
 
 ## Summary of Pre-Registered Bars (v1, as recorded; kept margins overstated, see Correction)
 
@@ -49,14 +77,14 @@ What this does and does not show:
 |---|---|---|---|
 | **B1** 20 unseen 2.5D packages (`seed=7777`, 3–8 chiplets, fixed `4x4` zones) | Median `>= 85%`, min `>= 75%`, `0/20` unsafe, `>= 16/20` neighbors matter, beats `1x1` by `> 10 pp` | Median **`90.3%`** (`1x1`: `59.6%`), min **`81.9%`**, **`0/20`** unsafe, **`20/20`** neighbors matter (`1.43x–9.86x`) | **PASS** |
 | **B2** 4 routed `16x16` TPU+Ibex 2.5D packages (fixed `4x4` zones) | `0/4` unsafe, median `>= 85%`, min `>= 75%` | **`0/4`** unsafe, median **`85.8%`**, min **`82.3%`** (`1x1`: `40.8%–69.2%`) | **PASS** |
-| **B3** Full-transcript NNLS privacy audit (28 rounds of `4x4` zone powers) | L2 err `>= 20%` on both (`>= 50%` on Ibex) | **`36.6%`** on TPU W1 (`43.2%` uniform baseline), **`86.0%`** on Ibex (`96.8%` uniform baseline) | **PASS** |
+| **B3** Full-transcript NNLS privacy audit (28 rounds of `4x4` zone powers) | L2 err `>= 20%` on both (`>= 50%` on Ibex) | **`36.6%`** on TPU W1 (`43.2%` uniform baseline), **`86.0%`** on Ibex (`96.8%` uniform baseline) | Withdrawn ([why](#disclosure-the-messages-are-not-private)) |
 
 ## Protocol Summary
 - The integrator owns the public passive package (interposer + chiplet/mold layer + TIM + Cu lid + heatsink) and sends each vendor $v$ only its neighbor-heating upper bound $\Delta T_{\text{nb}, v}$.
 - Each vendor $v$ privately certifies a local outward-rounded Tarski upper solution $U_v \le T_{\text{cap}}$ on its own die and returns **only 16 numbers (`4x4` coarse zone total powers $P_{v, z}$, including leakage)**.
 - The integrator maps neighbor zone totals via $\max_{j \in z} R_{vu}[i, j] \cdot P_{u, z}$, guaranteeing **zero false-safe passes** (`0/24` across B1 + B2, confirmed by both local contract checks and an independent full-package outward-rounded audit).
 
-## Routed `16x16` Packages & Full-Transcript Privacy (B2 + B3)
+## Routed `16x16` Packages & Full-Transcript Privacy (v1 B2 + B3; B3 withdrawn)
 
 | Package (`16x16` TPU + Ibex) | Exact $s^*$ | `4x4` Contract Kept | `1x1` Baseline Kept | Unsafe |
 |---|---:|---:|---:|---:|

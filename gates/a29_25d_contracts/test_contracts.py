@@ -10,6 +10,7 @@ from gates.a29_25d_contracts import contracts_gate as g29
 from gates.a29_25d_contracts import contracts_v3 as v3
 from gates.a29_25d_contracts import contracts_validate_v2 as v2
 from gates.a29_25d_contracts import diagnose_v2, fold_check
+from gates.a29_25d_contracts import disclosure_v3 as dv
 
 RECORD = Path(__file__).resolve().parent / "record" / "2026-12-23_gate_v1" / "result.json"
 
@@ -85,3 +86,22 @@ def test_v3_record_replay():
     assert doc["evaluation"]["verdict"] == "PASS"
     doc["b3"][0]["rel_diff"] = 0.051
     assert v3.evaluate(doc)["verdict"] == "FAIL"
+
+
+def test_disclosure_model_and_rounding():
+    """The attacker's model reproduces a vendor's message and its slope; rounded messages never understate power."""
+    curve = g29.load_leak_curve(g29.geom.G92E)[1]
+    grid, boxes = diagnose_v2.boxes_for("2x2", 2)
+    R, _ = g29.build_25d_package(grid, diagnose_v2.TILE_M, boxes[:1], 0.5, diagnose_v2.HTC_TOP)
+    rng = np.random.default_rng(3)
+    dyn, a, base = rng.exponential(0.05, 256), rng.exponential(2e-4, 256), g29.T_AMB_K + rng.uniform(0, 30, 256)
+    _, P = v3.Pkg(R, np.arange(256)[None], dyn, a, curve).upper(1.5, np.arange(256), base)
+    m = dv.Vendor(R, [1.5], base[None], np.log(curve))
+    f, J, _ = m.solve(dyn, a)
+    np.testing.assert_allclose(f[0], dv.Z @ P, rtol=1e-7)
+    d = 1e-5 * rng.normal(size=512) * np.r_[dyn, a]
+    diff = m.solve(dyn + d[:256], a + d[256:])[0] - m.solve(dyn - d[:256], a - d[256:])[0]
+    np.testing.assert_allclose(J[0] @ d, diff[0] / 2, rtol=1e-3, atol=1e-10)
+    y = dv.round_up(f, 3)
+    assert np.all(y >= f * (1 - 1e-11)) and np.all(y <= f * 1.0100001)
+    np.testing.assert_allclose(dv.round_up(y, 3), y)
